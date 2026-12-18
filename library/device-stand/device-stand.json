@@ -1,0 +1,592 @@
+{
+  "format": "solidcraft/95",
+  "name": "device-stand",
+  "units": "mm",
+  "params": [
+    {
+      "name": "lean",
+      "expr": "65 deg",
+      "unit": "deg",
+      "comment": "Lean of the device back from horizontal. Range 50 to 75 deg.",
+      "model": false
+    },
+    {
+      "name": "device_t",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Device thickness, case included. Range 6 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the device and the slot, across the slot. Loose on purpose so the device drops in; start from fit-test-coupon's slip fit. Range 0.4 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "back_h",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Height of the back support's top above the table. Range 50 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "stand_w",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Stand width (X), the extrusion length of the whole profile. Range 50 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Thickness of the front lip, back support and rear leg. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Floor thickness. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_h",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Front lip height above the floor. Keep it above device_t*cos(lean). Range 6 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "tail",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Base length behind the rear leg; resists tipping back. Range 5 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "notch_w",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Width of the cable notch through the lip and floor. Range 8 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_w",
+      "expr": "device_t + slot_clear",
+      "unit": "mm",
+      "comment": "Derived: slot width across the slot.",
+      "model": false
+    },
+    {
+      "name": "y0",
+      "expr": "wall + slot_w / sin(lean)",
+      "unit": "mm",
+      "comment": "Derived: where the back support's front face meets the floor.",
+      "model": false
+    },
+    {
+      "name": "sup_l",
+      "expr": "(back_h - base_t) / sin(lean)",
+      "unit": "mm",
+      "comment": "Derived: length of the back support's front face.",
+      "model": false
+    },
+    {
+      "name": "y_top",
+      "expr": "y0 + sup_l * cos(lean)",
+      "unit": "mm",
+      "comment": "Derived: Y of the back support's top front corner.",
+      "model": false
+    },
+    {
+      "name": "y_leg",
+      "expr": "y_top + wall * sin(lean)",
+      "unit": "mm",
+      "comment": "Derived: Y of the support's top back corner, the rear leg's back face.",
+      "model": false
+    },
+    {
+      "name": "z_leg",
+      "expr": "back_h - wall * cos(lean)",
+      "unit": "mm",
+      "comment": "Derived: Z of the support's top back corner.",
+      "model": false
+    },
+    {
+      "name": "y_back",
+      "expr": "y0 + wall / sin(lean)",
+      "unit": "mm",
+      "comment": "Derived: where the back support's back face meets the floor.",
+      "model": false
+    },
+    {
+      "name": "win_h",
+      "expr": "(y_leg - wall - y_back) * tan(lean)",
+      "unit": "mm",
+      "comment": "Derived: height of the window against the rear leg.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Stand Side Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [67.7454495328889, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg + tail"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [67.7454495328889, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg + tail",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [52.7454495328889, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [52.7454495328889, 68.3095269530372],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg",
+              "y": "z_leg"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [49.1202183847423, 70.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_top",
+              "y": "back_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [18.343912946512393, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y0",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [4.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wall",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [4.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wall",
+              "y": "base_t + lip_h"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "y": "base_t + lip_h"
+            }
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 10
+          }
+        ],
+        "counters": {
+          "k": 1,
+          "l": 10,
+          "p": 9
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Stand Body",
+      "suppressed": false,
+      "body_names": [
+        "Device Stand"
+      ],
+      "requested_body_names": [
+        "Device Stand"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stand_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Window",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [22.75742462236236, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_back",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [48.7454495328889, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg - wall",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [48.7454495328889, 59.73149927099896],
+            "fixed": true,
+            "exprs": {
+              "x": "y_leg - wall",
+              "y": "base_t + win_h"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Window",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stand_w + 2 mm",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "cut",
+      "targets": [
+        "Device Stand"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cable Notch",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-7.0, -1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-notch_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.0, -1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "notch_w / 2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [7.0, 18.343912946512393],
+            "fixed": true,
+            "exprs": {
+              "x": "notch_w / 2",
+              "y": "y0"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.0, 18.343912946512393],
+            "fixed": true,
+            "exprs": {
+              "x": "-notch_w / 2",
+              "y": "y0"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Cable Notch",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "base_t + lip_h + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Device Stand"
+      ]
+    }
+  ],
+  "next_id": 7,
+  "next_component_color_index": 0,
+  "favorites": [
+    "back_h",
+    "device_t",
+    "lean",
+    "lip_h",
+    "slot_clear",
+    "stand_w",
+    "tail",
+    "wall"
+  ],
+  "print_faces": {
+    "Device Stand": {
+      "body": "Device Stand",
+      "origin_feature": 2,
+      "name": "F2:cap:low:e5af834df2c49ea32f7a427e875eeb20709387777bb372b328cd1c396009a20e",
+      "point": [-35.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l10",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7",
+          "l8",
+          "l9"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

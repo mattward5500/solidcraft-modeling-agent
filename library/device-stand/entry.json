@@ -1,0 +1,205 @@
+{
+  "id": "device-stand",
+  "name": "Device stand",
+  "summary": "A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.",
+  "teaches": "Driving a slanted support from an angle parameter with sin, cos and tan in sketch expressions, so the slot, support and base all follow the lean, and drawing the whole stand as one side profile so it prints on its side.",
+  "use_for": [
+    "device-stand"
+  ],
+  "take_from_it": "Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle.",
+  "related": [
+    "fit-test-coupon",
+    "wall-hook-keyhole",
+    "cable-clip"
+  ],
+  "tags": [
+    "phone stand",
+    "tablet stand",
+    "device stand",
+    "angle parameter",
+    "trigonometric expressions",
+    "lean angle",
+    "cable notch",
+    "lightening window",
+    "fdm",
+    "print on side"
+  ],
+  "interfaces": [
+    "device bottom edge in a slot, leaning on the back support",
+    "base on a desk"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with trigonometric expression points",
+    "solid.extrude symmetric",
+    "solid.extrude cut",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "lean",
+      "default": 65,
+      "min": 50,
+      "max": 75,
+      "unit": "deg",
+      "purpose": "Lean of the device back from horizontal",
+      "source": "Proposed default: a common desk viewing angle"
+    },
+    {
+      "name": "device_t",
+      "default": 12,
+      "min": 6,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Device thickness, case included",
+      "source": "Proposed default: a phone in a case; measure yours"
+    },
+    {
+      "name": "slot_clear",
+      "default": 1,
+      "min": 0.4,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Gap across the slot over the device thickness",
+      "source": "Start from the slip fit on fit-test-coupon; kept loose so the device drops in"
+    },
+    {
+      "name": "back_h",
+      "default": 70,
+      "min": 50,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Back support top height above the table",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stand_w",
+      "default": 70,
+      "min": 50,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Stand width",
+      "source": "Proposed default: narrower than a phone held landscape"
+    },
+    {
+      "name": "wall",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Lip, back support and rear leg thickness",
+      "source": "Proposed default: ten 0.4 mm perimeters"
+    },
+    {
+      "name": "base_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_h",
+      "default": 10,
+      "min": 6,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Front lip height above the floor",
+      "source": "Proposed default: above device_t*cos(lean) at the defaults"
+    },
+    {
+      "name": "tail",
+      "default": 15,
+      "min": 5,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Base length behind the rear leg",
+      "source": "Proposed default"
+    },
+    {
+      "name": "notch_w",
+      "default": 14,
+      "min": 8,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Cable notch width through the lip and floor",
+      "source": "Proposed default: a USB-C cable with room to spare"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Device Stand",
+      "volume_mm3": 57116.502,
+      "bbox_min": [
+        -35.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        35.0,
+        67.745,
+        70
+      ],
+      "note": "Side profile area by the shoelace formula over its 10 corners (corners from y0 = wall + slot_w/sin(lean), sup_l = (back_h - base_t)/sin(lean) and so on) = 1562.801; window = 0.5*a^2*tan(lean) with a = y_leg - wall - y_back = 25.988, so 724.176; notch removes notch_w*[wall*(base_t + lip_h) + (y0 - wall)*base_t] = 14*113.376. Volume (1562.801 - 724.176)*70 - 1587.260 = 57116.502"
+    },
+    {
+      "case": {
+        "device_t": "20 mm",
+        "slot_clear": "2 mm",
+        "back_h": "110 mm",
+        "stand_w": "110 mm",
+        "tail": "35 mm",
+        "lip_h": "16 mm"
+      },
+      "body": "Device Stand",
+      "volume_mm3": 150805.249,
+      "bbox_min": [
+        -55.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        55.0,
+        116.328,
+        110
+      ],
+      "note": "Same formula for a tablet in a thick case: profile 3530.239, window 2136.743, notch area 177.097"
+    },
+    {
+      "case": {
+        "lean": "75 deg",
+        "back_h": "55 mm",
+        "wall": "5 mm",
+        "base_t": "5 mm",
+        "notch_w": "20 mm"
+      },
+      "body": "Device Stand",
+      "volume_mm3": 50408.528,
+      "bbox_min": [
+        -35.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        35.0,
+        51.686,
+        55
+      ],
+      "note": "Same formula at the steepest lean with a short, thick stand: profile 881.721, window 120.944 (a = 8.051), notch area 142.293"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Clearance from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
