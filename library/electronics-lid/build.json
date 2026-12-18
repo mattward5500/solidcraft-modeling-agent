@@ -1,0 +1,327 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_l",
+        "expression": "84 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_w",
+        "expression": "54 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_t",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_h",
+        "expression": "18 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cover",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_depth",
+        "expression": "2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_w",
+        "expression": "2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fit_gap",
+        "expression": "0.3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_r",
+        "expression": "5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_screw_x",
+        "expression": "36 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_screw_y",
+        "expression": "18 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lid_clear",
+        "expression": "3.4 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot",
+        "expression": "2.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_x",
+        "expression": "23 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_y",
+        "expression": "10 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_pad_r",
+        "expression": "3.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_rise",
+        "expression": "5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_pilot",
+        "expression": "2.2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_w",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_depth",
+        "expression": "9 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Lid outer footprint",
+        "plane": "XY",
+        "offset": "rail_depth"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/2",
+          "-case_w/2"
+        ],
+        "p1": [
+          "case_l/2",
+          "case_w/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Lid deck",
+        "sketch": "Lid outer footprint",
+        "distance": "cover",
+        "operation": "new",
+        "body_name": "Electronics lid"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Interrupted locating rails",
+        "plane": "XY",
+        "offset": "rail_depth"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/4",
+          "-(case_w/2-wall-fit_gap)"
+        ],
+        "p1": [
+          "-notch_w/2-2 mm",
+          "-(case_w/2-wall-fit_gap)+rail_w"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "notch_w/2+2 mm",
+          "-(case_w/2-wall-fit_gap)"
+        ],
+        "p1": [
+          "case_l/4",
+          "-(case_w/2-wall-fit_gap)+rail_w"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/4",
+          "case_w/2-wall-fit_gap-rail_w"
+        ],
+        "p1": [
+          "-notch_w/2-2 mm",
+          "case_w/2-wall-fit_gap"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "notch_w/2+2 mm",
+          "case_w/2-wall-fit_gap-rail_w"
+        ],
+        "p1": [
+          "case_l/4",
+          "case_w/2-wall-fit_gap"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Underside locating rails",
+        "sketch": "Interrupted locating rails",
+        "distance": "rail_depth",
+        "operation": "join",
+        "direction": "negative",
+        "targets": [
+          "Electronics lid"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Cover mounting pattern",
+        "plane": "XY",
+        "offset": "rail_depth"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "diameter": "lid_clear"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "rim_screw_y"
+        ],
+        "diameter": "lid_clear"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "diameter": "lid_clear"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "rim_screw_y"
+        ],
+        "diameter": "lid_clear"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Lid screw clearances",
+        "sketch": "Cover mounting pattern",
+        "distance": "cover",
+        "operation": "cut",
+        "targets": [
+          "Electronics lid"
+        ]
+      }
+    }
+  ]
+}

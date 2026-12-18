@@ -1,0 +1,531 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_l",
+        "expression": "84 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_w",
+        "expression": "54 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_t",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_h",
+        "expression": "18 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cover",
+        "expression": "3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_depth",
+        "expression": "2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_w",
+        "expression": "2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fit_gap",
+        "expression": "0.3 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "boss_r",
+        "expression": "5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_screw_x",
+        "expression": "36 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_screw_y",
+        "expression": "18 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lid_clear",
+        "expression": "3.4 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pilot",
+        "expression": "2.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_x",
+        "expression": "23 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_y",
+        "expression": "10 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_pad_r",
+        "expression": "3.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_rise",
+        "expression": "5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "board_pilot",
+        "expression": "2.2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_w",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "notch_depth",
+        "expression": "9 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Outer base_t footprint",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/2",
+          "-case_w/2"
+        ],
+        "p1": [
+          "case_l/2",
+          "case_w/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Tray base_t",
+        "sketch": "Outer base_t footprint",
+        "distance": "base_t",
+        "operation": "new",
+        "body_name": "Electronics tray"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Wall ring at base_t",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/2",
+          "-case_w/2"
+        ],
+        "p1": [
+          "case_l/2",
+          "case_w/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-case_l/2+wall",
+          "-case_w/2+wall"
+        ],
+        "p1": [
+          "case_l/2-wall",
+          "case_w/2-wall"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Perimeter walls",
+        "sketch": "Wall ring at base_t",
+        "distance": "rim_h",
+        "operation": "join",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Cover screw towers at base_t",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "radius": "boss_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "rim_screw_y"
+        ],
+        "radius": "boss_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "radius": "boss_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "rim_screw_y"
+        ],
+        "radius": "boss_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cover screw towers",
+        "sketch": "Cover screw towers at base_t",
+        "distance": "rim_h",
+        "operation": "join",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Cover pilot pattern",
+        "plane": "XY",
+        "offset": "base_t+rim_h"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "diameter": "pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-rim_screw_x",
+          "rim_screw_y"
+        ],
+        "diameter": "pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "-rim_screw_y"
+        ],
+        "diameter": "pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "rim_screw_x",
+          "rim_screw_y"
+        ],
+        "diameter": "pilot"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cover screw pilot holes",
+        "sketch": "Cover pilot pattern",
+        "distance": "rim_h-2 mm",
+        "operation": "cut",
+        "direction": "negative",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Board mounting pattern",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-board_x",
+          "-board_y"
+        ],
+        "radius": "board_pad_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-board_x",
+          "board_y"
+        ],
+        "radius": "board_pad_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "board_x",
+          "-board_y"
+        ],
+        "radius": "board_pad_r"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "board_x",
+          "board_y"
+        ],
+        "radius": "board_pad_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Board standoffs",
+        "sketch": "Board mounting pattern",
+        "distance": "board_rise",
+        "operation": "join",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Board pilot pattern",
+        "plane": "XY",
+        "offset": "base_t+board_rise"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-board_x",
+          "-board_y"
+        ],
+        "diameter": "board_pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "-board_x",
+          "board_y"
+        ],
+        "diameter": "board_pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "board_x",
+          "-board_y"
+        ],
+        "diameter": "board_pilot"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          "board_x",
+          "board_y"
+        ],
+        "diameter": "board_pilot"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Board screw pilot holes",
+        "sketch": "Board pilot pattern",
+        "distance": "board_rise-1 mm",
+        "operation": "cut",
+        "direction": "negative",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Open-top cable exit",
+        "plane": "XY",
+        "offset": "base_t+rim_h"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          "-notch_w/2",
+          "case_w/2-wall-1 mm"
+        ],
+        "p1": [
+          "notch_w/2",
+          "case_w/2+1 mm"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cable exit notch",
+        "sketch": "Open-top cable exit",
+        "distance": "notch_depth",
+        "operation": "cut",
+        "direction": "negative",
+        "targets": [
+          "Electronics tray"
+        ]
+      }
+    }
+  ]
+}
