@@ -26,18 +26,22 @@ BOARD = [
  ("hole_py", "49 mm", "Mounting hole pitch along Y (drawing)."),
  ("pcb_hole_d", "2.7 mm", "Mounting hole diameter, for M2.5 (drawing)."),
 ]
-# Connectors on the board edges, from the drawing: name, edge, position along the edge from the
-# board corner, face width, face height above the board's top, overhang past the board edge,
-# and body depth into the board.
+# Connectors on the board edges. Source: Raspberry Pi 4 Model B mechanical drawing (RP-008343-DS-1).
+# Printed dimensions: positions 11.2 (3.5 + 7.7), 26.0 (+14.8), 39.5 (+13.5), audio 7.5 from the camera
+# connector centreline (= 54.0 from the left edge, by the hole-to-jack distance), USB 9 and 27, Ethernet 45.75,
+# heights Z = 3.2 / 3.0 / 6.0 / 16.0 / 13.5. Face widths, overhangs and total depths are not printed:
+# they are scaled from the drawing's outlines at 160 % zoom (about 0.1 mm per pixel, so +/-0.2 mm) and rounded.
+# Columns: name, edge, position along the edge from the board corner, face width, face height above the
+# board's top, overhang past the board edge, total depth from the outer face inward.
 PORTS = [
  # name            edge   pos     w      h      over   depth
- ("usbc",          "-Y", 11.2,   9.0,   3.2,   1.0,   7.5),
- ("hdmi0",         "-Y", 26.0,   7.0,   3.0,   1.0,   7.5),
- ("hdmi1",         "-Y", 39.5,   7.0,   3.0,   1.0,   7.5),
- ("audio",         "-Y", 53.5,   6.0,   6.0,   2.5,  12.0),
- ("usb2",          "+X",  9.0,  13.1,  16.0,   3.0,  17.5),
- ("usb3",          "+X", 27.0,  13.1,  16.0,   3.0,  17.5),
- ("ethernet",      "+X", 45.75, 16.0,  13.5,   3.0,  21.5),
+ ("usbc",          "-Y", 11.2,   8.6,   3.2,   1.2,   7.4),
+ ("hdmi0",         "-Y", 26.0,   7.2,   3.0,   1.4,   7.9),
+ ("hdmi1",         "-Y", 39.5,   7.2,   3.0,   1.4,   7.9),
+ ("audio",         "-Y", 54.0,   7.0,   6.0,   2.5,  15.0),
+ ("usb2",          "+X",  9.0,  13.2,  16.0,   3.0,  17.7),
+ ("usb3",          "+X", 27.0,  13.2,  16.0,   3.0,  17.7),
+ ("ethernet",      "+X", 45.75, 15.6,  13.5,   3.0,  21.4),
 ]
 TALLEST = "usb2_h"  # tallest part above the board, which sets the inside height
 

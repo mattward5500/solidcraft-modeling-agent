@@ -1,49 +1,326 @@
 {
   "id": "electronics-enclosure",
   "name": "Electronics enclosure",
-  "summary": "One sentence: what the part is.",
-  "teaches": "One sentence: the construction pattern another model can reuse.",
-  "use_for": [],
-  "take_from_it": "What a new model should copy from this entry, in one sentence.",
-  "related": [],
-  "tags": [],
-  "interfaces": [],
+  "summary": "A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standoffs on the board's mounting pattern, cutouts for every edge connector sized from the official drawing, floor and lid vents, and a lid held by four M3 screws into heat-set inserts in corner bosses.",
+  "teaches": "Driving a whole enclosure from a block of fixed board constants: the cavity, bosses, standoffs and port cutouts are all derived from the drawing's positions, so another board needs only a new constants block.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable.",
+  "related": [
+    "box-with-lift-off-lid",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "raspberry pi",
+    "enclosure",
+    "standoffs",
+    "connector cutouts",
+    "vents",
+    "heat-set insert",
+    "M2.5",
+    "M3",
+    "lid",
+    "fdm"
+  ],
+  "interfaces": [
+    "board on M2.5 insert standoffs",
+    "lid on rim, four M3 screws into corner boss inserts",
+    "edge connector cutouts"
+  ],
   "process": [
     "fdm"
   ],
-  "native_features": [],
+  "native_features": [
+    "sketch.rectangle.rounded with expression corners",
+    "solid.extrude join and cut",
+    "solid.hole",
+    "solid.pattern.rectangular",
+    "parts.insert (ISO 4762 screws)",
+    "body.print_face",
+    "inspect.interference"
+  ],
   "parameters": [
     {
-      "name": "example_length",
-      "default": 40,
-      "min": 20,
-      "max": 80,
+      "name": "wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
       "unit": "mm",
-      "purpose": "What it drives",
-      "source": "Datasheet link, measurement, or proposed default"
+      "purpose": "Side wall thickness. Range 1.6 to 3 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Base floor thickness. Range 1.6 to 3 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "board_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Least gap from the board's -Y and +Y edges to the inside walls; grows when a -Y connector overhangs further. Range 0.5 to 2 mm.",
+      "source": "Proposed default; size plug_margin from your cables and fits from the fit-test-coupon"
+    },
+    {
+      "name": "standoff_h",
+      "default": 5,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Standoff height: room under the board for its underside parts.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "top_clear",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Space between the tallest connector and the lid.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "port_clear",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Least gap between a connector's front and the inside wall, so the board drops straight in. Range 0.2 to 1 mm.",
+      "source": "Proposed default; size plug_margin from your cables and fits from the fit-test-coupon"
+    },
+    {
+      "name": "plug_margin",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Room per side round each connector face in its cutout, for the mating plug's moulding. Measure your cables. Range 0.5 to 3 mm.",
+      "source": "Proposed default; size plug_margin from your cables and fits from the fit-test-coupon"
+    },
+    {
+      "name": "lid_t",
+      "default": 5,
+      "min": 4.5,
+      "max": 7,
+      "unit": "mm",
+      "purpose": "Lid thickness; holds the 3.3 mm counterbores. Range 4.5 to 7 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Wall round each M3 insert in the lid bosses; the maker's minimum is 1.6 mm. Range 1.6 to 2.5 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "boss_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Least gap between a lid boss and the board's corner. Range 0.3 to 1.5 mm.",
+      "source": "Proposed default; size plug_margin from your cables and fits from the fit-test-coupon"
+    },
+    {
+      "name": "standoff_wall",
+      "default": 1.6,
+      "min": 1.6,
+      "max": 2.2,
+      "unit": "mm",
+      "purpose": "Wall round each M2.5 insert in the standoffs; the maker's minimum is 1.6 mm. Range 1.6 to 2.2 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tip_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Space below each screw tip. Range 0.3 to 1.5 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_count",
+      "default": 7,
+      "min": 3,
+      "max": 9,
+      "unit": "",
+      "purpose": "Vent slots in the floor and the lid (each).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_w",
+      "default": 2,
+      "min": 1.5,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Vent slot width; keep under 2.5 mm against fingers and tools. Range 1.5 to 2.5 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_pitch",
+      "default": 5,
+      "min": 4,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Vent slot pitch.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_len",
+      "default": 30,
+      "min": 15,
+      "max": 34,
+      "unit": "mm",
+      "purpose": "Vent slot length, across the board.",
+      "source": "Proposed default"
     }
   ],
   "checks": [
     {
       "case": {},
-      "body": "Body",
-      "volume_mm3": 0,
+      "body": "Base",
+      "volume_mm3": 29503.95,
       "bbox_min": [
-        0,
-        0,
+        -49.844,
+        -33,
         0
       ],
       "bbox_max": [
-        0,
-        0,
+        54,
+        33,
+        26.4
+      ],
+      "note": "cav_hw = pcb_w/2 + max(board_gap, audio_over + port_clear) = 28 + 3 = 31, so +/-33 outside with wall 2. boss_od = 4.0 + 2*2 = 8, corner_r 4, cav_r 2, boss_dy = 31 - 2 - 25 = 4, cav_xn = 42.5 - 3 + 2 + sqrt(7.5^2 - 4^2) = 47.844, so x min -49.844. cav_xp = 45.5 (board 42.5 + Ethernet/USB overhang 3) + 0.5 + 4 + 2 = 52, so x max 54. z_rim = 2 + 5 + 1.4 + 16 (usb2 height) + 2 = 26.4, lid 5 thick to 31.4. Board envelope: x -42.5 to 42.5 + 3 = 45.5, y -28 - 2.5 (audio overhang) = -30.5 to 28, z 7 to 7 + 1.4 + 16 = 24.4. Volume frozen from the build (the cuts and vents are not worked by hand)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 31652.439,
+      "bbox_min": [
+        -49.844,
+        -33,
+        26.4
+      ],
+      "bbox_max": [
+        54,
+        33,
+        31.4
+      ],
+      "note": "Same worked values as the Base check of this case."
+    },
+    {
+      "case": {},
+      "body": "Board Envelope",
+      "volume_mm3": 19779.369,
+      "bbox_min": [
+        -42.5,
+        -30.5,
+        7
+      ],
+      "bbox_max": [
+        45.5,
+        28,
+        24.4
+      ],
+      "note": "Same worked values as the Base check of this case."
+    },
+    {
+      "case": {
+        "wall": "3 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 35578.69,
+      "bbox_min": [
+        -49.09,
+        -34,
         0
       ],
-      "note": "How the expected value was worked out by hand"
+      "bbox_max": [
+        54,
+        34,
+        26.4
+      ],
+      "note": "wall 3: corner_r stays 4 (set by the boss), cav_r 1, boss_dy = 31 - 1 - 25 = 5, cav_xn = 42.5 - 3 + 1 + sqrt(7.5^2 - 5^2) = 46.090 so x min -49.090; cav_xp = 45.5 + 0.5 + 4 + 1 = 51 so x max 54; out half-width 31 + 3 = 34. Volume frozen from the build."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 32323.925,
+      "bbox_min": [
+        -49.844,
+        -33,
+        0
+      ],
+      "bbox_max": [
+        54,
+        33,
+        29.4
+      ],
+      "note": "standoff_h 8: z_pcb_bot = 10, board top 11.4, z_rim = 11.4 + 16 + 2 = 29.4; lid to 34.4; footprint unchanged. Volume frozen from the build."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 31652.439,
+      "bbox_min": [
+        -49.844,
+        -33,
+        29.4
+      ],
+      "bbox_max": [
+        54,
+        33,
+        34.4
+      ],
+      "note": "Same worked values as the Base check of this case."
     }
   ],
-  "hardware": [],
-  "sources": [],
-  "status": "draft",
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "Melted into the lid bosses"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Clamp the lid to the base"
+    },
+    {
+      "part": "m2.5x4-heat-set-insert",
+      "quantity": 4,
+      "role": "Melted into the board standoffs"
+    },
+    {
+      "part": "m2.5x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Hold the board on the standoffs"
+    }
+  ],
+  "sources": [
+    "Raspberry Pi 4 Model B mechanical drawing, RP-008343-DS-1: https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf. Printed there: board 85 x 56 mm, corner radius 3 mm, holes 3.5 mm in from the edges at 58 x 49 mm pitch, hole diameter 2.7 mm, connector positions 11.2 / 26.0 / 39.5 (USB-C, micro HDMI x2), audio jack 7.5 from the camera connector centreline, USB 9 and 27, Ethernet 45.75, heights Z 3.2 / 3.0 / 6.0 / 16.0 / 13.5. Face widths, overhangs and total depths were scaled from the drawing's outlines (+/-0.2 mm) and the audio jack position is 54.0 from that scaling; confirm them against your own board with calipers.",
+    "CNC Kitchen M3 Standard and M2.5 Standard insert tables: https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard and https://3djake.com/cnc-kitchen/threaded-inserts-m25-standard",
+    "Accu SSCF-M2.5-6-A2 and SSCF-M3-10-A2 (ISO 4762) dimensions",
+    "Clearance for the plug moulding is plug_margin, not from the drawing: measure your cables."
+  ],
+  "status": "validated_cad",
   "print_tested": null,
   "built_with": "solidcraft 0.67.1",
   "provenance": "original",

@@ -172,6 +172,72 @@
       ]
     },
     {
+      "id": "electronics-enclosure",
+      "name": "Electronics enclosure",
+      "summary": "A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standoffs on the board's mounting pattern, cutouts for every edge connector sized from the official drawing, floor and lid vents, and a lid held by four M3 screws into heat-set inserts in corner bosses.",
+      "teaches": "Driving a whole enclosure from a block of fixed board constants: the cavity, bosses, standoffs and port cutouts are all derived from the drawing's positions, so another board needs only a new constants block.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable.",
+      "related": [
+        "box-with-lift-off-lid",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "raspberry pi",
+        "enclosure",
+        "standoffs",
+        "connector cutouts",
+        "vents",
+        "heat-set insert",
+        "M2.5",
+        "M3",
+        "lid",
+        "fdm"
+      ],
+      "interfaces": [
+        "board on M2.5 insert standoffs",
+        "lid on rim, four M3 screws into corner boss inserts",
+        "edge connector cutouts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude join and cut",
+        "solid.hole",
+        "solid.pattern.rectangular",
+        "parts.insert (ISO 4762 screws)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/electronics-enclosure",
+      "parameters": [
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "standoff_wall",
+        "tip_gap",
+        "vent_count",
+        "vent_w",
+        "vent_pitch",
+        "vent_len"
+      ]
+    },
+    {
       "id": "fit-test-coupon",
       "name": "Fit test coupon",
       "summary": "A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.",
