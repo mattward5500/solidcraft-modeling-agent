@@ -1,0 +1,307 @@
+{
+  "id": "screw-and-insert-bosses",
+  "name": "Screw and insert bosses",
+  "summary": "A base with two printed bosses clamped to a lid by M3 socket head screws: one boss takes a brass heat-set insert, the other a screw threaded straight into a pilot hole. The lid has ISO 273 clearance holes with ISO 4762 counterbores.",
+  "teaches": "Sizing printed screw joints from real hardware: boss and hole from the insert maker's table, clearance and counterbore from the screw standard, hole depths derived from the screw length so the screw never bottoms out, and real standard screws seated by joints that follow the holes.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly",
+    "storage-box",
+    "hinged-box",
+    "wall-mount",
+    "device-stand",
+    "audio-product",
+    "replacement-part"
+  ],
+  "take_from_it": "Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open.",
+  "related": [
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "M3",
+    "heat-set insert",
+    "threaded insert",
+    "screw boss",
+    "pilot hole",
+    "counterbore",
+    "clearance hole",
+    "ISO 4762",
+    "ISO 273",
+    "fastener"
+  ],
+  "interfaces": [
+    "screw into heat-set insert",
+    "screw into printed pilot hole",
+    "screw head in counterbore"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.circle.center with expression diameters",
+    "solid.extrude join",
+    "solid.fillet",
+    "solid.hole simple with expression depth",
+    "solid.hole clearance M3 with head ISO 4762",
+    "parts.insert socket_head_cap_screw",
+    "inspect.interference with exclude_pairs",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "insert_d",
+      "default": 4.6,
+      "min": 4.6,
+      "max": 5.6,
+      "unit": "mm",
+      "purpose": "Insert outer diameter D1",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Insert length L",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4.0,
+      "min": 3.8,
+      "max": 4.4,
+      "unit": "mm",
+      "purpose": "Hole the insert is melted into, D3",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Wall around the insert hole",
+      "source": "Maker's minimum W is 1.6 mm; 2.0 is a proposed default"
+    },
+    {
+      "name": "pilot_d",
+      "default": 2.5,
+      "min": 2.3,
+      "max": 2.8,
+      "unit": "mm",
+      "purpose": "Pilot hole for an M3 screw threaded straight into the print",
+      "source": "Proposed default; tune with a test print"
+    },
+    {
+      "name": "screw_len",
+      "default": 10,
+      "min": 8,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Length of the M3 screws; drives the hole depths. Resize the screw parts to match",
+      "source": "ISO 4762 standard lengths"
+    },
+    {
+      "name": "tip_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Space below the screw tip",
+      "source": "Proposed default"
+    },
+    {
+      "name": "boss_h",
+      "default": 10,
+      "min": 9,
+      "max": 16,
+      "unit": "mm",
+      "purpose": "Boss height above the base",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 5,
+      "min": 4.5,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Lid thickness; holds the 3.3 mm counterbore",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_t",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Base plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pitch",
+      "default": 24,
+      "min": 16,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Distance between the bosses",
+      "source": "Proposed default"
+    },
+    {
+      "name": "root_r",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Fillet where each boss meets the base",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 2782.918,
+      "bbox_min": [
+        -20,
+        -8,
+        0
+      ],
+      "bbox_max": [
+        20,
+        8,
+        13
+      ],
+      "note": "Base 40 x 16 x 3 plus two R4 x 10 bosses, plus two R1 root fillets (Pappus: 2*pi*(R + 0.2234 r)*r^2*(1 - pi/4)), minus the 4.0 x 8.8 insert hole and 2.5 x 8.8 pilot hole; 8.8 = 10 - (5 - 3.3) + 0.5"
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 2976.248,
+      "bbox_min": [
+        -20,
+        -8,
+        13
+      ],
+      "bbox_max": [
+        20,
+        8,
+        18
+      ],
+      "note": "40 x 16 x 5 minus two 3.4 mm clearance holes 1.7 deep and two 6.1 x 3.3 counterbores (head 5.5 + 2 x 0.3 gap, k 3 + 0.3)"
+    },
+    {
+      "case": {},
+      "body": "M3 Insert",
+      "volume_mm3": 54.438,
+      "bbox_min": [
+        -14.3,
+        -2.3,
+        7.3
+      ],
+      "bbox_max": [
+        -9.7,
+        2.3,
+        13
+      ],
+      "note": "pi/4 * (4.6^2 - 3^2) * 5.7, top flush with the boss"
+    },
+    {
+      "case": {},
+      "body": "Body1",
+      "volume_mm3": 134.177,
+      "bbox_min": [
+        -14.75,
+        -2.75,
+        4.7
+      ],
+      "bbox_max": [
+        -9.25,
+        2.75,
+        17.7
+      ],
+      "note": "SolidCraft ISO 4762 M3 x 10 part (head 5.5 x 3, 2.5 socket 1.3 deep, edge chamfers), value from the reviewed build; seated 0.3 mm below the lid top, tip 0.5 mm above the hole bottom"
+    },
+    {
+      "case": {
+        "pitch": "30 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 3070.918,
+      "bbox_min": [
+        -23,
+        -8,
+        0
+      ],
+      "bbox_max": [
+        23,
+        8,
+        13
+      ],
+      "note": "base grows to 46 mm long: + 6 x 16 x 3"
+    },
+    {
+      "case": {
+        "lid_t": "6 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 2800.393,
+      "bbox_min": [
+        -20,
+        -8,
+        0
+      ],
+      "bbox_max": [
+        20,
+        8,
+        13
+      ],
+      "note": "screw reaches 1 mm less, so both holes are 7.8 deep instead of 8.8"
+    },
+    {
+      "case": {
+        "lid_t": "6 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 3598.09,
+      "bbox_min": [
+        -20,
+        -8,
+        13
+      ],
+      "bbox_max": [
+        20,
+        8,
+        19
+      ],
+      "note": "same lid formula with t = 6"
+    }
+  ],
+  "hardware": [
+    {
+      "item": "Heat-set threaded insert M3 x 5.7",
+      "part_number": "CNC Kitchen Threaded Inserts M3 Standard (also sold by Prusa); ruthex RX-M3x5.7 lists the same table",
+      "quantity": 1,
+      "dimensions_used": "D1 4.6, D2 3.9, hole D3 4.0, L 5.7, min wall 1.6 mm",
+      "cad": "Modelled from the table as a plain D1 envelope with a 3 mm bore; no supplier CAD is committed"
+    },
+    {
+      "item": "Socket head cap screw M3 x 10, ISO 4762 / DIN 912",
+      "part_number": "Any ISO 4762 M3 x 10, e.g. Accu SSCF-M3-10-A2",
+      "quantity": 2,
+      "dimensions_used": "d 3, pitch 0.5, head 5.5 x 3, socket 2.5 x 1.3",
+      "cad": "SolidCraft standard part socket_head_cap_screw M3 (ISO 4762 table), cosmetic thread"
+    }
+  ],
+  "sources": [
+    "CNC Kitchen M3 Standard insert table: https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard",
+    "ruthex RX-M3x5.7 table: https://www.3djake.uk/ruthex/threaded-insert-m3-100-pieces",
+    "Accu SSCF-M3-10-A2 (ISO 4762 M3 x 10) dimensions: https://accu-components.com/us/metric-cap-head-screws/3819-SSCF-M3-10-A2",
+    "ISO 273 normal clearance and ISO 4762 head from SolidCraft's solid.hole clearance/head tables"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

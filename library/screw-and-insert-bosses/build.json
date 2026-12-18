@@ -1,0 +1,504 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_d",
+    "expression": "4.6 mm",
+    "comment": "Insert outer diameter D1 (CNC Kitchen M3 x 5.7 table). Range 4.6 to 5.6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_len",
+    "expression": "5.7 mm",
+    "comment": "Insert length L (CNC Kitchen M3 x 5.7 table). Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_d",
+    "expression": "4.0 mm",
+    "comment": "Hole for the insert, D3 (CNC Kitchen M3 x 5.7 table). Range 3.8 to 4.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_wall",
+    "expression": "2.0 mm",
+    "comment": "Wall around the insert hole; the insert maker's minimum is 1.6 mm. Range 1.6 to 3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pilot_d",
+    "expression": "2.5 mm",
+    "comment": "Pilot for an M3 screw threaded straight into the print. Proposed default; tune with a test print. Range 2.3 to 2.8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_len",
+    "expression": "10 mm",
+    "comment": "Length of the M3 socket head screws used (ISO 4762 standard lengths). Range 8 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_gap",
+    "expression": "0.5 mm",
+    "comment": "Space left below the screw tip so it never bottoms out. Range 0.3 to 1.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "10 mm",
+    "comment": "Boss height above the base. Range 9 to 16 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "5 mm",
+    "comment": "Lid thickness, which must hold the counterbore. Range 4.5 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "3 mm",
+    "comment": "Base plate thickness. Range 2 to 5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch",
+    "expression": "24 mm",
+    "comment": "Distance between the two bosses. Range 16 to 40 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "root_r",
+    "expression": "1 mm",
+    "comment": "Fillet where each boss meets the base. Range 0.5 to 1.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_od",
+    "expression": "insert_hole_d + 2*boss_wall",
+    "comment": "Derived: boss outer diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_depth",
+    "expression": "3 mm + 0.3 mm",
+    "comment": "Derived: counterbore depth, ISO 4762 M3 head height k plus 0.3 mm head gap."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_reach",
+    "expression": "screw_len - (lid_t - cb_depth)",
+    "comment": "Derived: how far the screw reaches below the lid."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_depth",
+    "expression": "max(insert_len + 0.5 mm, screw_reach + tip_gap)",
+    "comment": "Derived: insert hole depth, deep enough for the insert and the screw tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pilot_depth",
+    "expression": "screw_reach + tip_gap",
+    "comment": "Derived: pilot hole depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "engagement",
+    "expression": "min(insert_len, screw_reach)",
+    "comment": "Derived, for checking: thread length engaged in the insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_l",
+    "expression": "pitch + boss_od + 8 mm",
+    "comment": "Derived: base and lid length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_w",
+    "expression": "boss_od + 8 mm",
+    "comment": "Derived: base and lid width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_top",
+    "expression": "base_t + boss_h",
+    "comment": "Derived: height of the boss tops, where the lid sits."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Outline"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      20,
+      8
+     ]
+    },
+    "dimensions": {
+     "width": "plate_l",
+     "height": "plate_w"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "base_t",
+    "name": "Base",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Boss Profiles",
+    "offset": "base_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-pitch/2",
+     0
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "pitch/2",
+     0
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Boss Profiles",
+    "distance": "boss_h",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "Bosses"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -8,
+      0,
+      3
+     ],
+     [
+      16,
+      0,
+      3
+     ]
+    ],
+    "radius": "root_r",
+    "name": "Boss Root Fillets"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-pitch/2",
+     0,
+     "z_top"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_hole_depth",
+    "type": "simple",
+    "name": "Insert Hole",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "pitch/2",
+     0,
+     "z_top"
+    ],
+    "diameter": "pilot_d",
+    "depth": "pilot_depth",
+    "type": "simple",
+    "name": "Pilot Hole",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lid Outline",
+    "offset": "z_top"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      20,
+      8
+     ]
+    },
+    "dimensions": {
+     "width": "plate_l",
+     "height": "plate_w"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lid Outline",
+    "distance": "lid_t",
+    "name": "Lid",
+    "body_name": "Lid"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-pitch/2",
+     0,
+     "z_top + lid_t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "head": "ISO 4762",
+    "head_gap": "0.3 mm",
+    "name": "Lid Hole Insert Side",
+    "targets": [
+     "Lid"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "pitch/2",
+     0,
+     "z_top + lid_t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "head": "ISO 4762",
+    "head_gap": "0.3 mm",
+    "name": "Lid Hole Pilot Side",
+    "targets": [
+     "Lid"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Insert Profile",
+    "offset": "z_top - insert_len"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-pitch/2",
+     0
+    ],
+    "diameter": "insert_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Insert Profile",
+    "distance": "insert_len",
+    "name": "Insert",
+    "body_name": "M3 Insert"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-pitch/2",
+     0,
+     "z_top"
+    ],
+    "diameter": "3 mm",
+    "type": "simple",
+    "name": "Insert Bore",
+    "targets": [
+     "M3 Insert"
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 10,
+    "at": [
+     [
+      -10.3,
+      0,
+      14
+     ],
+     [
+      13.7,
+      0,
+      14
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base",
+    "point": [
+     0,
+     6,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Lid",
+    "point": [
+     0,
+     6,
+     18
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {
+    "exclude_pairs": [
+     [
+      "Base",
+      "M3 Insert",
+      "heat-set insert melts into its hole"
+     ],
+     [
+      "Base",
+      "Body1 (M3 Screw:2)",
+      "screw cuts its own thread in the pilot hole"
+     ]
+    ]
+   }
+  }
+ ]
+}

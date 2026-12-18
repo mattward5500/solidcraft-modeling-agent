@@ -15,6 +15,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Hinged box or case
 
@@ -23,6 +24,7 @@ Tool, card and gift boxes with hinges, stops and latches.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Screw-top or twist-lock container
 
@@ -47,6 +49,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Multi-part printed assembly
 
@@ -55,6 +58,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Cable management
 
@@ -66,13 +70,17 @@ No models yet.
 
 Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Device stand or holder
 
 Phone, tablet, headphone, controller and tool stands.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Replacement part or knob
 
@@ -81,12 +89,15 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Speaker or audio product
 
 Speaker enclosures, driver mounts, grilles and audio-gear controls.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Freeform product shell
 
@@ -109,3 +120,17 @@ A flat coupon with a ladder of six round holes and six rectangular slots, each a
 - **Related:** none
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [fit-test-coupon/](fit-test-coupon/)
+
+### Screw and insert bosses
+
+Folder and id: `screw-and-insert-bosses`
+
+A base with two printed bosses clamped to a lid by M3 socket head screws: one boss takes a brass heat-set insert, the other a screw threaded straight into a pilot hole. The lid has ISO 273 clearance holes with ISO 4762 counterbores.
+
+- **Teaches:** Sizing printed screw joints from real hardware: boss and hole from the insert maker's table, clearance and counterbore from the screw standard, hole depths derived from the screw length so the screw never bottoms out, and real standard screws seated by joints that follow the holes.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly, storage-box, hinged-box, wall-mount, device-stand, audio-product, replacement-part
+- **Parameters:** `insert_d`, `insert_len`, `insert_hole_d`, `boss_wall`, `pilot_d`, `screw_len`, `tip_gap`, `boss_h`, `lid_t`, `base_t`, `pitch`, `root_r`
+- **SolidCraft features:** sketch.circle.center with expression diameters, solid.extrude join, solid.fillet, solid.hole simple with expression depth, solid.hole clearance M3 with head ISO 4762, parts.insert socket_head_cap_screw, inspect.interference with exclude_pairs, body.print_face
+- **Related:** fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [screw-and-insert-bosses/](screw-and-insert-bosses/)
