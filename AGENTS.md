@@ -54,7 +54,7 @@ Never invent component dimensions, material properties, engineering specificatio
 
 ## Modeling workflow
 
-Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modeling-standards.md](docs/modeling-standards.md), [docs/design-patterns.md](docs/design-patterns.md), [docs/manufacturing.md](docs/manufacturing.md), [docs/solidcraft-reference.md](docs/solidcraft-reference.md) and [docs/validation-checklist.md](docs/validation-checklist.md) at the relevant phases.
+Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modeling-standards.md](docs/modeling-standards.md), [docs/design-patterns.md](docs/design-patterns.md), [docs/manufacturing.md](docs/manufacturing.md), [docs/solidcraft-reference.md](docs/solidcraft-reference.md), [docs/validation-checklist.md](docs/validation-checklist.md) and [docs/rendering.md](docs/rendering.md) at the relevant phases.
 
 ### Phase 0: Brief and library search
 
@@ -144,12 +144,17 @@ Apply this section when any part is 3D printed. Decide how the product goes toge
 - **Set print faces.** Mark each printed body's print face (`body.print_face`) and export 3MF with `lay_on_print_faces`, or use Send to Slicer.
 - **Validate and hand off.** Check interference, assembly and removal paths, wire and connector clearances, and hardware access. Deliver the assembly sequence, bill of materials and CAD sources, critical fit assumptions and the remaining bench tests. Keep CAD-checked separate from physically tested.
 
+## Optional rendering handoff
+
+When the user asks for images of the built model, follow [docs/rendering.md](docs/rendering.md). Pass along the design revision, active configuration, validation status and any finish requirements. Render from that revision or from a separate visual copy, and confirm what was actually exported.
+
 ## Adding to the library
 
 When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py RL-0xx slug "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/RL-0xx_slug` and `python3 tools/build_index.py`. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
 
 ## Operational principles
 
+- Never invent component dimensions, material properties, specifications or validation results. Say what is unknown.
 - Keep the user's source files unchanged. Work on separate versions for significant changes.
 - Inspect the actual result after every operation. A command that reports success can still be wrong: a cut that misses reports success.
 - When an operation fails, find the cause before trying another strategy.

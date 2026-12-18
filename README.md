@@ -9,7 +9,7 @@ The agent turns a brief, a sketch or a freeform reference into an editable Solid
 | Path | Contents |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | The agent's role, rules and phases 0 to 6. Use it as the project instructions. |
-| [docs/](docs) | Modeling workflow, standards, design patterns, manufacturing, validation checklist, SolidCraft reference |
+| [docs/](docs) | Modeling workflow, standards, design patterns, manufacturing, validation checklist, SolidCraft reference, rendering handoff |
 | [library/](library) | Our own parametric reference models, one folder per entry, indexed in `library/index.json` |
 | [tools/](tools) | Scaffold an entry, check entries, rebuild the index |
 | [tests/smoke/](tests/smoke) | A small plate that proves the toolchain works |

@@ -26,4 +26,6 @@ Raise conflicts between controlled requirements before modeling the affected int
 - Counts are unitless whole-number parameters. Write "whole number" and the range in the comment.
 - Use the configuration table for named size variants instead of copying a design.
 - Keep designs that live in git as plain `.json` (`file.save` with `format: "json"`, `cache: false`) next to the command script that rebuilds them.
-- Keep the original design unchanged and stage significant changes in a separate file or branch.
+- When a freeform model defines the appearance, keep it in the design as a hidden reference component, never as final geometry. Record which sections, silhouettes, surfaces and interfaces the parametric rebuild controls, and the measured deviation.
+- Record cross-part links deliberately and keep them one way: a shared parameter source drives both parts, never each other.
+- Keep the original design unchanged and stage significant changes in a separate file or branch. Record the revision, major parameter changes, linked designs and any intentionally broken links.

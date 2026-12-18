@@ -20,6 +20,10 @@ What the agent needs to drive SolidCraft, checked against SolidCraft 0.67.1. Sol
 4. To let the agent model in the open app where you can watch, turn on **Preferences → Assistant → Agents through MCP → Let AI agents connect**. Otherwise the server runs headless.
 5. For scripts and CI: `pip install solidcraft` gives the `solidcraft` command (`solidcraft <args>` is `solidcraft-cli <args>`) and the Python API. It downloads its matching CLI once.
 
+## First run on a new machine
+
+Prove the route works before real work: `python3 tools/check_entry.py tests/smoke` builds a small plate from its script, walks its four parameters to both ends of their ranges and checks two frozen volumes. Over MCP, do the same by hand: build a box from a parameter, `measure` it, change the parameter, `measure` again, and confirm the change matches the arithmetic.
+
 ## Execution routes
 
 | Route | Use it for |
