@@ -16,6 +16,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -46,6 +47,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
 ### Electronics enclosure
@@ -68,6 +70,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -151,6 +154,20 @@ A flat coupon with a ladder of six round holes and six rectangular slots, each a
 - **Related:** none
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [fit-test-coupon/](fit-test-coupon/)
+
+### Gridfinity-compatible bin and baseplate
+
+Folder and id: `gridfinity-bin-and-baseplate`
+
+A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.
+
+- **Teaches:** Building a standard mating profile as a stack of 45 degree tapered and straight extrudes on one rounded-rectangle outline, then repeating it per grid cell with a feature pattern whose counts are parameters, so bin, lip and baseplate socket stay compatible at any grid size.
+- **Use for:** organizer-system, storage-box, multi-part-printed-assembly
+- **Parameters:** `grid_x`, `grid_y`, `height_u`, `plate_x`, `plate_y`, `bin_gap`, `magnet_d`, `magnet_depth`
+- **SolidCraft features:** sketch.rectangle.rounded with expression corners, solid.extrude with taper, solid.extrude join and cut, solid.extrude join all_bodies_touched, solid.pattern.rectangular of features with parameter counts, unitless count parameters, body.print_face, inspect.interference
+- **Related:** box-with-lift-off-lid, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [gridfinity-bin-and-baseplate/](gridfinity-bin-and-baseplate/)
 
 ### Lofted freeform shell
 

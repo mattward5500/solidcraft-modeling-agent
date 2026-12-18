@@ -115,6 +115,66 @@
       ]
     },
     {
+      "id": "gridfinity-bin-and-baseplate",
+      "name": "Gridfinity-compatible bin and baseplate",
+      "summary": "A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.",
+      "teaches": "Building a standard mating profile as a stack of 45 degree tapered and straight extrudes on one rounded-rectangle outline, then repeating it per grid cell with a feature pattern whose counts are parameters, so bin, lip and baseplate socket stay compatible at any grid size.",
+      "use_for": [
+        "organizer-system",
+        "storage-box",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face.",
+      "related": [
+        "box-with-lift-off-lid",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "gridfinity",
+        "gridfinity-compatible",
+        "bin",
+        "baseplate",
+        "organizer",
+        "grid",
+        "stacking lip",
+        "magnet",
+        "taper",
+        "pattern",
+        "fdm"
+      ],
+      "interfaces": [
+        "bin feet in baseplate sockets (spec clearance)",
+        "bin stacking on bin lip",
+        "6 x 2 mm magnets in pockets"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude with taper",
+        "solid.extrude join and cut",
+        "solid.extrude join all_bodies_touched",
+        "solid.pattern.rectangular of features with parameter counts",
+        "unitless count parameters",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/gridfinity-bin-and-baseplate",
+      "parameters": [
+        "grid_x",
+        "grid_y",
+        "height_u",
+        "plate_x",
+        "plate_y",
+        "bin_gap",
+        "magnet_d",
+        "magnet_depth"
+      ]
+    },
+    {
       "id": "lofted-freeform-shell",
       "name": "Lofted freeform shell",
       "summary": "A hollow product body lofted through four elliptical sections (foot, belly, shoulder, top) with a lean, shelled to an even wall with the top open and the foot closed.",
