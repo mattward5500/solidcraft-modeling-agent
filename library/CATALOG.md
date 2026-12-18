@@ -117,6 +117,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -226,6 +227,20 @@ A shelled box and a flat lid joined by a five-knuckle pin hinge behind the back 
 - **Related:** box-with-lift-off-lid, snap-fit-latch, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [hinged-box-with-latch/](hinged-box-with-latch/)
+
+### Knob on shaft
+
+Folder and id: `knob-on-shaft`
+
+A fluted replacement knob that pushes onto a D-shaft, with a recess that clears the panel nut, a pointer groove over the flat, and a row for knurled shafts.
+
+- **Teaches:** A D-bore made as a round bore with a flat key joined back in, so no arc meets a line at a tangent at any clearance, plus a feature pattern whose count is a parameter and a configuration row that suppresses the key for a round bore.
+- **Use for:** replacement-part
+- **Parameters:** `shaft_d`, `flat_depth`, `bore_clear`, `engage`, `nut_clear_d`, `nut_clear_h`, `knob_d`, `knob_h`, `flutes`, `flute_d`, `ptr_w`, `ptr_l`, `ptr_d`, `ptr_edge`
+- **SolidCraft features:** sketch.circle.center with trigonometric expression centre, sketch.line closed rectangle with expression corners, solid.extrude cut and join, solid.pattern.circular with a parameter count, config.configure and config.row suppression, body.print_face, inspect.interference
+- **Related:** fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [knob-on-shaft/](knob-on-shaft/)
 
 ### Lofted freeform shell
 
