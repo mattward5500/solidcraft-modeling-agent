@@ -1,0 +1,257 @@
+{
+  "id": "din-rail-mount-clip",
+  "name": "DIN rail mount clip",
+  "summary": "A clip that snaps onto 35 mm top-hat DIN rail (EN 60715 TH35, 7.5 or 15 mm deep) and carries a circuit board on two M3 heat-set insert bosses.",
+  "teaches": "A snap-on clip from one extruded cross-section: a fixed hook on one side, and on the other a short latch lip in the middle of a beam freed from the plate by a relief slot, so the beam bends like one fixed at both ends and its strain can be worked out by hand.",
+  "use_for": [
+    "electronics-enclosure",
+    "wall-mount"
+  ],
+  "take_from_it": "To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "snap-fit-latch",
+    "extrusion-corner-bracket"
+  ],
+  "tags": [
+    "din rail",
+    "ts35",
+    "th35",
+    "top hat rail",
+    "en 60715",
+    "snap fit",
+    "clip",
+    "pcb mount",
+    "heat-set insert",
+    "m3",
+    "fdm"
+  ],
+  "interfaces": [
+    "35 mm top-hat DIN rail, 7.5 mm deep (1 mm flanges) or 15 mm deep (1.5 mm flanges), set by rail_t; clearance from the fit test coupon",
+    "Circuit board with two M3 mounting holes hole_s apart along the rail, on M3 x 5.7 heat-set inserts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline",
+    "solid.extrude symmetric",
+    "solid.extrude join and cut on one body",
+    "sketch.circle.center",
+    "solid.hole",
+    "solid.pattern.rectangular",
+    "parts.insert socket_head_cap_screw",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "hole_s",
+      "default": 73.7,
+      "min": 40,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Distance between the board's two mounting holes, along the rail",
+      "source": "Adafruit Perma-Proto half-sized breadboard PCB (product 1609): mounting holes distance 73.7 mm. Range: 40 mm keeps the latch beam's snap strain under 2 percent at the worst settings; 100 mm is a proposed upper limit"
+    },
+    {
+      "name": "rail_t",
+      "default": 1,
+      "min": 1,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Rail flange thickness, sets the gap between plate and lips",
+      "source": "1 mm: Weidmuller TS35X7.5 and Wieland TS35 datasheets (35 x 7.5 rail, material thickness 1 mm). 1.5 mm: Phoenix Contact NS 35/15 drawing (unlabelled 1.5 on the 35 x 15 profile)"
+    },
+    {
+      "name": "fit_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Total clearance of the hooks round the flange",
+      "source": "Set from fit-test-coupon: a slot that slides freely; the range is the coupon's ladder"
+    },
+    {
+      "name": "lip",
+      "default": 1,
+      "min": 0.6,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Latch lip reach under the flange, equal to the beam's snap deflection",
+      "source": "Proposed default: about a quarter of the 4 mm flange width (35 minus 27 over 2, Phoenix Contact NS 35/7.5 drawing)"
+    },
+    {
+      "name": "boss_h",
+      "default": 8,
+      "min": 7,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Insert boss height above the plate",
+      "source": "Proposed default: an 8.5 mm insert hole for an M3 x 8 screw (inventory) needs boss_h + plate_t of at least 9.5 mm to keep a 1 mm floor"
+    },
+    {
+      "name": "plate_t",
+      "default": 3,
+      "min": 2.5,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Plate thickness over the rail",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hook_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Hook wall and latch beam thickness",
+      "source": "Proposed default; 1.6 mm is the insert maker's minimum wall, used here as a floor for any printed wall"
+    },
+    {
+      "name": "lip_t",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Thickness of the lips under the flange",
+      "source": "Proposed default"
+    },
+    {
+      "name": "latch_w",
+      "default": 10,
+      "min": 6,
+      "max": 16,
+      "unit": "mm",
+      "purpose": "Length of the latch lip along the rail",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slot_w",
+      "default": 1.5,
+      "min": 1,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Relief slot width",
+      "source": "Proposed default: three 0.5 mm extrusion widths"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Clip",
+      "volume_mm3": 12369.029,
+      "bbox_min": [
+        -46.85,
+        -19.65,
+        -3.15
+      ],
+      "bbox_max": [
+        46.85,
+        19.65,
+        11.15
+      ],
+      "note": "Section A (plate and fixed hook) times clip_l, plus the latch section less its overlap with the plate times latch_w, less the relief slot slot_w*plate_t*arm_l, plus two bosses pi*4^2*boss_h, less two insert holes pi*2^2*8.5. clip_l = hole_s + 20, arm_l = hole_s + 8. Computed by shoelace on the section points in generate.py."
+    },
+    {
+      "case": {
+        "hole_s": "40 mm",
+        "fit_clear": "0.1 mm",
+        "lip": "1.5 mm",
+        "lip_t": "3 mm",
+        "hook_t": "2.5 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 8792.369,
+      "bbox_min": [
+        -30.0,
+        -20.05,
+        -4.05
+      ],
+      "bbox_max": [
+        30.0,
+        20.05,
+        11.05
+      ],
+      "note": "Same formula: shortest clip, tightest fit, longest and thickest lip, stiffest beam (snap strain 12*1.5*2.5/48^2 = 1.95 percent)"
+    },
+    {
+      "case": {
+        "hole_s": "100 mm",
+        "rail_t": "1.5 mm",
+        "fit_clear": "0.6 mm",
+        "lip": "0.6 mm",
+        "boss_h": "12 mm",
+        "plate_t": "4 mm",
+        "latch_w": "16 mm",
+        "slot_w": "2 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 20722.343,
+      "bbox_min": [
+        -60.0,
+        -19.8,
+        -3.8
+      ],
+      "bbox_max": [
+        60.0,
+        19.8,
+        16.3
+      ],
+      "note": "Same formula: longest clip on 15 mm deep rail, loosest fit, tallest bosses"
+    },
+    {
+      "case": {
+        "rail_t": "1.5 mm",
+        "plate_t": "2.5 mm",
+        "lip_t": "1.5 mm",
+        "hook_t": "1.6 mm",
+        "latch_w": "6 mm",
+        "slot_w": "1 mm",
+        "boss_h": "7 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 10138.237,
+      "bbox_min": [
+        -46.85,
+        -19.25,
+        -3.15
+      ],
+      "bbox_max": [
+        46.85,
+        19.25,
+        9.65
+      ],
+      "note": "Same formula: 15 mm deep rail with the thinnest plate, walls and lips"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "One per boss; the board screws into these"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Through the board's mounting holes into the inserts"
+    }
+  ],
+  "sources": [
+    "IEC 60715:2017 Figure 2, mounting rail TH 35: width 35 +/-0.3 mm (sample pages published by iTeh Standards)",
+    "Weidmuller TS35X7.5 datasheet (Mouser 8000006721): 35 mm wide, 7.5 mm deep, material thickness 1 mm, DIN EN 60715",
+    "Phoenix Contact NS 35/7,5 PERF (1207640) drawing: 35, 27, 1 and 7.5 (27 and 1 unlabelled), https://phoenixcontact.com/pxc-oc-itemdetail-pdf-web/eshop?UID=1207640",
+    "Phoenix Contact NS 35/15 UNPERF (1201714) drawing: 35 wide, 15 deep, unlabelled 1.5, 'similar to EN 60715', https://www.phoenixcontact.com/us/products/1201714/pdf",
+    "Wieland TS35 datasheet: thickness 1 mm, height 7.5 mm",
+    "Adafruit Perma-Proto half-sized breadboard PCB (product 1609): mounting holes distance 73.7 mm, board 51 x 81 mm (https://www.adafruit.com/products/1609)",
+    "Pololu item 2766, Adafruit Perma-Proto half-sized breadboard PCB: 3.2 x 2.0 x 0.063 in (https://www.pololu.com/product/2766/specs)",
+    "M3 x 5.7 heat-set insert hole 4.0 mm and minimum wall 1.6 mm, M3 x 8 screw, from hardware/inventory.json",
+    "Fit clearance from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

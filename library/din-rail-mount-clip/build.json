@@ -1,0 +1,492 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_s",
+    "expression": "73.7 mm",
+    "comment": "Distance between the board's two mounting holes, along the rail. Default: the Adafruit Perma-Proto half-sized board. Range 40 to 100 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_t",
+    "expression": "1 mm",
+    "comment": "Thickness of the rail's flanges: 1 mm on 7.5 mm deep rail, 1.5 mm on 15 mm deep rail. Range 1 to 1.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_clear",
+    "expression": "0.3 mm",
+    "comment": "Total clearance of the hooks round the flange, across and through it. Take it from fit-test-coupon: a slot that slides freely. Range 0.1 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip",
+    "expression": "1 mm",
+    "comment": "How far the latch lip reaches under the flange, which is also how far the latch beam bends to snap on. Range 0.6 to 1.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "8 mm",
+    "comment": "Height of the insert bosses above the plate; the board sits on them. Range 7 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "3 mm",
+    "comment": "Plate thickness over the rail. Range 2.5 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_t",
+    "expression": "2 mm",
+    "comment": "Thickness of the hook walls and of the latch beam. Range 1.6 to 2.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_t",
+    "expression": "2 mm",
+    "comment": "Thickness of both hook lips under the flange. Range 1.5 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "latch_w",
+    "expression": "10 mm",
+    "comment": "Length of the latch lip along the rail, centred on the beam. Range 6 to 16 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "1.5 mm",
+    "comment": "Width of the relief slot that frees the latch beam from the plate. Range 1 to 2 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_w",
+    "expression": "35 mm",
+    "comment": "Derived: rail width over the flanges, EN 60715 TH35."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w2",
+    "expression": "rail_w/2",
+    "comment": "Derived: Y of each flange's outer edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yi",
+    "expression": "w2 + fit_clear/2",
+    "comment": "Derived: Y of each hook wall's inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yo",
+    "expression": "yi + hook_t",
+    "comment": "Derived: Y of each hook wall's outer face, the clip's half-width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zp",
+    "expression": "fit_clear/2",
+    "comment": "Derived: Z of the plate's underside, half the clearance above the flange tops."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ztop",
+    "expression": "zp + plate_t",
+    "comment": "Derived: Z of the plate's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zt",
+    "expression": "-rail_t - fit_clear/2",
+    "comment": "Derived: Z of the lips' tops, half the clearance under the flanges."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "zt - lip_t",
+    "comment": "Derived: Z of the lips' undersides, the bottom of the clip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_f",
+    "expression": "lip + 1 mm",
+    "comment": "Derived: reach of the fixed hook's lip under its flange."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_d",
+    "expression": "4 mm",
+    "comment": "Derived: hole for the M3 x 5.7 heat-set insert (inventory m3x5.7-heat-set-insert)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_od",
+    "expression": "insert_hole_d + 4 mm",
+    "comment": "Derived: boss diameter, a 2 mm wall round the insert hole (maker's minimum 1.6 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_depth",
+    "expression": "8.5 mm",
+    "comment": "Derived: insert hole depth, deep enough that an M3 x 8 screw seated on the boss top never bottoms."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_m",
+    "expression": "6 mm",
+    "comment": "Derived: solid plate kept beyond each end of the relief slot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clip_l",
+    "expression": "hole_s + boss_od + 2*end_m",
+    "comment": "Derived: clip length along the rail."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_l",
+    "expression": "clip_l - 2*end_m",
+    "comment": "Derived: free length of the latch beam, the relief slot's length."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Clip Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-yo",
+      "zb"
+     ],
+     [
+      "-(w2 - lip_f)",
+      "zb"
+     ],
+     [
+      "-(w2 - lip_f)",
+      "zt"
+     ],
+     [
+      "-yi",
+      "zt"
+     ],
+     [
+      "-yi",
+      "zp"
+     ],
+     [
+      "yo",
+      "zp"
+     ],
+     [
+      "yo",
+      "ztop"
+     ],
+     [
+      "-yo",
+      "ztop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clip Section",
+    "distance": "clip_l",
+    "direction": "symmetric",
+    "name": "Clip Plate",
+    "body_name": "Clip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Latch Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "yi",
+      "ztop"
+     ],
+     [
+      "yi",
+      "zt"
+     ],
+     [
+      "w2 - lip",
+      "zt"
+     ],
+     [
+      "yi",
+      "zb"
+     ],
+     [
+      "yo",
+      "zb"
+     ],
+     [
+      "yo",
+      "ztop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Latch Section",
+    "distance": "latch_w",
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "Clip"
+    ],
+    "name": "Latch"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Relief Slot Outline",
+    "offset": "zp"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-arm_l/2",
+      "yi - slot_w"
+     ],
+     [
+      "arm_l/2",
+      "yi - slot_w"
+     ],
+     [
+      "arm_l/2",
+      "yi"
+     ],
+     [
+      "-arm_l/2",
+      "yi"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Relief Slot Outline",
+    "distance": "plate_t",
+    "operation": "cut",
+    "targets": [
+     "Clip"
+    ],
+    "name": "Relief Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Boss Profiles",
+    "offset": "ztop"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-hole_s/2",
+     "0 mm"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hole_s/2",
+     "0 mm"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Boss Profiles",
+    "distance": "boss_h",
+    "operation": "join",
+    "targets": [
+     "Clip"
+    ],
+    "name": "Bosses"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-hole_s/2",
+     "0 mm",
+     "ztop + boss_h"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Insert Hole",
+    "targets": [
+     "Clip"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Insert Hole"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "2",
+    "spacing1": "hole_s",
+    "name": "Insert Holes"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "at": [
+     [
+      -34.85,
+      0,
+      11.15
+     ],
+     [
+      38.85,
+      0,
+      11.15
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Clip",
+    "point": [
+     0,
+     -19,
+     -3.15
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
