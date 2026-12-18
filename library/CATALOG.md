@@ -98,6 +98,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
+| [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
 
 ### Device stand or holder
 
@@ -280,3 +281,17 @@ A square baffle that carries a purchased full-range speaker driver: a flush rece
 - **Related:** screw-and-insert-bosses, lofted-freeform-shell
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [speaker-driver-mount/](speaker-driver-mount/)
+
+### Wall hook with keyhole mount
+
+Folder and id: `wall-hook-keyhole`
+
+A wall hook with a gusseted arm and upturned tip that hangs on one M3 socket head screw through a keyhole in its back plate.
+
+- **Teaches:** A keyhole slot for a screw head (entry, shank slot through a thin lip, head channel behind it) sized from the screw's standard head, and a load path from the arm through a gusset into the back plate, all in one side profile so it prints on its side.
+- **Use for:** wall-mount
+- **Parameters:** `hook_w`, `plate_h`, `back_t`, `reach`, `arm_t`, `tip_h`, `tip_t`, `rib_h`, `root_r`, `lip_t`, `head_clear`, `shank_clear`, `head_gap`, `travel`, `key_margin`
+- **SolidCraft features:** sketch.line closed polyline with expression points, sketch.slot.center_to_center with expression centres, sketch.circle.center, solid.extrude symmetric, solid.extrude cut, solid.fillet, parts.insert socket_head_cap_screw seated on a slot end, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-and-insert-bosses, cable-clip
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [wall-hook-keyhole/](wall-hook-keyhole/)
