@@ -175,6 +175,87 @@
       ]
     },
     {
+      "id": "hinged-box-with-latch",
+      "name": "Hinged box with latch",
+      "summary": "A shelled box and a flat lid joined by a five-knuckle pin hinge behind the back wall, with opening stops on the box knuckles and a cantilever snap latch at the front.",
+      "teaches": "Splitting one hinge barrel into alternating box and lid knuckles by cutting slots from full-length features, placing the axis so the barrels print flush with the lid, deriving an opening stop face from the lid's top plane rotated to open_angle, and adding a snap latch whose catch is a ridge on the box wall.",
+      "use_for": [
+        "hinged-box",
+        "storage-box",
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "organizer-system"
+      ],
+      "take_from_it": "Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis.",
+      "related": [
+        "box-with-lift-off-lid",
+        "snap-fit-latch",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "hinge",
+        "pin hinge",
+        "knuckle",
+        "hinge pin",
+        "opening stop",
+        "box",
+        "lid",
+        "latch",
+        "snap fit",
+        "cantilever",
+        "clearance",
+        "print in place alternative",
+        "fdm"
+      ],
+      "interfaces": [
+        "pin hinge (lid knuckles turn on a pin held by box knuckles)",
+        "lid edge on opening stop",
+        "cantilever hook under a catch ridge",
+        "lid on rim"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude",
+        "solid.shell",
+        "solid.extrude symmetric join",
+        "solid.extrude cut through_all to split knuckles",
+        "sketch.line closed polyline with trig expression points",
+        "derived check parameters",
+        "body.print_face",
+        "inspect.interference",
+        "solid.move copy about the hinge axis (check)"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/hinged-box-with-latch",
+      "parameters": [
+        "box_l",
+        "box_w",
+        "box_h",
+        "wall",
+        "corner_r",
+        "lid_t",
+        "knuckle_od",
+        "pin_d",
+        "pin_clear",
+        "pin_hold",
+        "knuckle_gap",
+        "hinge_gap",
+        "open_angle",
+        "stop_t",
+        "latch_w",
+        "beam_len",
+        "beam_t",
+        "hook_depth",
+        "lead_in_angle",
+        "slot_clear",
+        "snap_gap"
+      ]
+    },
+    {
       "id": "lofted-freeform-shell",
       "name": "Lofted freeform shell",
       "summary": "A hollow product body lofted through four elliptical sections (foot, belly, shoulder, top) with a lean, shelled to an even wall with the top open and the foot closed.",
@@ -296,6 +377,68 @@
         "base_t",
         "pitch",
         "root_r"
+      ]
+    },
+    {
+      "id": "screw-top-jar",
+      "name": "Screw-top jar",
+      "summary": "A round jar with a threaded neck and a screw-on lid whose internal thread clears the jar's by one named clearance on every thread surface.",
+      "teaches": "A printable thread as a trapezoid tooth section swept up a helix (solid.coil from a sketch), with the mating thread derived from the same section moved out by a clearance and started half a pitch up so it always sits mid-groove.",
+      "use_for": [
+        "screw-top-container",
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint.",
+      "related": [
+        "fit-test-coupon",
+        "box-with-lift-off-lid"
+      ],
+      "tags": [
+        "jar",
+        "lid",
+        "thread",
+        "screw thread",
+        "helix",
+        "coil",
+        "trapezoidal thread",
+        "clearance",
+        "revolve",
+        "fdm"
+      ],
+      "interfaces": [
+        "external jar thread in internal lid thread (screw fit)",
+        "lid seated on rim"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line with expression points (closed half-section)",
+        "solid.revolve",
+        "solid.coil from a sketch section",
+        "solid.coil join",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/screw-top-jar",
+      "parameters": [
+        "jar_d",
+        "body_h",
+        "wall",
+        "floor_t",
+        "neck_step",
+        "thread_pitch",
+        "thread_depth",
+        "flank_angle",
+        "crest_w",
+        "thread_turns",
+        "thread_clr",
+        "thread_margin",
+        "shoulder_gap",
+        "lid_t"
       ]
     },
     {

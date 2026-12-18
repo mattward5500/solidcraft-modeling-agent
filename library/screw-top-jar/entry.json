@@ -1,0 +1,296 @@
+{
+  "id": "screw-top-jar",
+  "name": "Screw-top jar",
+  "summary": "A round jar with a threaded neck and a screw-on lid whose internal thread clears the jar's by one named clearance on every thread surface.",
+  "teaches": "A printable thread as a trapezoid tooth section swept up a helix (solid.coil from a sketch), with the mating thread derived from the same section moved out by a clearance and started half a pitch up so it always sits mid-groove.",
+  "use_for": [
+    "screw-top-container",
+    "multi-part-printed-assembly",
+    "replacement-part"
+  ],
+  "take_from_it": "Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint.",
+  "related": [
+    "fit-test-coupon",
+    "box-with-lift-off-lid"
+  ],
+  "tags": [
+    "jar",
+    "lid",
+    "thread",
+    "screw thread",
+    "helix",
+    "coil",
+    "trapezoidal thread",
+    "clearance",
+    "revolve",
+    "fdm"
+  ],
+  "interfaces": [
+    "external jar thread in internal lid thread (screw fit)",
+    "lid seated on rim"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line with expression points (closed half-section)",
+    "solid.revolve",
+    "solid.coil from a sketch section",
+    "solid.coil join",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "jar_d",
+      "default": 70,
+      "min": 40,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Outside diameter of jar body and lid",
+      "source": "Proposed default"
+    },
+    {
+      "name": "body_h",
+      "default": 70,
+      "min": 30,
+      "max": 150,
+      "unit": "mm",
+      "purpose": "Height of the jar body from base to shoulder",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Jar side and neck wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_t",
+      "default": 2,
+      "min": 1.2,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Jar floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "neck_step",
+      "default": 3,
+      "min": 2.4,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Radial step from body outside to the jar thread crest; holds the lid wall plus thread_clr so the lid sits flush",
+      "source": "Proposed default"
+    },
+    {
+      "name": "thread_pitch",
+      "default": 5,
+      "min": 4.5,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Axial distance between thread turns, single start",
+      "source": "Proposed default"
+    },
+    {
+      "name": "thread_depth",
+      "default": 1.5,
+      "min": 1,
+      "max": 1.8,
+      "unit": "mm",
+      "purpose": "Radial height of the jar thread tooth, root to crest",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flank_angle",
+      "default": 45,
+      "min": 30,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Flank angle from the plane square to the axis (half the included angle)",
+      "source": "Proposed default: 45 deg flanks print upright without support (30 deg is the ISO metric half-angle)"
+    },
+    {
+      "name": "crest_w",
+      "default": 0.6,
+      "min": 0.4,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Axial width of the flat on the jar tooth crest",
+      "source": "Proposed default"
+    },
+    {
+      "name": "thread_turns",
+      "default": 2,
+      "min": 1.5,
+      "max": 4,
+      "unit": "",
+      "purpose": "Turns of the jar thread; the lid gets half a turn less",
+      "source": "Proposed default"
+    },
+    {
+      "name": "thread_clr",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance square to every thread surface between jar and lid; changes the lid only",
+      "source": "Set from fit-test-coupon: half its diametral slip-fit clearance plus about 0.1 mm"
+    },
+    {
+      "name": "thread_margin",
+      "default": 1.5,
+      "min": 1,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Plain neck below and above the jar thread",
+      "source": "Proposed default"
+    },
+    {
+      "name": "shoulder_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Gap between the lid skirt and the jar shoulder when the lid is seated",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Lid top plate thickness",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Jar",
+      "volume_mm3": 48025.134,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        0
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        87.0
+      ],
+      "note": "Pappus: jar half-section revolved (2*pi*centroid radius*area) plus the thread: the tooth section outside r_neck swept by screw motion, which keeps Pappus exact, times thread_turns. Section points are those in build.json; no value was read from a build"
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 18139.671,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        71
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        89.212
+      ],
+      "note": "Pappus: lid half-section revolved plus the lid tooth section inside r_lid_bore swept by screw motion times (thread_turns - 0.5)"
+    },
+    {
+      "case": {
+        "jar_d": "100 mm",
+        "body_h": "40 mm",
+        "thread_pitch": "6 mm",
+        "thread_clr": "0.4 mm"
+      },
+      "body": "Jar",
+      "volume_mm3": 57100.41,
+      "bbox_min": [
+        -50.0,
+        -50.0,
+        0
+      ],
+      "bbox_max": [
+        50.0,
+        50.0,
+        59.0
+      ],
+      "note": "Pappus: jar half-section revolved (2*pi*centroid radius*area) plus the thread: the tooth section outside r_neck swept by screw motion, which keeps Pappus exact, times thread_turns. Section points are those in build.json; no value was read from a build"
+    },
+    {
+      "case": {
+        "jar_d": "100 mm",
+        "body_h": "40 mm",
+        "thread_pitch": "6 mm",
+        "thread_clr": "0.4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 32612.179,
+      "bbox_min": [
+        -50.0,
+        -50.0,
+        41.0
+      ],
+      "bbox_max": [
+        50.0,
+        50.0,
+        61.283
+      ],
+      "note": "Pappus: lid half-section revolved plus the lid tooth section inside r_lid_bore swept by screw motion times (thread_turns - 0.5)"
+    },
+    {
+      "case": {
+        "flank_angle": "30 deg",
+        "thread_turns": "3",
+        "neck_step": "4 mm"
+      },
+      "body": "Jar",
+      "volume_mm3": 50415.178,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        0
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        90.563
+      ],
+      "note": "Pappus: jar half-section revolved (2*pi*centroid radius*area) plus the thread: the tooth section outside r_neck swept by screw motion, which keeps Pappus exact, times thread_turns. Section points are those in build.json; no value was read from a build"
+    },
+    {
+      "case": {
+        "flank_angle": "30 deg",
+        "thread_turns": "3",
+        "neck_step": "4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 25206.445,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        71
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        92.736
+      ],
+      "note": "Pappus: lid half-section revolved plus the lid tooth section inside r_lid_bore swept by screw motion times (thread_turns - 0.5)"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "No hardware. Thread form is an original trapezoid section defined by its parameters, not a standard thread series. Clearance comes from library/fit-test-coupon."
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
