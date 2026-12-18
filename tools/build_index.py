@@ -12,11 +12,13 @@ Never edit either by hand.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "library"
+ID_PATTERN = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 FIELDS = ("id", "name", "summary", "teaches", "use_for", "take_from_it", "related", "tags", "interfaces",
           "process", "native_features", "status", "built_with")
 
@@ -25,10 +27,12 @@ def load() -> tuple[list[dict], list[dict], list[str]]:
     types = json.loads((LIBRARY / "build_types.json").read_text())["build_types"]
     known = {t["id"] for t in types}
     entries, problems = [], []
-    for path in sorted(LIBRARY.glob("RL-*/entry.json")):
+    for path in sorted(LIBRARY.glob("[!_]*/entry.json")):
         entry = json.loads(path.read_text())
         record = {key: entry.get(key) for key in FIELDS}
         record["folder"] = path.parent.relative_to(ROOT).as_posix()
+        if record["id"] != path.parent.name or not ID_PATTERN.fullmatch(record["id"] or ""):
+            problems.append(f"{path.parent.name}: id must equal the folder name, in lower-case words joined by hyphens")
         record["parameters"] = [p["name"] for p in entry.get("parameters", [])]
         for build in record["use_for"] or []:
             if build not in known:
@@ -77,7 +81,7 @@ def catalog_text(types: list[dict], entries: list[dict]) -> str:
             continue
         lines += ["| Model | Take from it | Status |", "| --- | --- | --- |"]
         for e in matches:
-            link = f"[{e['id']} {cell(e['name'])}]({Path(e['folder']).name}/)"
+            link = f"[{cell(e['name'])}]({Path(e['folder']).name}/)"
             lines.append(f"| {link} | {cell(e['take_from_it'])} | {e['status']} |")
         lines.append("")
     lines += ["## All models", ""]
@@ -85,7 +89,9 @@ def catalog_text(types: list[dict], entries: list[dict]) -> str:
         lines += ["The library has no models yet. The build plan is in [README.md](README.md).", ""]
     for e in entries:
         lines += [
-            f"### {e['id']} {e['name']}",
+            f"### {e['name']}",
+            "",
+            f"Folder and id: `{e['id']}`",
             "",
             f"{e['summary']}",
             "",

@@ -156,7 +156,7 @@ def unzip(data: bytes) -> bool:
 
 
 def get_assets() -> None:
-    entries = sorted(p.parent for p in (ROOT / "library").glob("RL-*/entry.json"))
+    entries = sorted(p.parent for p in (ROOT / "library").glob("[!_]*/entry.json"))
     if not entries:
         say("the library has no entries yet: no model files to fetch")
         return

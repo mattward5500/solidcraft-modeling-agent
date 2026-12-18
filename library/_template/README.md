@@ -1,4 +1,4 @@
-# RL-000 Entry name
+# Entry name
 
 **Teaches:** the construction pattern, in one or two sentences.
 
@@ -24,7 +24,7 @@
 
 ## Check results
 
-`python3 tools/check_entry.py library/RL-000_...` output, the SolidCraft version, and the date.
+`python3 tools/check_entry.py library/entry-name` output, the SolidCraft version, and the date.
 
 | Check | Expected | Measured | Result |
 | --- | --- | --- | --- |

@@ -16,9 +16,9 @@ tools/package_assets.py). All of them come from build.json.
 
 Needs solidcraft-cli on PATH (pip install solidcraft, or the SolidCraft app's CLI).
 
-  python3 tools/check_entry.py library/RL-001_fit_coupon
+  python3 tools/check_entry.py library/fit-test-coupon
   python3 tools/check_entry.py --all
-  python3 tools/check_entry.py --export library/RL-001_fit_coupon
+  python3 tools/check_entry.py --export library/fit-test-coupon
 """
 
 from __future__ import annotations
@@ -175,7 +175,7 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="check every entry in library/")
     parser.add_argument("--export", action="store_true", help="rewrite <id>.json, preview.png, <id>.step and <id>.3mf")
     args = parser.parse_args()
-    folders = sorted(p.parent for p in LIBRARY.glob("RL-*/entry.json")) if args.all else args.entries
+    folders = sorted(p.parent for p in LIBRARY.glob("[!_]*/entry.json")) if args.all else args.entries
     if not folders:
         print("no entries to check")
         return 0

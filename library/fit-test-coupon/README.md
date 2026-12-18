@@ -1,4 +1,4 @@
-# RL-001 Fit coupon
+# Fit test coupon
 
 **Teaches:** driving many features from a few parameters with expressions. Each opening is nominal size plus a clearance that grows by a fixed step, and the coupon's size and spacing are derived so nothing overlaps at any setting in range.
 
@@ -44,7 +44,7 @@ None. No bought parts; all values are proposed defaults to be replaced by your o
 
 ## Check results
 
-`python3 tools/check_entry.py --export library/RL-001_fit_coupon`: PASS with SolidCraft 0.67.1 on 2026-12-18. The walk took every parameter to its min, max and back to default with no feature errors, 0 dof on every sketch and all bodies closed.
+`python3 tools/check_entry.py --export library/fit-test-coupon`: PASS with SolidCraft 0.67.1 on 2026-12-18. The walk took every parameter to its min, max and back to default with no feature errors, 0 dof on every sketch and all bodies closed.
 
 | Check | Expected | Result |
 | --- | --- | --- |

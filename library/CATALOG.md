@@ -14,7 +14,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Hinged box or case
 
@@ -22,7 +22,7 @@ Tool, card and gift boxes with hinges, stops and latches.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Screw-top or twist-lock container
 
@@ -30,7 +30,7 @@ Jars, canisters and capsules closed by threads or bayonet lugs.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Modular organizer system
 
@@ -38,7 +38,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Electronics enclosure
 
@@ -46,7 +46,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Multi-part printed assembly
 
@@ -54,7 +54,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Cable management
 
@@ -80,7 +80,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
-| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
+| [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Speaker or audio product
 
@@ -96,7 +96,9 @@ No models yet.
 
 ## All models
 
-### RL-001 Fit coupon
+### Fit test coupon
+
+Folder and id: `fit-test-coupon`
 
 A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.
 
@@ -105,5 +107,5 @@ A flat coupon with a ladder of six round holes and six rectangular slots, each a
 - **Parameters:** `peg_d`, `tab_w`, `tab_len`, `clearance_start`, `clearance_step`, `plate_t`, `gap`
 - **SolidCraft features:** sketch.circle.center with expression diameters, sketch.draw.dimensioned, solid.extrude cut, solid.fillet, body.print_face
 - **Related:** none
-- **Status:** draft (solidcraft 0.67.1)
-- **Files:** [RL-001_fit_coupon/](RL-001_fit_coupon/)
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [fit-test-coupon/](fit-test-coupon/)

@@ -39,8 +39,8 @@ Before planning a modeling strategy, open [library/CATALOG.md](library/CATALOG.m
 | --- | --- |
 | `entry.json` | Parameters with ranges, frozen checks, hardware, sources, status |
 | `build.json` | Command script that rebuilds the part from an empty design: the construction sequence to learn from |
-| `RL-xxx.json` | The SolidCraft design with its full timeline. Open it to inspect or to insert it into a new design |
-| `RL-xxx.step`, `RL-xxx.3mf` | Geometry only, for other tools and slicers. Not in git: `tools/setup.py` downloads them from the latest release or rebuilds them |
+| `<folder name>.json` | The SolidCraft design with its full timeline. Open it to inspect or to insert it into a new design |
+| `<folder name>.step`, `.3mf` | Geometry only, for other tools and slicers. Not in git: `tools/setup.py` downloads them from the latest release or rebuilds them |
 | `preview.png` | Iso view |
 | `README.md` | What it teaches, build steps, check results, print-test results, known limits |
 
@@ -139,7 +139,7 @@ Provide:
 
 Apply this section when any part is 3D printed. Decide how the product goes together before finalizing the shell or splitting it for print.
 
-- **Join printed parts deliberately.** Choose split lines, print orientation and assembly order together. Prefer printed features such as keyed pegs and sockets, tabs and slots, tongue-and-groove joints or serviceable snap fits. Separate alignment from retention. Add lead-ins and named mating-clearance parameters, and account for layer direction and expected loads. Use a fit coupon (library RL-001) for critical joints instead of assuming one universal clearance. Use hardware when it improves strength, repeated access or reliability.
+- **Join printed parts deliberately.** Choose split lines, print orientation and assembly order together. Prefer printed features such as keyed pegs and sockets, tabs and slots, tongue-and-groove joints or serviceable snap fits. Separate alignment from retention. Add lead-ins and named mating-clearance parameters, and account for layer direction and expected loads. Use the fit test coupon ([library/fit-test-coupon](library/fit-test-coupon/)) for critical joints instead of assuming one universal clearance. Use hardware when it improves strength, repeated access or reliability.
 - **Design around real components.** Confirm exact board, sensor, connector and other part variants. Prefer manufacturer CAD or dimensional drawings; otherwise use measured envelopes and label unknowns. Plan mounts, standoffs, locating features, sensor alignment, insertion and removal paths, and room for plugs and tools.
 - **Plan wiring and openings before detailed modeling.** Reserve space for cable bundles, mating plugs, bend radius, slack and strain relief. Avoid pinch points at seams and clashes with screw paths and sensor keep-outs. Add connector cutouts, control access and vents where needed, and flag thermal assumptions that still need testing.
 - **Source real fasteners.** Use common sizes and look for exact manufacturer or supplier CAD, preferably STEP. Record supplier and part number, quantity, thread standard and pitch, length, head and drive, and the mating nut or insert. Check head seating, engagement, bottoming and tool clearance. Mark any drawing-based or measured substitute as such.
@@ -152,7 +152,7 @@ When the user asks for images of the built model, follow [docs/rendering.md](doc
 
 ## Adding to the library
 
-When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py RL-0xx slug "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/RL-0xx_slug` and `python3 tools/build_index.py`. Fill `use_for` with the build types from `library/build_types.json` it helps with, and `take_from_it` with what a new model should copy from it, so the catalogue sends future jobs to it. Add a build type to `build_types.json` when a new kind of build comes up. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
+When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py descriptive-name "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/descriptive-name` and `python3 tools/build_index.py`. Fill `use_for` with the build types from `library/build_types.json` it helps with, and `take_from_it` with what a new model should copy from it, so the catalogue sends future jobs to it. Add a build type to `build_types.json` when a new kind of build comes up. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
 
 ## Operational principles
 

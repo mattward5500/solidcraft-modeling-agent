@@ -7,7 +7,7 @@ Record the intended process, material and condition, production volume, supplier
 - **Plastic Rules** (`plastic.manage_rules`, `plastic.assign_rule`) hold wall thickness, draft and clearance per material and act as defaults for the plastic features. Set one per material used and record it in the design notes.
 - **Print faces.** Mark each printed body's print face with `body.print_face`, check `body.print_faces` returns `all_set: true`, and export 3MF or STL with `lay_on_print_faces: true`, or use Send to Slicer.
 - **Sheet metal** uses sheet metal rules with the shop's gauge, inside radius and K-factor, and exports flat patterns to DXF.
-- **Fit coupon.** For FDM, size clearances from the measured results of library entry RL-001 printed on the target printer and material, not from a universal value.
+- **Fit coupon.** For FDM, size clearances from the measured results of library entry [fit-test-coupon](../library/fit-test-coupon/) printed on the target printer and material, not from a universal value.
 
 ## Process review
 
