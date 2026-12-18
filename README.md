@@ -17,7 +17,7 @@ The agent turns a brief, a sketch or a freeform reference into an editable Solid
 ## Setup on a Mac
 
 1. Install SolidCraft from [solidcraft.io/download](https://solidcraft.io/download) and turn on **Preferences → Assistant → Agents through MCP → Let AI agents connect**.
-2. Add the MCP server to Claude Code: `claude mcp add solidcraft -- uvx solidcraft mcp`.
+2. Add the MCP server to Claude Code: `claude mcp add solidcraft -- solidcraft-cli mcp` when `solidcraft-cli` is on PATH, or `claude mcp add solidcraft -- uvx solidcraft mcp` without it.
 3. Install SolidCraft's official modeling skills (see [docs/solidcraft-reference.md](docs/solidcraft-reference.md#setup)).
 4. For the tools: `pip install -r requirements.txt`.
 5. Check everything works: `python3 tools/check_entry.py tests/smoke`.

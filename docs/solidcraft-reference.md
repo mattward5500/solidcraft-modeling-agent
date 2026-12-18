@@ -16,7 +16,7 @@ What the agent needs to drive SolidCraft, checked against SolidCraft 0.67.1. Sol
    cp -r /tmp/solidcraft/skills/solidcraft-{modeling,editing,checking,mechanisms} ~/.claude/skills/
    ```
    Agents without file access can read the same documents through the MCP `skill_reference` tool.
-3. Add the MCP server: `claude mcp add solidcraft -- uvx solidcraft mcp`. Any MCP client takes command `uvx`, args `["solidcraft", "mcp"]`.
+3. Add the MCP server: `claude mcp add solidcraft -- solidcraft-cli mcp` when `solidcraft-cli` is on PATH, or `claude mcp add solidcraft -- uvx solidcraft mcp` without it. Any MCP client takes command `uvx`, args `["solidcraft", "mcp"]`.
 4. To let the agent model in the open app where you can watch, turn on **Preferences → Assistant → Agents through MCP → Let AI agents connect**. Otherwise the server runs headless.
 5. For scripts and CI: `pip install solidcraft` gives the `solidcraft` command (`solidcraft <args>` is `solidcraft-cli <args>`) and the Python API. It downloads its matching CLI once.
 
