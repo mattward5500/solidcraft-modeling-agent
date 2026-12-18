@@ -1,0 +1,20 @@
+# Engineering design patterns
+
+Starting points for common product features. Size each feature from the actual package, loads, process and hardware. Apply [manufacturing.md](manufacturing.md) and record evidence in [validation-checklist.md](validation-checklist.md). The library column names the entry that demonstrates the pattern once it is built.
+
+| Pattern | Parametric construction in SolidCraft | Inputs and checks | Library |
+|---|---|---|---|
+| Enclosure and lid | Define the envelope, split plane and opening direction. Build lid and base as separate components. Drive the lip, ledge and stops from one section, or use `plastic.lip` on the shelled rim. | Check seams, wall transitions, engagement, install order and tool access. Use gasket maker compression limits when sealing matters, and test ingress separately. | RL-003, RL-009 |
+| PCB or internal module | Locate the board envelope from functional datums. Place hole centers from the board drawing. Drive standoffs, connector openings and keep-outs from the same layout sketch. | Include board thickness, keep-outs on both sides, screw head, mating connector, cable bend radius and the insertion path. | RL-006 |
+| Bosses and fasteners | Use `plastic.boss` or concentric sketch profiles for boss and pilot, and `solid.hole` with `clearance`, `head` and saved presets for the hardware. Pattern only where the layout really is regular. | Confirm the hardware part number, engagement, seating, driver access, boss wall and bottoming clearance. Get pilot and install dimensions for the specific insert or screw and material. | RL-004, RL-005 |
+| Ribs and gussets | Define a load path to a wall or support. Build ribs from a centerline or web profile, then add root fillets. | Check stress concentrations, sink on visible faces, access and local wall section. | RL-012 |
+| Snap fit | Separate locating, retention and travel-stop features. Drive beam length, thickness, hook depth and lead-in from parameters, or use `plastic.snap_fit`. Add a release path if needed. | Check insertion force, peak strain, creep, fatigue and worst-case engagement. Verify with a printed coupon and cycle tests. | RL-007 |
+| Pin hinge | Drive knuckles, bores and stops from one hinge axis. Model separate parts and connect them with a revolute joint with limits. | Check pin retention, axial play, access, stop loads and swept clearance through the travel with interference checks at the ends. | RL-010 |
+| Alignment pegs and keys | Use asymmetric pegs, keys or slots so parts go together one way only. Keep alignment separate from retention. | Check insertion order, tolerance stack, mis-assembly and service removal. | RL-008 |
+| Ventilation | Define inlet, outlet, keep-outs and flow path. Use `solid.cell_grid` or a pattern inside a boundary sketch. Compute open area from the resulting geometry. | Evaluate airflow, finger and object access, noise and ingress as required. Prototype against measurable targets. | RL-011 |
+| Panel openings | Size cutouts for the mating plug's overmold, not just the socket, from the connector drawing. | Check plug insertion with the panel thickness and any recess. | RL-013 |
+| Purchased driver or module mount | Drive cutout, bolt circle, bolt count and gasket land from the datasheet. | Check flange seating, gasket compression and screw access. | RL-014 |
+| Shaft and knob | Drive the D-flat or knurl bore, panel thickness and nut clearance from the part drawing. | Check knob clearance to the shell and panel nut access. | RL-015 |
+| Freeform outer shell | Rebuild the silhouette from driven section sketches and rails, then loft. Shell with a smaller loft cut if `solid.shell` refuses lofted faces. | Flex section parameters, not just overall size, and report deviation from the freeform reference. | RL-002 |
+
+Supplier sources for boss geometry and threaded insert holes: [Protolabs boss design](https://www.protolabs.com/en-gb/resources/design-tips/choosing-the-right-boss-for-your-part-design/) · [SPIROL insert-hole design](https://www.spirol.com/resources/white-papers/how-to-design-the-proper-hole-for-heat-ultrasonic-inserts/)
