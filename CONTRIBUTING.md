@@ -5,7 +5,7 @@
 ```sh
 python3 tools/new_entry.py RL-004 heat_set_insert_boss "Heat-set insert boss"
 # write library/RL-004_heat_set_insert_boss/build.json from scratch
-# fill entry.json: parameters with ranges, checks with hand-computed values, hardware, sources
+# fill entry.json: use_for build types, take_from_it, parameters with ranges, checks, hardware, sources
 python3 tools/check_entry.py --export library/RL-004_heat_set_insert_boss
 python3 tools/build_index.py
 ```
@@ -22,3 +22,14 @@ Rules:
 ## Change the agent docs
 
 Keep `AGENTS.md` and `docs/` consistent: a rule lives in one place and the others link to it. Check a SolidCraft command against `solidcraft-cli commands --id <command>` before documenting it.
+
+## Release the model files
+
+STEP and 3MF exports are kept out of git and shipped as one zip per release:
+
+```sh
+python3 tools/check_entry.py --export --all
+python3 tools/package_assets.py        # writes dist/library-assets.zip
+```
+
+Create a GitHub release (for example `library-v1`) and attach `dist/library-assets.zip`. `tools/setup.py` downloads the latest release's copy.

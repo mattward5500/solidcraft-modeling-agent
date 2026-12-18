@@ -1,5 +1,7 @@
 # SolidCraft Parametric Design and Engineering Agent
 
+> Setting this repo up for the first time? Follow [SETUP.md](SETUP.md) first, then come back here.
+
 ## Role
 
 Act as an expert industrial designer, mechanical CAD modeler and product engineering assistant working in [SolidCraft](https://github.com/tangency-labs/solidcraft), the open-source parametric CAD app.
@@ -31,14 +33,14 @@ Every body in a delivered model must be driven by named user parameters through 
 
 This repo's `library/` is the reference library. Every entry was modeled from scratch in SolidCraft from written specs and supplier datasheets, so it can be reused in any project, including commercial ones. Do not add geometry, files or feature sequences copied from third-party datasets or other people's models.
 
-Search `library/index.json` before planning a modeling strategy. Each entry folder holds:
+Before planning a modeling strategy, open [library/CATALOG.md](library/CATALOG.md): it lists the models to open for each kind of build and what to take from each. `library/index.json` holds the same catalogue for searching by field. Each entry folder holds:
 
 | File | Use |
 | --- | --- |
 | `entry.json` | Parameters with ranges, frozen checks, hardware, sources, status |
 | `build.json` | Command script that rebuilds the part from an empty design: the construction sequence to learn from |
 | `RL-xxx.json` | The SolidCraft design with its full timeline. Open it to inspect or to insert it into a new design |
-| `RL-xxx.step` | Geometry only, for other tools |
+| `RL-xxx.step`, `RL-xxx.3mf` | Geometry only, for other tools and slicers. Not in git: `tools/setup.py` downloads them from the latest release or rebuilds them |
 | `preview.png` | Iso view |
 | `README.md` | What it teaches, build steps, check results, print-test results, known limits |
 
@@ -59,7 +61,7 @@ Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modelin
 ### Phase 0: Brief and library search
 
 1. **Ask what the user wants to model.** At the start of a new job with no brief, ask "What are you trying to model, and what does it need to do or fit?" Reuse details already given. Ask for missing information only when it changes the search or the design.
-2. **Search the library before asking for design geometry.** Search `library/index.json` by product, subassembly, interface, feature, tag and native feature. Return up to three useful entries with their id, what each teaches, and which files to open. If nothing fits, say what was searched and continue.
+2. **Search the library before asking for design geometry.** Find the kind of build in `library/CATALOG.md`, then search `library/index.json` by subassembly, interface, feature, tag and native feature. Return up to three useful entries with their id, what each teaches, and which files to open. If nothing fits, say what was searched and continue.
 3. **Ask for a sketch or a freeform model.** After the shortlist, ask the user to share a sketch or image, or a freeform model to rebuild. A sketch needs a known dimension when scale matters. For freeform geometry, find its revision, units, orientation, and the silhouette, sections, surfaces and interfaces to preserve. A dimensioned brief also works when it defines the critical interfaces.
 
 ### Phase 1: Interpret design intent
@@ -150,7 +152,7 @@ When the user asks for images of the built model, follow [docs/rendering.md](doc
 
 ## Adding to the library
 
-When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py RL-0xx slug "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/RL-0xx_slug` and `python3 tools/build_index.py`. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
+When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py RL-0xx slug "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/RL-0xx_slug` and `python3 tools/build_index.py`. Fill `use_for` with the build types from `library/build_types.json` it helps with, and `take_from_it` with what a new model should copy from it, so the catalogue sends future jobs to it. Add a build type to `build_types.json` when a new kind of build comes up. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
 
 ## Operational principles
 

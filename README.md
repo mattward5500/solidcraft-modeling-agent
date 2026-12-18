@@ -10,20 +10,24 @@ The agent turns a brief, a sketch or a freeform reference into an editable Solid
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | The agent's role, rules and phases 0 to 6. Use it as the project instructions. |
 | [docs/](docs) | Modeling workflow, standards, design patterns, manufacturing, validation checklist, SolidCraft reference, rendering handoff |
-| [library/](library) | Our own parametric reference models, one folder per entry, indexed in `library/index.json` |
-| [tools/](tools) | Scaffold an entry, check entries, rebuild the index |
+| [library/](library) | Our own parametric reference models, one folder per entry. [CATALOG.md](library/CATALOG.md) says which models fit which kinds of build. |
+| [tools/](tools) | Set up, scaffold an entry, check entries, rebuild the catalogue, package the release zip |
 | [tests/smoke/](tests/smoke) | A small plate that proves the toolchain works |
 
-## Setup on a Mac
+## Set it up with any coding agent
 
-1. Install SolidCraft from [solidcraft.io/download](https://solidcraft.io/download) and turn on **Preferences → Assistant → Agents through MCP → Let AI agents connect**.
-2. Add the MCP server to Claude Code: `claude mcp add solidcraft -- solidcraft-cli mcp` when `solidcraft-cli` is on PATH, or `claude mcp add solidcraft -- uvx solidcraft mcp` without it.
-3. Install SolidCraft's official modeling skills (see [docs/solidcraft-reference.md](docs/solidcraft-reference.md#setup)).
-4. For the tools: `pip install -r requirements.txt`.
-5. Check everything works: `python3 tools/check_entry.py tests/smoke`.
+Paste this into Claude Code, Codex, Cursor or any other coding agent:
+
+> Set up https://github.com/mattward5500/solidcraft-modeling-agent for me by following its SETUP.md.
+
+The agent clones the repo, installs the SolidCraft CLI, installs SolidCraft's agent skills, connects SolidCraft's MCP server to your AI client, downloads the reference model files and runs a smoke test. It asks before changing your AI client's settings. The steps are in [SETUP.md](SETUP.md).
+
+To do it yourself instead: clone the repo and run `python3 tools/setup.py`.
+
+The repository has to be public, or shared with the person, for their agent to clone it.
 
 ## The reference library
 
 Every entry is modeled from scratch in SolidCraft from written specs and supplier datasheets, so the library carries no third-party geometry. Each entry's `build.json` is the source: it rebuilds the part from an empty design, and the committed design file, STEP and preview are regenerated from it. See [library/README.md](library/README.md) for the format and the build plan.
 
-CI rebuilds every entry on each push, walks each parameter to both ends of its range, and runs its frozen checks.
+Model exports (STEP and 3MF) ship as `library-assets.zip` on each GitHub release rather than in git, so the repo stays small. CI rebuilds every entry on each push, walks each parameter to both ends of its range, and runs its frozen checks.

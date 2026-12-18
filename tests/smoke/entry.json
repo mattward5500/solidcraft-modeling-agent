@@ -3,15 +3,70 @@
   "name": "Smoke test plate",
   "summary": "Plate with four counterbored corner holes. Proves the toolchain works; not a library entry.",
   "parameters": [
-    {"name": "plate_l", "default": 80, "min": 40, "max": 160, "unit": "mm"},
-    {"name": "plate_w", "default": 50, "min": 30, "max": 100, "unit": "mm"},
-    {"name": "plate_t", "default": 6, "min": 5, "max": 12, "unit": "mm"},
-    {"name": "hole_inset", "default": 8, "min": 7, "max": 12, "unit": "mm"}
+    {
+      "name": "plate_l",
+      "default": 80,
+      "min": 40,
+      "max": 160,
+      "unit": "mm"
+    },
+    {
+      "name": "plate_w",
+      "default": 50,
+      "min": 30,
+      "max": 100,
+      "unit": "mm"
+    },
+    {
+      "name": "plate_t",
+      "default": 6,
+      "min": 5,
+      "max": 12,
+      "unit": "mm"
+    },
+    {
+      "name": "hole_inset",
+      "default": 8,
+      "min": 7,
+      "max": 12,
+      "unit": "mm"
+    }
   ],
   "checks": [
-    {"case": {}, "body": "Plate", "volume_mm3": 23335.167, "bbox_min": [-40, -25, 0], "bbox_max": [40, 25, 6],
-     "note": "L*W*T - 4*r^2*(1-pi/4)*T - 4*(pi*1.7^2*(T-3.3) + pi*3.25^2*3.3), r = 5"},
-    {"case": {"plate_l": "120 mm"}, "body": "Plate", "volume_mm3": 35335.167, "bbox_min": [-60, -25, 0], "bbox_max": [60, 25, 6],
-     "note": "40 mm longer adds 40*50*6 = 12000 mm3"}
-  ]
+    {
+      "case": {},
+      "body": "Plate",
+      "volume_mm3": 23335.167,
+      "bbox_min": [
+        -40,
+        -25,
+        0
+      ],
+      "bbox_max": [
+        40,
+        25,
+        6
+      ],
+      "note": "L*W*T - 4*r^2*(1-pi/4)*T - 4*(pi*1.7^2*(T-3.3) + pi*3.25^2*3.3), r = 5"
+    },
+    {
+      "case": {
+        "plate_l": "120 mm"
+      },
+      "body": "Plate",
+      "volume_mm3": 35335.167,
+      "bbox_min": [
+        -60,
+        -25,
+        0
+      ],
+      "bbox_max": [
+        60,
+        25,
+        6
+      ],
+      "note": "40 mm longer adds 40*50*6 = 12000 mm3"
+    }
+  ],
+  "use_for": []
 }

@@ -10,8 +10,9 @@ For each entry this:
      volume and bounding box with the expected values,
   4. confirms the committed design file (<id>.json) opens and rebuilds.
 
-With --export it also rewrites <id>.json (plain JSON, no cached model), <id>.step and
-preview.png from build.json, so the committed files always come from the script.
+With --export it also rewrites <id>.json (plain JSON, no cached model) and preview.png, which
+are committed, and <id>.step and <id>.3mf, which are not (they ship in the release zip made by
+tools/package_assets.py). All of them come from build.json.
 
 Needs solidcraft-cli on PATH (pip install solidcraft, or the SolidCraft app's CLI).
 
@@ -143,10 +144,11 @@ def check_entry(folder: Path, export: bool) -> list[str]:
 
         if export:
             step = folder / f"{entry_id}.step"
+            mesh = folder / f"{entry_id}.3mf"
             committed = folder / f"{entry_id}.json"
-            done = run(["run", str(build), "--out", str(step)])
+            done = run(["run", str(build), "--out", str(step), "--out", str(mesh)])
             if done.returncode:
-                problems.append(f"STEP export failed: {done.stderr.strip()}")
+                problems.append(f"STEP and 3MF export failed: {done.stderr.strip()}")
             save = [*commands, {"command": "file.save", "params": {"path": str(committed), "format": "json", "cache": False}}]
             try:
                 run_script(save)
@@ -171,7 +173,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("entries", nargs="*", type=Path)
     parser.add_argument("--all", action="store_true", help="check every entry in library/")
-    parser.add_argument("--export", action="store_true", help="rewrite <id>.json, <id>.step and preview.png")
+    parser.add_argument("--export", action="store_true", help="rewrite <id>.json, preview.png, <id>.step and <id>.3mf")
     args = parser.parse_args()
     folders = sorted(p.parent for p in LIBRARY.glob("RL-*/entry.json")) if args.all else args.entries
     if not folders:
