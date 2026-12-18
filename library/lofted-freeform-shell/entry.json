@@ -1,0 +1,191 @@
+{
+  "id": "lofted-freeform-shell",
+  "name": "Lofted freeform shell",
+  "summary": "A hollow product body lofted through four elliptical sections (foot, belly, shoulder, top) with a lean, shelled to an even wall with the top open and the foot closed.",
+  "teaches": "Rebuilding a freeform silhouette from parameter-driven section sketches and a loft, so width, depth, height, bulge and lean reshape the form instead of scaling it, then shelling it to a printable wall.",
+  "use_for": [
+    "freeform-product-shell",
+    "audio-product",
+    "device-stand",
+    "electronics-enclosure",
+    "storage-box"
+  ],
+  "take_from_it": "Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating.",
+  "related": [
+    "box-with-lift-off-lid"
+  ],
+  "tags": [
+    "loft",
+    "freeform",
+    "section",
+    "ellipse",
+    "shell",
+    "silhouette",
+    "organic",
+    "product body",
+    "speaker",
+    "vase"
+  ],
+  "interfaces": [
+    "open top rim for a lid or driver mount"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.ellipse with expression center, major end and minor radius",
+    "solid.loft through four sections",
+    "solid.shell with the top face removed",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "height",
+      "default": 120,
+      "min": 80,
+      "max": 180,
+      "unit": "mm",
+      "purpose": "Overall height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_w",
+      "default": 70,
+      "min": 50,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Foot section width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "belly_w",
+      "default": 90,
+      "min": 60,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Widest section width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "shoulder_w",
+      "default": 80,
+      "min": 50,
+      "max": 110,
+      "unit": "mm",
+      "purpose": "Shoulder section width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "top_w",
+      "default": 50,
+      "min": 30,
+      "max": 80,
+      "unit": "mm",
+      "purpose": "Top opening section width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "depth_ratio",
+      "default": 0.75,
+      "min": 0.55,
+      "max": 0.95,
+      "unit": "",
+      "purpose": "Depth of every section as a share of its width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "belly_frac",
+      "default": 0.35,
+      "min": 0.2,
+      "max": 0.45,
+      "unit": "",
+      "purpose": "Belly height as a share of height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "shoulder_frac",
+      "default": 0.75,
+      "min": 0.6,
+      "max": 0.85,
+      "unit": "",
+      "purpose": "Shoulder height as a share of height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lean",
+      "default": 6,
+      "min": 0,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Top section offset along +Y; the sections below lean in proportion",
+      "source": "Proposed default"
+    },
+    {
+      "name": "foot_shift",
+      "default": 0,
+      "min": -10,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Foot section offset along Y",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Shell wall thickness",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Shell",
+      "volume_mm3": 69926.249,
+      "bbox_min": [
+        -45.439,
+        -31.659,
+        0
+      ],
+      "bbox_max": [
+        45.439,
+        36.953,
+        120
+      ],
+      "rel_tol": 0.001,
+      "note": "Reviewed build. Height is exact; the loft bulges 0.44 mm past the 90 mm belly section in X, which is expected for a smooth loft through four sections"
+    },
+    {
+      "case": {
+        "base_w": "70 mm",
+        "belly_w": "70 mm",
+        "shoulder_w": "70 mm",
+        "top_w": "70 mm",
+        "lean": "0 mm"
+      },
+      "body": "Shell",
+      "volume_mm3": 59385.956,
+      "bbox_min": [
+        -35,
+        -26.25,
+        0
+      ],
+      "bbox_max": [
+        35,
+        26.25,
+        120
+      ],
+      "rel_tol": 0.001,
+      "note": "All sections equal and no lean: an elliptic cylinder a = 35, b = 26.25. Outer pi*a*b*h minus the inward offset area (A - P*t + pi*t^2, Steiner, P by Ramanujan) times (h - t) for the closed foot"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

@@ -1,0 +1,666 @@
+{
+  "format": "solidcraft/95",
+  "name": "lofted-freeform-shell",
+  "units": "mm",
+  "params": [
+    {
+      "name": "height",
+      "expr": "120 mm",
+      "unit": "mm",
+      "comment": "Overall height. Range 80 to 180 mm.",
+      "model": false
+    },
+    {
+      "name": "base_w",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Width of the foot section. Range 50 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "belly_w",
+      "expr": "90 mm",
+      "unit": "mm",
+      "comment": "Width at the widest section. Range 60 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "shoulder_w",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Width at the shoulder section. Range 50 to 110 mm.",
+      "model": false
+    },
+    {
+      "name": "top_w",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Width of the top opening section. Range 30 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "depth_ratio",
+      "expr": "0.75",
+      "unit": "none",
+      "comment": "Depth of every section as a share of its width (sections are ellipses, width along X). Range 0.55 to 0.95.",
+      "model": false
+    },
+    {
+      "name": "belly_frac",
+      "expr": "0.35",
+      "unit": "none",
+      "comment": "Height of the belly section as a share of height. Range 0.2 to 0.45.",
+      "model": false
+    },
+    {
+      "name": "shoulder_frac",
+      "expr": "0.75",
+      "unit": "none",
+      "comment": "Height of the shoulder section as a share of height. Range 0.6 to 0.85.",
+      "model": false
+    },
+    {
+      "name": "lean",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "How far the top section leans back along +Y; the shoulder leans in proportion. Range 0 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_shift",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Shift of the foot section along Y, to lean the base the other way. Range -10 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Shell wall thickness. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "base_w/2*depth_ratio",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d3",
+      "expr": "belly_w/2*depth_ratio",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "shoulder_w/2*depth_ratio",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "top_w/2*depth_ratio",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Foot Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "y": "foot_shift"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [35.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_w/2",
+              "y": "foot_shift"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-35.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 26.25],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -26.25],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 26.25,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 26.25,
+            "param": "d1"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Belly Section",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "height*belly_frac"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 2.0999999999999996],
+            "fixed": true,
+            "exprs": {
+              "y": "lean*belly_frac"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [45.0, 2.0999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "belly_w/2",
+              "y": "lean*belly_frac"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-45.0, 2.0999999999999996],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 35.85],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -31.65],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 33.75,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 33.75,
+            "param": "d3"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Shoulder Section",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "height*shoulder_frac"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 4.5],
+            "fixed": true,
+            "exprs": {
+              "y": "lean*shoulder_frac"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [40.0, 4.5],
+            "fixed": true,
+            "exprs": {
+              "x": "shoulder_w/2",
+              "y": "lean*shoulder_frac"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-40.0, 4.5],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 34.5],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -25.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 30.0,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 30.0,
+            "param": "d5"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Top Section",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "height"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "y": "lean"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [25.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "top_w/2",
+              "y": "lean"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-25.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 24.75],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -12.75],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 18.75,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 18.75,
+            "param": "d7"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Body Loft",
+      "suppressed": false,
+      "body_names": [
+        "Shell"
+      ],
+      "requested_body_names": [
+        "Shell"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 4,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "Shell Wall",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "face_names": [
+        "F5:end"
+      ],
+      "type": "shell",
+      "faces": [
+        [0.0, 6.0, 120.0]
+      ],
+      "thickness": "wall",
+      "body": "Shell"
+    }
+  ],
+  "next_id": 7,
+  "next_component_color_index": 0,
+  "favorites": [
+    "base_w",
+    "belly_w",
+    "depth_ratio",
+    "height",
+    "lean",
+    "shoulder_w",
+    "top_w",
+    "wall"
+  ],
+  "print_faces": {
+    "Shell": {
+      "body": "Shell",
+      "origin_feature": 5,
+      "name": "F5:start",
+      "point": [48.12500000000001, -48.12500000000001, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
