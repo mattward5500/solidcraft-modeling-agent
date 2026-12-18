@@ -1,0 +1,2673 @@
+{
+  "format": "solidcraft/95",
+  "name": "hinged-box-with-latch",
+  "units": "mm",
+  "params": [
+    {
+      "name": "box_l",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Outside length of box and lid, along the hinge. Range 60 to 200 mm.",
+      "model": false
+    },
+    {
+      "name": "box_w",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Outside width of box and lid, front to back. Range 40 to 150 mm.",
+      "model": false
+    },
+    {
+      "name": "box_h",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Box height to the rim, lid not included. Range 25 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Box wall and floor thickness. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "corner_r",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Outside corner radius in plan. The hinge and latch sit on the straight sides between the corners. Range 5 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "lid_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Lid plate thickness. Keep it below knuckle_od/2. Range 2 to 3.4 mm.",
+      "model": false
+    },
+    {
+      "name": "knuckle_od",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Hinge knuckle outside diameter. Range 7 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Hinge pin diameter: a printed pin, a 3 mm steel rod, or 1.75 mm filament. Range 1.75 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial clearance between the pin and the lid knuckles, which turn on it. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_hold",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial clearance between the pin and the box knuckles, which hold it: tight so the pin stays put. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "knuckle_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial gap between neighbouring knuckles. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "hinge_gap",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the knuckle barrels and the box back wall. Range 0.2 to 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "open_angle",
+      "expr": "105 deg",
+      "unit": "deg",
+      "comment": "Angle the lid opens to before it lands on the stops. Range 95 to 135 deg.",
+      "model": false
+    },
+    {
+      "name": "stop_t",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Thickness of each opening stop. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "latch_w",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Latch arm and catch width. Range 8 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "beam_len",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Free arm length, from the lid underside to the hook's retention face. Range 8 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "beam_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Arm thickness in the bending direction. Range 1.2 to 2.4 mm.",
+      "model": false
+    },
+    {
+      "name": "hook_depth",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "How far the hook reaches in toward the box (the undercut). Range 0.6 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "lead_in_angle",
+      "expr": "30 deg",
+      "unit": "deg",
+      "comment": "Hook lead-in face angle from the arm axis. Range 20 to 45 deg.",
+      "model": false
+    },
+    {
+      "name": "slot_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance between the arm and the catch ridge. Take it from the fit-test-coupon. Range 0.1 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "snap_gap",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Vertical play between hook and catch ridge when latched. Range 0.1 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "hook_land",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed layout constant: flat land on the hook between its two faces.",
+      "model": false
+    },
+    {
+      "name": "stop_land",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed layout constant: length of lid edge that rests on each stop.",
+      "model": false
+    },
+    {
+      "name": "stop_ov",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed layout constant: how far each stop's root pad sinks into its knuckle barrel.",
+      "model": false
+    },
+    {
+      "name": "half_w",
+      "expr": "box_w/2",
+      "unit": "mm",
+      "comment": "Derived: Y of the back wall's outer face (and -half_w for the front).",
+      "model": false
+    },
+    {
+      "name": "knuckle_r",
+      "expr": "knuckle_od/2",
+      "unit": "mm",
+      "comment": "Derived: knuckle barrel radius.",
+      "model": false
+    },
+    {
+      "name": "hinge_y",
+      "expr": "half_w + hinge_gap + knuckle_r",
+      "unit": "mm",
+      "comment": "Derived: hinge axis Y, behind the back wall.",
+      "model": false
+    },
+    {
+      "name": "z_axis",
+      "expr": "box_h + lid_t - knuckle_r",
+      "unit": "mm",
+      "comment": "Derived: hinge axis Z, so the barrel tops are flush with the lid top.",
+      "model": false
+    },
+    {
+      "name": "hinge_len",
+      "expr": "box_l - 2*corner_r",
+      "unit": "mm",
+      "comment": "Derived: hinge length, the straight part of the back wall.",
+      "model": false
+    },
+    {
+      "name": "knuckle_l",
+      "expr": "(hinge_len - 4*knuckle_gap)/5",
+      "unit": "mm",
+      "comment": "Derived: length of each of the five knuckles (box 1, 3, 5; lid 2, 4).",
+      "model": false
+    },
+    {
+      "name": "web_drop",
+      "expr": "hinge_gap + knuckle_r",
+      "unit": "mm",
+      "comment": "Derived: depth of the 45 degree support under the box knuckle web.",
+      "model": false
+    },
+    {
+      "name": "stop_h",
+      "expr": "hinge_gap + knuckle_r + stop_land",
+      "unit": "mm",
+      "comment": "Derived: length of each stop face, from its root to past the lid edge.",
+      "model": false
+    },
+    {
+      "name": "ridge_p",
+      "expr": "hook_depth + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: catch ridge projection from the front wall, so the hook tip clears the wall by 0.5 mm + slot_clear.",
+      "model": false
+    },
+    {
+      "name": "z_ret",
+      "expr": "box_h - beam_len",
+      "unit": "mm",
+      "comment": "Derived: height of the hook's retention face.",
+      "model": false
+    },
+    {
+      "name": "z_tip",
+      "expr": "z_ret - hook_land - hook_depth/tan(lead_in_angle)",
+      "unit": "mm",
+      "comment": "Derived: arm tip height.",
+      "model": false
+    },
+    {
+      "name": "arm_in",
+      "expr": "-(half_w + ridge_p + slot_clear)",
+      "unit": "mm",
+      "comment": "Derived: Y of the arm's inner face.",
+      "model": false
+    },
+    {
+      "name": "engagement",
+      "expr": "hook_depth - slot_clear",
+      "unit": "mm",
+      "comment": "Derived, for checking: how far the hook overlaps the catch ridge when latched.",
+      "model": false
+    },
+    {
+      "name": "insert_strain_pct",
+      "expr": "150 * beam_t * engagement / beam_len^2",
+      "unit": "",
+      "comment": "Derived, for checking: peak bending strain at the arm root in percent while it snaps over, 1.5*t*y/L^2.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "corner_r",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "knuckle_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "pin_d + 2*pin_hold",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "corner_r",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d17",
+      "expr": "knuckle_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d21",
+      "expr": "pin_d + 2*pin_clear",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d25",
+      "expr": "pin_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Box Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "corner1",
+            "pos": [-40.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-box_l/2",
+              "y": "-half_w"
+            }
+          },
+          {
+            "id": "corner2",
+            "pos": [40.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "box_l/2",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-34.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [-40.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [-34.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [34.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [40.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [34.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [40.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [34.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [34.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [-34.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [-40.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [-34.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 10,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 13,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 4,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 11,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 14,
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 11,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 0
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 3
+          },
+          {
+            "id": "k7",
+            "type": "tangent",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "id": "k8",
+            "type": "tangent",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k9",
+            "type": "radius",
+            "c": 4,
+            "value": 6.0,
+            "param": "d1"
+          },
+          {
+            "id": "k10",
+            "type": "tangent",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "id": "k11",
+            "type": "tangent",
+            "a": 1,
+            "b": 5
+          },
+          {
+            "id": "k12",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k13",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 1
+          },
+          {
+            "id": "k14",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 2
+          },
+          {
+            "id": "k15",
+            "type": "tangent",
+            "a": 1,
+            "b": 6
+          },
+          {
+            "id": "k16",
+            "type": "tangent",
+            "a": 2,
+            "b": 6
+          },
+          {
+            "id": "k17",
+            "type": "equal",
+            "a": 4,
+            "b": 6
+          },
+          {
+            "id": "k18",
+            "type": "tangent",
+            "a": 2,
+            "b": 7
+          },
+          {
+            "id": "k19",
+            "type": "tangent",
+            "a": 3,
+            "b": 7
+          },
+          {
+            "id": "k20",
+            "type": "equal",
+            "a": 4,
+            "b": 7
+          },
+          {
+            "id": "k21",
+            "type": "midpoint",
+            "p": 15,
+            "l": 8
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "corner": 2,
+          "k": 21,
+          "l": 5,
+          "p": 13
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Box Block",
+      "suppressed": false,
+      "body_names": [
+        "Box"
+      ],
+      "requested_body_names": [
+        "Box"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "box_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Box Shell",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "type": "shell",
+      "faces": [
+        [0.0, 0.0, 40.0]
+      ],
+      "thickness": "wall",
+      "body": "Box"
+    },
+    {
+      "id": 4,
+      "name": "Box Web Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [30.0, 30.6],
+            "fixed": true,
+            "exprs": {
+              "x": "half_w",
+              "y": "z_axis - knuckle_r - web_drop"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [34.4, 35.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis - knuckle_r"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [34.4, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [30.0, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "half_w",
+              "y": "box_h"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Box Web",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 4,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Box Barrel Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.4, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d5"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Box Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Opening Stop Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [37.65133086946047, 37.611170428996644],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + -stop_ov)*sin(open_angle) - (-stop_ov)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + -stop_ov)*cos(open_angle) + (-stop_ov)*sin(open_angle)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [37.910149914563, 38.57709625528571],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + -stop_ov)*sin(open_angle) - (stop_ov)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + -stop_ov)*cos(open_angle) + (stop_ov)*sin(open_angle)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [38.39311282770753, 38.44768673273445],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + 0 mm)*sin(open_angle) - (stop_ov)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + 0 mm)*cos(open_angle) + (stop_ov)*sin(open_angle)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [40.43778328401744, 46.07850076041809],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + 0 mm)*sin(open_angle) - (stop_h)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + 0 mm)*cos(open_angle) + (stop_h)*sin(open_angle)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [42.852597849740114, 45.43145314766179],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + stop_t)*sin(open_angle) - (stop_h)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + stop_t)*cos(open_angle) + (stop_h)*sin(open_angle)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [40.54910834832768, 36.834713293689084],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y + (knuckle_r + stop_t)*sin(open_angle) - (-stop_ov)*cos(open_angle)",
+              "y": "z_axis + (knuckle_r + stop_t)*cos(open_angle) + (-stop_ov)*sin(open_angle)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Opening Stop",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Lid Knuckle Slots",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_axis - knuckle_r - web_drop - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.64, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + knuckle_l",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-6.6800000000000015, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-6.6800000000000015, 68.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 2*knuckle_l + 2*knuckle_gap",
+              "y": "hinge_y + 3*knuckle_od + 10 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.64, 68.4],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [6.679999999999998, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 3*knuckle_l + 2*knuckle_gap",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [20.639999999999997, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [20.639999999999997, 68.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 4*knuckle_l + 4*knuckle_gap",
+              "y": "hinge_y + 3*knuckle_od + 10 mm"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [6.679999999999998, 68.4],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Box Knuckle Split",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0",
+        "convention": "total_distance",
+        "direction": "positive",
+        "through_all": true,
+        "through_all_to_corner": true
+      },
+      "operation": "cut",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Box Pin Hole Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.4, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.55,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 3.1,
+            "param": "d10"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Box Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len + 2 mm",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "cut",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Catch Ridge Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, 30.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-half_w",
+              "y": "z_ret + snap_gap"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-30.0, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-half_w",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-31.5, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(half_w + ridge_p)",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-31.5, 30.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-(half_w + ridge_p)",
+              "y": "z_ret + snap_gap"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Catch Ridge",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "latch_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Box"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Lid Outline",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "box_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "corner1",
+            "pos": [-40.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-box_l/2",
+              "y": "-half_w"
+            }
+          },
+          {
+            "id": "corner2",
+            "pos": [40.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "box_l/2",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-34.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [-40.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [-34.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [34.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [40.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [34.0, -24.0],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [40.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [34.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [34.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [-34.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [-40.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [-34.0, 24.0],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 10,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 13,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 4,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 11,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 14,
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 11,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 0
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 3
+          },
+          {
+            "id": "k7",
+            "type": "tangent",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "id": "k8",
+            "type": "tangent",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k9",
+            "type": "radius",
+            "c": 4,
+            "value": 6.0,
+            "param": "d14"
+          },
+          {
+            "id": "k10",
+            "type": "tangent",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "id": "k11",
+            "type": "tangent",
+            "a": 1,
+            "b": 5
+          },
+          {
+            "id": "k12",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k13",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 1
+          },
+          {
+            "id": "k14",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 2
+          },
+          {
+            "id": "k15",
+            "type": "tangent",
+            "a": 1,
+            "b": 6
+          },
+          {
+            "id": "k16",
+            "type": "tangent",
+            "a": 2,
+            "b": 6
+          },
+          {
+            "id": "k17",
+            "type": "equal",
+            "a": 4,
+            "b": 6
+          },
+          {
+            "id": "k18",
+            "type": "tangent",
+            "a": 2,
+            "b": 7
+          },
+          {
+            "id": "k19",
+            "type": "tangent",
+            "a": 3,
+            "b": 7
+          },
+          {
+            "id": "k20",
+            "type": "equal",
+            "a": 4,
+            "b": 7
+          },
+          {
+            "id": "k21",
+            "type": "midpoint",
+            "p": 15,
+            "l": 8
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "corner": 2,
+          "k": 21,
+          "l": 5,
+          "p": 13
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Lid Plate",
+      "suppressed": false,
+      "body_names": [
+        "Lid"
+      ],
+      "requested_body_names": [
+        "Lid"
+      ],
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lid_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 18,
+      "name": "Lid Web Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [30.0, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "half_w",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [34.4, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [34.4, 43.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "box_h + lid_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [30.0, 43.0],
+            "fixed": true,
+            "exprs": {
+              "x": "half_w",
+              "y": "box_h + lid_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Lid Web",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Lid Barrel Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.4, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d17"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Lid Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Box Knuckle Slots",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_axis - knuckle_r - web_drop - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-39.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 - 5 mm",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-20.34, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-20.34, 68.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + knuckle_l + knuckle_gap",
+              "y": "hinge_y + 3*knuckle_od + 10 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-39.0, 68.4],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-6.980000000000001, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 2*knuckle_l + knuckle_gap",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [6.9799999999999995, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [6.979999999999999, 68.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 3*knuckle_l + 3*knuckle_gap",
+              "y": "hinge_y + 3*knuckle_od + 10 mm"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-6.980000000000001, 68.4],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [20.339999999999996, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hinge_len/2 + 4*knuckle_l + 3*knuckle_gap",
+              "y": "half_w"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [39.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [39.0, 68.4],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_len/2 + 5 mm",
+              "y": "hinge_y + 3*knuckle_od + 10 mm"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [20.339999999999996, 68.4],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 9,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          },
+          {
+            "id": "k9",
+            "type": "horizontal",
+            "l": 8
+          },
+          {
+            "id": "k10",
+            "type": "horizontal",
+            "l": 10
+          },
+          {
+            "id": "k11",
+            "type": "vertical",
+            "l": 9
+          },
+          {
+            "id": "k12",
+            "type": "vertical",
+            "l": 11
+          }
+        ],
+        "counters": {
+          "k": 12,
+          "l": 12,
+          "p": 12
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Lid Knuckle Split",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 22,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0",
+        "convention": "total_distance",
+        "direction": "positive",
+        "through_all": true,
+        "through_all_to_corner": true
+      },
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Lid Pin Hole Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.4, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.7,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 3.4,
+            "param": "d21"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "Lid Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 24,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len + 2 mm",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "cut",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Latch Tab Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-33.4, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in - beam_t",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-30.0, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-half_w",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-30.0, 43.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-half_w",
+              "y": "box_h + lid_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-33.4, 43.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in - beam_t",
+              "y": "box_h + lid_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "Latch Tab",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "extrude",
+      "sketch": 26,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "latch_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Latch Arm Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-33.4, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in - beam_t",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-31.8, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in",
+              "y": "box_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-31.8, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.8, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in + hook_depth",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-30.8, 29.4],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in + hook_depth",
+              "y": "z_ret - hook_land"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-31.8, 27.66794919243112],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in",
+              "y": "z_tip"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-33.4, 27.66794919243112],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_in - beam_t",
+              "y": "z_tip"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 7,
+          "p": 7
+        }
+      }
+    },
+    {
+      "id": 29,
+      "name": "Latch Arm",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "extrude",
+      "sketch": 28,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "latch_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Pin Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.4, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hinge_y",
+              "y": "z_axis"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 3.0,
+            "param": "d25"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 31,
+      "name": "Hinge Pin",
+      "suppressed": false,
+      "body_names": [
+        "Hinge Pin"
+      ],
+      "requested_body_names": [
+        "Hinge Pin"
+      ],
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 30,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_len",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 32,
+  "next_component_color_index": 0,
+  "favorites": [
+    "beam_len",
+    "beam_t",
+    "box_h",
+    "box_l",
+    "box_w",
+    "hook_depth",
+    "knuckle_gap",
+    "knuckle_od",
+    "latch_w",
+    "lid_t",
+    "open_angle",
+    "pin_clear",
+    "pin_d",
+    "slot_clear",
+    "snap_gap",
+    "wall"
+  ],
+  "print_faces": {
+    "Box": {
+      "body": "Box",
+      "origin_feature": 3,
+      "name": "F3:shell:outer:cap:low:f7aa7741be57f7518b626c092491c9b68c95ce101e46c8c4340b7298bf55b644",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "shell_planar",
+        "source_producer": 2,
+        "source": {
+          "kind": "extrude_cap",
+          "sketch": 1,
+          "high": false,
+          "outer": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "l1",
+            "l2",
+            "l3",
+            "l4"
+          ],
+          "holes": []
+        },
+        "inner": false
+      }
+    },
+    "Lid": {
+      "body": "Lid",
+      "origin_feature": 17,
+      "name": "F17:top",
+      "point": [55.00000000000001, -55.00000000000001, 43.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "hinged-box-with-latch",
+  "name": "Hinged box with latch",
+  "summary": "A shelled box and a flat lid joined by a five-knuckle pin hinge behind the back wall, with opening stops on the box knuckles and a cantilever snap latch at the front.",
+  "teaches": "Splitting one hinge barrel into alternating box and lid knuckles by cutting slots from full-length features, placing the axis so the barrels print flush with the lid, deriving an opening stop face from the lid's top plane rotated to open_angle, and adding a snap latch whose catch is a ridge on the box wall.",
+  "use_for": [
+    "hinged-box",
+    "storage-box",
+    "electronics-enclosure",
+    "multi-part-printed-assembly",
+    "organizer-system"
+  ],
+  "take_from_it": "Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis.",
+  "related": [
+    "box-with-lift-off-lid",
+    "snap-fit-latch",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "hinge",
+    "pin hinge",
+    "knuckle",
+    "hinge pin",
+    "opening stop",
+    "box",
+    "lid",
+    "latch",
+    "snap fit",
+    "cantilever",
+    "clearance",
+    "print in place alternative",
+    "fdm"
+  ],
+  "interfaces": [
+    "pin hinge (lid knuckles turn on a pin held by box knuckles)",
+    "lid edge on opening stop",
+    "cantilever hook under a catch ridge",
+    "lid on rim"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded with expression corners",
+    "solid.extrude",
+    "solid.shell",
+    "solid.extrude symmetric join",
+    "solid.extrude cut through_all to split knuckles",
+    "sketch.line closed polyline with trig expression points",
+    "derived check parameters",
+    "body.print_face",
+    "inspect.interference",
+    "solid.move copy about the hinge axis (check)"
+  ],
+  "parameters": [
+    {
+      "name": "box_l",
+      "default": 80,
+      "min": 60,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Outside length of box and lid, along the hinge",
+      "source": "Proposed default"
+    },
+    {
+      "name": "box_w",
+      "default": 60,
+      "min": 40,
+      "max": 150,
+      "unit": "mm",
+      "purpose": "Outside width of box and lid, front to back",
+      "source": "Proposed default"
+    },
+    {
+      "name": "box_h",
+      "default": 40,
+      "min": 25,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Box height to the rim, lid not included",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Box wall and floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "corner_r",
+      "default": 6,
+      "min": 5,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Outside corner radius in plan; the hinge runs along the straight back between the corners",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 3,
+      "min": 2,
+      "max": 3.4,
+      "unit": "mm",
+      "purpose": "Lid plate thickness; keep below knuckle_od/2",
+      "source": "Proposed default"
+    },
+    {
+      "name": "knuckle_od",
+      "default": 8,
+      "min": 7,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Hinge knuckle outside diameter",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pin_d",
+      "default": 3,
+      "min": 1.75,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Hinge pin diameter: printed pin, 3 mm steel rod or 1.75 mm filament",
+      "source": "Proposed default; measure the rod or filament used"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Radial clearance, pin to the turning lid knuckles",
+      "source": "Set from fit-test-coupon: half the diametral clearance of the hole that turns freely on a pin"
+    },
+    {
+      "name": "pin_hold",
+      "default": 0.05,
+      "min": 0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial clearance, pin to the box knuckles that hold it",
+      "source": "Set from fit-test-coupon: half the diametral clearance of the tightest hole the pin can still be pushed through"
+    },
+    {
+      "name": "knuckle_gap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Axial gap between neighbouring knuckles",
+      "source": "Set from fit-test-coupon slot clearances"
+    },
+    {
+      "name": "hinge_gap",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Radial gap between the barrels and the box back wall",
+      "source": "Proposed default"
+    },
+    {
+      "name": "open_angle",
+      "default": 105,
+      "min": 95,
+      "max": 135,
+      "unit": "deg",
+      "purpose": "Angle the lid opens to before it lands on the stops",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stop_t",
+      "default": 2.5,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Opening stop thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "latch_w",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Latch arm and catch ridge width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "beam_len",
+      "default": 10,
+      "min": 8,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Free arm length, lid underside to retention face",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "beam_t",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Arm thickness in the bending direction",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "hook_depth",
+      "default": 1,
+      "min": 0.6,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Hook undercut toward the box",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lead_in_angle",
+      "default": 30,
+      "min": 20,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Hook lead-in face angle from the arm axis",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance between the arm and the catch ridge",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "snap_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Vertical play between hook and catch ridge when latched",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Box",
+      "volume_mm3": 32945.974,
+      "bbox_min": [
+        -40.0,
+        -31.5,
+        0
+      ],
+      "bbox_max": [
+        40.0,
+        42.853,
+        46.079
+      ],
+      "note": "Shell A(L,W,r)*h - A(L-2t,W-2t,r-t)*(h-t) with A = L*W - (4-pi)*r^2; plus 3 box knuckles of knuckle_l = (hinge_len - 4*knuckle_gap)/5, each [pi*R^2 - pi*(pin_d/2+pin_hold)^2 + web + stop] with web = w*(2R - lid_t) + w^2/2 - (pi*R^2/4 + seg(c)), w = hinge_gap + R, c = R - lid_t, seg(c) = c/2*sqrt(R^2-c^2) + R^2/2*asin(c/R), stop = (w + stop_land + stop_ov)*stop_t + 2*(R*ov - seg(ov)) for the root pad's sliver outside the barrel; plus catch ridge (hook_depth + 0.5)*(beam_len - snap_gap)*latch_w. Bounding box: ridge in front, stop vertices behind"
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 15907.244,
+      "bbox_min": [
+        -40.0,
+        -33.4,
+        27.668
+      ],
+      "bbox_max": [
+        40.0,
+        38.4,
+        43
+      ],
+      "note": "Plate A(L,W,r)*lid_t; plus 2 lid knuckles of knuckle_l, each [pi*R^2 - pi*(pin_d/2+pin_clear)^2 + w*lid_t - (pi*R^2/4 - seg(c))]; plus tab (ridge_p + slot_clear + beam_t)*lid_t*latch_w; plus arm [beam_t*(beam_len + hook_land + lead) + hook_depth*hook_land + hook_depth*lead/2]*latch_w, lead = hook_depth/tan(lead_in_angle). Bounding box: arm tip z_tip to lid top"
+    },
+    {
+      "case": {},
+      "body": "Hinge Pin",
+      "volume_mm3": 480.664,
+      "bbox_min": [
+        -34.0,
+        32.9,
+        37.5
+      ],
+      "bbox_max": [
+        34.0,
+        35.9,
+        40.5
+      ],
+      "note": "pi*(pin_d/2)^2*hinge_len; on the axis at (hinge_y, z_axis)"
+    },
+    {
+      "case": {
+        "box_l": "150 mm",
+        "box_h": "80 mm",
+        "knuckle_od": "12 mm",
+        "open_angle": "135 deg"
+      },
+      "body": "Box",
+      "volume_mm3": 94622.959,
+      "bbox_min": [
+        -75.0,
+        -31.5,
+        0
+      ],
+      "bbox_max": [
+        75.0,
+        49.764,
+        83.0
+      ],
+      "note": "Same formula as the default case with box_l = 150, box_h = 80, knuckle_od = 12, open_angle = 135"
+    },
+    {
+      "case": {
+        "box_l": "150 mm",
+        "box_h": "80 mm",
+        "knuckle_od": "12 mm",
+        "open_angle": "135 deg"
+      },
+      "body": "Lid",
+      "volume_mm3": 33421.608,
+      "bbox_min": [
+        -75.0,
+        -33.4,
+        67.668
+      ],
+      "bbox_max": [
+        75.0,
+        42.4,
+        83
+      ],
+      "note": "Same formula as the default case with box_l = 150, box_h = 80, knuckle_od = 12, open_angle = 135"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "lid_t": "2 mm",
+        "pin_d": "1.75 mm",
+        "hook_depth": "1.5 mm",
+        "beam_len": "14 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 46963.744,
+      "bbox_min": [
+        -40.0,
+        -32.0,
+        0
+      ],
+      "bbox_max": [
+        40.0,
+        42.853,
+        45.079
+      ],
+      "note": "Same formula as the default case with wall = 3, lid_t = 2, pin_d = 1.75, hook_depth = 1.5, beam_len = 14"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "lid_t": "2 mm",
+        "pin_d": "1.75 mm",
+        "hook_depth": "1.5 mm",
+        "beam_len": "14 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 11346.115,
+      "bbox_min": [
+        -40.0,
+        -33.9,
+        22.802
+      ],
+      "bbox_max": [
+        40.0,
+        38.4,
+        42
+      ],
+      "note": "Same formula as the default case with wall = 3, lid_t = 2, pin_d = 1.75, hook_depth = 1.5, beam_len = 14"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "lid_t": "2 mm",
+        "pin_d": "1.75 mm",
+        "hook_depth": "1.5 mm",
+        "beam_len": "14 mm"
+      },
+      "body": "Hinge Pin",
+      "volume_mm3": 163.559,
+      "bbox_min": [
+        -34.0,
+        33.525,
+        37.125
+      ],
+      "bbox_max": [
+        34.0,
+        35.275,
+        38.875
+      ],
+      "note": "Same formula as the default case with wall = 3, lid_t = 2, pin_d = 1.75, hook_depth = 1.5, beam_len = 14"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "No purchased hardware. The hinge pin is printed, or a 3 mm steel rod or a length of 1.75 mm filament cut to hinge_len; set pin_d to the measured rod.",
+    "Clearances come from library/fit-test-coupon; the latch arm follows library/snap-fit-latch; the box and lid section follows library/box-with-lift-off-lid."
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
