@@ -1,0 +1,232 @@
+{
+  "id": "pegboard-hook",
+  "name": "Pegboard hook",
+  "summary": "A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top pin that hooks behind the board, straight pegs below it, and an angled arm whose reach and angle are parameters.",
+  "teaches": "A pegboard interface from the board's published grid: pin diameter = hole - fit clearance, pins patterned down the 1 in pitch with a parameter count, and round pins cut flat to the part's width so a 3D hook prints on its side with no supports.",
+  "use_for": [
+    "organizer-system",
+    "wall-mount"
+  ],
+  "take_from_it": "For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat.",
+  "related": [
+    "fit-test-coupon",
+    "wall-hook-keyhole",
+    "gridfinity-bin-and-baseplate"
+  ],
+  "tags": [
+    "pegboard",
+    "pegboard hook",
+    "1/4 inch pegboard",
+    "tool wall",
+    "hook",
+    "garage",
+    "workshop",
+    "organizer",
+    "fdm",
+    "print on side"
+  ],
+  "interfaces": [
+    "1/4 in pegboard: 6.35 mm holes on a 25.4 mm grid, 4.76 to 6.35 mm thick (clearance fit from the fit test coupon)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with trigonometric expression points",
+    "sketch.circle.center",
+    "solid.extrude symmetric join and cut",
+    "solid.pattern.rectangular with a parameter count",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "pin_clear",
+      "default": 0.4,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Diametral clearance of each pin in the 1/4 in hole",
+      "source": "Set from fit-test-coupon: the diametral clearance of a hole that slides freely; the range is the coupon's ladder"
+    },
+    {
+      "name": "board_t",
+      "default": 6.35,
+      "min": 4.76,
+      "max": 6.35,
+      "unit": "mm",
+      "purpose": "Pegboard thickness",
+      "source": "1/4 in (6.35 mm) and 3/16 in (4.76 mm) hardboard pegboard, the two thicknesses sold (DPI hardboard listings)"
+    },
+    {
+      "name": "pins_n",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "unit": "",
+      "purpose": "Pins in a column on the 1 in grid: the top one hooks behind, the rest are straight pegs",
+      "source": "Proposed default; two pins stop the hook rocking"
+    },
+    {
+      "name": "reach",
+      "default": 50,
+      "min": 25,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Arm length out from the plate",
+      "source": "Proposed default"
+    },
+    {
+      "name": "angle",
+      "default": 15,
+      "min": 0,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Arm angle above horizontal",
+      "source": "Proposed default; 15 deg keeps hung items from sliding off"
+    },
+    {
+      "name": "hook_w",
+      "default": 5,
+      "min": 4,
+      "max": 5.5,
+      "unit": "mm",
+      "purpose": "Width of the whole hook; the pins are cut flat to it",
+      "source": "Proposed default; must stay below the smallest pin diameter (5.75 mm at pin_clear 0.6)"
+    },
+    {
+      "name": "arm_t",
+      "default": 6,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Arm thickness square to the arm",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plate_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Back plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plate_edge",
+      "default": 3,
+      "min": 2,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Plate above the top pin and below the bottom pin",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hook_drop",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "How far the top pin turns down behind the board",
+      "source": "Proposed default; needs that much space behind the board"
+    },
+    {
+      "name": "back_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Gap between the turned-down hook and the back of the board",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Pegboard Hook",
+      "volume_mm3": 2853.709,
+      "bbox_min": [
+        -2.5,
+        -12.8,
+        -31.375
+      ],
+      "bbox_max": [
+        2.5,
+        52.296,
+        5.975
+      ],
+      "note": "r = (6.35 - pin_clear)/2, h = hook_w/2, A = 2*(h*sqrt(r^2 - h^2) + r^2*asin(h/r)) (a round pin cut to the hook's width). Volume = plate_t*(z_top - z_bot)*hook_w + arm polygon area*hook_w + pins_n*A*board_t + A*(back_clear + r) + A*(hook_drop + r) - (4*h*r^2 - 4*h^3/3), the last term being the shank and leg's shared corner (half a Steinmetz solid cut to |x| <= h). z_top = r + plate_edge, z_bot = -((pins_n - 1)*25.4 + r + plate_edge); the arm polygon runs (plate_t, z_bot), (plate_t + reach*cos a, z_bot + reach*sin a), that point + arm_t*(-sin a, cos a), (plate_t, z_bot + arm_t/cos a)."
+    },
+    {
+      "case": {
+        "pin_clear": "0.1 mm",
+        "board_t": "4.76 mm",
+        "pins_n": "3"
+      },
+      "body": "Pegboard Hook",
+      "volume_mm3": 3457.987,
+      "bbox_min": [
+        -2.5,
+        -11.51,
+        -56.925
+      ],
+      "bbox_max": [
+        2.5,
+        52.296,
+        6.125
+      ],
+      "note": "Same formula: tightest pins, 3/16 in board, three pins"
+    },
+    {
+      "case": {
+        "pin_clear": "0.6 mm",
+        "pins_n": "1",
+        "hook_w": "4 mm"
+      },
+      "body": "Pegboard Hook",
+      "volume_mm3": 1745.423,
+      "bbox_min": [
+        -2.0,
+        -12.6,
+        -8.0
+      ],
+      "bbox_max": [
+        2.0,
+        52.296,
+        12.862
+      ],
+      "note": "Same formula: loosest single pin, narrow hook; the arm's top end is now the highest point"
+    },
+    {
+      "case": {
+        "angle": "45 deg",
+        "arm_t": "8 mm",
+        "pins_n": "1"
+      },
+      "body": "Pegboard Hook",
+      "volume_mm3": 2546.456,
+      "bbox_min": [
+        -2.5,
+        -12.8,
+        -8.0
+      ],
+      "bbox_max": [
+        2.5,
+        39.355,
+        35.037
+      ],
+      "note": "Same formula: steepest, thickest arm on the shortest plate"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Pegboard holes and grid: 1/4 in round holes, 1 in on centre (Wall Control pegboard listing on Zoro: 'Round 1/4 in Holes, 1 in Hole Spacing')",
+    "Board thickness: 1/4 in hardboard pegboard (DPI, Do it Best item 112639) and 3/16 in hardboard pegboard (DPI 100061)",
+    "Pin clearance from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
