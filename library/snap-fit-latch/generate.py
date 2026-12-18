@@ -22,8 +22,8 @@ P = [
 ]
 for n, e, cm, f in P: add("parameters.add", name=n, expression=e, comment=cm, favorite=f)
 D = [
- ("stop_l", "4 mm", "Derived: length of each travel-stop pad along the latch."),
- ("lid_wall", "3 mm", "Derived: lid material beside the slot."),
+ ("stop_l", "4 mm", "Fixed layout constant: length of each travel-stop pad along the latch."),
+ ("lid_wall", "3 mm", "Fixed layout constant: lid material beside the slot."),
  ("engagement", "hook_depth - slot_clear", "Derived, for checking: how far the hook overlaps the lid when latched."),
  ("insert_deflection", "hook_depth - slot_clear", "Derived, for checking: how far the arm bends at the hook while the lid goes on."),
  ("insert_strain_pct", "150 * beam_t * insert_deflection / beam_len^2", "Derived, for checking: peak bending strain at the root in percent, 1.5*t*y/L^2 for a straight rectangular cantilever."),
