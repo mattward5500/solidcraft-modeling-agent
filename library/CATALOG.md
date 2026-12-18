@@ -87,7 +87,9 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 Cable clips, channels, winders and pass-throughs.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
 
 ### Wall mount or hook
 
@@ -152,6 +154,20 @@ A rounded rectangular box shelled open at the top and a lid whose inner lip drop
 - **Related:** fit-test-coupon, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [box-with-lift-off-lid/](box-with-lift-off-lid/)
+
+### Cable clip
+
+Folder and id: `cable-clip`
+
+A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one M3 socket head screw through a side tab.
+
+- **Teaches:** A flexing snap-on ring from one extruded side profile: bore from the bundle diameter plus a fit clearance, mouth narrower than the bundle by a squeeze parameter, printed on its side so the arms bend along the layers.
+- **Use for:** cable-management
+- **Parameters:** `bundle_d`, `fit_clear`, `mouth_squeeze`, `clip_wall`, `clip_w`, `base_t`, `tab_l`
+- **SolidCraft features:** sketch.line closed polyline with expression points, sketch.circle.center, solid.extrude symmetric join and cut, solid.hole clearance M3, parts.insert socket_head_cap_screw, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [cable-clip/](cable-clip/)
 
 ### Fit test coupon
 
