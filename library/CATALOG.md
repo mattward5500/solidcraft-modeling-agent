@@ -52,6 +52,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
 ### Electronics enclosure
@@ -98,6 +99,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
 
@@ -271,6 +273,20 @@ A hollow product body lofted through four elliptical sections (foot, belly, shou
 - **Related:** box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [lofted-freeform-shell/](lofted-freeform-shell/)
+
+### Pegboard hook
+
+Folder and id: `pegboard-hook`
+
+A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top pin that hooks behind the board, straight pegs below it, and an angled arm whose reach and angle are parameters.
+
+- **Teaches:** A pegboard interface from the board's published grid: pin diameter = hole - fit clearance, pins patterned down the 1 in pitch with a parameter count, and round pins cut flat to the part's width so a 3D hook prints on its side with no supports.
+- **Use for:** organizer-system, wall-mount
+- **Parameters:** `pin_clear`, `board_t`, `pins_n`, `reach`, `angle`, `hook_w`, `arm_t`, `plate_t`, `plate_edge`, `hook_drop`, `back_clear`
+- **SolidCraft features:** sketch.line closed polyline with trigonometric expression points, sketch.circle.center, solid.extrude symmetric join and cut, solid.pattern.rectangular with a parameter count, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, wall-hook-keyhole, gridfinity-bin-and-baseplate
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [pegboard-hook/](pegboard-hook/)
 
 ### Screw and insert bosses
 
