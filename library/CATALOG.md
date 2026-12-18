@@ -77,6 +77,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -92,6 +93,7 @@ Cable clips, channels, winders and pass-throughs.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
+| [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 
 ### Wall mount or hook
 
@@ -189,6 +191,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Desk cable grommet
+
+Folder and id: `desk-cable-grommet`
+
+A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that lines the hole with a flange on the desk top, and a cap that drops flush into the flange with a slot for the cables.
+
+- **Teaches:** A two-part round fitting from one revolved half-section: the sleeve's outside diameter is the hole minus a fit clearance, a counterbore in the flange seats a separate cap flush, and the cap's slot is a stadium cut from its centre out past its rim.
+- **Use for:** cable-management, multi-part-printed-assembly
+- **Parameters:** `hole_d`, `hole_clear`, `desk_t`, `cap_clear`, `slot_w`, `flange_lap`, `flange_t`, `cap_t`, `wall`, `ledge`
+- **SolidCraft features:** sketch.line closed polyline, solid.revolve about Z, sketch.circle.center, sketch.slot.center_to_center, solid.extrude join and cut on one body, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, cable-clip, screw-top-jar
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-cable-grommet/](desk-cable-grommet/)
 
 ### Device stand
 
