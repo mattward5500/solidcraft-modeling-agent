@@ -1,0 +1,823 @@
+{
+  "format": "solidcraft/95",
+  "name": "screw-top-jar",
+  "units": "mm",
+  "params": [
+    {
+      "name": "jar_d",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Outside diameter of jar body and lid. Range 40 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "body_h",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Height of the jar body from its base to the shoulder the neck rises from. Range 30 to 150 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Jar side and neck wall thickness. Range 1.6 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Jar floor thickness. Range 1.2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "neck_step",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Radial step from the body's outside to the jar thread's crest; it holds the lid wall plus thread_clr, so the lid sits flush with the body. Range 2.4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "thread_pitch",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Axial distance between thread turns (single start). Range 4.5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "thread_depth",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Radial height of the jar's thread tooth, root to crest. Range 1 to 1.8 mm.",
+      "model": false
+    },
+    {
+      "name": "flank_angle",
+      "expr": "45 deg",
+      "unit": "deg",
+      "comment": "Flank angle measured from the plane square to the axis (half the included angle). 45 deg prints upright without support. Range 30 to 45 deg.",
+      "model": false
+    },
+    {
+      "name": "crest_w",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Axial width of the flat on the jar tooth's crest. Range 0.4 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "thread_turns",
+      "expr": "2",
+      "unit": "",
+      "comment": "Turns of the jar thread; the lid gets half a turn less. Range 1.5 to 4.",
+      "model": false
+    },
+    {
+      "name": "thread_clr",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance between jar and lid threads, square to every thread surface (radial at crest and root, normal on the flanks). Lid only. Take it from fit-test-coupon (half its diametral slip-fit clearance) plus about 0.1 mm. Range 0.1 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "thread_margin",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Plain neck left below and above the jar thread. Range 1 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "shoulder_gap",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the lid skirt's bottom edge and the jar shoulder when the lid is seated on the rim. Range 0.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "lid_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Lid top plate thickness. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "root_ovl",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far each thread tooth's root reaches into the wall it is joined to, so the join is a solid overlap, not touching faces.",
+      "model": false
+    },
+    {
+      "name": "r_body",
+      "expr": "jar_d / 2",
+      "unit": "mm",
+      "comment": "Derived: body and lid outside radius.",
+      "model": false
+    },
+    {
+      "name": "r_crest",
+      "expr": "r_body - neck_step",
+      "unit": "mm",
+      "comment": "Derived: jar thread crest (major) radius.",
+      "model": false
+    },
+    {
+      "name": "r_neck",
+      "expr": "r_crest - thread_depth",
+      "unit": "mm",
+      "comment": "Derived: jar thread root radius, the neck's outside surface.",
+      "model": false
+    },
+    {
+      "name": "r_neck_in",
+      "expr": "r_neck - wall",
+      "unit": "mm",
+      "comment": "Derived: neck bore radius, the jar opening.",
+      "model": false
+    },
+    {
+      "name": "r_body_in",
+      "expr": "r_body - wall",
+      "unit": "mm",
+      "comment": "Derived: body inside radius.",
+      "model": false
+    },
+    {
+      "name": "r_lid_bore",
+      "expr": "r_crest + thread_clr",
+      "unit": "mm",
+      "comment": "Derived: lid bore radius, the lid thread's root.",
+      "model": false
+    },
+    {
+      "name": "jar_root_w",
+      "expr": "crest_w + 2 * (thread_depth + root_ovl) * tan(flank_angle)",
+      "unit": "mm",
+      "comment": "Derived: axial width of the jar tooth section at its overlapped root. Must stay below thread_pitch.",
+      "model": false
+    },
+    {
+      "name": "lid_tip_hw",
+      "expr": "thread_pitch / 2 - crest_w / 2 - (thread_depth - thread_clr) * tan(flank_angle) - thread_clr / cos(flank_angle)",
+      "unit": "mm",
+      "comment": "Derived: half the axial width of the lid tooth's tip: the jar groove at radius r_neck + thread_clr less the flank clearance.",
+      "model": false
+    },
+    {
+      "name": "lid_root_hw",
+      "expr": "lid_tip_hw + (thread_depth + root_ovl) * tan(flank_angle)",
+      "unit": "mm",
+      "comment": "Derived: half the axial width of the lid tooth section at its overlapped root.",
+      "model": false
+    },
+    {
+      "name": "thread_z0",
+      "expr": "body_h + thread_margin + jar_root_w / 2",
+      "unit": "mm",
+      "comment": "Derived: height of the centre of the jar tooth section where the helix starts.",
+      "model": false
+    },
+    {
+      "name": "neck_top",
+      "expr": "thread_z0 + thread_turns * thread_pitch + jar_root_w / 2 + thread_margin",
+      "unit": "mm",
+      "comment": "Derived: height of the jar rim.",
+      "model": false
+    },
+    {
+      "name": "seat_gap",
+      "expr": "thread_clr / cos(flank_angle) / 2",
+      "unit": "mm",
+      "comment": "Derived: axial gap between rim and lid in the modelled position, half the flank clearance, so the lid seats on the rim before the flanks bind.",
+      "model": false
+    },
+    {
+      "name": "lid_z",
+      "expr": "neck_top + seat_gap",
+      "unit": "mm",
+      "comment": "Derived: height of the underside of the lid's top plate.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Jar Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * r_body",
+              "y": "0 mm + 0 * body_h"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [35.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body",
+              "y": "0 mm + 0 * body_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [35.0, 70.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body",
+              "y": "body_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [30.5, 70.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck",
+              "y": "body_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [30.5, 87.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck",
+              "y": "neck_top"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [28.5, 87.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck_in",
+              "y": "neck_top"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [28.5, 68.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck_in",
+              "y": "body_h - wall"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [33.0, 63.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body_in",
+              "y": "body_h - wall - (r_body_in - r_neck_in)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [33.0, 2.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body_in",
+              "y": "floor_t"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 2.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * r_body",
+              "y": "floor_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 10,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Jar Body",
+      "suppressed": false,
+      "body_names": [
+        "Jar"
+      ],
+      "requested_body_names": [
+        "Jar"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Jar Tooth",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [30.3, 71.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck - root_ovl",
+              "y": "thread_z0 - jar_root_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [32.0, 73.2],
+            "fixed": true,
+            "exprs": {
+              "x": "r_crest",
+              "y": "thread_z0 - crest_w / 2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [32.0, 73.8],
+            "fixed": true,
+            "exprs": {
+              "x": "r_crest",
+              "y": "thread_z0 + crest_w / 2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [30.3, 75.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck - root_ovl",
+              "y": "thread_z0 + jar_root_w / 2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Jar Thread",
+      "suppressed": false,
+      "param_names": [
+        "d2",
+        "d3"
+      ],
+      "type": "coil",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0],
+      "sketch": 3,
+      "pitch": "thread_pitch",
+      "turns": "thread_turns",
+      "section": "circular",
+      "operation": "join",
+      "targets": [
+        "Jar"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lid Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 87.21213203435596],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * r_body",
+              "y": "lid_z"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [32.3, 87.21213203435596],
+            "fixed": true,
+            "exprs": {
+              "x": "r_lid_bore",
+              "y": "lid_z"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [32.3, 71.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_lid_bore",
+              "y": "body_h + shoulder_gap"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [35.0, 71.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body",
+              "y": "body_h + shoulder_gap"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [35.0, 89.21213203435596],
+            "fixed": true,
+            "exprs": {
+              "x": "r_body",
+              "y": "lid_z + lid_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [0.0, 89.21213203435596],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * r_body",
+              "y": "lid_z + lid_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Lid Body",
+      "suppressed": false,
+      "body_names": [
+        "Lid"
+      ],
+      "requested_body_names": [
+        "Lid"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "revolve",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 7,
+      "name": "Lid Tooth",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [30.8, 75.42426406871193],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck + thread_clr",
+              "y": "thread_z0 + thread_pitch / 2 - lid_tip_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [32.5, 73.72426406871193],
+            "fixed": true,
+            "exprs": {
+              "x": "r_lid_bore + root_ovl",
+              "y": "thread_z0 + thread_pitch / 2 - lid_root_hw"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [32.5, 78.27573593128807],
+            "fixed": true,
+            "exprs": {
+              "x": "r_lid_bore + root_ovl",
+              "y": "thread_z0 + thread_pitch / 2 + lid_root_hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [30.8, 76.57573593128807],
+            "fixed": true,
+            "exprs": {
+              "x": "r_neck + thread_clr",
+              "y": "thread_z0 + thread_pitch / 2 + lid_tip_hw"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Lid Thread",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "type": "coil",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0],
+      "sketch": 7,
+      "pitch": "thread_pitch",
+      "turns": "thread_turns - 0.5",
+      "section": "circular",
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    }
+  ],
+  "next_id": 9,
+  "next_component_color_index": 0,
+  "favorites": [
+    "body_h",
+    "flank_angle",
+    "jar_d",
+    "lid_t",
+    "neck_step",
+    "thread_clr",
+    "thread_depth",
+    "thread_pitch",
+    "thread_turns",
+    "wall"
+  ],
+  "print_faces": {
+    "Jar": {
+      "body": "Jar",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [-54.44722215136418, -54.44722215136418, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Lid": {
+      "body": "Lid",
+      "origin_feature": 6,
+      "name": "F6:side:l5",
+      "point": [-54.44722215136418, -54.44722215136418, 89.21213203435597],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

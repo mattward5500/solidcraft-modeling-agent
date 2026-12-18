@@ -1,0 +1,489 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jar_d",
+    "expression": "70 mm",
+    "comment": "Outside diameter of jar body and lid. Range 40 to 120 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "body_h",
+    "expression": "70 mm",
+    "comment": "Height of the jar body from its base to the shoulder the neck rises from. Range 30 to 150 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2 mm",
+    "comment": "Jar side and neck wall thickness. Range 1.6 to 3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "2 mm",
+    "comment": "Jar floor thickness. Range 1.2 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_step",
+    "expression": "3 mm",
+    "comment": "Radial step from the body's outside to the jar thread's crest; it holds the lid wall plus thread_clr, so the lid sits flush with the body. Range 2.4 to 6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_pitch",
+    "expression": "5 mm",
+    "comment": "Axial distance between thread turns (single start). Range 4.5 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_depth",
+    "expression": "1.5 mm",
+    "comment": "Radial height of the jar's thread tooth, root to crest. Range 1 to 1.8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flank_angle",
+    "expression": "45 deg",
+    "comment": "Flank angle measured from the plane square to the axis (half the included angle). 45 deg prints upright without support. Range 30 to 45 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crest_w",
+    "expression": "0.6 mm",
+    "comment": "Axial width of the flat on the jar tooth's crest. Range 0.4 to 1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_turns",
+    "expression": "2",
+    "comment": "Turns of the jar thread; the lid gets half a turn less. Range 1.5 to 4.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_clr",
+    "expression": "0.3 mm",
+    "comment": "Clearance between jar and lid threads, square to every thread surface (radial at crest and root, normal on the flanks). Lid only. Take it from fit-test-coupon (half its diametral slip-fit clearance) plus about 0.1 mm. Range 0.1 to 0.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_margin",
+    "expression": "1.5 mm",
+    "comment": "Plain neck left below and above the jar thread. Range 1 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_gap",
+    "expression": "1 mm",
+    "comment": "Gap between the lid skirt's bottom edge and the jar shoulder when the lid is seated on the rim. Range 0.5 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "2 mm",
+    "comment": "Lid top plate thickness. Range 1.6 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "root_ovl",
+    "expression": "0.2 mm",
+    "comment": "Fixed: how far each thread tooth's root reaches into the wall it is joined to, so the join is a solid overlap, not touching faces."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_body",
+    "expression": "jar_d / 2",
+    "comment": "Derived: body and lid outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_crest",
+    "expression": "r_body - neck_step",
+    "comment": "Derived: jar thread crest (major) radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_neck",
+    "expression": "r_crest - thread_depth",
+    "comment": "Derived: jar thread root radius, the neck's outside surface."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_neck_in",
+    "expression": "r_neck - wall",
+    "comment": "Derived: neck bore radius, the jar opening."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_body_in",
+    "expression": "r_body - wall",
+    "comment": "Derived: body inside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_lid_bore",
+    "expression": "r_crest + thread_clr",
+    "comment": "Derived: lid bore radius, the lid thread's root."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jar_root_w",
+    "expression": "crest_w + 2 * (thread_depth + root_ovl) * tan(flank_angle)",
+    "comment": "Derived: axial width of the jar tooth section at its overlapped root. Must stay below thread_pitch."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_tip_hw",
+    "expression": "thread_pitch / 2 - crest_w / 2 - (thread_depth - thread_clr) * tan(flank_angle) - thread_clr / cos(flank_angle)",
+    "comment": "Derived: half the axial width of the lid tooth's tip: the jar groove at radius r_neck + thread_clr less the flank clearance."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_root_hw",
+    "expression": "lid_tip_hw + (thread_depth + root_ovl) * tan(flank_angle)",
+    "comment": "Derived: half the axial width of the lid tooth section at its overlapped root."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_z0",
+    "expression": "body_h + thread_margin + jar_root_w / 2",
+    "comment": "Derived: height of the centre of the jar tooth section where the helix starts."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_top",
+    "expression": "thread_z0 + thread_turns * thread_pitch + jar_root_w / 2 + thread_margin",
+    "comment": "Derived: height of the jar rim."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seat_gap",
+    "expression": "thread_clr / cos(flank_angle) / 2",
+    "comment": "Derived: axial gap between rim and lid in the modelled position, half the flank clearance, so the lid seats on the rim before the flanks bind."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_z",
+    "expression": "neck_top + seat_gap",
+    "comment": "Derived: height of the underside of the lid's top plate."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Jar Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + 0 * r_body",
+      "0 mm + 0 * body_h"
+     ],
+     [
+      "r_body",
+      "0 mm + 0 * body_h"
+     ],
+     [
+      "r_body",
+      "body_h"
+     ],
+     [
+      "r_neck",
+      "body_h"
+     ],
+     [
+      "r_neck",
+      "neck_top"
+     ],
+     [
+      "r_neck_in",
+      "neck_top"
+     ],
+     [
+      "r_neck_in",
+      "body_h - wall"
+     ],
+     [
+      "r_body_in",
+      "body_h - wall - (r_body_in - r_neck_in)"
+     ],
+     [
+      "r_body_in",
+      "floor_t"
+     ],
+     [
+      "0 mm + 0 * r_body",
+      "floor_t"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Jar Section",
+    "axis": "Z",
+    "angle": "360 deg",
+    "name": "Jar Body",
+    "body_name": "Jar"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Jar Tooth"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "r_neck - root_ovl",
+      "thread_z0 - jar_root_w / 2"
+     ],
+     [
+      "r_crest",
+      "thread_z0 - crest_w / 2"
+     ],
+     [
+      "r_crest",
+      "thread_z0 + crest_w / 2"
+     ],
+     [
+      "r_neck - root_ovl",
+      "thread_z0 + jar_root_w / 2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.coil",
+   "params": {
+    "sketch": "Jar Tooth",
+    "axis": "Z",
+    "pitch": "thread_pitch",
+    "revolutions": "thread_turns",
+    "operation": "join",
+    "targets": [
+     "Jar"
+    ],
+    "name": "Jar Thread"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Lid Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + 0 * r_body",
+      "lid_z"
+     ],
+     [
+      "r_lid_bore",
+      "lid_z"
+     ],
+     [
+      "r_lid_bore",
+      "body_h + shoulder_gap"
+     ],
+     [
+      "r_body",
+      "body_h + shoulder_gap"
+     ],
+     [
+      "r_body",
+      "lid_z + lid_t"
+     ],
+     [
+      "0 mm + 0 * r_body",
+      "lid_z + lid_t"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Lid Section",
+    "axis": "Z",
+    "angle": "360 deg",
+    "name": "Lid Body",
+    "body_name": "Lid"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Lid Tooth"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "r_neck + thread_clr",
+      "thread_z0 + thread_pitch / 2 - lid_tip_hw"
+     ],
+     [
+      "r_lid_bore + root_ovl",
+      "thread_z0 + thread_pitch / 2 - lid_root_hw"
+     ],
+     [
+      "r_lid_bore + root_ovl",
+      "thread_z0 + thread_pitch / 2 + lid_root_hw"
+     ],
+     [
+      "r_neck + thread_clr",
+      "thread_z0 + thread_pitch / 2 + lid_tip_hw"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.coil",
+   "params": {
+    "sketch": "Lid Tooth",
+    "axis": "Z",
+    "pitch": "thread_pitch",
+    "revolutions": "thread_turns - 0.5",
+    "operation": "join",
+    "targets": [
+     "Lid"
+    ],
+    "name": "Lid Thread"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Jar",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Lid",
+    "point": [
+     0,
+     0,
+     89.212
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

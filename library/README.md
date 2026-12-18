@@ -38,7 +38,7 @@ Fourteen models, chosen from what hobbyists most often design and print, built i
 | 3 | [snap-fit-latch](snap-fit-latch/) | Snap-fit latch | Cantilever hook with lead-in, retention and stop as separate features | validated_cad |
 | 4 | [box-with-lift-off-lid](box-with-lift-off-lid/) | Box with lift-off lid | Shelled box, lid lip and fit clearance from one section | validated_cad |
 | 5 | `hinged-box-with-latch` | Hinged box with latch | Pin hinge knuckles and stops on one axis, plus a latch | planned |
-| 6 | `screw-top-jar` | Screw-top jar | Printable thread from a helix sweep, with lid clearance | planned |
+| 6 | [screw-top-jar](screw-top-jar/) | Screw-top jar | Printable thread from a helix sweep, with lid clearance | validated_cad |
 | 7 | `gridfinity-bin-and-baseplate` | Gridfinity-compatible bin and baseplate | Modular grid sizing from the open Gridfinity spec | planned |
 | 8 | `electronics-enclosure` | Electronics enclosure | Board standoffs, keep-outs, connector cutouts and vents from a board drawing | planned |
 | 9 | `cable-clip-and-channel` | Cable clip and channel | Flexing clip sized from cable diameter, with an adhesive or screw base | planned |
