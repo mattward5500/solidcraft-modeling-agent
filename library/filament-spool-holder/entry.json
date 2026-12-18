@@ -1,0 +1,299 @@
+{
+  "id": "filament-spool-holder",
+  "name": "Filament spool holder",
+  "summary": "A stand for one 1 kg filament spool: a base with two uprights, each with a U-shaped cradle, and a lift-out tube axle the spool turns on. Bore, width and flange diameter are parameters.",
+  "teaches": "Sizing a stand from the part it carries: the axle is the spool's bore less a running clearance, the axle height is half the flange plus a floor gap, and a U cradle (a half-disc plus a rectangle cut through both uprights at once) lets the axle lift out.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "device-stand"
+  ],
+  "take_from_it": "Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned.",
+  "related": [
+    "fit-test-coupon",
+    "device-stand",
+    "bearing-pillow-block"
+  ],
+  "tags": [
+    "filament",
+    "spool holder",
+    "spool stand",
+    "1 kg spool",
+    "axle",
+    "cradle",
+    "3d printer",
+    "fdm"
+  ],
+  "interfaces": [
+    "Filament spool, bore 52 to 58 mm, width 50 to 70 mm, flange 190 to 210 mm, turning on the axle with spool_clear",
+    "Axle in the cradles (clearance from the fit test coupon); lifts straight out"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline",
+    "solid.extrude join and cut on one body",
+    "solid.extrude symmetric cut through two bodies' features",
+    "sketch.circle.center",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "bore_d",
+      "default": 52.1,
+      "min": 52,
+      "max": 58,
+      "unit": "mm",
+      "purpose": "Spool centre hole diameter",
+      "source": "3DFuel 1 kg spool: center hole 52.1 mm. Range: Snapmaker gives roughly 52 to 58 mm for 1 kg spools"
+    },
+    {
+      "name": "spool_w",
+      "default": 68,
+      "min": 50,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Spool outside width",
+      "source": "3DFuel 1 kg spool: outside width 68 mm. Range: Snapmaker lists 50 to 70 mm"
+    },
+    {
+      "name": "flange_d",
+      "default": 200,
+      "min": 190,
+      "max": 210,
+      "unit": "mm",
+      "purpose": "Spool flange diameter, sets the axle height",
+      "source": "3DFuel 1 kg spool: flange diameter 200 mm; Snapmaker gives around 200 mm. Range 190 to 210 mm is a proposed margin round that"
+    },
+    {
+      "name": "spool_clear",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the bore on the axle",
+      "source": "Proposed default: loose enough that the spool turns freely when it sits on the axle's top"
+    },
+    {
+      "name": "cradle_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the axle in the cradles",
+      "source": "Set from fit-test-coupon: a hole that slides freely"
+    },
+    {
+      "name": "gap",
+      "default": 5,
+      "min": 3,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Gap between each spool face and an upright",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_gap",
+      "default": 10,
+      "min": 5,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Gap under the spool flange",
+      "source": "Proposed default"
+    },
+    {
+      "name": "up_t",
+      "default": 6,
+      "min": 5,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Upright thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_t",
+      "default": 5,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Base plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "axle_wall",
+      "default": 3,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Axle tube wall",
+      "source": "Proposed default: six 0.5 mm extrusion widths"
+    },
+    {
+      "name": "side",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Upright material each side of the cradle",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Stand",
+      "volume_mm3": 134610.23,
+      "bbox_min": [
+        -45.0,
+        -60.0,
+        0
+      ],
+      "bbox_max": [
+        45.0,
+        60.0,
+        140.25
+      ],
+      "note": "Stand = base 2*(x_in + up_t)*0.6*flange_d*base_t plus two uprights up_t*(up_w*(up_top - base_t) - (pi*n_w^2/8 + n_w^2/2)), the cradle being a half-disc plus a rectangle. Axle = pi/4*(axle_od^2 - axle_id^2)*axle_len. axle_od = bore_d - spool_clear, n_w = axle_od + cradle_clear, x_in = spool_w/2 + gap, axle_len = 2*(x_in + up_t + 3)."
+    },
+    {
+      "case": {},
+      "body": "Axle",
+      "volume_mm3": 42615.076,
+      "bbox_min": [
+        -48.0,
+        -25.05,
+        89.95
+      ],
+      "bbox_max": [
+        48.0,
+        25.05,
+        140.05
+      ],
+      "note": "Defaults: 3DFuel 1 kg spool"
+    },
+    {
+      "case": {
+        "bore_d": "58 mm",
+        "spool_w": "70 mm",
+        "flange_d": "210 mm",
+        "spool_clear": "1 mm",
+        "cradle_clear": "0.6 mm",
+        "gap": "10 mm",
+        "floor_gap": "20 mm",
+        "up_t": "10 mm",
+        "base_t": "8 mm",
+        "axle_wall": "4 mm",
+        "side": "12 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 302646.374,
+      "bbox_min": [
+        -55.0,
+        -63.0,
+        0
+      ],
+      "bbox_max": [
+        55.0,
+        63.0,
+        161.8
+      ],
+      "note": "Same formula: every parameter at its maximum but spool_clear"
+    },
+    {
+      "case": {
+        "bore_d": "58 mm",
+        "spool_w": "70 mm",
+        "flange_d": "210 mm",
+        "spool_clear": "1 mm",
+        "cradle_clear": "0.6 mm",
+        "gap": "10 mm",
+        "floor_gap": "20 mm",
+        "up_t": "10 mm",
+        "base_t": "8 mm",
+        "axle_wall": "4 mm",
+        "side": "12 mm"
+      },
+      "body": "Axle",
+      "volume_mm3": 77258.047,
+      "bbox_min": [
+        -58.0,
+        -28.5,
+        104.5
+      ],
+      "bbox_max": [
+        58.0,
+        28.5,
+        161.5
+      ],
+      "note": "Same formula: every parameter at its maximum but spool_clear"
+    },
+    {
+      "case": {
+        "bore_d": "52 mm",
+        "spool_w": "50 mm",
+        "flange_d": "190 mm",
+        "spool_clear": "4 mm",
+        "cradle_clear": "0.2 mm",
+        "gap": "3 mm",
+        "floor_gap": "5 mm",
+        "up_t": "5 mm",
+        "base_t": "4 mm",
+        "axle_wall": "2 mm",
+        "side": "6 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 84064.658,
+      "bbox_min": [
+        -33.0,
+        -57.0,
+        0
+      ],
+      "bbox_max": [
+        33.0,
+        57.0,
+        128.1
+      ],
+      "note": "Same formula: every parameter at its minimum but spool_clear"
+    },
+    {
+      "case": {
+        "bore_d": "52 mm",
+        "spool_w": "50 mm",
+        "flange_d": "190 mm",
+        "spool_clear": "4 mm",
+        "cradle_clear": "0.2 mm",
+        "gap": "3 mm",
+        "floor_gap": "5 mm",
+        "up_t": "5 mm",
+        "base_t": "4 mm",
+        "axle_wall": "2 mm",
+        "side": "6 mm"
+      },
+      "body": "Axle",
+      "volume_mm3": 20809.91,
+      "bbox_min": [
+        -36.0,
+        -24.0,
+        80.0
+      ],
+      "bbox_max": [
+        36.0,
+        24.0,
+        128.0
+      ],
+      "note": "Same formula: every parameter at its minimum but spool_clear"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "3DFuel support, 'What are the sizes and weights of your spools': 1 kg spool flange diameter 200 mm, outside width 68 mm, center hole 52.1 mm, core diameter 85 mm (https://support.3dfuel.com/hc/en-us/articles/360059449374-What-are-the-sizes-and-weights-of-your-spools)",
+    "Snapmaker blog, 3D Printer Filament: Filament Diameter and Spool Dimensions: 1 kg spool outer diameter around 200 mm, inner diameter roughly 52 to 58 mm, outside width approximately 50 to 70 mm (https://www.snapmaker.com/blog/3d-printer-filament-diameter-and-spool-dimensions/)",
+    "Cradle clearance from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

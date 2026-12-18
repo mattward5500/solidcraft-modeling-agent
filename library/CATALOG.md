@@ -80,6 +80,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
+| [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -115,6 +116,7 @@ Phone, tablet, headphone, controller and tool stands.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
+| [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -251,6 +253,20 @@ An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at 
 - **Related:** screw-and-insert-bosses, device-stand, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [extrusion-corner-bracket/](extrusion-corner-bracket/)
+
+### Filament spool holder
+
+Folder and id: `filament-spool-holder`
+
+A stand for one 1 kg filament spool: a base with two uprights, each with a U-shaped cradle, and a lift-out tube axle the spool turns on. Bore, width and flange diameter are parameters.
+
+- **Teaches:** Sizing a stand from the part it carries: the axle is the spool's bore less a running clearance, the axle height is half the flange plus a floor gap, and a U cradle (a half-disc plus a rectangle cut through both uprights at once) lets the axle lift out.
+- **Use for:** multi-part-printed-assembly, device-stand
+- **Parameters:** `bore_d`, `spool_w`, `flange_d`, `spool_clear`, `cradle_clear`, `gap`, `floor_gap`, `up_t`, `base_t`, `axle_wall`, `side`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude join and cut on one body, solid.extrude symmetric cut through two bodies' features, sketch.circle.center, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, device-stand, bearing-pillow-block
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [filament-spool-holder/](filament-spool-holder/)
 
 ### Fit test coupon
 

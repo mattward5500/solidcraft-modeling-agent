@@ -1,0 +1,821 @@
+{
+  "format": "solidcraft/95",
+  "name": "filament-spool-holder",
+  "units": "mm",
+  "params": [
+    {
+      "name": "bore_d",
+      "expr": "52.1 mm",
+      "unit": "mm",
+      "comment": "Spool centre hole diameter. Default: 3DFuel 1 kg spool. Range 52 to 58 mm, the 1 kg bores Snapmaker lists.",
+      "model": false
+    },
+    {
+      "name": "spool_w",
+      "expr": "68 mm",
+      "unit": "mm",
+      "comment": "Spool outside width. Default: 3DFuel 1 kg spool. Range 50 to 70 mm, the widths Snapmaker lists.",
+      "model": false
+    },
+    {
+      "name": "flange_d",
+      "expr": "200 mm",
+      "unit": "mm",
+      "comment": "Spool flange (outside) diameter; sets the axle height. Default: 3DFuel 1 kg spool. Range 190 to 210 mm.",
+      "model": false
+    },
+    {
+      "name": "spool_clear",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of the spool's bore on the axle, so it turns freely. Range 1 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "cradle_clear",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of the axle in the cradles. Take it from fit-test-coupon: a hole that slides freely. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Gap between each spool face and an upright. Range 3 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_gap",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Gap under the spool's flange. Range 5 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "up_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Upright thickness. Range 5 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Base plate thickness. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_wall",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Axle tube wall. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "side",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Upright material each side of the cradle. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_od",
+      "expr": "bore_d - spool_clear",
+      "unit": "mm",
+      "comment": "Derived: axle tube outside diameter.",
+      "model": false
+    },
+    {
+      "name": "axle_id",
+      "expr": "axle_od - 2*axle_wall",
+      "unit": "mm",
+      "comment": "Derived: axle tube bore.",
+      "model": false
+    },
+    {
+      "name": "n_w",
+      "expr": "axle_od + cradle_clear",
+      "unit": "mm",
+      "comment": "Derived: cradle width and diameter.",
+      "model": false
+    },
+    {
+      "name": "axle_z",
+      "expr": "base_t + flange_d/2 + floor_gap",
+      "unit": "mm",
+      "comment": "Derived: axle centre height.",
+      "model": false
+    },
+    {
+      "name": "up_top",
+      "expr": "axle_z + n_w/2",
+      "unit": "mm",
+      "comment": "Derived: top of the uprights.",
+      "model": false
+    },
+    {
+      "name": "up_w",
+      "expr": "n_w + 2*side",
+      "unit": "mm",
+      "comment": "Derived: upright width across Y.",
+      "model": false
+    },
+    {
+      "name": "x_in",
+      "expr": "spool_w/2 + gap",
+      "unit": "mm",
+      "comment": "Derived: X of each upright's inner face.",
+      "model": false
+    },
+    {
+      "name": "axle_len",
+      "expr": "2*(x_in + up_t + 3 mm)",
+      "unit": "mm",
+      "comment": "Derived: axle length, 3 mm past each upright.",
+      "model": false
+    },
+    {
+      "name": "base_y",
+      "expr": "0.6*flange_d",
+      "unit": "mm",
+      "comment": "Derived: base depth across Y, for stability.",
+      "model": false
+    },
+    {
+      "name": "d6",
+      "expr": "n_w",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d9",
+      "expr": "axle_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "axle_id",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-45.0, -60.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(x_in + up_t)",
+              "y": "-base_y/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [45.0, -60.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_in + up_t",
+              "y": "-base_y/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [45.0, 60.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_in + up_t",
+              "y": "base_y/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-45.0, 60.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(x_in + up_t)",
+              "y": "base_y/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base",
+      "suppressed": false,
+      "body_names": [
+        "Stand"
+      ],
+      "requested_body_names": [
+        "Stand"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Upright Right Profile",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "x_in"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-33.25, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-up_w/2",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [33.25, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "up_w/2",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [33.25, 140.25],
+            "fixed": true,
+            "exprs": {
+              "x": "up_w/2",
+              "y": "up_top"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-33.25, 140.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-up_w/2",
+              "y": "up_top"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Upright Right",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "up_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Stand"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Upright Left Profile",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-(x_in + up_t)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-33.25, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-up_w/2",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [33.25, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "up_w/2",
+              "y": "base_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [33.25, 140.25],
+            "fixed": true,
+            "exprs": {
+              "x": "up_w/2",
+              "y": "up_top"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-33.25, 140.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-up_w/2",
+              "y": "up_top"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Upright Left",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "up_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Stand"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Cradle Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 115.0],
+            "fixed": true,
+            "exprs": {
+              "y": "axle_z"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-25.25, 115.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-n_w/2",
+              "y": "axle_z"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [25.25, 115.0],
+            "fixed": true,
+            "exprs": {
+              "x": "n_w/2",
+              "y": "axle_z"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [25.25, 141.25],
+            "fixed": true,
+            "exprs": {
+              "x": "n_w/2",
+              "y": "up_top + 1 mm"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-25.25, 141.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-n_w/2",
+              "y": "up_top + 1 mm"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 25.25,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 5,
+            "b": 2,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 50.5,
+            "param": "d6"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "l": 4,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Cradles",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "axle_len + 10 mm",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "cut",
+      "targets": [
+        "Stand"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Axle Section",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-axle_len/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 115.0],
+            "fixed": true,
+            "exprs": {
+              "y": "axle_z"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, 115.0],
+            "fixed": true,
+            "exprs": {
+              "y": "axle_z"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 25.05,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 22.05,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 50.1,
+            "param": "d9"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 44.1,
+            "param": "d10"
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 2,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Axle",
+      "suppressed": false,
+      "body_names": [
+        "Axle"
+      ],
+      "requested_body_names": [
+        "Axle"
+      ],
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "c1"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "axle_len",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 11,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bore_d",
+    "flange_d",
+    "spool_clear",
+    "spool_w"
+  ],
+  "print_faces": {
+    "Axle": {
+      "body": "Axle",
+      "origin_feature": 10,
+      "name": "F10:cap:low:8076742905b38d53ed4f29ec2f780edd48440dc59894b2ed31d515efff7b6d12",
+      "point": [-48.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 9,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": [
+          [
+            "c2"
+          ]
+        ]
+      }
+    },
+    "Stand": {
+      "body": "Stand",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
