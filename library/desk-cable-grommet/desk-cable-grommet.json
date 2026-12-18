@@ -1,0 +1,614 @@
+{
+  "format": "solidcraft/95",
+  "name": "desk-cable-grommet",
+  "units": "mm",
+  "params": [
+    {
+      "name": "hole_d",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Desk hole diameter. Grommets are sold for 60 mm and 80 mm holes (Hafele two-piece round grommet). Range 60 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "hole_clear",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Diametral (total) clearance of the sleeve in the desk hole. Measure the drilled hole; a hole saw cuts slightly oversize. Range 0.2 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "desk_t",
+      "expr": "19 mm",
+      "unit": "mm",
+      "comment": "Thickest desk top the sleeve lines; the sleeve is this long. Range 19 to 64 mm, the panel range Hafele gives for its grommets.",
+      "model": false
+    },
+    {
+      "name": "cap_clear",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Diametral (total) clearance of the cap in the flange's counterbore, so it lifts out and turns freely. Take it from fit-test-coupon: a hole that slides freely. Range 0.1 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_w",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Width of the cable slot in the cap. 22 mm is the opening on Hafele's grommet drawing; set it to the largest plug that must pass. Range 10 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "flange_lap",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "How far the flange reaches past the hole on the desk top: Hafele's flanges are 70 mm on a 60 mm hole and 88 mm on an 80 mm hole. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "flange_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Flange thickness above the desk. Keep it at least cap_t. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "cap_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Cap thickness; the counterbore is as deep, so the cap sits flush. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Sleeve wall thickness. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "ledge",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Width of the ledge the cap rests on inside the flange. Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "r_out",
+      "expr": "(hole_d - hole_clear)/2",
+      "unit": "mm",
+      "comment": "Derived: sleeve outside radius.",
+      "model": false
+    },
+    {
+      "name": "r_in",
+      "expr": "r_out - wall",
+      "unit": "mm",
+      "comment": "Derived: sleeve bore radius.",
+      "model": false
+    },
+    {
+      "name": "r_flange",
+      "expr": "hole_d/2 + flange_lap",
+      "unit": "mm",
+      "comment": "Derived: flange outside radius.",
+      "model": false
+    },
+    {
+      "name": "r_seat",
+      "expr": "r_in + ledge",
+      "unit": "mm",
+      "comment": "Derived: counterbore radius the cap drops into.",
+      "model": false
+    },
+    {
+      "name": "z_seat",
+      "expr": "flange_t - cap_t",
+      "unit": "mm",
+      "comment": "Derived: height of the ledge the cap rests on.",
+      "model": false
+    },
+    {
+      "name": "cap_r",
+      "expr": "r_seat - cap_clear/2",
+      "unit": "mm",
+      "comment": "Derived: cap radius.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "2*cap_r",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d6",
+      "expr": "slot_w",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Sleeve Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [27.25, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_in",
+              "y": "-desk_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [29.75, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_out",
+              "y": "-desk_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [29.75, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_out"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [35.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_flange"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [35.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_flange",
+              "y": "flange_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [29.25, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_seat",
+              "y": "flange_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [29.25, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_seat",
+              "y": "z_seat"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [27.25, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_in",
+              "y": "z_seat"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Sleeve",
+      "suppressed": false,
+      "body_names": [
+        "Sleeve"
+      ],
+      "requested_body_names": [
+        "Sleeve"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Cap Outline",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_seat"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 29.05,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 58.1,
+            "param": "d3"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Cap Disc",
+      "suppressed": false,
+      "body_names": [
+        "Cap"
+      ],
+      "requested_body_names": [
+        "Cap"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cap_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "Cable Slot Outline",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_seat"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -11.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [41.05, -11.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [41.05, 11.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 11.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [41.05, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cap_r + slot_w/2 + 1 mm"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [20.525, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 22.0,
+            "param": "d6"
+          },
+          {
+            "id": "k8",
+            "type": "coincident",
+            "p": 0,
+            "q": 6
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 8,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Cable Slot",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cap_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Cap"
+      ]
+    }
+  ],
+  "next_id": 7,
+  "next_component_color_index": 0,
+  "favorites": [
+    "cap_clear",
+    "desk_t",
+    "hole_clear",
+    "hole_d",
+    "slot_w"
+  ],
+  "print_faces": {
+    "Cap": {
+      "body": "Cap",
+      "origin_feature": 4,
+      "name": "F4:cap:high:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 4.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 3,
+        "high": true,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Sleeve": {
+      "body": "Sleeve",
+      "origin_feature": 2,
+      "name": "F2:side:l5",
+      "point": [-54.44722215136418, -54.44722215136418, 4.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

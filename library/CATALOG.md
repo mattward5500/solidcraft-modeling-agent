@@ -52,6 +52,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
 ### Electronics enclosure
@@ -74,7 +75,10 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -90,6 +94,7 @@ Cable clips, channels, winders and pass-throughs.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
+| [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 
 ### Wall mount or hook
 
@@ -97,6 +102,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
 
@@ -116,6 +122,8 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -143,6 +151,20 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ## All models
+
+### Bearing pillow block
+
+Folder and id: `bearing-pillow-block`
+
+A one-piece printed pillow block that holds a 608 ball bearing (8 x 22 x 7 mm) on a press fit, screwed down with two M3 socket head screws into heat-set inserts.
+
+- **Teaches:** A bearing seat as one counterbored hole: the counterbore is the outer ring plus a press-fit clearance and exactly as deep as the bearing, the through hole is a shoulder sized between the inner ring's outside diameter and the datasheet's housing shoulder maximum.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `bore_clear`, `shoulder_d`, `shoulder_t`, `wall`, `base_t`, `tab_l`
+- **SolidCraft features:** sketch.line closed polyline with expression points, sketch.circle.center, solid.extrude symmetric join, solid.hole counterbore with expression diameters and depth, solid.hole clearance M3, parts.insert socket_head_cap_screw, parts.insert bearing 608 with flip, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-and-insert-bosses, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [bearing-pillow-block/](bearing-pillow-block/)
 
 ### Box with lift-off lid
 
@@ -172,6 +194,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
 
+### Desk cable grommet
+
+Folder and id: `desk-cable-grommet`
+
+A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that lines the hole with a flange on the desk top, and a cap that drops flush into the flange with a slot for the cables.
+
+- **Teaches:** A two-part round fitting from one revolved half-section: the sleeve's outside diameter is the hole minus a fit clearance, a counterbore in the flange seats a separate cap flush, and the cap's slot is a stadium cut from its centre out past its rim.
+- **Use for:** cable-management, multi-part-printed-assembly
+- **Parameters:** `hole_d`, `hole_clear`, `desk_t`, `cap_clear`, `slot_w`, `flange_lap`, `flange_t`, `cap_t`, `wall`, `ledge`
+- **SolidCraft features:** sketch.line closed polyline, solid.revolve about Z, sketch.circle.center, sketch.slot.center_to_center, solid.extrude join and cut on one body, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, cable-clip, screw-top-jar
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-cable-grommet/](desk-cable-grommet/)
+
 ### Device stand
 
 Folder and id: `device-stand`
@@ -185,6 +221,20 @@ A phone or small tablet stand with a front lip, a slanted back support at a set 
 - **Related:** fit-test-coupon, wall-hook-keyhole, cable-clip
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [device-stand/](device-stand/)
+
+### 2020 extrusion corner bracket
+
+Folder and id: `extrusion-corner-bracket`
+
+An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at a right angle, with side gussets and M3 clearance holes on each face's slot centreline.
+
+- **Teaches:** Placing fastener holes from a vendor's slot drawing: the bracket's width is the extrusion face, every hole sits on the slot centreline, the holes are patterned along each leg with a parameter count, and the first hole is pushed out far enough that the two legs' screw heads clear each other.
+- **Use for:** replacement-part, multi-part-printed-assembly
+- **Parameters:** `leg_l`, `screws_n`, `t`, `gusset_t`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude symmetric and join, sketch on an offset XZ plane, solid.hole with ISO 273 clearance, solid.pattern.rectangular with a parameter count and spacing, parts.insert socket head cap screw seated on a hole, body.print_face, inspect.interference
+- **Related:** screw-and-insert-bosses, device-stand, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [extrusion-corner-bracket/](extrusion-corner-bracket/)
 
 ### Fit test coupon
 
@@ -255,6 +305,20 @@ A hollow product body lofted through four elliptical sections (foot, belly, shou
 - **Related:** box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [lofted-freeform-shell/](lofted-freeform-shell/)
+
+### Pegboard hook
+
+Folder and id: `pegboard-hook`
+
+A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top pin that hooks behind the board, straight pegs below it, and an angled arm whose reach and angle are parameters.
+
+- **Teaches:** A pegboard interface from the board's published grid: pin diameter = hole - fit clearance, pins patterned down the 1 in pitch with a parameter count, and round pins cut flat to the part's width so a 3D hook prints on its side with no supports.
+- **Use for:** organizer-system, wall-mount
+- **Parameters:** `pin_clear`, `board_t`, `pins_n`, `reach`, `angle`, `hook_w`, `arm_t`, `plate_t`, `plate_edge`, `hook_drop`, `back_clear`
+- **SolidCraft features:** sketch.line closed polyline with trigonometric expression points, sketch.circle.center, solid.extrude symmetric join and cut, solid.pattern.rectangular with a parameter count, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, wall-hook-keyhole, gridfinity-bin-and-baseplate
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [pegboard-hook/](pegboard-hook/)
 
 ### Screw and insert bosses
 
