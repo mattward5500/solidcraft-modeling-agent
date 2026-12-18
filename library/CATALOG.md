@@ -62,6 +62,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -102,6 +103,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
@@ -221,6 +223,20 @@ A phone or small tablet stand with a front lip, a slanted back support at a set 
 - **Related:** fit-test-coupon, wall-hook-keyhole, cable-clip
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [device-stand/](device-stand/)
+
+### DIN rail mount clip
+
+Folder and id: `din-rail-mount-clip`
+
+A clip that snaps onto 35 mm top-hat DIN rail (EN 60715 TH35, 7.5 or 15 mm deep) and carries a circuit board on two M3 heat-set insert bosses.
+
+- **Teaches:** A snap-on clip from one extruded cross-section: a fixed hook on one side, and on the other a short latch lip in the middle of a beam freed from the plate by a relief slot, so the beam bends like one fixed at both ends and its strain can be worked out by hand.
+- **Use for:** electronics-enclosure, wall-mount
+- **Parameters:** `hole_s`, `rail_t`, `fit_clear`, `lip`, `boss_h`, `plate_t`, `hook_t`, `lip_t`, `latch_w`, `slot_w`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude symmetric, solid.extrude join and cut on one body, sketch.circle.center, solid.hole, solid.pattern.rectangular, parts.insert socket_head_cap_screw, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, extrusion-corner-bracket
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [din-rail-mount-clip/](din-rail-mount-clip/)
 
 ### 2020 extrusion corner bracket
 
