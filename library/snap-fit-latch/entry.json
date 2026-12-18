@@ -1,0 +1,312 @@
+{
+  "id": "snap-fit-latch",
+  "name": "Snap-fit latch",
+  "summary": "A cantilever snap-fit arm on a printed base that clips a lid panel down onto two travel stops, with the lead-in, retention face and stop as separate, separately driven features.",
+  "teaches": "Designing a printed cantilever snap fit from its parts: one fully defined arm-and-hook profile whose lead-in angle, retention angle, undercut and land are parameters; a slot clearance and axial play taken from the fit-test-coupon; travel stops that carry the closing load instead of the hook; a release path behind the arm; and a print orientation that keeps the arm's length in the layers.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "storage-box",
+    "hinged-box",
+    "electronics-enclosure",
+    "organizer-system",
+    "replacement-part",
+    "audio-product"
+  ],
+  "take_from_it": "Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses"
+  ],
+  "tags": [
+    "snap fit",
+    "cantilever",
+    "hook",
+    "latch",
+    "lead-in",
+    "retention angle",
+    "undercut",
+    "travel stop",
+    "clip",
+    "releasable",
+    "print orientation"
+  ],
+  "interfaces": [
+    "cantilever hook through a panel slot",
+    "panel resting on travel stops"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with expression points",
+    "sketch.draw.dimensioned",
+    "solid.extrude symmetric join",
+    "solid.extrude cut through_all",
+    "solid.fillet root fillet",
+    "derived check parameters",
+    "body.print_face on a side face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "beam_len",
+      "default": 16,
+      "min": 10,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Free arm length, base to retention face",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "beam_t",
+      "default": 2,
+      "min": 1.2,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Arm thickness in the bending direction",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "beam_w",
+      "default": 6,
+      "min": 4,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Arm and latch base width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "root_r",
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Root fillet radius",
+      "source": "Proposed default; a sharp root concentrates the bending stress"
+    },
+    {
+      "name": "hook_depth",
+      "default": 1,
+      "min": 0.6,
+      "max": 1.6,
+      "unit": "mm",
+      "purpose": "Hook undercut",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lead_in_angle",
+      "default": 30,
+      "min": 20,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Lead-in face angle from the arm axis",
+      "source": "Proposed default"
+    },
+    {
+      "name": "retention_angle",
+      "default": 0,
+      "min": 0,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Retention face tilt from square; 0 locks, larger pulls apart",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hook_land",
+      "default": 0.6,
+      "min": 0.4,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Flat land on the hook",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Clearance per side, arm to slot",
+      "source": "Set from the fit-test-coupon on the user's printer; 0.3 is a starting value"
+    },
+    {
+      "name": "snap_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Axial play, hook to lid, when latched",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Lid panel thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_t",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Base plate thickness",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Latch Base",
+      "volume_mm3": 1215.628904,
+      "bbox_min": [
+        -3,
+        -10.3,
+        0
+      ],
+      "bbox_max": [
+        3,
+        10.3,
+        21.332051
+      ],
+      "note": "All x 6 wide: plate 20.6 x 3 = 61.8; two stops 4 x 12.8 (16 - 0.2 - 3); arm 2 x (21.332051 - 3) plus hook trapezoid 1 x (2.332051 + 0.6)/2, tip at 19 + 0.6 + 1/tan 30; two root fillets 0.8^2 (1 - pi/4)"
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 707.4,
+      "bbox_min": [
+        -6.3,
+        -10.3,
+        15.8
+      ],
+      "bbox_max": [
+        6.3,
+        10.3,
+        18.8
+      ],
+      "note": "(20.6 x 12.6 - slot 3.6 x 6.6) x 3; underside on the stops at 3 + 12.8, top 0.2 below the hook at 19"
+    },
+    {
+      "case": {
+        "retention_angle": "30 deg"
+      },
+      "body": "Latch Base",
+      "volume_mm3": 1224.289158,
+      "bbox_min": [
+        -3,
+        -10.3,
+        0
+      ],
+      "bbox_max": [
+        3,
+        10.3,
+        21.909401
+      ],
+      "note": "land rises by 1 x tan 30 = 0.57735: arm 2 x 18.909401 + hook (2.909401 + 0.6)/2, rest unchanged"
+    },
+    {
+      "case": {
+        "lead_in_angle": "45 deg"
+      },
+      "body": "Latch Base",
+      "volume_mm3": 1204.648142,
+      "bbox_min": [
+        -3,
+        -10.3,
+        0
+      ],
+      "bbox_max": [
+        3,
+        10.3,
+        20.6
+      ],
+      "note": "lead-in rises 1/tan 45 = 1: tip at 20.6, arm 2 x 17.6 + hook (1.6 + 0.6)/2"
+    },
+    {
+      "case": {
+        "beam_len": "24 mm"
+      },
+      "body": "Latch Base",
+      "volume_mm3": 1695.628904,
+      "bbox_min": [
+        -3,
+        -10.3,
+        0
+      ],
+      "bbox_max": [
+        3,
+        10.3,
+        29.332051
+      ],
+      "note": "arm and stops both grow 8: arm 2 x 26.332051 + 1.466025, stops 4 x 20.8"
+    },
+    {
+      "case": {
+        "beam_len": "24 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 707.4,
+      "bbox_min": [
+        -6.3,
+        -10.3,
+        23.8
+      ],
+      "bbox_max": [
+        6.3,
+        10.3,
+        26.8
+      ],
+      "note": "lid unchanged, carried up 8 by the stops"
+    },
+    {
+      "case": {
+        "slot_clear": "0.4 mm"
+      },
+      "body": "Latch Base",
+      "volume_mm3": 1219.228904,
+      "bbox_min": [
+        -3,
+        -10.4,
+        0
+      ],
+      "bbox_max": [
+        3,
+        10.4,
+        21.332051
+      ],
+      "note": "plate grows to 20.8 long: + 0.2 x 6 x 3"
+    },
+    {
+      "case": {
+        "slot_clear": "0.4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 721.2,
+      "bbox_min": [
+        -6.4,
+        -10.4,
+        15.8
+      ],
+      "bbox_max": [
+        6.4,
+        10.4,
+        18.8
+      ],
+      "note": "(20.8 x 12.8 - slot 3.8 x 6.8) x 3"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Cantilever snap-fit deflection for a constant rectangular section, y = 0.67 strain L^2 / t, so strain = 1.5 t y / L^2: Bayer MaterialScience, Snap-Fit Joints for Plastics, A Design Guide",
+    "Clearances: library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
