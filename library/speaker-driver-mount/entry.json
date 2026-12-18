@@ -1,0 +1,241 @@
+{
+  "id": "speaker-driver-mount",
+  "name": "Speaker driver mount",
+  "summary": "A square baffle that carries a purchased full-range speaker driver: a flush recess for the square flange, a round cutout, and four heat-set insert bosses behind the baffle on the driver's bolt circle. A driver envelope body shows fit and clearance.",
+  "teaches": "Mounting a purchased driver from its datasheet: cutout, bolt circle, flange recess and screw positions are all parameters, the bosses and hole depths are derived from the flange thickness, and an envelope body of the driver is checked for interference.",
+  "use_for": [
+    "audio-product",
+    "electronics-enclosure",
+    "freeform-product-shell",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked.",
+  "related": [
+    "screw-and-insert-bosses",
+    "lofted-freeform-shell"
+  ],
+  "tags": [
+    "speaker",
+    "driver",
+    "baffle",
+    "cutout",
+    "bolt circle",
+    "flange recess",
+    "heat-set insert",
+    "datasheet",
+    "audio",
+    "envelope"
+  ],
+  "interfaces": [
+    "driver flange in recess",
+    "M3 screws into heat-set inserts on a bolt circle"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.draw.dimensioned rectangles and circles from expressions",
+    "solid.extrude cut and join",
+    "solid.hole simple with expression depth",
+    "inspect.interference",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "drv_flange",
+      "default": 69.85,
+      "min": 68,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Driver square flange side",
+      "source": "Dayton Audio DMA70-4, Parts Express 295-584 listing: 2.75 in"
+    },
+    {
+      "name": "drv_cutout",
+      "default": 63.75,
+      "min": 45,
+      "max": 66,
+      "unit": "mm",
+      "purpose": "Baffle cutout diameter",
+      "source": "Dayton Audio DMA70-4, Parts Express 295-584 listing: 2.51 in"
+    },
+    {
+      "name": "drv_depth",
+      "default": 38.35,
+      "min": 25,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Driver depth behind the front face",
+      "source": "Dayton Audio DMA70-4, Parts Express 295-584 listing: listed as 1.51 in"
+    },
+    {
+      "name": "drv_bolt_circle",
+      "default": 83.82,
+      "min": 76,
+      "max": 86,
+      "unit": "mm",
+      "purpose": "Mounting hole circle diameter",
+      "source": "Dayton Audio DMA70-4, Parts Express 295-584 listing: 3.3 in; the listing gives no unit, so inches is an assumption to confirm against the driver"
+    },
+    {
+      "name": "drv_flange_t",
+      "default": 3,
+      "min": 2,
+      "max": 3.5,
+      "unit": "mm",
+      "purpose": "Flange thickness, which sets the recess depth",
+      "source": "Not on the listing: proposed default, measure your driver"
+    },
+    {
+      "name": "pocket_gap",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Clearance per side around the flange recess",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "basket_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Radial keep-out between the driver envelope and the cutout",
+      "source": "Proposed default"
+    },
+    {
+      "name": "baffle_t",
+      "default": 5,
+      "min": 4.5,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Baffle thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "baffle_margin",
+      "default": 8,
+      "min": 5,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Baffle outside the recess and holes",
+      "source": "Proposed default"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4.0,
+      "min": 3.8,
+      "max": 4.4,
+      "unit": "mm",
+      "purpose": "Insert hole D3",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Insert length",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Wall around each insert hole",
+      "source": "Maker's minimum 1.6 mm"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Baffle",
+      "volume_mm3": 16828.467,
+      "bbox_min": [
+        -43.225,
+        -43.225,
+        -5.2
+      ],
+      "bbox_max": [
+        43.225,
+        43.225,
+        5
+      ],
+      "note": "Plate 86.45^2 x 5, minus flange recess 70.45^2 x 3, minus the cutout pi/4 x 63.75^2 x 2 through the 2 mm floor, plus four 8 mm bosses 5.2 tall, minus four 4.0 insert holes 6.2 deep. Baffle width = max(flange + 2 gap, 2 x hole offset + 2 wall + hole) + 2 x margin"
+    },
+    {
+      "case": {},
+      "body": "Driver Envelope",
+      "volume_mm3": 123958.864,
+      "bbox_min": [
+        -34.925,
+        -34.925,
+        -33.35
+      ],
+      "bbox_max": [
+        34.925,
+        34.925,
+        5
+      ],
+      "note": "Flange 69.85^2 x 3 plus a 62.75 dia basket pi/4 x 62.75^2 x 35.35 (depth - flange thickness)"
+    },
+    {
+      "case": {
+        "drv_flange_t": "3.5 mm"
+      },
+      "body": "Baffle",
+      "volume_mm3": 16043.35,
+      "bbox_min": [
+        -43.225,
+        -43.225,
+        -5.7
+      ],
+      "bbox_max": [
+        43.225,
+        43.225,
+        5
+      ],
+      "note": "Recess 0.5 mm deeper, floor 1.5 mm so bosses grow to 5.7 mm; same formula"
+    },
+    {
+      "case": {
+        "baffle_margin": "12 mm",
+        "drv_bolt_circle": "78 mm"
+      },
+      "body": "Baffle",
+      "volume_mm3": 24064.467,
+      "bbox_min": [
+        -47.225,
+        -47.225,
+        -5.2
+      ],
+      "bbox_max": [
+        47.225,
+        47.225,
+        5
+      ],
+      "note": "Holes pull in to 27.58, the baffle width is still set by the recess, so only the 12 mm margin grows it; same formula"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "Melted into the bosses to take the driver's M3 mounting screws"
+    }
+  ],
+  "sources": [
+    "Dayton Audio DMA70-4 dimensions as listed (2.75 in flange, 2.51 in cutout, 1.51 in depth, 3.3 bolt circle, 4 holes): https://www.parts-express.com/Dayton-Audio-DMA70-4-2-1-2-Dual-Magnet-Aluminum-Cone-Full-Range-Driver-4-Ohm-295-584",
+    "Spec sheet (voice coil 25 mm, no mechanical drawing text readable): https://www.parts-express.com/pedocs/specs/295-584--dayton-audio-dma70-4-specification-sheet.pdf",
+    "CNC Kitchen M3 insert table: https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

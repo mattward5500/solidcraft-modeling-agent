@@ -61,6 +61,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ### Multi-part printed assembly
 
@@ -73,6 +74,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ### Cable management
 
@@ -116,6 +118,7 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ### Freeform product shell
 
@@ -124,6 +127,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ## All models
 
@@ -210,3 +214,17 @@ A cantilever snap-fit arm on a printed base that clips a lid panel down onto two
 - **Related:** fit-test-coupon, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [snap-fit-latch/](snap-fit-latch/)
+
+### Speaker driver mount
+
+Folder and id: `speaker-driver-mount`
+
+A square baffle that carries a purchased full-range speaker driver: a flush recess for the square flange, a round cutout, and four heat-set insert bosses behind the baffle on the driver's bolt circle. A driver envelope body shows fit and clearance.
+
+- **Teaches:** Mounting a purchased driver from its datasheet: cutout, bolt circle, flange recess and screw positions are all parameters, the bosses and hole depths are derived from the flange thickness, and an envelope body of the driver is checked for interference.
+- **Use for:** audio-product, electronics-enclosure, freeform-product-shell, multi-part-printed-assembly
+- **Parameters:** `drv_flange`, `drv_cutout`, `drv_depth`, `drv_bolt_circle`, `drv_flange_t`, `pocket_gap`, `basket_gap`, `baffle_t`, `baffle_margin`, `insert_hole_d`, `insert_len`, `boss_wall`
+- **SolidCraft features:** sketch.draw.dimensioned rectangles and circles from expressions, solid.extrude cut and join, solid.hole simple with expression depth, inspect.interference, body.print_face
+- **Related:** screw-and-insert-bosses, lofted-freeform-shell
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [speaker-driver-mount/](speaker-driver-mount/)

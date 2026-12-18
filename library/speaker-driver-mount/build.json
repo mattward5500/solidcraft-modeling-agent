@@ -1,0 +1,502 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drv_flange",
+    "expression": "69.85 mm",
+    "comment": "Driver square flange side, 2.75 in (Parts Express 295-584). Range 68 to 100 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drv_cutout",
+    "expression": "63.75 mm",
+    "comment": "Baffle cutout diameter, 2.51 in (Parts Express 295-584). Range 45 to 66 mm (must stay inside the flange recess).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drv_depth",
+    "expression": "38.35 mm",
+    "comment": "Driver depth, 2.51 in listed as 1.51 in (Parts Express 295-584). Range 25 to 60 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drv_bolt_circle",
+    "expression": "83.82 mm",
+    "comment": "Mounting hole circle, 3.3 in (Parts Express 295-584; unit not stated there, read as inches). Range 76 to 86 mm (holes must clear the cutout and stay on the recess floor).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drv_flange_t",
+    "expression": "3 mm",
+    "comment": "Driver flange thickness. NOT on the datasheet: measure your driver. Range 2 to 3.5 mm (the floor under the recess must stay at least 1 mm).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_gap",
+    "expression": "0.3 mm",
+    "comment": "Clearance per side around the flange in its recess. Range 0.1 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "basket_gap",
+    "expression": "0.5 mm",
+    "comment": "Radial keep-out allowance used for the driver envelope inside the cutout. Range 0.3 to 1.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "baffle_t",
+    "expression": "5 mm",
+    "comment": "Baffle thickness. Range 4.5 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "baffle_margin",
+    "expression": "8 mm",
+    "comment": "Baffle material outside the mounting holes. Range 5 to 15 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_d",
+    "expression": "4.0 mm",
+    "comment": "Hole for the M3 x 5.7 heat-set insert, D3 (CNC Kitchen table). Range 3.8 to 4.4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_len",
+    "expression": "5.7 mm",
+    "comment": "Insert length (CNC Kitchen table). Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_wall",
+    "expression": "2 mm",
+    "comment": "Wall around each insert hole; maker's minimum 1.6 mm. Range 1.6 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_off",
+    "expression": "drv_bolt_circle/2/sqrt(2)",
+    "comment": "Derived: X and Y offset of each mounting hole on the 45 degree diagonals."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "baffle_w",
+    "expression": "max(drv_flange + 2*pocket_gap, 2*hole_off + 2*boss_wall + insert_hole_d) + 2*baffle_margin",
+    "comment": "Derived: square baffle size."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "baffle_t - drv_flange_t",
+    "comment": "Derived: baffle left under the flange recess."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_depth",
+    "expression": "insert_len + 0.5 mm",
+    "comment": "Derived: insert hole depth from the recess floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "max(0.5 mm, insert_depth + 1 mm - floor_t)",
+    "comment": "Derived: boss height behind the baffle so 1 mm remains under each insert hole."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_od",
+    "expression": "insert_hole_d + 2*boss_wall",
+    "comment": "Derived: boss diameter."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Baffle Outline"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      40,
+      40
+     ]
+    },
+    "dimensions": {
+     "width": "baffle_w",
+     "height": "baffle_w"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "baffle_t",
+    "name": "Baffle",
+    "body_name": "Baffle"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Flange Recess",
+    "offset": "baffle_t"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      30,
+      30
+     ]
+    },
+    "dimensions": {
+     "width": "drv_flange + 2*pocket_gap",
+     "height": "drv_flange + 2*pocket_gap"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Flange Recess",
+    "operation": "cut",
+    "distance": "drv_flange_t",
+    "direction": "negative",
+    "name": "Flange Recess",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Driver Cutout",
+    "offset": "baffle_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": "drv_cutout"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Driver Cutout",
+    "operation": "cut",
+    "through_all": true,
+    "direction": "negative",
+    "name": "Driver Cutout",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Boss Profiles"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hole_off",
+     "hole_off"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-hole_off",
+     "hole_off"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-hole_off",
+     "-hole_off"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hole_off",
+     "-hole_off"
+    ],
+    "diameter": "boss_od"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Boss Profiles",
+    "distance": "boss_h",
+    "direction": "negative",
+    "operation": "join",
+    "targets": [
+     "Baffle"
+    ],
+    "name": "Insert Bosses"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hole_off",
+     "hole_off",
+     "floor_t"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Insert Hole 1",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-hole_off",
+     "hole_off",
+     "floor_t"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Insert Hole 2",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-hole_off",
+     "-hole_off",
+     "floor_t"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Insert Hole 3",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hole_off",
+     "-hole_off",
+     "floor_t"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Insert Hole 4",
+    "targets": [
+     "Baffle"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Driver Flange Envelope",
+    "offset": "floor_t"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      30,
+      30
+     ]
+    },
+    "dimensions": {
+     "width": "drv_flange",
+     "height": "drv_flange"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Driver Flange Envelope",
+    "distance": "drv_flange_t",
+    "name": "Driver Flange",
+    "body_name": "Driver Envelope"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Driver Basket Envelope",
+    "offset": "floor_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": "drv_cutout - 2*basket_gap"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Driver Basket Envelope",
+    "distance": "drv_depth - drv_flange_t",
+    "direction": "negative",
+    "operation": "join",
+    "targets": [
+     "Driver Envelope"
+    ],
+    "name": "Driver Basket"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Baffle",
+    "point": [
+     0,
+     40,
+     5
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

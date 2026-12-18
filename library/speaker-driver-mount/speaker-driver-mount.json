@@ -1,0 +1,1164 @@
+{
+  "format": "solidcraft/95",
+  "name": "speaker-driver-mount",
+  "units": "mm",
+  "params": [
+    {
+      "name": "drv_flange",
+      "expr": "69.85 mm",
+      "unit": "mm",
+      "comment": "Driver square flange side, 2.75 in (Parts Express 295-584). Range 68 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "drv_cutout",
+      "expr": "63.75 mm",
+      "unit": "mm",
+      "comment": "Baffle cutout diameter, 2.51 in (Parts Express 295-584). Range 45 to 66 mm (must stay inside the flange recess).",
+      "model": false
+    },
+    {
+      "name": "drv_depth",
+      "expr": "38.35 mm",
+      "unit": "mm",
+      "comment": "Driver depth, 2.51 in listed as 1.51 in (Parts Express 295-584). Range 25 to 60 mm.",
+      "model": false
+    },
+    {
+      "name": "drv_bolt_circle",
+      "expr": "83.82 mm",
+      "unit": "mm",
+      "comment": "Mounting hole circle, 3.3 in (Parts Express 295-584; unit not stated there, read as inches). Range 76 to 86 mm (holes must clear the cutout and stay on the recess floor).",
+      "model": false
+    },
+    {
+      "name": "drv_flange_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Driver flange thickness. NOT on the datasheet: measure your driver. Range 2 to 3.5 mm (the floor under the recess must stay at least 1 mm).",
+      "model": false
+    },
+    {
+      "name": "pocket_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side around the flange in its recess. Range 0.1 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "basket_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Radial keep-out allowance used for the driver envelope inside the cutout. Range 0.3 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "baffle_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Baffle thickness. Range 4.5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "baffle_margin",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Baffle material outside the mounting holes. Range 5 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "insert_hole_d",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Hole for the M3 x 5.7 heat-set insert, D3 (CNC Kitchen table). Range 3.8 to 4.4 mm.",
+      "model": false
+    },
+    {
+      "name": "insert_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Insert length (CNC Kitchen table). Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "boss_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Wall around each insert hole; maker's minimum 1.6 mm. Range 1.6 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "hole_off",
+      "expr": "drv_bolt_circle/2/sqrt(2)",
+      "unit": "mm",
+      "comment": "Derived: X and Y offset of each mounting hole on the 45 degree diagonals.",
+      "model": false
+    },
+    {
+      "name": "baffle_w",
+      "expr": "max(drv_flange + 2*pocket_gap, 2*hole_off + 2*boss_wall + insert_hole_d) + 2*baffle_margin",
+      "unit": "mm",
+      "comment": "Derived: square baffle size.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "baffle_t - drv_flange_t",
+      "unit": "mm",
+      "comment": "Derived: baffle left under the flange recess.",
+      "model": false
+    },
+    {
+      "name": "insert_depth",
+      "expr": "insert_len + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: insert hole depth from the recess floor.",
+      "model": false
+    },
+    {
+      "name": "boss_h",
+      "expr": "max(0.5 mm, insert_depth + 1 mm - floor_t)",
+      "unit": "mm",
+      "comment": "Derived: boss height behind the baffle so 1 mm remains under each insert hole.",
+      "model": false
+    },
+    {
+      "name": "boss_od",
+      "expr": "insert_hole_d + 2*boss_wall",
+      "unit": "mm",
+      "comment": "Derived: boss diameter.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "baffle_w",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d2",
+      "expr": "baffle_w",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "drv_flange + 2*pocket_gap",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d6",
+      "expr": "drv_flange + 2*pocket_gap",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d9",
+      "expr": "drv_cutout",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d11",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d25",
+      "expr": "drv_flange",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d26",
+      "expr": "drv_flange",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d29",
+      "expr": "drv_cutout - 2*basket_gap",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Baffle Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-43.224999999999994, -43.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [43.224999999999994, -43.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [43.224999999999994, 43.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-43.224999999999994, 43.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 1,
+            "b": 3,
+            "construction": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 2,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "midpoint",
+            "p": 5,
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "coincident",
+            "p": 0,
+            "q": 5
+          },
+          {
+            "id": "k7",
+            "type": "length",
+            "l": 1,
+            "value": 86.44999999999999,
+            "param": "d1"
+          },
+          {
+            "id": "k8",
+            "type": "length",
+            "l": 0,
+            "value": 86.44999999999999,
+            "param": "d2"
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 6,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Baffle",
+      "suppressed": false,
+      "body_names": [
+        "Baffle"
+      ],
+      "requested_body_names": [
+        "Baffle"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "baffle_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Flange Recess",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "baffle_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-35.224999999999994, -35.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [35.224999999999994, -35.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [35.224999999999994, 35.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-35.224999999999994, 35.224999999999994],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 1,
+            "b": 3,
+            "construction": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 2,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "midpoint",
+            "p": 5,
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "coincident",
+            "p": 0,
+            "q": 5
+          },
+          {
+            "id": "k7",
+            "type": "length",
+            "l": 1,
+            "value": 70.44999999999999,
+            "param": "d5"
+          },
+          {
+            "id": "k8",
+            "type": "length",
+            "l": 0,
+            "value": 70.44999999999999,
+            "param": "d6"
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 6,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Flange Recess",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "drv_flange_t",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Baffle"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Driver Cutout",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "baffle_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 31.875,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 63.75,
+            "param": "d9"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Driver Cutout",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0",
+        "convention": "total_distance",
+        "direction": "negative",
+        "through_all": true,
+        "through_all_to_corner": true
+      },
+      "operation": "cut",
+      "targets": [
+        "Baffle"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Boss Profiles",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [29.634845199528204, 29.634845199528204],
+            "fixed": true,
+            "exprs": {
+              "x": "hole_off",
+              "y": "hole_off"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-29.634845199528204, 29.634845199528204],
+            "fixed": true,
+            "exprs": {
+              "x": "-hole_off",
+              "y": "hole_off"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-29.634845199528204, -29.634845199528204],
+            "fixed": true,
+            "exprs": {
+              "x": "-hole_off",
+              "y": "-hole_off"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [29.634845199528204, -29.634845199528204],
+            "fixed": true,
+            "exprs": {
+              "x": "hole_off",
+              "y": "-hole_off"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d11"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d12"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 8.0,
+            "param": "d13"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 8.0,
+            "param": "d14"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Insert Bosses",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "boss_h",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Baffle"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17"
+      ],
+      "face_names": [
+        "F4:bottom"
+      ],
+      "participants": [
+        "Baffle"
+      ],
+      "type": "hole",
+      "position": [29.634845199528204, 29.634845199528204, 2.0],
+      "at": [
+        "hole_off",
+        "hole_off",
+        "floor_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_hole_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "face_names": [
+        "F4:bottom"
+      ],
+      "participants": [
+        "Baffle"
+      ],
+      "type": "hole",
+      "position": [-29.634845199528204, 29.634845199528204, 2.0],
+      "at": [
+        "-hole_off",
+        "hole_off",
+        "floor_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_hole_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21"
+      ],
+      "face_names": [
+        "F4:bottom"
+      ],
+      "participants": [
+        "Baffle"
+      ],
+      "type": "hole",
+      "position": [-29.634845199528204, -29.634845199528204, 2.0],
+      "at": [
+        "-hole_off",
+        "-hole_off",
+        "floor_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_hole_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23"
+      ],
+      "face_names": [
+        "F4:bottom"
+      ],
+      "participants": [
+        "Baffle"
+      ],
+      "type": "hole",
+      "position": [29.634845199528204, -29.634845199528204, 2.0],
+      "at": [
+        "hole_off",
+        "-hole_off",
+        "floor_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_hole_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Driver Flange Envelope",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "floor_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-34.925, -34.925],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [34.925, -34.925],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [34.925, 34.925],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-34.925, 34.925],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 1,
+            "b": 3,
+            "construction": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 2,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "midpoint",
+            "p": 5,
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "coincident",
+            "p": 0,
+            "q": 5
+          },
+          {
+            "id": "k7",
+            "type": "length",
+            "l": 1,
+            "value": 69.85,
+            "param": "d25"
+          },
+          {
+            "id": "k8",
+            "type": "length",
+            "l": 0,
+            "value": 69.85,
+            "param": "d26"
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 6,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Driver Flange",
+      "suppressed": false,
+      "body_names": [
+        "Driver Envelope"
+      ],
+      "requested_body_names": [
+        "Driver Envelope"
+      ],
+      "param_names": [
+        "d27"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "drv_flange_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 15,
+      "name": "Driver Basket Envelope",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "floor_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 31.375,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 62.75,
+            "param": "d29"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Driver Basket",
+      "suppressed": false,
+      "param_names": [
+        "d30"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "drv_depth - drv_flange_t",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Driver Envelope"
+      ]
+    }
+  ],
+  "next_id": 17,
+  "next_component_color_index": 0,
+  "favorites": [
+    "baffle_t",
+    "drv_bolt_circle",
+    "drv_cutout",
+    "drv_flange",
+    "drv_flange_t",
+    "pocket_gap"
+  ],
+  "print_faces": {
+    "Baffle": {
+      "body": "Baffle",
+      "origin_feature": 2,
+      "name": "F2:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 5.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

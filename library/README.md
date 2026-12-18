@@ -46,6 +46,6 @@ Fourteen models, chosen from what hobbyists most often design and print, built i
 | 11 | `phone-and-tablet-stand` | Phone and tablet stand | Angle-driven profile and device-thickness slot | planned |
 | 12 | `knob-on-d-shaft` | Knob on D-shaft | D-flat bore fit, panel nut and knob clearance | planned |
 | 13 | [lofted-freeform-shell](lofted-freeform-shell/) | Lofted freeform shell | Rebuilding a freeform silhouette from driven sections and a loft | validated_cad |
-| 14 | `speaker-driver-mount` | Speaker driver mount | Cutout, bolt circle and gasket land from a driver datasheet | planned |
+| 14 | [speaker-driver-mount](speaker-driver-mount/) | Speaker driver mount | Cutout, bolt circle and gasket land from a driver datasheet | validated_cad |
 
 Sizes come from the chosen hardware's datasheet when each model is built. No values are fixed in this table.
