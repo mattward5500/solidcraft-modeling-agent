@@ -14,6 +14,7 @@ last column (see [cad/README.md](cad/README.md)). `python3 tools/hardware.py sta
 | **M3 x 5.7 mm brass heat-set insert for 3D printed parts**<br>`m3x5.7-heat-set-insert` | none (maker's table) | thread M3 x 0.5, length 5.7, outer diameter 4.6, lead diameter 3.9, hole diameter 4.0, min wall 1.6 | [McMaster-Carr 94459A140](https://www.mcmaster.com/94459A140/)<br>[CNC Kitchen Threaded Inserts M3 Standard (M3 x 5.7)](https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard)<br>[ruthex RX-M3x5.7](https://www.3djake.uk/ruthex/threaded-insert-m3-100-pieces) | [screw-and-insert-bosses](../library/screw-and-insert-bosses/) | `hardware/cad/94459A140.step` |
 | **M3 x 3.4 mm brass heat-set insert, short, for thin walls**<br>`m3x3.4-heat-set-insert-short` | none (maker's table) | thread M3 x 0.5, length 3.4, hole diameter max 4.0, min material 4.2 | [McMaster-Carr 94459A769](https://www.mcmaster.com/94459A769/) | none yet | `hardware/cad/94459A769.step` |
 | **M3 x 5.7 mm flanged brass heat-set insert**<br>`m3x5.7-heat-set-insert-flanged` | none (maker's table) | thread M3 x 0.5, length 5.7, flange diameter 5.5, hole diameter max 4.0, min material 6.5 | [McMaster-Carr 97171A310](https://www.mcmaster.com/97171A310/) | none yet | `hardware/cad/97171A310.step` |
+| **6 mm x 2 mm N52 neodymium disc magnet, nickel plated**<br>`6x2-disc-magnet` | none (maker's datasheet) | diameter 6, thickness 2, tolerance 0.05, grade N52, coating Ni-Cu-Ni, pull force lbf 1.66 | [JC Magnetics JCN52-DSC6-2](https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52) | [gridfinity-bin-and-baseplate](../library/gridfinity-bin-and-baseplate/) | `hardware/cad/JCN52-DSC6-2.step` |
 
 ## How each part appears in the library models
 
@@ -23,3 +24,4 @@ last column (see [cad/README.md](cad/README.md)). `python3 tools/hardware.py sta
 - `m3x5.7-heat-set-insert`: Drawn from the CNC Kitchen table as a plain 4.6 mm x 5.7 mm envelope with a 3 mm bore (library/screw-and-insert-bosses)
 - `m3x3.4-heat-set-insert-short`: Not used by an entry yet; take the outer diameter from the supplier CAD before modelling
 - `m3x5.7-heat-set-insert-flanged`: Not used by an entry yet; take the body diameter from the supplier CAD before modelling
+- `6x2-disc-magnet`: Not modelled as a body: sized as the 6.5 mm x 2.4 mm magnet pockets under each bin cell (library/gridfinity-bin-and-baseplate)

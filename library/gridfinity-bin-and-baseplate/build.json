@@ -1,0 +1,833 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_x",
+    "expression": "2",
+    "comment": "Bin size along X in grid units (42 mm each). Whole number. Range 1 to 4.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grid_y",
+    "expression": "1",
+    "comment": "Bin size along Y in grid units (42 mm each). Whole number. Range 1 to 4.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "height_u",
+    "expression": "3",
+    "comment": "Bin height in height units (7 mm each), stacking lip not included. Whole number. Range 2 to 10.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_x",
+    "expression": "3",
+    "comment": "Baseplate size along X in grid units. Whole number. Range 2 to 6.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_y",
+    "expression": "2",
+    "comment": "Baseplate size along Y in grid units. Whole number. Range 2 to 6.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bin_gap",
+    "expression": "0.25 mm",
+    "comment": "Clearance per side between a bin's outline and its grid cell. Spec value 0.25 mm; adjust from fit-test-coupon. Range 0.1 to 0.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_d",
+    "expression": "6.5 mm",
+    "comment": "Magnet pocket diameter for 6 x 2 mm disc magnets (press or glue fit). Range 6.1 to 7 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_depth",
+    "expression": "2.4 mm",
+    "comment": "Magnet pocket depth: magnet thickness plus about two layers. Range 2.1 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_pitch",
+    "expression": "42 mm",
+    "comment": "Fixed spec constant: grid pitch. Do not change."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_unit_h",
+    "expression": "7 mm",
+    "comment": "Fixed spec constant: height unit. Do not change."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_cell_r",
+    "expression": "4 mm",
+    "comment": "Fixed spec constant: corner radius of a grid cell and of the baseplate outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_c1",
+    "expression": "0.8 mm",
+    "comment": "Fixed spec constant: bin base, lower 45 degree chamfer height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_s1",
+    "expression": "1.8 mm",
+    "comment": "Fixed spec constant: bin base and baseplate, straight wall height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_c2",
+    "expression": "2.15 mm",
+    "comment": "Fixed spec constant: bin base and baseplate, upper 45 degree chamfer height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_p1",
+    "expression": "0.7 mm",
+    "comment": "Fixed spec constant: baseplate and stacking lip, lower 45 degree chamfer height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_l2",
+    "expression": "1.9 mm",
+    "comment": "Fixed spec constant: stacking lip, upper 45 degree chamfer height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf_mag_off",
+    "expression": "13 mm",
+    "comment": "Fixed spec constant: magnet pocket centres sit 13 mm from the cell centre on X and Y (26 mm apart, 8 mm in from the cell edge)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell0_x",
+    "expression": "-(grid_x - 1)*gf_pitch/2",
+    "comment": "Derived: X of the bin's first cell centre, so the bin is centred on the origin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell0_y",
+    "expression": "-(grid_y - 1)*gf_pitch/2",
+    "comment": "Derived: Y of the bin's first cell centre."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_h",
+    "expression": "gf_c1 + gf_s1 + gf_c2",
+    "comment": "Derived: bin base profile height, 4.75 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_h",
+    "expression": "gf_p1 + gf_s1 + gf_c2",
+    "comment": "Derived: baseplate height, 4.65 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "gf_p1 + gf_s1 + gf_l2",
+    "comment": "Derived: stacking lip height, 4.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_w",
+    "expression": "gf_p1 + gf_l2",
+    "comment": "Derived: stacking lip width, 2.6 mm, which is also the bin wall."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bin_r",
+    "expression": "gf_cell_r - bin_gap",
+    "comment": "Derived: bin outline corner radius, 3.75 mm at the spec gap."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_in",
+    "expression": "bin_gap + gf_c1 + gf_c2",
+    "comment": "Derived: inset of a foot's bottom face from its grid cell, per side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bin_top",
+    "expression": "height_u*gf_unit_h + lip_h",
+    "comment": "Derived: height of the bin's lip edge above its bottom."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_r",
+    "expression": "max(bin_r - lip_w, 0.5 mm)",
+    "comment": "Derived: corner radius of the bin's inside below the lip."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Foot Bottom"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (foot_in))",
+     "cell0_y - (gf_pitch/2 - (foot_in))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (foot_in))",
+     "cell0_y + (gf_pitch/2 - (foot_in))"
+    ],
+    "radius": "bin_r - gf_c1 - gf_c2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Foot Bottom",
+    "distance": "gf_c1",
+    "taper": "45 deg",
+    "name": "Foot Chamfer",
+    "body_name": "Bin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Foot Wall",
+    "offset": "gf_c1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (bin_gap + gf_c2))",
+     "cell0_y - (gf_pitch/2 - (bin_gap + gf_c2))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (bin_gap + gf_c2))",
+     "cell0_y + (gf_pitch/2 - (bin_gap + gf_c2))"
+    ],
+    "radius": "bin_r - gf_c2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Foot Wall",
+    "distance": "gf_s1",
+    "operation": "join",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Foot Wall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Foot Top",
+    "offset": "gf_c1 + gf_s1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (bin_gap + gf_c2))",
+     "cell0_y - (gf_pitch/2 - (bin_gap + gf_c2))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (bin_gap + gf_c2))",
+     "cell0_y + (gf_pitch/2 - (bin_gap + gf_c2))"
+    ],
+    "radius": "bin_r - gf_c2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Foot Top",
+    "distance": "gf_c2",
+    "taper": "45 deg",
+    "operation": "join",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Foot Flare"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Magnet Pockets"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "cell0_x - gf_mag_off",
+     "cell0_y - gf_mag_off"
+    ],
+    "radius": "magnet_d/2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "cell0_x - gf_mag_off",
+     "cell0_y + gf_mag_off"
+    ],
+    "radius": "magnet_d/2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "cell0_x + gf_mag_off",
+     "cell0_y - gf_mag_off"
+    ],
+    "radius": "magnet_d/2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "cell0_x + gf_mag_off",
+     "cell0_y + gf_mag_off"
+    ],
+    "radius": "magnet_d/2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Magnet Pockets",
+    "distance": "magnet_depth",
+    "operation": "cut",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Magnet Pocket Cut"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Foot Chamfer",
+     "Foot Wall",
+     "Foot Flare",
+     "Magnet Pocket Cut"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "grid_x",
+    "spacing1": "gf_pitch",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": "grid_y",
+    "spacing2": "gf_pitch",
+    "join": true,
+    "name": "Foot Grid"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Bin Outline",
+    "offset": "base_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-grid_x*gf_pitch/2 + bin_gap",
+     "-grid_y*gf_pitch/2 + bin_gap"
+    ],
+    "p1": [
+     "grid_x*gf_pitch/2 - bin_gap",
+     "grid_y*gf_pitch/2 - bin_gap"
+    ],
+    "radius": "bin_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Bin Outline",
+    "distance": "bin_top - base_h",
+    "operation": "join",
+    "all_bodies_touched": true,
+    "name": "Bin Body"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lip Top",
+    "offset": "bin_top + 0.5 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-grid_x*gf_pitch/2 + bin_gap + (-0.5 mm)",
+     "-grid_y*gf_pitch/2 + bin_gap + (-0.5 mm)"
+    ],
+    "p1": [
+     "grid_x*gf_pitch/2 - bin_gap - (-0.5 mm)",
+     "grid_y*gf_pitch/2 - bin_gap - (-0.5 mm)"
+    ],
+    "radius": "bin_r + 0.5 mm"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lip Top",
+    "distance": "gf_l2 + 0.5 mm",
+    "direction": "negative",
+    "taper": "-45 deg",
+    "operation": "cut",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Lip Chamfer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lip Wall",
+    "offset": "bin_top - gf_l2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-grid_x*gf_pitch/2 + bin_gap + (gf_l2)",
+     "-grid_y*gf_pitch/2 + bin_gap + (gf_l2)"
+    ],
+    "p1": [
+     "grid_x*gf_pitch/2 - bin_gap - (gf_l2)",
+     "grid_y*gf_pitch/2 - bin_gap - (gf_l2)"
+    ],
+    "radius": "bin_r - gf_l2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lip Wall",
+    "distance": "gf_s1",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Lip Wall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lip Bottom",
+    "offset": "bin_top - gf_l2 - gf_s1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-grid_x*gf_pitch/2 + bin_gap + (gf_l2)",
+     "-grid_y*gf_pitch/2 + bin_gap + (gf_l2)"
+    ],
+    "p1": [
+     "grid_x*gf_pitch/2 - bin_gap - (gf_l2)",
+     "grid_y*gf_pitch/2 - bin_gap - (gf_l2)"
+    ],
+    "radius": "bin_r - gf_l2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lip Bottom",
+    "distance": "gf_p1",
+    "direction": "negative",
+    "taper": "-45 deg",
+    "operation": "cut",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Lip Undercut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pocket",
+    "offset": "bin_top - lip_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-grid_x*gf_pitch/2 + bin_gap + (lip_w)",
+     "-grid_y*gf_pitch/2 + bin_gap + (lip_w)"
+    ],
+    "p1": [
+     "grid_x*gf_pitch/2 - bin_gap - (lip_w)",
+     "grid_y*gf_pitch/2 - bin_gap - (lip_w)"
+    ],
+    "radius": "pocket_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pocket",
+    "distance": "bin_top - lip_h - gf_unit_h",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Bin"
+    ],
+    "name": "Pocket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Plate Outline"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - gf_pitch/2",
+     "cell0_y - gf_pitch/2"
+    ],
+    "p1": [
+     "cell0_x - gf_pitch/2 + plate_x*gf_pitch",
+     "cell0_y - gf_pitch/2 + plate_y*gf_pitch"
+    ],
+    "radius": "gf_cell_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Plate Outline",
+    "distance": "plate_h",
+    "name": "Plate Block",
+    "body_name": "Baseplate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Socket Top",
+    "offset": "plate_h + 0.5 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (-0.5 mm))",
+     "cell0_y - (gf_pitch/2 - (-0.5 mm))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (-0.5 mm))",
+     "cell0_y + (gf_pitch/2 - (-0.5 mm))"
+    ],
+    "radius": "gf_cell_r + 0.5 mm"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Socket Top",
+    "distance": "gf_c2 + 0.5 mm",
+    "direction": "negative",
+    "taper": "-45 deg",
+    "operation": "cut",
+    "targets": [
+     "Baseplate"
+    ],
+    "name": "Socket Chamfer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Socket Wall",
+    "offset": "gf_p1 + gf_s1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (gf_c2))",
+     "cell0_y - (gf_pitch/2 - (gf_c2))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (gf_c2))",
+     "cell0_y + (gf_pitch/2 - (gf_c2))"
+    ],
+    "radius": "gf_cell_r - gf_c2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Socket Wall",
+    "distance": "gf_s1",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Baseplate"
+    ],
+    "name": "Socket Wall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Socket Bottom",
+    "offset": "gf_p1"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "cell0_x - (gf_pitch/2 - (gf_c2))",
+     "cell0_y - (gf_pitch/2 - (gf_c2))"
+    ],
+    "p1": [
+     "cell0_x + (gf_pitch/2 - (gf_c2))",
+     "cell0_y + (gf_pitch/2 - (gf_c2))"
+    ],
+    "radius": "gf_cell_r - gf_c2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Socket Bottom",
+    "distance": "gf_p1",
+    "direction": "negative",
+    "taper": "-45 deg",
+    "operation": "cut",
+    "targets": [
+     "Baseplate"
+    ],
+    "name": "Socket Undercut"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Socket Chamfer",
+     "Socket Wall",
+     "Socket Undercut"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "plate_x",
+    "spacing1": "gf_pitch",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": "plate_y",
+    "spacing2": "gf_pitch",
+    "name": "Socket Grid"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Bin",
+    "point": [
+     -21,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Baseplate",
+    "point": [
+     -40.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

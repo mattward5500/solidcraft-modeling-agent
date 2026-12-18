@@ -1,0 +1,240 @@
+{
+  "id": "gridfinity-bin-and-baseplate",
+  "name": "Gridfinity-compatible bin and baseplate",
+  "summary": "A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.",
+  "teaches": "Building a standard mating profile as a stack of 45 degree tapered and straight extrudes on one rounded-rectangle outline, then repeating it per grid cell with a feature pattern whose counts are parameters, so bin, lip and baseplate socket stay compatible at any grid size.",
+  "use_for": [
+    "organizer-system",
+    "storage-box",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face.",
+  "related": [
+    "box-with-lift-off-lid",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "gridfinity",
+    "gridfinity-compatible",
+    "bin",
+    "baseplate",
+    "organizer",
+    "grid",
+    "stacking lip",
+    "magnet",
+    "taper",
+    "pattern",
+    "fdm"
+  ],
+  "interfaces": [
+    "bin feet in baseplate sockets (spec clearance)",
+    "bin stacking on bin lip",
+    "6 x 2 mm magnets in pockets"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded with expression corners",
+    "solid.extrude with taper",
+    "solid.extrude join and cut",
+    "solid.extrude join all_bodies_touched",
+    "solid.pattern.rectangular of features with parameter counts",
+    "unitless count parameters",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "grid_x",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "unit": "",
+      "purpose": "Bin size along X in grid units of 42 mm",
+      "source": "Gridfinity specification: 42 mm grid pitch"
+    },
+    {
+      "name": "grid_y",
+      "default": 1,
+      "min": 1,
+      "max": 4,
+      "unit": "",
+      "purpose": "Bin size along Y in grid units",
+      "source": "Gridfinity specification"
+    },
+    {
+      "name": "height_u",
+      "default": 3,
+      "min": 2,
+      "max": 10,
+      "unit": "",
+      "purpose": "Bin height in 7 mm height units, stacking lip not included. 2 is the least that leaves a pocket above the 7 mm floor",
+      "source": "Gridfinity specification: 7 mm height unit"
+    },
+    {
+      "name": "plate_x",
+      "default": 3,
+      "min": 2,
+      "max": 6,
+      "unit": "",
+      "purpose": "Baseplate size along X in grid units. Starts at the bin's first cell",
+      "source": "Gridfinity specification"
+    },
+    {
+      "name": "plate_y",
+      "default": 2,
+      "min": 2,
+      "max": 6,
+      "unit": "",
+      "purpose": "Baseplate size along Y in grid units",
+      "source": "Gridfinity specification"
+    },
+    {
+      "name": "bin_gap",
+      "default": 0.25,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance per side between a bin's outline and its 42 mm cell; the bin's corner radius is 4 mm minus it",
+      "source": "Gridfinity specification: 41.5 mm bin in a 42 mm cell, 0.25 mm per side. Tune from fit-test-coupon for a tighter or looser printer"
+    },
+    {
+      "name": "magnet_d",
+      "default": 6.5,
+      "min": 6.1,
+      "max": 7,
+      "unit": "mm",
+      "purpose": "Magnet pocket diameter for 6 x 2 mm disc magnets",
+      "source": "Gridfinity specification: 6 mm x 2 mm magnets; 0.5 mm over the magnet for glue or a light press"
+    },
+    {
+      "name": "magnet_depth",
+      "default": 2.4,
+      "min": 2.1,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Magnet pocket depth",
+      "source": "Gridfinity specification: 2 mm magnet plus about two 0.2 mm layers"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Bin",
+      "volume_mm3": 31047.42,
+      "bbox_min": [
+        -41.75,
+        -20.75,
+        0
+      ],
+      "bbox_max": [
+        41.75,
+        20.75,
+        25.4
+      ],
+      "note": "A(L,W,r) = L*W - (4 - pi)*r^2; a 45 degree taper growing from (L,W,r) over d is T = integral of A(L+2s,W+2s,r+s) ds from 0 to d. Bin = cells*(foot - 4 magnet pockets) + body - lip chamfer - lip wall - lip undercut - pocket. Foot = T(35.6,35.6,0.8,0.8) + A(37.2,37.2,1.6)*1.8 + T(37.2,37.2,1.6,2.15) = 6864.574; pockets 4*pi*3.25^2*2.4 = 318.557; body A(L,W,3.75)*(7u + 4.4 - 4.75); lip cuts T(L-3.8,W-3.8,1.85,1.9) + A(L-3.8,W-3.8,1.85)*1.8 + T(L-5.2,W-5.2,1.15,0.7); pocket A(L-5.2,W-5.2,1.15)*(7u - 7), with L = 42*grid_x - 0.5, W = 42*grid_y - 0.5. Defaults 2 x 1 x 3: 2*(6864.574 - 318.557) + 71308.139 - 6128.593 - 5403.154 - 2044.838 - 39776.167 = 31047.420. Height 3*7 + 4.4 = 25.4 (spec 1x1x3 with lip)"
+    },
+    {
+      "case": {},
+      "body": "Baseplate",
+      "volume_mm3": 7684.944,
+      "bbox_min": [
+        -42,
+        -21,
+        0
+      ],
+      "bbox_max": [
+        84,
+        63,
+        4.65
+      ],
+      "note": "Baseplate = A(42*plate_x, 42*plate_y, 4)*4.65 - cells*socket, socket = T(37.7,37.7,1.85,2.15) + A(37.7,37.7,1.85)*1.8 + T(36.3,36.3,1.15,0.7) = 6911.132. Sockets meet the outline and each other only along edges at the top. Defaults 3 x 2: 49151.734 - 6*6911.132 = 7684.944"
+    },
+    {
+      "case": {
+        "grid_x": "3",
+        "grid_y": "2",
+        "height_u": "6",
+        "plate_x": "4",
+        "plate_y": "3"
+      },
+      "body": "Bin",
+      "volume_mm3": 102295.886,
+      "bbox_min": [
+        -62.75,
+        -41.75,
+        0
+      ],
+      "bbox_max": [
+        62.75,
+        41.75,
+        46.4
+      ],
+      "note": "Same bin formula with 6 cells, L = 125.5, W = 83.5, u = 6"
+    },
+    {
+      "case": {
+        "grid_x": "3",
+        "grid_y": "2",
+        "height_u": "6",
+        "plate_x": "4",
+        "plate_y": "3"
+      },
+      "body": "Baseplate",
+      "volume_mm3": 15433.753,
+      "bbox_min": [
+        -63,
+        -42,
+        0
+      ],
+      "bbox_max": [
+        105,
+        84,
+        4.65
+      ],
+      "note": "Same plate formula with 12 cells; it starts at the bin's first cell corner (-63, -42)"
+    },
+    {
+      "case": {
+        "grid_x": "1",
+        "grid_y": "1",
+        "height_u": "2",
+        "bin_gap": "0.5 mm",
+        "magnet_d": "7 mm",
+        "magnet_depth": "3 mm"
+      },
+      "body": "Bin",
+      "volume_mm3": 13748.015,
+      "bbox_min": [
+        -20.5,
+        -20.5,
+        0
+      ],
+      "bbox_max": [
+        20.5,
+        20.5,
+        18.4
+      ],
+      "note": "Same bin formula with bin_gap 0.5 (corner radius 3.5, foot bottom 35.1 with radius 0.55), pockets 4*pi*3.5^2*3, one cell, u = 2"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "6x2-disc-magnet",
+      "quantity": 8,
+      "role": "Optional: pressed or glued into the four pockets under each bin cell (2 x 1 bin at defaults), for a magnetic baseplate"
+    }
+  ],
+  "sources": [
+    "Gridfinity specification (MIT licence), Gridfinity community: https://gridfinity.xyz/specification/ (42 mm grid, 7 mm height unit, 6 x 2 mm magnets, M3 screws)",
+    "Gridfinity Specification drawings by grizzie17 (MIT licence): https://www.printables.com/model/417152-gridfinity-specification (41.5 mm bin with 3.75 mm corners and 0.25 mm gap per side, 4.75 mm bin base, 4.65 mm baseplate with 4 mm corners, stacking lip adding 4.4 mm to the height)",
+    "Profile step heights (bin base 0.8 / 1.8 / 2.15 mm, baseplate 0.7 / 1.8 / 2.15 mm, lip 0.7 / 1.8 / 1.9 mm, magnet pockets 26 mm apart, 6.5 x 2.4 mm) cross-checked against the spec constants published in gridfinity-rebuilt-openscad (MIT): https://github.com/kennetek/gridfinity-rebuilt-openscad/blob/main/src/core/standard.scad. Numbers only; no geometry or feature sequence copied",
+    "Magnet: JC Magnetics JCN52-DSC6-2 datasheet, https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
