@@ -106,6 +106,7 @@ Phone, tablet, headphone, controller and tool stands.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -169,6 +170,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Device stand
+
+Folder and id: `device-stand`
+
+A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.
+
+- **Teaches:** Driving a slanted support from an angle parameter with sin, cos and tan in sketch expressions, so the slot, support and base all follow the lean, and drawing the whole stand as one side profile so it prints on its side.
+- **Use for:** device-stand
+- **Parameters:** `lean`, `device_t`, `slot_clear`, `back_h`, `stand_w`, `wall`, `base_t`, `lip_h`, `tail`, `notch_w`
+- **SolidCraft features:** sketch.line closed polyline with trigonometric expression points, solid.extrude symmetric, solid.extrude cut, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, wall-hook-keyhole, cable-clip
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [device-stand/](device-stand/)
 
 ### Fit test coupon
 
