@@ -1,0 +1,313 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral (total) clearance of the bearing bore over the outer ring, for a press fit. Take it from fit-test-coupon: the tightest hole the pin still goes into by hand. Range 0 to 0.3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_d",
+    "expression": "16 mm",
+    "comment": "Hole through the shoulder that stops the outer ring. Keep it above the inner ring's 11.2 mm outside diameter (d1) and at most the 20 mm housing shoulder maximum (Da max), both from the 608 datasheet. Range 12 to 20 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_t",
+    "expression": "1.5 mm",
+    "comment": "Shoulder thickness behind the bearing. Range 1 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "4 mm",
+    "comment": "Housing wall around the bearing bore. Range 3 to 6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "4 mm",
+    "comment": "Foot thickness under the screw heads. With the M3 x 10 screws this leaves 6 mm of thread for the 5.7 mm inserts below. Range 3 to 4.3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_l",
+    "expression": "8 mm",
+    "comment": "Length of each screw foot beyond the housing; the M3 hole sits in its middle. Range 7 to 12 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_od",
+    "expression": "22 mm",
+    "comment": "608 outer ring diameter D (datasheet). Not a user parameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_w",
+    "expression": "7 mm",
+    "comment": "608 width B (datasheet). Not a user parameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_d",
+    "expression": "brg_od + bore_clear",
+    "comment": "Derived: bearing bore diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hous_od",
+    "expression": "bore_d + 2*wall",
+    "comment": "Derived: housing outside diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hous_r",
+    "expression": "hous_od/2",
+    "comment": "Derived: housing outside radius, also the axis height, so the square lower half stands on the base plane."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "block_l",
+    "expression": "brg_w + shoulder_t",
+    "comment": "Derived: housing length along the bearing axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_y",
+    "expression": "hous_r + tab_l/2",
+    "comment": "Derived: screw hole position each side of the axis."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Housing Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(hous_r + tab_l)",
+      "0 mm"
+     ],
+     [
+      "hous_r + tab_l",
+      "0 mm"
+     ],
+     [
+      "hous_r + tab_l",
+      "base_t"
+     ],
+     [
+      "hous_r",
+      "base_t"
+     ],
+     [
+      "hous_r",
+      "hous_r"
+     ],
+     [
+      "-hous_r",
+      "hous_r"
+     ],
+     [
+      "-hous_r",
+      "base_t"
+     ],
+     [
+      "-(hous_r + tab_l)",
+      "base_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Housing Profile",
+    "distance": "block_l",
+    "direction": "symmetric",
+    "name": "Housing",
+    "body_name": "Pillow Block"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Crown Profile"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "hous_r"
+    ],
+    "diameter": "hous_od"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Crown Profile",
+    "distance": "block_l",
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "Pillow Block"
+    ],
+    "name": "Crown"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "block_l/2",
+     "0 mm",
+     "hous_r"
+    ],
+    "diameter": "shoulder_d",
+    "type": "counterbore",
+    "cb_diameter": "bore_d",
+    "cb_depth": "brg_w",
+    "name": "Bearing Seat",
+    "targets": [
+     "Pillow Block"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-screw_y",
+     "base_t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "type": "simple",
+    "name": "Screw Hole Left",
+    "targets": [
+     "Pillow Block"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "screw_y",
+     "base_t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "type": "simple",
+    "name": "Screw Hole Right",
+    "targets": [
+     "Pillow Block"
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 10,
+    "at": [
+     [
+      1.7,
+      -19.05,
+      4
+     ],
+     [
+      1.7,
+      19.05,
+      4
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "bearing",
+    "size": "608",
+    "at": [
+     [
+      4.25,
+      0,
+      26.1
+     ]
+    ],
+    "flip": true,
+    "name": "608 Bearing"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Pillow Block",
+    "point": [
+     -4.25,
+     -20,
+     2
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
