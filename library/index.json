@@ -180,6 +180,73 @@
         "pitch",
         "root_r"
       ]
+    },
+    {
+      "id": "snap-fit-latch",
+      "name": "Snap-fit latch",
+      "summary": "A cantilever snap-fit arm on a printed base that clips a lid panel down onto two travel stops, with the lead-in, retention face and stop as separate, separately driven features.",
+      "teaches": "Designing a printed cantilever snap fit from its parts: one fully defined arm-and-hook profile whose lead-in angle, retention angle, undercut and land are parameters; a slot clearance and axial play taken from the fit-test-coupon; travel stops that carry the closing load instead of the hook; a release path behind the arm; and a print orientation that keeps the arm's length in the layers.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "storage-box",
+        "hinged-box",
+        "electronics-enclosure",
+        "organizer-system",
+        "replacement-part",
+        "audio-product"
+      ],
+      "take_from_it": "Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses"
+      ],
+      "tags": [
+        "snap fit",
+        "cantilever",
+        "hook",
+        "latch",
+        "lead-in",
+        "retention angle",
+        "undercut",
+        "travel stop",
+        "clip",
+        "releasable",
+        "print orientation"
+      ],
+      "interfaces": [
+        "cantilever hook through a panel slot",
+        "panel resting on travel stops"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed polyline with expression points",
+        "sketch.draw.dimensioned",
+        "solid.extrude symmetric join",
+        "solid.extrude cut through_all",
+        "solid.fillet root fillet",
+        "derived check parameters",
+        "body.print_face on a side face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/snap-fit-latch",
+      "parameters": [
+        "beam_len",
+        "beam_t",
+        "beam_w",
+        "root_r",
+        "hook_depth",
+        "lead_in_angle",
+        "retention_angle",
+        "hook_land",
+        "slot_clear",
+        "snap_gap",
+        "lid_t",
+        "base_t"
+      ]
     }
   ]
 }
