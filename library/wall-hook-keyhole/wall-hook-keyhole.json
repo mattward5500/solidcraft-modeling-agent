@@ -1,0 +1,1492 @@
+{
+  "format": "solidcraft/95",
+  "name": "wall-hook-keyhole",
+  "units": "mm",
+  "params": [
+    {
+      "name": "hook_w",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Hook width (X), the extrusion length of the whole profile. Range 16 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "plate_h",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Back plate height. Range 40 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "back_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Back plate thickness, wall to front face; holds the keyhole. Range 8 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "reach",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "How far the arm reaches out from the plate's front face. Range 20 to 50 mm.",
+      "model": false
+    },
+    {
+      "name": "arm_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Arm thickness (Z). Range 4 to 7 mm.",
+      "model": false
+    },
+    {
+      "name": "tip_h",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Tip height above the arm's underside; keeps things from sliding off. Range 10 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "tip_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Tip thickness (Y). Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "rib_h",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Gusset height under the arm, from the plate's bottom to the arm's underside. Range 8 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "root_r",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fillet where the arm's top meets the plate, the arm's highest-stress corner. Range 1 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Plastic between the wall and the screw head: the screw stands this far proud of the wall, plus a little. Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "head_clear",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of the head channel over the 5.5 mm head. Take it from fit-test-coupon. Range 0.3 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "shank_clear",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of the shank slot over the 3 mm shank. Take it from fit-test-coupon. Range 0.2 to 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "head_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Head channel depth beyond the 3 mm head height. Range 0.3 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "travel",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Distance the hook drops from the entry to the slot's top end. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "key_margin",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Plate top to the slot's top end, where the screw ends up. Range 6 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: ISO 4762 M3 head diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "head_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: ISO 4762 M3 head height (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "shank_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: M3 nominal shank diameter.",
+      "model": false
+    },
+    {
+      "name": "channel_w",
+      "expr": "head_d + head_clear",
+      "unit": "mm",
+      "comment": "Derived: head channel width.",
+      "model": false
+    },
+    {
+      "name": "entry_d",
+      "expr": "channel_w + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: round entry, 1 mm wider than the channel so the head drops in without hunting.",
+      "model": false
+    },
+    {
+      "name": "slot_w",
+      "expr": "shank_d + shank_clear",
+      "unit": "mm",
+      "comment": "Derived: shank slot width.",
+      "model": false
+    },
+    {
+      "name": "key_depth",
+      "expr": "lip_t + head_h + head_gap",
+      "unit": "mm",
+      "comment": "Derived: keyhole depth from the back face.",
+      "model": false
+    },
+    {
+      "name": "z_top",
+      "expr": "plate_h - key_margin",
+      "unit": "mm",
+      "comment": "Derived: height of the slot's top end, where the screw sits when the hook hangs.",
+      "model": false
+    },
+    {
+      "name": "z_entry",
+      "expr": "z_top - travel",
+      "unit": "mm",
+      "comment": "Derived: height of the entry's centre.",
+      "model": false
+    },
+    {
+      "name": "gusset_l",
+      "expr": "0.6*(reach - tip_t)",
+      "unit": "mm",
+      "comment": "Derived: gusset length along the arm's underside.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "entry_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "slot_w",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "channel_w",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Hook Side Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [8.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [23.6, 12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t + gusset_l",
+              "y": "rib_h"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [38.0, 12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t + reach",
+              "y": "rib_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [38.0, 26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t + reach",
+              "y": "rib_h + tip_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [34.0, 26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t + reach - tip_t",
+              "y": "rib_h + tip_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [34.0, 18.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t + reach - tip_t",
+              "y": "rib_h + arm_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [8.0, 18.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t",
+              "y": "rib_h + arm_t"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [8.0, 50.0],
+            "fixed": true,
+            "exprs": {
+              "x": "back_t",
+              "y": "plate_h"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, 50.0],
+            "fixed": true,
+            "exprs": {
+              "y": "plate_h"
+            }
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 10
+          }
+        ],
+        "counters": {
+          "k": 1,
+          "l": 10,
+          "p": 9
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Hook Body",
+      "suppressed": false,
+      "body_names": [
+        "Wall Hook"
+      ],
+      "requested_body_names": [
+        "Wall Hook"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hook_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Arm Root Fillet",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-10.0, 0.0, 0.0],
+          "max": [10.0, 38.0, 50.0]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l7|F2:side:l8"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 8.0, 18.0]
+      ],
+      "radius": "root_r",
+      "body": "Wall Hook",
+      "turn": "auto",
+      "overflow": "keep_edges"
+    },
+    {
+      "id": 4,
+      "name": "Keyhole Entry",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -34.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-z_entry"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.55,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 7.1,
+            "param": "d3"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Keyhole Entry",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 4,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "key_depth",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Wall Hook"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Shank Slot",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-1.7, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.7, -42.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [1.7, -42.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [1.7, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, -42.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-z_top"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, -34.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-z_entry"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -38.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 3.4,
+            "param": "d5"
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 7,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Shank Slot",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lip_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Wall Hook"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Head Channel",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "lip_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.05, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-3.05, -42.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [3.05, -42.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.05, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, -42.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-z_top"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, -34.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-z_entry"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -38.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 6.1,
+            "param": "d8"
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 7,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Head Channel",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "head_h + head_gap",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Wall Hook"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Sketch1",
+      "suppressed": false,
+      "component": 10,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [1.19, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [1.5, 9.69],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [1.5, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [2.75, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [2.75, -2.7],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [2.4500000000000073, -2.7000000000000117],
+            "fixed": false
+          },
+          {
+            "id": "a1.start",
+            "pos": [2.45, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 7,
+            "a": 8,
+            "b": 6,
+            "construction": false,
+            "reversed": true,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k2",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k3",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k4",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k5",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k6",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k7",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k8",
+            "type": "fix",
+            "p": 8
+          },
+          {
+            "id": "k9",
+            "type": "fix",
+            "p": 9
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 9,
+          "l": 7
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Revolve1",
+      "suppressed": false,
+      "body_names": [
+        "Body1"
+      ],
+      "param_names": [
+        "d10"
+      ],
+      "component": 10,
+      "type": "revolve",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "sketch_axis",
+        "axis": "y"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 14,
+      "name": "Sketch2",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "component": 10,
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "3 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.7216878364870318, 1.25],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.4433756729740643, 1.7676253978748447e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.7216878364870328, -1.2499999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.7216878364870312, -1.2500000000000004],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [1.4433756729740643, -3.5352507957496894e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [0.7216878364870317, 1.2500000000000002],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 1.25,
+            "construction": true,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 1.4433756729740643,
+            "construction": true,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          },
+          {
+            "id": "k16",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k17",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k18",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k19",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k20",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k21",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k22",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k23",
+            "type": "fix",
+            "p": 8
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 23,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Extrude1",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "component": 10,
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.3 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut"
+    },
+    {
+      "id": 16,
+      "name": "Thread1",
+      "suppressed": false,
+      "component": 10,
+      "face_names": [
+        "F13:side:l3"
+      ],
+      "type": "thread",
+      "face": [1.5, 0.0, -5.0],
+      "designation": "M3",
+      "continuous_flanks": true,
+      "cone_tip": true
+    }
+  ],
+  "next_id": 18,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 10,
+      "identification_color_index": 0,
+      "name": "M3 Screw",
+      "parent": 0,
+      "metadata": {
+        "description": "Socket head cap screw M3x10",
+        "part_number": "ISO 4762 M3x10"
+      }
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 11,
+      "component": 10,
+      "parent": 0,
+      "name": "M3 Screw:1",
+      "transform": [
+        [1.0, 0.0, 1.2246467991473532e-16, 0.0],
+        [1.2246467991473532e-16, 0.0, -1.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [5.773159728050814e-15, 2.0000000000000004, 42.0, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 17,
+        "name": "M3 Screw seat",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-1.0255191767873153e-29, 1.9, 43.7],
+            "face": "F7:side:a1",
+            "end": "F9:start",
+            "x": [0.0, 0.0, -1.0]
+          }
+        },
+        "b": {
+          "occurrence": 11,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      }
+    ]
+  },
+  "parts": {
+    "10": {
+      "family": "socket_head_cap_screw",
+      "size": "M3",
+      "length": 10.0
+    }
+  },
+  "favorites": [
+    "arm_t",
+    "back_t",
+    "head_clear",
+    "hook_w",
+    "lip_t",
+    "plate_h",
+    "reach",
+    "rib_h",
+    "shank_clear",
+    "tip_h"
+  ],
+  "materials": {
+    "Body1": "Steel"
+  },
+  "print_faces": {
+    "Wall Hook": {
+      "body": "Wall Hook",
+      "origin_feature": 2,
+      "name": "F2:cap:low:e5af834df2c49ea32f7a427e875eeb20709387777bb372b328cd1c396009a20e",
+      "point": [-10.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l10",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7",
+          "l8",
+          "l9"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

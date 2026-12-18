@@ -1,0 +1,258 @@
+{
+  "id": "wall-hook-keyhole",
+  "name": "Wall hook with keyhole mount",
+  "summary": "A wall hook with a gusseted arm and upturned tip that hangs on one M3 socket head screw through a keyhole in its back plate.",
+  "teaches": "A keyhole slot for a screw head (entry, shank slot through a thin lip, head channel behind it) sized from the screw's standard head, and a load path from the arm through a gusset into the back plate, all in one side profile so it prints on its side.",
+  "use_for": [
+    "wall-mount"
+  ],
+  "take_from_it": "Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "cable-clip"
+  ],
+  "tags": [
+    "wall hook",
+    "keyhole",
+    "keyhole slot",
+    "hanger",
+    "gusset",
+    "rib",
+    "load path",
+    "m3",
+    "socket head",
+    "fdm",
+    "print on side"
+  ],
+  "interfaces": [
+    "M3 socket head screw in keyhole (slip on, drop to lock)",
+    "back plate on wall"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with expression points",
+    "sketch.slot.center_to_center with expression centres",
+    "sketch.circle.center",
+    "solid.extrude symmetric",
+    "solid.extrude cut",
+    "solid.fillet",
+    "parts.insert socket_head_cap_screw seated on a slot end",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "hook_w",
+      "default": 20,
+      "min": 16,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Hook width, the extrusion length of the whole profile",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plate_h",
+      "default": 50,
+      "min": 40,
+      "max": 80,
+      "unit": "mm",
+      "purpose": "Back plate height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "back_t",
+      "default": 8,
+      "min": 8,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Back plate thickness; holds the keyhole",
+      "source": "Proposed default: keyhole depth 5.5 mm plus at least 1 mm of front skin at every range end"
+    },
+    {
+      "name": "reach",
+      "default": 30,
+      "min": 20,
+      "max": 50,
+      "unit": "mm",
+      "purpose": "Arm reach from the plate's front face",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arm_t",
+      "default": 6,
+      "min": 4,
+      "max": 7,
+      "unit": "mm",
+      "purpose": "Arm thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tip_h",
+      "default": 14,
+      "min": 10,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Tip height above the arm's underside",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tip_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Tip thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rib_h",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Gusset height under the arm",
+      "source": "Proposed default"
+    },
+    {
+      "name": "root_r",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Fillet at the arm's top root",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_t",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Plastic between the wall and the screw head",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_clear",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the head channel over the 5.5 mm head",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "shank_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the shank slot over the 3 mm shank",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "head_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Head channel depth beyond the 3 mm head height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "travel",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Drop from the entry to the slot's top end",
+      "source": "Proposed default"
+    },
+    {
+      "name": "key_margin",
+      "default": 8,
+      "min": 6,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Plate top to the slot's top end",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Wall Hook",
+      "volume_mm3": 13714.157,
+      "bbox_min": [
+        -10.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        10.0,
+        38,
+        50
+      ],
+      "note": "Side profile area by the shoelace formula over its 10 corners, 705.600, plus the root fillet root_r^2*(1 - pi/4) = 0.8584; volume = area*hook_w less the keyhole: entry pi*(E/2)^2*key_depth = 217.756, shank slot lip_t*[s*travel + pi*s^2/8 - S(E/2, s/2)] = 40.297, head channel (head_h + head_gap)*[c*travel + pi*c^2/8 - S(E/2, c/2)] = 156.960, with S(r, a) = a*sqrt(r^2 - a^2) + r^2*asin(a/r) the part of each slot already inside the entry, c = 6.1, E = 7.1, s = 3.4: 706.4584*20 - 415.013"
+    },
+    {
+      "case": {
+        "reach": "45 mm",
+        "hook_w": "28 mm",
+        "plate_h": "70 mm"
+      },
+      "body": "Wall Hook",
+      "volume_mm3": 27877.824,
+      "bbox_min": [
+        -14.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        14.0,
+        53,
+        70
+      ],
+      "note": "Same formula with reach 45, hook_w 28, plate_h 70; the keyhole is unchanged and moves up with the plate top"
+    },
+    {
+      "case": {
+        "lip_t": "3 mm",
+        "head_clear": "1 mm",
+        "travel": "12 mm",
+        "back_t": "10 mm"
+      },
+      "body": "Wall Hook",
+      "volume_mm3": 15484.7,
+      "bbox_min": [
+        -10.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        10.0,
+        40,
+        50
+      ],
+      "note": "Same formula with the deepest lip, loosest channel, longest travel and a 10 mm plate: c = 6.5, E = 7.5, key_depth 6.5"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 1,
+      "role": "Wall screw the hook hangs on, into an M3 heat-set insert or tapped hole in the panel, left standing proud by lip_t plus about 0.25 mm"
+    }
+  ],
+  "sources": [
+    "ISO 4762 M3 head (5.5 mm diameter, 3.0 mm high) from hardware/INVENTORY.md and SolidCraft's standard parts",
+    "Clearances from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

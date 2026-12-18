@@ -1,0 +1,442 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_w",
+    "expression": "20 mm",
+    "comment": "Hook width (X), the extrusion length of the whole profile. Range 16 to 30 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_h",
+    "expression": "50 mm",
+    "comment": "Back plate height. Range 40 to 80 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_t",
+    "expression": "8 mm",
+    "comment": "Back plate thickness, wall to front face; holds the keyhole. Range 8 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "reach",
+    "expression": "30 mm",
+    "comment": "How far the arm reaches out from the plate's front face. Range 20 to 50 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_t",
+    "expression": "6 mm",
+    "comment": "Arm thickness (Z). Range 4 to 7 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_h",
+    "expression": "14 mm",
+    "comment": "Tip height above the arm's underside; keeps things from sliding off. Range 10 to 20 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_t",
+    "expression": "4 mm",
+    "comment": "Tip thickness (Y). Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "12 mm",
+    "comment": "Gusset height under the arm, from the plate's bottom to the arm's underside. Range 8 to 20 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "root_r",
+    "expression": "2 mm",
+    "comment": "Fillet where the arm's top meets the plate, the arm's highest-stress corner. Range 1 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_t",
+    "expression": "2 mm",
+    "comment": "Plastic between the wall and the screw head: the screw stands this far proud of the wall, plus a little. Range 1.5 to 3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_clear",
+    "expression": "0.6 mm",
+    "comment": "Diametral clearance of the head channel over the 5.5 mm head. Take it from fit-test-coupon. Range 0.3 to 1 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shank_clear",
+    "expression": "0.4 mm",
+    "comment": "Diametral clearance of the shank slot over the 3 mm shank. Take it from fit-test-coupon. Range 0.2 to 0.8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_gap",
+    "expression": "0.5 mm",
+    "comment": "Head channel depth beyond the 3 mm head height. Range 0.3 to 1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "travel",
+    "expression": "8 mm",
+    "comment": "Distance the hook drops from the entry to the slot's top end. Range 6 to 12 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_margin",
+    "expression": "8 mm",
+    "comment": "Plate top to the slot's top end, where the screw ends up. Range 6 to 15 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5 mm",
+    "comment": "Fixed: ISO 4762 M3 head diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "3 mm",
+    "comment": "Fixed: ISO 4762 M3 head height (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shank_d",
+    "expression": "3 mm",
+    "comment": "Fixed: M3 nominal shank diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "channel_w",
+    "expression": "head_d + head_clear",
+    "comment": "Derived: head channel width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "entry_d",
+    "expression": "channel_w + 1 mm",
+    "comment": "Derived: round entry, 1 mm wider than the channel so the head drops in without hunting."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "shank_d + shank_clear",
+    "comment": "Derived: shank slot width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_depth",
+    "expression": "lip_t + head_h + head_gap",
+    "comment": "Derived: keyhole depth from the back face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_top",
+    "expression": "plate_h - key_margin",
+    "comment": "Derived: height of the slot's top end, where the screw sits when the hook hangs."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_entry",
+    "expression": "z_top - travel",
+    "comment": "Derived: height of the entry's centre."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gusset_l",
+    "expression": "0.6*(reach - tip_t)",
+    "comment": "Derived: gusset length along the arm's underside."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Hook Side Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm",
+      "0 mm"
+     ],
+     [
+      "back_t",
+      "0 mm"
+     ],
+     [
+      "back_t + gusset_l",
+      "rib_h"
+     ],
+     [
+      "back_t + reach",
+      "rib_h"
+     ],
+     [
+      "back_t + reach",
+      "rib_h + tip_h"
+     ],
+     [
+      "back_t + reach - tip_t",
+      "rib_h + tip_h"
+     ],
+     [
+      "back_t + reach - tip_t",
+      "rib_h + arm_t"
+     ],
+     [
+      "back_t",
+      "rib_h + arm_t"
+     ],
+     [
+      "back_t",
+      "plate_h"
+     ],
+     [
+      "0 mm",
+      "plate_h"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hook Side Profile",
+    "distance": "hook_w",
+    "direction": "symmetric",
+    "name": "Hook Body",
+    "body_name": "Wall Hook"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      8,
+      18
+     ]
+    ],
+    "radius": "root_r",
+    "body": "Wall Hook",
+    "name": "Arm Root Fillet"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Keyhole Entry"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "-z_entry"
+    ],
+    "diameter": "entry_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Keyhole Entry",
+    "distance": "key_depth",
+    "operation": "cut",
+    "targets": [
+     "Wall Hook"
+    ],
+    "name": "Keyhole Entry"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Shank Slot"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-z_entry"
+    ],
+    "p1": [
+     "0 mm",
+     "-z_top"
+    ],
+    "width": "slot_w"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shank Slot",
+    "distance": "lip_t",
+    "operation": "cut",
+    "targets": [
+     "Wall Hook"
+    ],
+    "name": "Shank Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Head Channel",
+    "offset": "lip_t"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-z_entry"
+    ],
+    "p1": [
+     "0 mm",
+     "-z_top"
+    ],
+    "width": "channel_w"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Head Channel",
+    "distance": "head_h + head_gap",
+    "operation": "cut",
+    "targets": [
+     "Wall Hook"
+    ],
+    "name": "Head Channel"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 10,
+    "at": [
+     [
+      0,
+      2,
+      43.7
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Wall Hook",
+    "point": [
+     -10,
+     4,
+     25
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
