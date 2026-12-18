@@ -1,0 +1,400 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "desk_t",
+    "expression": "34 mm",
+    "comment": "Desk top thickness; the clamp is made for it. Default: IKEA LAGKAPTEN table top, 3.4 cm. Range 19 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_gap",
+    "expression": "3 mm",
+    "comment": "Gap between the lower jaw and the desk's underside, which the screw closes. The screw reaches 4 mm past the jaw, so 4 - clamp_gap is left in reserve for a thinner desk. Range 1.5 to 3.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "edge_c",
+    "expression": "0.5 mm",
+    "comment": "Clearance between the clamp's back and the desk's front edge. Range 0.2 to 1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jaw_l",
+    "expression": "30 mm",
+    "comment": "How far the jaws reach onto the desk. Range 20 to 40 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jaw_t",
+    "expression": "4 mm",
+    "comment": "Upper jaw thickness. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "4 mm",
+    "comment": "Back and hook wall thickness. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "width",
+    "expression": "30 mm",
+    "comment": "Clamp width along the desk edge, and the hook's. Range 20 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drop",
+    "expression": "20 mm",
+    "comment": "How far the hook's seat hangs below the lower jaw. Range 10 to 40 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seat",
+    "expression": "35 mm",
+    "comment": "Inside width of the hook, the room for the headband. Range 25 to 45 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_lip",
+    "expression": "10 mm",
+    "comment": "Height of the lip at the hook's tip. Range 6 to 15 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_d",
+    "expression": "14 mm",
+    "comment": "Thumb knob diameter. Range 12 to 20 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bt",
+    "expression": "6 mm",
+    "comment": "Derived: lower jaw thickness, room for the 5.7 mm heat-set insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zj",
+    "expression": "-desk_t - clamp_gap",
+    "comment": "Derived: Z of the lower jaw's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z0",
+    "expression": "zj - bt",
+    "comment": "Derived: Z of the lower jaw's underside, where the knob seats."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zs",
+    "expression": "z0 - drop",
+    "comment": "Derived: Z of the hook's seat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xb",
+    "expression": "edge_c + wall",
+    "comment": "Derived: X of the back's outer face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xs",
+    "expression": "-jaw_l/2",
+    "comment": "Derived: X of the screw, halfway along the jaws."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_d",
+    "expression": "4 mm",
+    "comment": "Derived: hole for the M3 x 5.7 heat-set insert (inventory m3x5.7-heat-set-insert)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5 mm",
+    "comment": "Derived: M3 socket head diameter (inventory, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "3 mm",
+    "comment": "Derived: M3 socket head height (inventory, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_h",
+    "expression": "6 mm",
+    "comment": "Derived: knob height, the head's 3 mm plus 3 mm of grip below it."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_d",
+    "expression": "head_d + 0.2 mm",
+    "comment": "Derived: pocket in the knob for the screw head, a glue fit."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Hanger Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-jaw_l",
+      "-jaw_t"
+     ],
+     [
+      "xb",
+      "-jaw_t"
+     ],
+     [
+      "xb",
+      "-(zs)"
+     ],
+     [
+      "xb + seat",
+      "-(zs)"
+     ],
+     [
+      "xb + seat",
+      "-(zs + hook_lip)"
+     ],
+     [
+      "xb + seat + wall",
+      "-(zs + hook_lip)"
+     ],
+     [
+      "xb + seat + wall",
+      "-(zs - wall)"
+     ],
+     [
+      "edge_c",
+      "-(zs - wall)"
+     ],
+     [
+      "edge_c",
+      "-(z0)"
+     ],
+     [
+      "-jaw_l",
+      "-(z0)"
+     ],
+     [
+      "-jaw_l",
+      "-(zj)"
+     ],
+     [
+      "edge_c",
+      "-(zj)"
+     ],
+     [
+      "edge_c",
+      "0 mm"
+     ],
+     [
+      "-jaw_l",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hanger Profile",
+    "distance": "width",
+    "direction": "symmetric",
+    "name": "Hanger",
+    "body_name": "Hanger"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "xs",
+     "0 mm",
+     "z0"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "bt",
+    "type": "simple",
+    "name": "Insert Hole",
+    "targets": [
+     "Hanger"
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 10,
+    "at": [
+     [
+      -13,
+      0,
+      -43
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Knob Outline",
+    "offset": "z0 - knob_h"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "xs",
+     "0 mm"
+    ],
+    "diameter": "knob_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Knob Outline",
+    "distance": "knob_h",
+    "name": "Knob",
+    "body_name": "Knob"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Head Pocket Outline",
+    "offset": "z0 - head_h"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "xs",
+     "0 mm"
+    ],
+    "diameter": "pocket_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Head Pocket Outline",
+    "distance": "head_h",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Head Pocket"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Hanger",
+    "point": [
+     -20,
+     -15,
+     2
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Knob",
+    "point": [
+     -15,
+     4,
+     -49
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
