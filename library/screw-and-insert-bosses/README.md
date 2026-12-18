@@ -62,12 +62,14 @@ Every sketch ends at 0 degrees of freedom.
 
 ## Hardware and sources
 
-| Item | Part number | Supplier | Drawing or CAD link | Dimensions used |
-| --- | --- | --- | --- | --- |
-| Heat-set insert M3 x 5.7 | CNC Kitchen Threaded Inserts M3 Standard (ruthex RX-M3x5.7 lists the same table) | CNC Kitchen via 3DJake or Prusa | [CNC Kitchen table](https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard), [ruthex table](https://www.3djake.uk/ruthex/threaded-insert-m3-100-pieces) | D1 4.6, D2 3.9, hole D3 4.0, L 5.7, min wall 1.6 mm |
-| Socket head cap screw M3 x 10, ISO 4762, qty 2 | Any ISO 4762 M3 x 10, e.g. Accu SSCF-M3-10-A2 | Accu or any | [Accu SSCF-M3-10-A2](https://accu-components.com/us/metric-cap-head-screws/3819-SSCF-M3-10-A2) | d 3, pitch 0.5, head 5.5 x 3, socket 2.5 x 1.3 |
+Part numbers, specs and supplier links are in the [hardware inventory](../../hardware/INVENTORY.md). Supplier STEP files are not in the repo: download them into `hardware/cad/` (see `python3 tools/hardware.py status`).
 
-The screws are SolidCraft's own ISO 4762 standard parts, and their dimensions match the Accu datasheet. The insert is drawing-based: a plain D1 envelope with a 3 mm bore, without the knurl or the D2 lead. No supplier CAD files are committed, because supplier CAD terms generally forbid redistributing them.
+| Part (inventory id) | Qty | Role | Dimensions used | How it is modelled here |
+| --- | --- | --- | --- | --- |
+| `m3x5.7-heat-set-insert` (McMaster 94459A140, CNC Kitchen M3 Standard) | 1 | Melted into the left boss | D1 4.6, hole D3 4.0, L 5.7, min wall 1.6 mm from the [CNC Kitchen table](https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard) | Drawing-based: plain D1 envelope with a 3 mm bore, no knurl or D2 lead |
+| `m3x10-socket-head-screw` (McMaster 91292A113) | 2 | Clamp the lid | d 3, pitch 0.5, head 5.5 x 3, 2.5 mm hex | SolidCraft ISO 4762 standard part, dimensions match the supplier pages |
+
+The library keeps SolidCraft's own standard parts and drawing-based envelopes so the repo stays shareable. To check against the exact supplier geometry, download the STEP and bring it in with `file.insert_step`.
 
 ## Check results
 

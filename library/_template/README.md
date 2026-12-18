@@ -19,7 +19,9 @@
 
 ## Hardware and sources
 
-| Item | Part number | Supplier | Drawing or CAD link | Dimensions used |
+List each purchased part by its id in [hardware/inventory.json](../../hardware/INVENTORY.md); add it there first if it is new.
+
+| Part (inventory id) | Qty | Role | Dimensions used | How it is modelled here |
 | --- | --- | --- | --- | --- |
 
 ## Check results

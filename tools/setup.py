@@ -188,6 +188,8 @@ def main() -> int:
         setup_mcp(cli, args.client)
     if not args.no_assets:
         get_assets()
+    subprocess.run([sys.executable, str(ROOT / "tools" / "hardware.py"), "status"], check=False)
+    say("supplier STEP files are optional: download any listed above from its link into hardware/cad/")
     ok = smoke_test()
     say("done: read AGENTS.md next" if ok else "the smoke test failed: see the lines above")
     if not args.no_mcp:

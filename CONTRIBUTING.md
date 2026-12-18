@@ -20,6 +20,10 @@ Rules:
 - Status moves `draft` → `validated_cad` (check_entry passes) → `print_tested` (a print was measured; record the results in the README). Never skip a step.
 - Record the SolidCraft version in `built_with`. After a SolidCraft upgrade, run `python3 tools/check_entry.py --all` and fix what breaks.
 
+## Add a purchased part
+
+Add it to `hardware/inventory.json`: a descriptive `id`, specs from the supplier page or the maker's table, every supplier with its part number and https link, `in_model_as`, and `cad_file` as `hardware/cad/<part number>.step`. Then run `python3 tools/hardware.py` to regenerate `INVENTORY.md`. Entries list parts in `entry.json` `hardware` as `{"part": "<inventory id>", "quantity": n, "role": "..."}`. Never commit supplier CAD.
+
 ## Change the agent docs
 
 Keep `AGENTS.md` and `docs/` consistent: a rule lives in one place and the others link to it. Check a SolidCraft command against `solidcraft-cli commands --id <command>` before documenting it.

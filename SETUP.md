@@ -27,7 +27,8 @@ On Windows use `py tools/setup.py`. The script is safe to run again. It:
 2. Writes SolidCraft's official agent skills (modeling, editing, checking, mechanisms) into `.claude/skills/` from that CLI, so they match its version.
 3. Adds SolidCraft's MCP server to the AI client (`solidcraft-cli mcp setup`).
 4. Gets the model files (STEP and 3MF) for every library entry: downloads `library-assets.zip` from the latest GitHub release, or rebuilds them from each entry's `build.json` when there is no release.
-5. Runs the smoke test (`tests/smoke`), which builds a small plate, walks its parameters and checks its volumes.
+5. Lists the hardware inventory's supplier STEP files and which are missing from `hardware/cad/`. These are not downloaded automatically, because supplier terms forbid it.
+6. Runs the smoke test (`tests/smoke`), which builds a small plate, walks its parameters and checks its volumes.
 
 It ends with `done: read AGENTS.md next` when everything worked.
 
@@ -36,6 +37,7 @@ It ends with `done: read AGENTS.md next` when everything worked.
 - Tell the user to restart their AI client so it loads the SolidCraft MCP server.
 - Optional: the SolidCraft desktop app ([solidcraft.io/download](https://solidcraft.io/download)) lets the user watch the agent model live. In the app, turn on **Preferences → Assistant → Agents through MCP → Let AI agents connect**.
 - Read [AGENTS.md](AGENTS.md). It is the agent's instructions from now on. If your tool doesn't read AGENTS.md by itself, load it as the project or system instructions.
+- Tell the user that supplier CAD for screws and inserts is optional. They can download a part's STEP from the link in [hardware/INVENTORY.md](hardware/INVENTORY.md) and save it under the name it gives in `hardware/cad/`. The models work without it.
 - Read [library/CATALOG.md](library/CATALOG.md) to see which reference models exist and what each is for.
 
 ## If something fails
