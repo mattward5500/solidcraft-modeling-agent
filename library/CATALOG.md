@@ -78,6 +78,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -122,6 +123,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -219,6 +221,20 @@ A phone or small tablet stand with a front lip, a slanted back support at a set 
 - **Related:** fit-test-coupon, wall-hook-keyhole, cable-clip
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [device-stand/](device-stand/)
+
+### 2020 extrusion corner bracket
+
+Folder and id: `extrusion-corner-bracket`
+
+An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at a right angle, with side gussets and M3 clearance holes on each face's slot centreline.
+
+- **Teaches:** Placing fastener holes from a vendor's slot drawing: the bracket's width is the extrusion face, every hole sits on the slot centreline, the holes are patterned along each leg with a parameter count, and the first hole is pushed out far enough that the two legs' screw heads clear each other.
+- **Use for:** replacement-part, multi-part-printed-assembly
+- **Parameters:** `leg_l`, `screws_n`, `t`, `gusset_t`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude symmetric and join, sketch on an offset XZ plane, solid.hole with ISO 273 clearance, solid.pattern.rectangular with a parameter count and spacing, parts.insert socket head cap screw seated on a hole, body.print_face, inspect.interference
+- **Related:** screw-and-insert-bosses, device-stand, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [extrusion-corner-bracket/](extrusion-corner-bracket/)
 
 ### Fit test coupon
 
