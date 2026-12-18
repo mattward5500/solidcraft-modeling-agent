@@ -1,0 +1,343 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_l",
+    "expression": "25 mm",
+    "comment": "Length of each leg from the outside corner. Range 25 to 40 mm; 25 mm still fits two screws per leg at the thickest t.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screws_n",
+    "expression": "1",
+    "comment": "M3 screws in each leg, on the slot centreline. Range 1 to 2.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t",
+    "expression": "4 mm",
+    "comment": "Leg thickness. Range 3 to 5 mm: with an M3 x 8 screw the tip then sits 3 to 5 mm into the 6 mm deep slot.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gusset_t",
+    "expression": "3 mm",
+    "comment": "Thickness of each side gusset, at the two edges of the 20 mm face. Range 2 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_w",
+    "expression": "20 mm",
+    "comment": "Derived: width of the extrusion face, Misumi 5 series 20 x 20 frame."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5 mm",
+    "comment": "Derived: M3 socket head diameter (hardware inventory, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "3 mm",
+    "comment": "Derived: M3 socket head height (hardware inventory, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "e1",
+    "expression": "t + head_h + head_d/2 + 0.5 mm",
+    "comment": "Derived: closest a hole centre comes to the inside corner, so a head clears the other leg's face and its screw head."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp",
+    "expression": "(leg_l - e1)/screws_n",
+    "comment": "Derived: spacing of the holes along each leg; the first sits half a spacing past e1."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x1",
+    "expression": "e1 + sp/2",
+    "comment": "Derived: distance of the first hole from the outside corner."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Bracket Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm",
+      "0 mm"
+     ],
+     [
+      "leg_l",
+      "0 mm"
+     ],
+     [
+      "leg_l",
+      "-t"
+     ],
+     [
+      "t",
+      "-t"
+     ],
+     [
+      "t",
+      "-leg_l"
+     ],
+     [
+      "0 mm",
+      "-leg_l"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Bracket Profile",
+    "distance": "face_w",
+    "direction": "symmetric",
+    "name": "Bracket",
+    "body_name": "Corner Bracket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Gusset Right Profile",
+    "offset": "face_w/2 - gusset_t"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "t",
+      "-t"
+     ],
+     [
+      "leg_l",
+      "-t"
+     ],
+     [
+      "t",
+      "-leg_l"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Gusset Right Profile",
+    "distance": "gusset_t",
+    "operation": "join",
+    "targets": [
+     "Corner Bracket"
+    ],
+    "name": "Gusset Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Gusset Left Profile",
+    "offset": "-face_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "t",
+      "-t"
+     ],
+     [
+      "leg_l",
+      "-t"
+     ],
+     [
+      "t",
+      "-leg_l"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Gusset Left Profile",
+    "distance": "gusset_t",
+    "operation": "join",
+    "targets": [
+     "Corner Bracket"
+    ],
+    "name": "Gusset Left"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "x1",
+     "0 mm",
+     "t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "type": "simple",
+    "name": "Beam Hole",
+    "targets": [
+     "Corner Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Beam Hole"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "screws_n",
+    "spacing1": "sp",
+    "name": "Beam Holes"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "t",
+     "0 mm",
+     "x1"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "type": "simple",
+    "name": "Post Hole",
+    "targets": [
+     "Corner Bracket"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Post Hole"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": "screws_n",
+    "spacing1": "sp",
+    "name": "Post Holes"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "at": [
+     [
+      19.325,
+      0,
+      4
+     ]
+    ],
+    "name": "M3 Screw Beam"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "at": [
+     [
+      4,
+      0,
+      19.325
+     ]
+    ],
+    "name": "M3 Screw Post"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Corner Bracket",
+    "point": [
+     12,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
