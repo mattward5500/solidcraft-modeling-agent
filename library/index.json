@@ -3,6 +3,65 @@
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
   "entries": [
     {
+      "id": "bearing-pillow-block",
+      "name": "Bearing pillow block",
+      "summary": "A one-piece printed pillow block that holds a 608 ball bearing (8 x 22 x 7 mm) on a press fit, screwed down with two M3 socket head screws into heat-set inserts.",
+      "teaches": "A bearing seat as one counterbored hole: the counterbore is the outer ring plus a press-fit clearance and exactly as deep as the bearing, the through hole is a shoulder sized between the inner ring's outside diameter and the datasheet's housing shoulder maximum.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "knob-on-shaft"
+      ],
+      "tags": [
+        "pillow block",
+        "bearing housing",
+        "608",
+        "skateboard bearing",
+        "ball bearing",
+        "press fit",
+        "shaft support",
+        "8 mm shaft",
+        "m3",
+        "heat-set insert",
+        "fdm"
+      ],
+      "interfaces": [
+        "608 bearing outer ring in the bore (press fit from the fit test coupon)",
+        "8 mm shaft through the bearing",
+        "two M3 socket head screws down through the feet into M3 heat-set inserts in the mounting part"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed polyline with expression points",
+        "sketch.circle.center",
+        "solid.extrude symmetric join",
+        "solid.hole counterbore with expression diameters and depth",
+        "solid.hole clearance M3",
+        "parts.insert socket_head_cap_screw",
+        "parts.insert bearing 608 with flip",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/bearing-pillow-block",
+      "parameters": [
+        "bore_clear",
+        "shoulder_d",
+        "shoulder_t",
+        "wall",
+        "base_t",
+        "tab_l"
+      ]
+    },
+    {
       "id": "box-with-lift-off-lid",
       "name": "Box with lift-off lid",
       "summary": "A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.",

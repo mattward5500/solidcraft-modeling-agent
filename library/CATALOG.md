@@ -74,6 +74,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
@@ -116,6 +117,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -143,6 +145,20 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ## All models
+
+### Bearing pillow block
+
+Folder and id: `bearing-pillow-block`
+
+A one-piece printed pillow block that holds a 608 ball bearing (8 x 22 x 7 mm) on a press fit, screwed down with two M3 socket head screws into heat-set inserts.
+
+- **Teaches:** A bearing seat as one counterbored hole: the counterbore is the outer ring plus a press-fit clearance and exactly as deep as the bearing, the through hole is a shoulder sized between the inner ring's outside diameter and the datasheet's housing shoulder maximum.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `bore_clear`, `shoulder_d`, `shoulder_t`, `wall`, `base_t`, `tab_l`
+- **SolidCraft features:** sketch.line closed polyline with expression points, sketch.circle.center, solid.extrude symmetric join, solid.hole counterbore with expression diameters and depth, solid.hole clearance M3, parts.insert socket_head_cap_screw, parts.insert bearing 608 with flip, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-and-insert-bosses, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [bearing-pillow-block/](bearing-pillow-block/)
 
 ### Box with lift-off lid
 
