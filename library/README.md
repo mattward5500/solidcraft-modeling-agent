@@ -36,7 +36,7 @@ Fourteen models, chosen from what hobbyists most often design and print, built i
 | 1 | [fit-test-coupon](fit-test-coupon/) | Fit test coupon | Real printer clearances from a ladder of holes and slots driven by expressions | validated_cad |
 | 2 | [screw-and-insert-bosses](screw-and-insert-bosses/) | Screw and insert bosses | M3 heat-set insert and pilot-hole bosses with counterbored lid and real ISO 4762 screws | validated_cad |
 | 3 | `snap-fit-latch` | Snap-fit latch | Cantilever hook with lead-in, retention and stop as separate features | planned |
-| 4 | `box-with-lift-off-lid` | Box with lift-off lid | Shelled box, lid lip and fit clearance from one section | planned |
+| 4 | [box-with-lift-off-lid](box-with-lift-off-lid/) | Box with lift-off lid | Shelled box, lid lip and fit clearance from one section | validated_cad |
 | 5 | `hinged-box-with-latch` | Hinged box with latch | Pin hinge knuckles and stops on one axis, plus a latch | planned |
 | 6 | `screw-top-jar` | Screw-top jar | Printable thread from a helix sweep, with lid clearance | planned |
 | 7 | `gridfinity-bin-and-baseplate` | Gridfinity-compatible bin and baseplate | Modular grid sizing from the open Gridfinity spec | planned |

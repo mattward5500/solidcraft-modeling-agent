@@ -1,0 +1,329 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "box_l",
+    "expression": "80 mm",
+    "comment": "Outside length of box and lid. Range 40 to 200 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "box_w",
+    "expression": "60 mm",
+    "comment": "Outside width of box and lid. Range 30 to 150 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "box_h",
+    "expression": "40 mm",
+    "comment": "Box height to the rim, lid not included. Range 20 to 120 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2 mm",
+    "comment": "Box wall and floor thickness. Range 1.2 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_r",
+    "expression": "6 mm",
+    "comment": "Outside corner radius in plan. Keep it above wall + 1 mm and below box_w/2. Range 5 to 20 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "2.4 mm",
+    "comment": "Lid plate thickness. Range 1.6 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "6 mm",
+    "comment": "Depth the lid lip reaches into the box. Range 3 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_t",
+    "expression": "1.6 mm",
+    "comment": "Lid lip wall thickness. Range 1.2 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_gap",
+    "expression": "0.2 mm",
+    "comment": "Clearance per side between the lip and the box wall. Take it from fit-test-coupon (half its diametral slip-fit clearance). Range 0.05 to 0.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lead_in",
+    "expression": "0.5 mm",
+    "comment": "45 degree chamfer on the lip's leading edge that guides the lid in. Range 0.2 to 1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_out",
+    "expression": "wall + fit_gap",
+    "comment": "Derived: inset of the lip's outer face from the outside outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_in",
+    "expression": "lip_out + lip_t",
+    "comment": "Derived: inset of the lip's inner face from the outside outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_out_r",
+    "expression": "corner_r - lip_out",
+    "comment": "Derived: lip outer corner radius, the box's inner radius less fit_gap, so the gap is even all round."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_in_r",
+    "expression": "max(corner_r - lip_in, 0.5 mm)",
+    "comment": "Derived: lip inner corner radius, kept at 0.5 mm or more."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Box Outline"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-box_l/2 + 0 mm",
+     "-box_w/2 + 0 mm"
+    ],
+    "p1": [
+     "box_l/2 - 0 mm",
+     "box_w/2 - 0 mm"
+    ],
+    "radius": "corner_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Box Outline",
+    "distance": "box_h",
+    "name": "Box Block",
+    "body_name": "Box"
+   }
+  },
+  {
+   "command": "solid.shell",
+   "params": {
+    "body": "Box",
+    "faces": [
+     [
+      0,
+      0,
+      40
+     ]
+    ],
+    "thickness": "wall",
+    "name": "Box Shell"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lid Outline",
+    "offset": "box_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-box_l/2 + 0 mm",
+     "-box_w/2 + 0 mm"
+    ],
+    "p1": [
+     "box_l/2 - 0 mm",
+     "box_w/2 - 0 mm"
+    ],
+    "radius": "corner_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lid Outline",
+    "distance": "lid_t",
+    "name": "Lid Plate",
+    "body_name": "Lid"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lip Outer",
+    "offset": "box_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-box_l/2 + lip_out",
+     "-box_w/2 + lip_out"
+    ],
+    "p1": [
+     "box_l/2 - lip_out",
+     "box_w/2 - lip_out"
+    ],
+    "radius": "lip_out_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lip Outer",
+    "distance": "lip_h",
+    "direction": "negative",
+    "operation": "join",
+    "targets": [
+     "Lid"
+    ],
+    "name": "Lip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lip Inner",
+    "offset": "box_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "-box_l/2 + lip_in",
+     "-box_w/2 + lip_in"
+    ],
+    "p1": [
+     "box_l/2 - lip_in",
+     "box_w/2 - lip_in"
+    ],
+    "radius": "lip_in_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lip Inner",
+    "distance": "lip_h",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Lid"
+    ],
+    "name": "Lip Hollow"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "body": "Lid",
+    "edges": [
+     [
+      0,
+      -27.8,
+      34
+     ]
+    ],
+    "distance": "lead_in",
+    "name": "Lip Lead-in"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Box",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Lid",
+    "point": [
+     0,
+     0,
+     42.4
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
