@@ -1,0 +1,441 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_d",
+    "expression": "52.1 mm",
+    "comment": "Spool centre hole diameter. Default: 3DFuel 1 kg spool. Range 52 to 58 mm, the 1 kg bores Snapmaker lists.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spool_w",
+    "expression": "68 mm",
+    "comment": "Spool outside width. Default: 3DFuel 1 kg spool. Range 50 to 70 mm, the widths Snapmaker lists.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_d",
+    "expression": "200 mm",
+    "comment": "Spool flange (outside) diameter; sets the axle height. Default: 3DFuel 1 kg spool. Range 190 to 210 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spool_clear",
+    "expression": "2 mm",
+    "comment": "Diametral clearance of the spool's bore on the axle, so it turns freely. Range 1 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cradle_clear",
+    "expression": "0.4 mm",
+    "comment": "Diametral clearance of the axle in the cradles. Take it from fit-test-coupon: a hole that slides freely. Range 0.2 to 0.6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap",
+    "expression": "5 mm",
+    "comment": "Gap between each spool face and an upright. Range 3 to 10 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_gap",
+    "expression": "10 mm",
+    "comment": "Gap under the spool's flange. Range 5 to 20 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_t",
+    "expression": "6 mm",
+    "comment": "Upright thickness. Range 5 to 10 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "5 mm",
+    "comment": "Base plate thickness. Range 4 to 8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_wall",
+    "expression": "3 mm",
+    "comment": "Axle tube wall. Range 2 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "side",
+    "expression": "8 mm",
+    "comment": "Upright material each side of the cradle. Range 6 to 12 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_od",
+    "expression": "bore_d - spool_clear",
+    "comment": "Derived: axle tube outside diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_id",
+    "expression": "axle_od - 2*axle_wall",
+    "comment": "Derived: axle tube bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n_w",
+    "expression": "axle_od + cradle_clear",
+    "comment": "Derived: cradle width and diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_z",
+    "expression": "base_t + flange_d/2 + floor_gap",
+    "comment": "Derived: axle centre height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_top",
+    "expression": "axle_z + n_w/2",
+    "comment": "Derived: top of the uprights."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "up_w",
+    "expression": "n_w + 2*side",
+    "comment": "Derived: upright width across Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_in",
+    "expression": "spool_w/2 + gap",
+    "comment": "Derived: X of each upright's inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_len",
+    "expression": "2*(x_in + up_t + 3 mm)",
+    "comment": "Derived: axle length, 3 mm past each upright."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_y",
+    "expression": "0.6*flange_d",
+    "comment": "Derived: base depth across Y, for stability."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Outline"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(x_in + up_t)",
+      "-base_y/2"
+     ],
+     [
+      "x_in + up_t",
+      "-base_y/2"
+     ],
+     [
+      "x_in + up_t",
+      "base_y/2"
+     ],
+     [
+      "-(x_in + up_t)",
+      "base_y/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Outline",
+    "distance": "base_t",
+    "name": "Base",
+    "body_name": "Stand"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Upright Right Profile",
+    "offset": "x_in"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-up_w/2",
+      "base_t"
+     ],
+     [
+      "up_w/2",
+      "base_t"
+     ],
+     [
+      "up_w/2",
+      "up_top"
+     ],
+     [
+      "-up_w/2",
+      "up_top"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Upright Right Profile",
+    "distance": "up_t",
+    "operation": "join",
+    "targets": [
+     "Stand"
+    ],
+    "name": "Upright Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Upright Left Profile",
+    "offset": "-(x_in + up_t)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-up_w/2",
+      "base_t"
+     ],
+     [
+      "up_w/2",
+      "base_t"
+     ],
+     [
+      "up_w/2",
+      "up_top"
+     ],
+     [
+      "-up_w/2",
+      "up_top"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Upright Left Profile",
+    "distance": "up_t",
+    "operation": "join",
+    "targets": [
+     "Stand"
+    ],
+    "name": "Upright Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Cradle Outline"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "axle_z"
+    ],
+    "diameter": "n_w"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-n_w/2",
+      "axle_z"
+     ],
+     [
+      "n_w/2",
+      "axle_z"
+     ],
+     [
+      "n_w/2",
+      "up_top + 1 mm"
+     ],
+     [
+      "-n_w/2",
+      "up_top + 1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cradle Outline",
+    "distance": "axle_len + 10 mm",
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "Stand"
+    ],
+    "profiles": "all",
+    "name": "Cradles"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Axle Section",
+    "offset": "-axle_len/2"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "axle_z"
+    ],
+    "diameter": "axle_od"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "axle_z"
+    ],
+    "diameter": "axle_id"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Axle Section",
+    "distance": "axle_len",
+    "name": "Axle",
+    "body_name": "Axle"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Stand",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Axle",
+    "point": [
+     -48,
+     0,
+     138.55
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
