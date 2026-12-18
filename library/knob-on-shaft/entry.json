@@ -1,0 +1,248 @@
+{
+  "id": "knob-on-shaft",
+  "name": "Knob on shaft",
+  "summary": "A fluted replacement knob that pushes onto a D-shaft, with a recess that clears the panel nut, a pointer groove over the flat, and a row for knurled shafts.",
+  "teaches": "A D-bore made as a round bore with a flat key joined back in, so no arc meets a line at a tangent at any clearance, plus a feature pattern whose count is a parameter and a configuration row that suppresses the key for a round bore.",
+  "use_for": [
+    "replacement-part"
+  ],
+  "take_from_it": "Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies.",
+  "related": [
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "knob",
+    "potentiometer knob",
+    "encoder knob",
+    "d-shaft",
+    "d-bore",
+    "knurled shaft",
+    "replacement part",
+    "grip flutes",
+    "circular pattern",
+    "configuration",
+    "pointer",
+    "fdm"
+  ],
+  "interfaces": [
+    "D-shaft, pushed on (snug fit from the fit test coupon)",
+    "knurled shaft with the Knurled shaft row",
+    "clears a panel nut and washer"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.circle.center with trigonometric expression centre",
+    "sketch.line closed rectangle with expression corners",
+    "solid.extrude cut and join",
+    "solid.pattern.circular with a parameter count",
+    "config.configure and config.row suppression",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "shaft_d",
+      "default": 6,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Shaft diameter",
+      "source": "Proposed default: 6 mm is common on hobby potentiometers and encoders. Measure your shaft"
+    },
+    {
+      "name": "flat_depth",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Shaft diameter minus the across-flat size",
+      "source": "Proposed default: a 6 mm shaft with a 4.5 mm flat. Measure your shaft"
+    },
+    {
+      "name": "bore_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Bore clearance on the diameter and across the flat",
+      "source": "Snug push fit from fit-test-coupon"
+    },
+    {
+      "name": "engage",
+      "default": 8,
+      "min": 6,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Shaft length inside the knob above the recess",
+      "source": "Proposed default: measure the shaft's length above the nut and leave a gap"
+    },
+    {
+      "name": "nut_clear_d",
+      "default": 14,
+      "min": 10,
+      "max": 18,
+      "unit": "mm",
+      "purpose": "Recess diameter over the panel nut",
+      "source": "Proposed default: clears a 7/16 in or M7 nut with a washer"
+    },
+    {
+      "name": "nut_clear_h",
+      "default": 3,
+      "min": 1,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Recess depth over the panel nut",
+      "source": "Proposed default"
+    },
+    {
+      "name": "knob_d",
+      "default": 24,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Knob diameter",
+      "source": "Proposed default"
+    },
+    {
+      "name": "knob_h",
+      "default": 16,
+      "min": 14,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "Knob height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flutes",
+      "default": 12,
+      "min": 8,
+      "max": 16,
+      "unit": "",
+      "purpose": "Number of grip flutes",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flute_d",
+      "default": 3,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Flute diameter, centred on the rim",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ptr_w",
+      "default": 1.5,
+      "min": 1,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Pointer groove width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ptr_l",
+      "default": 6,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Pointer groove length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ptr_d",
+      "default": 1,
+      "min": 0.6,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Pointer groove depth",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ptr_edge",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Pointer groove's outer end to the rim",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Knob",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        16
+      ],
+      "note": "Cylinder pi*R^2*knob_h less flutes*lens(R, r, d = R)*knob_h, where lens is the circle-circle overlap (12 x 3.4405), less the D-bore area (pi*bore_r^2 minus the segment beyond the flat, bore_r^2*acos(f/bore_r) - f*sqrt(bore_r^2 - f^2) = 5.6353, so 24.5554) times engage, less the recess pi*(nut_clear_d/2)^2*nut_clear_h, less the pointer ptr_w*ptr_l*ptr_d"
+    },
+    {
+      "case": {
+        "knob_d": "36 mm",
+        "knob_h": "22 mm",
+        "flutes": "16",
+        "flute_d": "4 mm",
+        "shaft_d": "6.35 mm",
+        "flat_depth": "1 mm",
+        "engage": "10 mm"
+      },
+      "body": "Knob",
+      "volume_mm3": 19458.502,
+      "bbox_min": [
+        -18.0,
+        -18.0,
+        0
+      ],
+      "bbox_max": [
+        18.0,
+        18.0,
+        22
+      ],
+      "note": "Same formula for a large knob on a 1/4 in shaft: lens 6.135, D-bore area 30.444"
+    },
+    {
+      "case": {
+        "shaft_d": "4 mm",
+        "flat_depth": "2.5 mm",
+        "bore_clear": "0.6 mm",
+        "nut_clear_d": "10 mm",
+        "nut_clear_h": "6 mm",
+        "knob_h": "18 mm",
+        "flutes": "8"
+      },
+      "body": "Knob",
+      "volume_mm3": 7108.211,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        18
+      ],
+      "note": "Same formula with the flat past the axis (f = -0.4): D-bore area 7.3907"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Clearance from library/fit-test-coupon",
+    "Shaft size: measure the shaft or read its datasheet; defaults are proposed"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
