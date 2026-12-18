@@ -3,6 +3,65 @@
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
   "entries": [
     {
+      "id": "box-with-lift-off-lid",
+      "name": "Box with lift-off lid",
+      "summary": "A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.",
+      "teaches": "Deriving every mating outline from one wall section: the lip's corners and faces are offsets of the outer outline by wall + fit_gap and lip_t, so the fit stays even all round at any size, radius or clearance.",
+      "use_for": [
+        "storage-box",
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "organizer-system"
+      ],
+      "take_from_it": "Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses"
+      ],
+      "tags": [
+        "box",
+        "lid",
+        "lip",
+        "shell",
+        "clearance",
+        "slip fit",
+        "lead-in",
+        "rounded rectangle",
+        "fdm"
+      ],
+      "interfaces": [
+        "lip in opening (slip fit)",
+        "lid on rim"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude",
+        "solid.shell",
+        "solid.extrude join and cut",
+        "solid.chamfer",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/box-with-lift-off-lid",
+      "parameters": [
+        "box_l",
+        "box_w",
+        "box_h",
+        "wall",
+        "corner_r",
+        "lid_t",
+        "lip_h",
+        "lip_t",
+        "fit_gap",
+        "lead_in"
+      ]
+    },
+    {
       "id": "fit-test-coupon",
       "name": "Fit test coupon",
       "summary": "A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.",

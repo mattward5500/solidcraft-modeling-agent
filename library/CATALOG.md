@@ -14,6 +14,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -40,6 +41,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 
 ### Electronics enclosure
@@ -48,6 +50,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -57,6 +60,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -106,6 +110,20 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 No models yet.
 
 ## All models
+
+### Box with lift-off lid
+
+Folder and id: `box-with-lift-off-lid`
+
+A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.
+
+- **Teaches:** Deriving every mating outline from one wall section: the lip's corners and faces are offsets of the outer outline by wall + fit_gap and lip_t, so the fit stays even all round at any size, radius or clearance.
+- **Use for:** storage-box, electronics-enclosure, multi-part-printed-assembly, organizer-system
+- **Parameters:** `box_l`, `box_w`, `box_h`, `wall`, `corner_r`, `lid_t`, `lip_h`, `lip_t`, `fit_gap`, `lead_in`
+- **SolidCraft features:** sketch.rectangle.rounded with expression corners, solid.extrude, solid.shell, solid.extrude join and cut, solid.chamfer, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-and-insert-bosses
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [box-with-lift-off-lid/](box-with-lift-off-lid/)
 
 ### Fit test coupon
 
