@@ -1,0 +1,180 @@
+{
+  "id": "cable-clip",
+  "name": "Cable clip",
+  "summary": "A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one M3 socket head screw through a side tab.",
+  "teaches": "A flexing snap-on ring from one extruded side profile: bore from the bundle diameter plus a fit clearance, mouth narrower than the bundle by a squeeze parameter, printed on its side so the arms bend along the layers.",
+  "use_for": [
+    "cable-management"
+  ],
+  "take_from_it": "Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side.",
+  "related": [
+    "fit-test-coupon",
+    "snap-fit-latch",
+    "screw-and-insert-bosses"
+  ],
+  "tags": [
+    "cable clip",
+    "cable management",
+    "snap-on",
+    "c-clip",
+    "ring",
+    "screw tab",
+    "m3",
+    "fdm",
+    "print on side"
+  ],
+  "interfaces": [
+    "cable bundle in bore (snap-over, clearance fit)",
+    "M3 socket head screw through tab (clearance hole)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with expression points",
+    "sketch.circle.center",
+    "solid.extrude symmetric join and cut",
+    "solid.hole clearance M3",
+    "parts.insert socket_head_cap_screw",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "bundle_d",
+      "default": 8,
+      "min": 3,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Diameter of the cable bundle the clip holds",
+      "source": "Measure the bundle; 8 mm is a proposed default (a few USB or power leads)"
+    },
+    {
+      "name": "fit_clear",
+      "default": 0.4,
+      "min": 0,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Diametral clearance between bundle and bore",
+      "source": "Set from fit-test-coupon: the diametral clearance of a hole that slides freely"
+    },
+    {
+      "name": "mouth_squeeze",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "How much narrower the mouth is than the bundle",
+      "source": "Proposed default; more squeeze holds harder and strains the arms more"
+    },
+    {
+      "name": "clip_wall",
+      "default": 2,
+      "min": 1.2,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Ring wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "clip_w",
+      "default": 10,
+      "min": 8,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "Clip width along the cable",
+      "source": "Proposed default; 8 mm leaves room for the 5.5 mm screw head"
+    },
+    {
+      "name": "base_t",
+      "default": 3,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Foot and tab thickness, and the floor under the bore",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tab_l",
+      "default": 9,
+      "min": 8,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Screw tab length beyond the ring",
+      "source": "Proposed default; 8 mm keeps the 5.5 mm head clear of the ring"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Cable Clip",
+      "volume_mm3": 1000.888,
+      "bbox_min": [
+        -5.0,
+        -6.2,
+        0
+      ],
+      "bbox_max": [
+        5.0,
+        15.2,
+        12.48
+      ],
+      "note": "Profile area = foot rectangle (2*ro + tab_l)*base_t + ring disc pi*ro^2 - disc segment below the foot top (ro^2*acos(d/ro) - d*sqrt(ro^2-d^2), d = z_c - base_t = ri) - bore pi*ri^2 - mouth strip through the ring [S(ro) - S(ri)], S(r) = a*sqrt(r^2-a^2) + r^2*asin(a/r), a = mouth_w/2. Volume = area*clip_w - pi*1.7^2*base_t (ISO 273 normal M3 clearance 3.4 mm). Here ri = 4.2, ro = 6.2, a = 3.25: 102.8125*10 - 27.237. Top of bbox = z_c + sqrt(ro^2 - a^2), the ring's cut ends."
+    },
+    {
+      "case": {
+        "bundle_d": "16 mm",
+        "clip_w": "16 mm"
+      },
+      "body": "Cable Clip",
+      "volume_mm3": 2432.336,
+      "bbox_min": [
+        -8.0,
+        -10.2,
+        0
+      ],
+      "bbox_max": [
+        8.0,
+        19.2,
+        18.375
+      ],
+      "note": "Same formula with bundle_d 16 and clip_w 16: ri = 8.2, ro = 10.2, a = 7.25"
+    },
+    {
+      "case": {
+        "bundle_d": "4 mm",
+        "clip_wall": "1.6 mm",
+        "mouth_squeeze": "1 mm"
+      },
+      "body": "Cable Clip",
+      "volume_mm3": 652.341,
+      "bbox_min": [
+        -5.0,
+        -3.8,
+        0
+      ],
+      "bbox_max": [
+        5.0,
+        12.8,
+        8.691
+      ],
+      "note": "Same formula with a small bundle and thin wall: ri = 2.2, ro = 3.8, a = 1.5"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 1,
+      "role": "Holds the clip down through the tab, into an M3 heat-set insert or tapped hole in the surface it mounts on"
+    }
+  ],
+  "sources": [
+    "ISO 4762 M3 head (5.5 mm diameter, 3.0 mm high) and ISO 273 normal M3 clearance (3.4 mm), from hardware/INVENTORY.md and SolidCraft's standard parts",
+    "Clearance from library/fit-test-coupon"
+  ],
+  "status": "draft",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

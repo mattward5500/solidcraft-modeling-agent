@@ -1,0 +1,324 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bundle_d",
+    "expression": "8 mm",
+    "comment": "Diameter of the cable bundle the clip holds. Measure the bundle. Range 3 to 20 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_clear",
+    "expression": "0.4 mm",
+    "comment": "Diametral (total) clearance between the bundle and the bore. Take it from fit-test-coupon: the diametral clearance of a free hole. Range 0 to 1.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mouth_squeeze",
+    "expression": "1.5 mm",
+    "comment": "How much narrower the mouth is than the bundle, so the clip snaps over it and holds. Range 0.5 to 2 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clip_wall",
+    "expression": "2 mm",
+    "comment": "Ring wall thickness; thicker grips harder and flexes less. Keep it below base_t. Range 1.2 to 2.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clip_w",
+    "expression": "10 mm",
+    "comment": "Clip width along the cable. Range 8 to 25 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "3 mm",
+    "comment": "Foot and screw tab thickness, also the floor under the bore. Keep it above clip_wall. Range 3 to 5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_l",
+    "expression": "9 mm",
+    "comment": "Screw tab length beyond the ring; the M3 hole sits in its middle. Range 8 to 14 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_d",
+    "expression": "bundle_d + fit_clear",
+    "comment": "Derived: bore diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_od",
+    "expression": "bore_d + 2*clip_wall",
+    "comment": "Derived: ring outside diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_r",
+    "expression": "ring_od/2",
+    "comment": "Derived: ring outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mouth_w",
+    "expression": "bundle_d - mouth_squeeze",
+    "comment": "Derived: mouth width at the ring's centre height, narrower than the bundle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_c",
+    "expression": "base_t + bore_d/2",
+    "comment": "Derived: ring centre height; the bore's bottom sits on the foot's top face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_y",
+    "expression": "ring_r + tab_l/2",
+    "comment": "Derived: screw hole position across the clip."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Foot Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-ring_r",
+      "0 mm"
+     ],
+     [
+      "ring_r + tab_l",
+      "0 mm"
+     ],
+     [
+      "ring_r + tab_l",
+      "base_t"
+     ],
+     [
+      "-ring_r",
+      "base_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Foot Profile",
+    "distance": "clip_w",
+    "direction": "symmetric",
+    "name": "Foot",
+    "body_name": "Cable Clip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Ring Profile"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "z_c"
+    ],
+    "diameter": "ring_od"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Ring Profile",
+    "distance": "clip_w",
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "Cable Clip"
+    ],
+    "name": "Ring"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Bore Profile"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "z_c"
+    ],
+    "diameter": "bore_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Bore Profile",
+    "distance": "clip_w + 2 mm",
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "Cable Clip"
+    ],
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Mouth Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-mouth_w/2",
+      "z_c"
+     ],
+     [
+      "mouth_w/2",
+      "z_c"
+     ],
+     [
+      "mouth_w/2",
+      "z_c + ring_r + 2 mm"
+     ],
+     [
+      "-mouth_w/2",
+      "z_c + ring_r + 2 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Mouth Profile",
+    "distance": "clip_w + 2 mm",
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "Cable Clip"
+    ],
+    "name": "Mouth"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "hole_y",
+     "base_t"
+    ],
+    "clearance": "M3",
+    "fit": "normal",
+    "type": "simple",
+    "name": "Screw Hole",
+    "targets": [
+     "Cable Clip"
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "at": [
+     [
+      1.7,
+      10.7,
+      3
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Cable Clip",
+    "point": [
+     -5,
+     -5.7,
+     1.5
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
