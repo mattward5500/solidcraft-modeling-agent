@@ -1,0 +1,437 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_d",
+    "expression": "6 mm",
+    "comment": "Shaft diameter. Measure yours; 6 mm is common on hobby potentiometers and encoders. Range 4 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flat_depth",
+    "expression": "1.5 mm",
+    "comment": "How much the D-flat takes off the shaft: shaft_d minus the across-flat size. 1.5 mm is a 6 mm shaft with a 4.5 mm flat. Range 0.5 to 2.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_clear",
+    "expression": "0.2 mm",
+    "comment": "Clearance of the bore over the shaft, on the diameter and across the flat. Take a snug push fit from fit-test-coupon. Range 0.1 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "engage",
+    "expression": "8 mm",
+    "comment": "Length of shaft inside the knob above the nut recess. Range 6 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_clear_d",
+    "expression": "14 mm",
+    "comment": "Recess diameter that clears the panel nut and washer. Range 10 to 18 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_clear_h",
+    "expression": "3 mm",
+    "comment": "Recess depth that clears the panel nut. Range 1 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_d",
+    "expression": "24 mm",
+    "comment": "Knob diameter. Range 20 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_h",
+    "expression": "16 mm",
+    "comment": "Knob height. Range 14 to 25 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flutes",
+    "expression": "12",
+    "unit": "",
+    "comment": "Number of grip flutes, a whole number. Range 8 to 16.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flute_d",
+    "expression": "3 mm",
+    "comment": "Flute diameter, centred on the rim. Range 2 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ptr_w",
+    "expression": "1.5 mm",
+    "comment": "Pointer groove width. Range 1 to 2.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ptr_l",
+    "expression": "6 mm",
+    "comment": "Pointer groove length. Range 3 to 8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ptr_d",
+    "expression": "1 mm",
+    "comment": "Pointer groove depth. Range 0.6 to 2 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ptr_edge",
+    "expression": "2 mm",
+    "comment": "Pointer groove's outer end to the rim. Range 1.5 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_r",
+    "expression": "(shaft_d + bore_clear) / 2",
+    "comment": "Derived: bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flat_y",
+    "expression": "bore_r - flat_depth",
+    "comment": "Derived: distance from the axis to the bore's flat (the flat faces +Y, toward the pointer)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bore_top",
+    "expression": "nut_clear_h + engage",
+    "comment": "Derived: height of the bore's end above the knob's bottom."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flute_a",
+    "expression": "90 deg + 180 deg / flutes",
+    "comment": "Derived: angle of the first flute, half a pitch off +Y so the pointer always sits between flutes."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Knob Outline"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "knob_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Knob Outline",
+    "distance": "knob_h",
+    "name": "Knob Body",
+    "body_name": "Knob"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Grip Flute"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "knob_d / 2 * cos(flute_a)",
+     "knob_d / 2 * sin(flute_a)"
+    ],
+    "diameter": "flute_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Grip Flute",
+    "distance": "knob_h",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Grip Flute"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Grip Flute"
+    ],
+    "axis": "Z",
+    "count": "flutes",
+    "name": "Grip Flutes"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft Bore"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "radius": "bore_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shaft Bore",
+    "distance": "bore_top",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Shaft Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Flat Key Outline"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-bore_r - 0.5 mm",
+      "flat_y"
+     ],
+     [
+      "bore_r + 0.5 mm",
+      "flat_y"
+     ],
+     [
+      "bore_r + 0.5 mm",
+      "bore_r + 0.5 mm"
+     ],
+     [
+      "-bore_r - 0.5 mm",
+      "bore_r + 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Flat Key Outline",
+    "distance": "bore_top",
+    "operation": "join",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Flat Key"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut Recess"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "nut_clear_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Nut Recess",
+    "distance": "nut_clear_h",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Nut Recess"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pointer",
+    "offset": "knob_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-ptr_w / 2",
+      "knob_d / 2 - ptr_edge - ptr_l"
+     ],
+     [
+      "ptr_w / 2",
+      "knob_d / 2 - ptr_edge - ptr_l"
+     ],
+     [
+      "ptr_w / 2",
+      "knob_d / 2 - ptr_edge"
+     ],
+     [
+      "-ptr_w / 2",
+      "knob_d / 2 - ptr_edge"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pointer",
+    "distance": "ptr_d",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Pointer"
+   }
+  },
+  {
+   "command": "config.configure",
+   "params": {
+    "features": [
+     "Flat Key"
+    ]
+   }
+  },
+  {
+   "command": "config.row",
+   "params": {
+    "name": "Knurled shaft",
+    "values": {
+     "Flat Key": true
+    }
+   }
+  },
+  {
+   "command": "config.activate",
+   "params": {
+    "row": "Default"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Knob",
+    "point": [
+     0,
+     -5,
+     16
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

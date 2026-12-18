@@ -1,0 +1,763 @@
+{
+  "format": "solidcraft/95",
+  "name": "knob-on-shaft",
+  "units": "mm",
+  "params": [
+    {
+      "name": "shaft_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Shaft diameter. Measure yours; 6 mm is common on hobby potentiometers and encoders. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "flat_depth",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "How much the D-flat takes off the shaft: shaft_d minus the across-flat size. 1.5 mm is a 6 mm shaft with a 4.5 mm flat. Range 0.5 to 2.5 mm.",
+      "model": false
+    },
+    {
+      "name": "bore_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Clearance of the bore over the shaft, on the diameter and across the flat. Take a snug push fit from fit-test-coupon. Range 0.1 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "engage",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Length of shaft inside the knob above the nut recess. Range 6 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "nut_clear_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Recess diameter that clears the panel nut and washer. Range 10 to 18 mm.",
+      "model": false
+    },
+    {
+      "name": "nut_clear_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Recess depth that clears the panel nut. Range 1 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Knob diameter. Range 20 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_h",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Knob height. Range 14 to 25 mm.",
+      "model": false
+    },
+    {
+      "name": "flutes",
+      "expr": "12",
+      "unit": "",
+      "comment": "Number of grip flutes, a whole number. Range 8 to 16.",
+      "model": false
+    },
+    {
+      "name": "flute_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Flute diameter, centred on the rim. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "ptr_w",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Pointer groove width. Range 1 to 2.5 mm.",
+      "model": false
+    },
+    {
+      "name": "ptr_l",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Pointer groove length. Range 3 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "ptr_d",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Pointer groove depth. Range 0.6 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "ptr_edge",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Pointer groove's outer end to the rim. Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "bore_r",
+      "expr": "(shaft_d + bore_clear) / 2",
+      "unit": "mm",
+      "comment": "Derived: bore radius.",
+      "model": false
+    },
+    {
+      "name": "flat_y",
+      "expr": "bore_r - flat_depth",
+      "unit": "mm",
+      "comment": "Derived: distance from the axis to the bore's flat (the flat faces +Y, toward the pointer).",
+      "model": false
+    },
+    {
+      "name": "bore_top",
+      "expr": "nut_clear_h + engage",
+      "unit": "mm",
+      "comment": "Derived: height of the bore's end above the knob's bottom.",
+      "model": false
+    },
+    {
+      "name": "flute_a",
+      "expr": "90 deg + 180 deg / flutes",
+      "unit": "deg",
+      "comment": "Derived: angle of the first flute, half a pitch off +Y so the pointer always sits between flutes.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "knob_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d3",
+      "expr": "flute_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "bore_r",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "nut_clear_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Knob Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.0,
+            "param": "d1"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Knob Body",
+      "suppressed": false,
+      "body_names": [
+        "Knob"
+      ],
+      "requested_body_names": [
+        "Knob"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "knob_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Grip Flute",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.1058285412302475, 11.59110991546882],
+            "fixed": true,
+            "exprs": {
+              "x": "knob_d / 2 * cos(flute_a)",
+              "y": "knob_d / 2 * sin(flute_a)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 3.0,
+            "param": "d3"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Grip Flute",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "knob_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Grip Flutes",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "type": "pattern",
+      "features": [4],
+      "pattern": {
+        "type": "circular",
+        "origin": [0.0, 0.0, 0.0],
+        "axis": [0.0, 0.0, 1.0],
+        "count": "flutes",
+        "angle": "360 deg"
+      },
+      "blend_copies_together": true
+    },
+    {
+      "id": 6,
+      "name": "Shaft Bore",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 3.1,
+            "param": "d7"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Shaft Bore",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bore_top",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Flat Key Outline",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.6, 1.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-bore_r - 0.5 mm",
+              "y": "flat_y"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.6, 1.6],
+            "fixed": true,
+            "exprs": {
+              "x": "bore_r + 0.5 mm",
+              "y": "flat_y"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [3.6, 3.6],
+            "fixed": true,
+            "exprs": {
+              "x": "bore_r + 0.5 mm",
+              "y": "bore_r + 0.5 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.6, 3.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-bore_r - 0.5 mm",
+              "y": "bore_r + 0.5 mm"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Flat Key",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bore_top",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Nut Recess",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 7.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 14.0,
+            "param": "d10"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Nut Recess",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_clear_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Pointer",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "knob_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.75, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ptr_w / 2",
+              "y": "knob_d / 2 - ptr_edge - ptr_l"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.75, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ptr_w / 2",
+              "y": "knob_d / 2 - ptr_edge - ptr_l"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [0.75, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ptr_w / 2",
+              "y": "knob_d / 2 - ptr_edge"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-0.75, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ptr_w / 2",
+              "y": "knob_d / 2 - ptr_edge"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Pointer",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ptr_d",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    }
+  ],
+  "next_id": 16,
+  "next_component_color_index": 0,
+  "configs": {
+    "columns": [
+      {
+        "suppress": 9
+      }
+    ],
+    "rows": [
+      {
+        "id": 14,
+        "name": "Default",
+        "cells": [
+          "false"
+        ]
+      },
+      {
+        "id": 15,
+        "name": "Knurled shaft",
+        "cells": [
+          "true"
+        ]
+      }
+    ],
+    "row_identities": {
+      "14": 12655331072720362968,
+      "15": 3893997558252402777
+    },
+    "active": "Default"
+  },
+  "favorites": [
+    "bore_clear",
+    "engage",
+    "flat_depth",
+    "flutes",
+    "knob_d",
+    "knob_h",
+    "shaft_d"
+  ],
+  "print_faces": {
+    "Knob": {
+      "body": "Knob",
+      "origin_feature": 2,
+      "name": "F2:cap:high:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 16.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": true,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
