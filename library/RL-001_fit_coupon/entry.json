@@ -1,0 +1,39 @@
+{
+  "id": "RL-001",
+  "name": "Fit coupon",
+  "summary": "A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.",
+  "teaches": "Driving many features from a few parameters with expressions: each opening's size is nominal plus a clearance that grows by a fixed step, and the coupon's size is derived so nothing overlaps at any setting.",
+  "use_for": ["multi-part-printed-assembly", "organizer-system", "screw-top-container", "hinged-box", "storage-box", "electronics-enclosure", "replacement-part"],
+  "take_from_it": "Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine.",
+  "related": [],
+  "tags": ["clearance", "tolerance", "calibration", "press fit", "slip fit", "pin", "slot", "fdm"],
+  "interfaces": ["pin in hole", "tab in slot"],
+  "process": ["fdm"],
+  "native_features": ["sketch.circle.center with expression diameters", "sketch.draw.dimensioned", "solid.extrude cut", "solid.fillet", "body.print_face"],
+  "parameters": [
+    {"name": "peg_d", "default": 5, "min": 3, "max": 10, "unit": "mm", "purpose": "Nominal pin diameter the holes are tested against", "source": "Proposed default; set to the pin or shaft size you need to fit"},
+    {"name": "tab_w", "default": 4, "min": 2, "max": 8, "unit": "mm", "purpose": "Nominal tab thickness the slots are tested against", "source": "Proposed default; set to your wall or tab thickness"},
+    {"name": "tab_len", "default": 10, "min": 6, "max": 16, "unit": "mm", "purpose": "Nominal tab width across the slot", "source": "Proposed default"},
+    {"name": "clearance_start", "default": 0.1, "min": 0, "max": 0.3, "unit": "mm", "purpose": "Diametral (total) clearance of the tightest hole and slot", "source": "Proposed default"},
+    {"name": "clearance_step", "default": 0.1, "min": 0.05, "max": 0.2, "unit": "mm", "purpose": "Clearance added at each of the six steps", "source": "Proposed default"},
+    {"name": "plate_t", "default": 4, "min": 3, "max": 8, "unit": "mm", "purpose": "Coupon thickness, which is the length of fit tested", "source": "Proposed default"},
+    {"name": "gap", "default": 4, "min": 3, "max": 8, "unit": "mm", "purpose": "Material between neighbouring openings and to the edge", "source": "Proposed default"}
+  ],
+  "checks": [
+    {"case": {}, "body": "Coupon", "volume_mm3": 6543.549, "bbox_min": [-30.8, -16.6, 0], "bbox_max": [30.8, 16.6, 4],
+     "note": "Plate 61.6 x 33.2 x 4, minus four R2 corner fillets 4*r^2*(1-pi/4)*t, six holes pi/4*(5+c)^2*4 and six slots (4+c)*(10+c)*4 for c = 0.1..0.6, minus the 2 mm x 0.6 mm mark"},
+    {"case": {}, "body": "Test Pin", "volume_mm3": 196.35, "note": "pi * 2.5^2 * 10"},
+    {"case": {}, "body": "Test Tab", "volume_mm3": 400.0, "note": "4 * 10 * 10"},
+    {"case": {"peg_d": "8 mm"}, "body": "Coupon", "volume_mm3": 8159.233, "bbox_min": [-39.8, -16.6, 0], "bbox_max": [39.8, 16.6, 4],
+     "note": "pitch grows to 12.6 mm, so the coupon lengthens to 79.6 mm; same formula with peg_d = 8"},
+    {"case": {"clearance_start": "0.2 mm", "clearance_step": "0.2 mm"}, "body": "Coupon", "volume_mm3": 7131.519, "bbox_min": [-32.6, -17.2, 0], "bbox_max": [32.6, 17.2, 4],
+     "note": "clearances 0.2..1.2 mm; pitch and row pitch both grow by 0.6 mm; same formula"}
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "draft",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

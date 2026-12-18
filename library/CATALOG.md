@@ -12,37 +12,49 @@ for its limits.
 
 Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Hinged box or case
 
 Tool, card and gift boxes with hinges, stops and latches.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Screw-top or twist-lock container
 
 Jars, canisters and capsules closed by threads or bayonet lugs.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Modular organizer system
 
 Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, drawer inserts.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Electronics enclosure
 
 Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port cutouts, vents and fastened lids.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Multi-part printed assembly
 
 Anything split into printed parts that must align and join: snap fits, pegs, seams and screws.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Cable management
 
@@ -66,7 +78,9 @@ No models yet.
 
 Knobs, handles, caps, bushings and other parts matched to an existing product.
 
-No models yet.
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [RL-001 Fit coupon](RL-001_fit_coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | draft |
 
 ### Speaker or audio product
 
@@ -82,4 +96,14 @@ No models yet.
 
 ## All models
 
-The library has no models yet. The build plan is in [README.md](README.md).
+### RL-001 Fit coupon
+
+A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.
+
+- **Teaches:** Driving many features from a few parameters with expressions: each opening's size is nominal plus a clearance that grows by a fixed step, and the coupon's size is derived so nothing overlaps at any setting.
+- **Use for:** multi-part-printed-assembly, organizer-system, screw-top-container, hinged-box, storage-box, electronics-enclosure, replacement-part
+- **Parameters:** `peg_d`, `tab_w`, `tab_len`, `clearance_start`, `clearance_step`, `plate_t`, `gap`
+- **SolidCraft features:** sketch.circle.center with expression diameters, sketch.draw.dimensioned, solid.extrude cut, solid.fillet, body.print_face
+- **Related:** none
+- **Status:** draft (solidcraft 0.67.1)
+- **Files:** [RL-001_fit_coupon/](RL-001_fit_coupon/)

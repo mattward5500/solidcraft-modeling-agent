@@ -1,5 +1,59 @@
 {
   "schema_version": "1.1.0",
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
-  "entries": []
+  "entries": [
+    {
+      "id": "RL-001",
+      "name": "Fit coupon",
+      "summary": "A flat coupon with a ladder of six round holes and six rectangular slots, each a step looser, plus a test pin and a test tab, for measuring the real clearances of a printer, material and orientation.",
+      "teaches": "Driving many features from a few parameters with expressions: each opening's size is nominal plus a clearance that grows by a fixed step, and the coupon's size is derived so nothing overlaps at any setting.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "organizer-system",
+        "screw-top-container",
+        "hinged-box",
+        "storage-box",
+        "electronics-enclosure",
+        "replacement-part"
+      ],
+      "take_from_it": "Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine.",
+      "related": [],
+      "tags": [
+        "clearance",
+        "tolerance",
+        "calibration",
+        "press fit",
+        "slip fit",
+        "pin",
+        "slot",
+        "fdm"
+      ],
+      "interfaces": [
+        "pin in hole",
+        "tab in slot"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.circle.center with expression diameters",
+        "sketch.draw.dimensioned",
+        "solid.extrude cut",
+        "solid.fillet",
+        "body.print_face"
+      ],
+      "status": "draft",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/RL-001_fit_coupon",
+      "parameters": [
+        "peg_d",
+        "tab_w",
+        "tab_len",
+        "clearance_start",
+        "clearance_step",
+        "plate_t",
+        "gap"
+      ]
+    }
+  ]
 }

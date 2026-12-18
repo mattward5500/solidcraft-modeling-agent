@@ -1,0 +1,553 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_d",
+    "expression": "5 mm",
+    "comment": "Nominal pin diameter the holes are tested against. Range 3 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_w",
+    "expression": "4 mm",
+    "comment": "Nominal tab thickness the slots are tested against. Range 2 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tab_len",
+    "expression": "10 mm",
+    "comment": "Nominal tab width across the slot. Range 6 to 16 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clearance_start",
+    "expression": "0.1 mm",
+    "comment": "Diametral (total) clearance of the tightest hole and slot. Range 0 to 0.3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clearance_step",
+    "expression": "0.1 mm",
+    "comment": "Clearance added at each of the 6 steps. Range 0.05 to 0.2 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "4 mm",
+    "comment": "Coupon thickness, the length of fit tested. Range 3 to 8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap",
+    "expression": "4 mm",
+    "comment": "Material between neighbouring openings and to the edge. Range 3 to 8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clearance_max",
+    "expression": "clearance_start + 5*clearance_step",
+    "comment": "Derived: clearance of the loosest step."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch",
+    "expression": "max(peg_d, tab_w) + clearance_max + gap",
+    "comment": "Derived: spacing between steps along the coupon."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "row_pitch",
+    "expression": "max(peg_d, tab_len) + clearance_max + gap",
+    "comment": "Derived: spacing between the hole row and the slot row."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_l",
+    "expression": "6*pitch + gap",
+    "comment": "Derived: coupon length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_w",
+    "expression": "2*row_pitch + gap",
+    "comment": "Derived: coupon width."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Coupon Outline"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      30,
+      20
+     ]
+    },
+    "dimensions": {
+     "width": "plate_l",
+     "height": "plate_w"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "plate_t",
+    "name": "Coupon",
+    "body_name": "Coupon"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      30.8,
+      16.6,
+      2
+     ],
+     [
+      -30.8,
+      16.6,
+      2
+     ],
+     [
+      30.8,
+      -16.6,
+      2
+     ],
+     [
+      -30.8,
+      -16.6,
+      2
+     ]
+    ],
+    "radius": "2 mm",
+    "name": "Coupon Corners"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Hole Ladder",
+    "offset": "plate_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(0 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 0*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(1 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 1*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(2 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 2*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(3 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 3*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(4 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 4*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "(5 - 2.5)*pitch",
+     "row_pitch/2"
+    ],
+    "diameter": "peg_d + clearance_start + 5*clearance_step"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hole Ladder",
+    "operation": "cut",
+    "through_all": true,
+    "direction": "negative",
+    "name": "Holes",
+    "targets": [
+     "Coupon"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Slot Ladder",
+    "offset": "plate_t"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(0 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      -22.0,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 0*clearance_step",
+     "height": "tab_len + clearance_start + 0*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(1 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      -12.399999999999999,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 1*clearance_step",
+     "height": "tab_len + clearance_start + 1*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(2 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      -2.8,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 2*clearance_step",
+     "height": "tab_len + clearance_start + 2*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(3 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      6.8,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 3*clearance_step",
+     "height": "tab_len + clearance_start + 3*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(4 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      16.4,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 4*clearance_step",
+     "height": "tab_len + clearance_start + 4*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "(5 - 2.5)*pitch",
+      "-row_pitch/2"
+     ],
+     "corner": [
+      26.0,
+      -2.3
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w + clearance_start + 5*clearance_step",
+     "height": "tab_len + clearance_start + 5*clearance_step"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Slot Ladder",
+    "operation": "cut",
+    "through_all": true,
+    "direction": "negative",
+    "name": "Slots",
+    "targets": [
+     "Coupon"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Tight End Mark",
+    "offset": "plate_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-2.5*pitch",
+     0
+    ],
+    "diameter": 2
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "c1"
+    ],
+    "type": "diameter",
+    "value": "2 mm"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Tight End Mark",
+    "operation": "cut",
+    "distance": "0.6 mm",
+    "direction": "negative",
+    "name": "Tight End Mark",
+    "targets": [
+     "Coupon"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Test Pin Profile"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-plate_l/2 + peg_d/2",
+     "-plate_w/2 - gap - peg_d/2"
+    ],
+    "diameter": "peg_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Test Pin Profile",
+    "distance": "plate_t + 6 mm",
+    "name": "Test Pin",
+    "body_name": "Test Pin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Test Tab Profile"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      "-plate_l/2 + peg_d + gap + tab_w/2",
+      "-plate_w/2 - gap - tab_len/2"
+     ],
+     "corner": [
+      -23,
+      -20
+     ]
+    },
+    "dimensions": {
+     "width": "tab_w",
+     "height": "tab_len"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Test Tab Profile",
+    "distance": "plate_t + 6 mm",
+    "name": "Test Tab",
+    "body_name": "Test Tab"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Coupon",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Test Pin",
+    "point": [
+     -28.3,
+     -23.1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Test Tab",
+    "point": [
+     -19.8,
+     -25.6,
+     0
+    ]
+   }
+  }
+ ]
+}
