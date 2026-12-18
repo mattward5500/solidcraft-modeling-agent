@@ -1,0 +1,261 @@
+{
+  "id": "box-with-lift-off-lid",
+  "name": "Box with lift-off lid",
+  "summary": "A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.",
+  "teaches": "Deriving every mating outline from one wall section: the lip's corners and faces are offsets of the outer outline by wall + fit_gap and lip_t, so the fit stays even all round at any size, radius or clearance.",
+  "use_for": [
+    "storage-box",
+    "electronics-enclosure",
+    "multi-part-printed-assembly",
+    "organizer-system"
+  ],
+  "take_from_it": "Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "snap-fit-latch",
+    "hinged-box-with-latch"
+  ],
+  "tags": [
+    "box",
+    "lid",
+    "lip",
+    "shell",
+    "clearance",
+    "slip fit",
+    "lead-in",
+    "rounded rectangle",
+    "fdm"
+  ],
+  "interfaces": [
+    "lip in opening (slip fit)",
+    "lid on rim"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded with expression corners",
+    "solid.extrude",
+    "solid.shell",
+    "solid.extrude join and cut",
+    "solid.chamfer",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "box_l",
+      "default": 80,
+      "min": 40,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Outside length of box and lid",
+      "source": "Proposed default"
+    },
+    {
+      "name": "box_w",
+      "default": 60,
+      "min": 30,
+      "max": 150,
+      "unit": "mm",
+      "purpose": "Outside width of box and lid",
+      "source": "Proposed default"
+    },
+    {
+      "name": "box_h",
+      "default": 40,
+      "min": 20,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Box height to the rim, lid not included",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2,
+      "min": 1.2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Box wall and floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "corner_r",
+      "default": 6,
+      "min": 5,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Outside corner radius in plan; all inner radii are offsets of it. Keep it below box_w/2",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Lid plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_h",
+      "default": 6,
+      "min": 3,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Depth the lid lip reaches into the box",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_t",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Lid lip wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "fit_gap",
+      "default": 0.2,
+      "min": 0.05,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance per side between the lip and the box wall",
+      "source": "Set from fit-test-coupon: half the diametral clearance of the loosest slot that still holds"
+    },
+    {
+      "name": "lead_in",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "45 degree chamfer on the lip's leading edge",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Box",
+      "volume_mm3": 29557.805,
+      "bbox_min": [
+        -40,
+        -30,
+        0
+      ],
+      "bbox_max": [
+        40,
+        30,
+        40
+      ],
+      "note": "Rounded rectangle area A(L,W,r) = L*W - (4 - pi)*r^2. Box = A(L,W,r)*h - A(L-2t,W-2t,r-t)*(h-t): 4769.097*40 - 4242.266*38"
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 13822.136,
+      "bbox_min": [
+        -40,
+        -30,
+        34
+      ],
+      "bbox_max": [
+        40,
+        30,
+        42.4
+      ],
+      "note": "Lid = A(L,W,r)*lid_t + [A(L-2o,W-2o,r-o) - A(L-2i,W-2i,max(r-i,0.5))]*lip_h - lead_in^2/2 * chamfer centroid path, with o = wall + fit_gap, i = o + lip_t; path = straight sides + 2*pi*(r-o-lead_in/3) (Pappus): 11445.833 + 401.359*6 - 0.125*254.829"
+    },
+    {
+      "case": {
+        "box_l": "150 mm",
+        "box_h": "80 mm",
+        "corner_r": "12 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 79078.725,
+      "bbox_min": [
+        -75,
+        -30,
+        0
+      ],
+      "bbox_max": [
+        75,
+        30,
+        80
+      ],
+      "note": "Same box formula with L = 150, h = 80, r = 12"
+    },
+    {
+      "case": {
+        "box_l": "150 mm",
+        "box_h": "80 mm",
+        "corner_r": "12 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 24908.536,
+      "bbox_min": [
+        -75,
+        -30,
+        74
+      ],
+      "bbox_max": [
+        75,
+        30,
+        82.4
+      ],
+      "note": "Same lid formula with L = 150, r = 12; the lip follows the larger corner radius"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "fit_gap": "0.4 mm",
+        "lip_t": "2.4 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 43197.743,
+      "bbox_min": [
+        -40,
+        -30,
+        0
+      ],
+      "bbox_max": [
+        40,
+        30,
+        40
+      ],
+      "note": "Same box formula with t = 3"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "fit_gap": "0.4 mm",
+        "lip_t": "2.4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 14883.473,
+      "bbox_min": [
+        -40,
+        -30,
+        34
+      ],
+      "bbox_max": [
+        40,
+        30,
+        42.4
+      ],
+      "note": "Same lid formula with o = 3.4, i = 5.8; r - i = 0.2 so the lip's inner radius takes the 0.5 mm floor"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "No hardware. Clearance comes from library/fit-test-coupon."
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}
