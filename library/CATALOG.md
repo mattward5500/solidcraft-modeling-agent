@@ -79,6 +79,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
@@ -115,6 +116,7 @@ Phone, tablet, headphone, controller and tool stands.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -211,6 +213,20 @@ A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that line
 - **Related:** fit-test-coupon, cable-clip, screw-top-jar
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-cable-grommet/](desk-cable-grommet/)
+
+### Desk-edge headphone hanger
+
+Folder and id: `desk-edge-headphone-hanger`
+
+A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top with an M3 screw in a heat-set insert in the lower jaw, a printed thumb knob on the screw head, and an open seat with an end lip below the desk. Desk thickness is a parameter.
+
+- **Teaches:** Driving a clamp from the thing it grips: the jaw opening is the desk thickness plus a slide-on gap, and the screw length sets the largest gap, since the screw has to cross it before it can bear on the desk.
+- **Use for:** device-stand, multi-part-printed-assembly
+- **Parameters:** `desk_t`, `clamp_gap`, `edge_c`, `jaw_l`, `jaw_t`, `wall`, `width`, `drop`, `seat`, `hook_lip`, `knob_d`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude symmetric, solid.hole, sketch.circle.center, solid.extrude cut, parts.insert, body.print_face, inspect.interference
+- **Related:** screw-and-insert-bosses, desk-cable-grommet, wall-hook-keyhole
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
 
 ### Device stand
 
