@@ -1,0 +1,483 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_clear",
+    "expression": "0.4 mm",
+    "comment": "Diametral (total) clearance of each pin in the 1/4 in hole. Take it from fit-test-coupon: the diametral clearance of a hole that slides freely. Range 0.1 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_t",
+    "expression": "6.35 mm",
+    "comment": "Pegboard thickness: 1/4 in hardboard is 6.35 mm, 3/16 in is 4.76 mm. Range 4.76 to 6.35 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pins_n",
+    "expression": "2",
+    "comment": "Number of pins in a column, 1 in apart: the top one hooks behind the board, the rest are straight pegs. Range 1 to 3.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "reach",
+    "expression": "50 mm",
+    "comment": "Arm length out from the plate. Range 25 to 100 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "angle",
+    "expression": "15 deg",
+    "comment": "Arm angle above horizontal, so things hung on it slide back to the board. Range 0 to 45 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_w",
+    "expression": "5 mm",
+    "comment": "Width of the whole hook. The round pins are cut to this width, so it must stay below the pin diameter. Range 4 to 5.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_t",
+    "expression": "6 mm",
+    "comment": "Arm thickness, square to the arm. Range 4 to 8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "4 mm",
+    "comment": "Back plate thickness. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_edge",
+    "expression": "3 mm",
+    "comment": "Plate above the top pin and below the bottom pin. Range 2 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_drop",
+    "expression": "8 mm",
+    "comment": "How far the hook turns down behind the board, from the pin's centre. Range 6 to 12 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_clear",
+    "expression": "0.5 mm",
+    "comment": "Gap between the turned-down hook and the back of the board. Range 0.3 to 1.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "6.35 mm",
+    "comment": "Pegboard hole, nominal 1/4 in (board makers' listings). Not a user parameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch",
+    "expression": "25.4 mm",
+    "comment": "Pegboard hole spacing, 1 in on centre (board makers' listings). Not a user parameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "hole_d - pin_clear",
+    "comment": "Derived: pin diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_r",
+    "expression": "pin_d/2",
+    "comment": "Derived: pin radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_leg",
+    "expression": "-(board_t + back_clear + pin_r)",
+    "comment": "Derived: the turned-down leg's axis, behind the board."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_top",
+    "expression": "pin_r + plate_edge",
+    "comment": "Derived: top of the plate. The top pin's axis is at z = 0."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bot",
+    "expression": "-((pins_n - 1)*pitch + pin_r + plate_edge)",
+    "comment": "Derived: bottom of the plate, where the arm starts."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Plate Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm",
+      "z_bot"
+     ],
+     [
+      "plate_t",
+      "z_bot"
+     ],
+     [
+      "plate_t",
+      "z_top"
+     ],
+     [
+      "0 mm",
+      "z_top"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Plate Profile",
+    "distance": "hook_w",
+    "direction": "symmetric",
+    "name": "Plate",
+    "body_name": "Pegboard Hook"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Arm Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "plate_t",
+      "z_bot"
+     ],
+     [
+      "plate_t + reach*cos(angle)",
+      "z_bot + reach*sin(angle)"
+     ],
+     [
+      "plate_t + reach*cos(angle) - arm_t*sin(angle)",
+      "z_bot + reach*sin(angle) + arm_t*cos(angle)"
+     ],
+     [
+      "plate_t",
+      "z_bot + arm_t/cos(angle)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Arm Profile",
+    "distance": "hook_w",
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Arm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Pin Profile",
+    "offset": "-board_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pin Profile",
+    "distance": "board_t",
+    "operation": "join",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Pins"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Pins"
+    ],
+    "dir1": [
+     0,
+     0,
+     -1
+    ],
+    "count1": "pins_n",
+    "spacing1": "pitch",
+    "name": "Pin Column"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Hook Shank Profile",
+    "offset": "y_leg"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hook Shank Profile",
+    "distance": "back_clear + pin_r",
+    "operation": "join",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Hook Shank"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Hook Leg Profile",
+    "offset": "-hook_drop"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "y_leg"
+    ],
+    "diameter": "pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hook Leg Profile",
+    "distance": "hook_drop + pin_r",
+    "operation": "join",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Hook Leg"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Pin Flat Right Profile",
+    "offset": "hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "y_leg - pin_r - 1 mm",
+      "-(hook_drop + (pins_n - 1)*pitch + pin_r + 1 mm)"
+     ],
+     [
+      "0 mm",
+      "-(hook_drop + (pins_n - 1)*pitch + pin_r + 1 mm)"
+     ],
+     [
+      "0 mm",
+      "pin_r + 1 mm"
+     ],
+     [
+      "y_leg - pin_r - 1 mm",
+      "pin_r + 1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pin Flat Right Profile",
+    "distance": "pin_r + 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Pin Flat Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Pin Flat Left Profile",
+    "offset": "-hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "y_leg - pin_r - 1 mm",
+      "-(hook_drop + (pins_n - 1)*pitch + pin_r + 1 mm)"
+     ],
+     [
+      "0 mm",
+      "-(hook_drop + (pins_n - 1)*pitch + pin_r + 1 mm)"
+     ],
+     [
+      "0 mm",
+      "pin_r + 1 mm"
+     ],
+     [
+      "y_leg - pin_r - 1 mm",
+      "pin_r + 1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pin Flat Left Profile",
+    "distance": "pin_r + 1 mm",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Pegboard Hook"
+    ],
+    "name": "Pin Flat Left"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Pegboard Hook",
+    "point": [
+     -2.5,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
