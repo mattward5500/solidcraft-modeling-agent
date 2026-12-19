@@ -3112,6 +3112,75 @@
       ]
     },
     {
+      "id": "ratchet-cable-winch",
+      "name": "Ratchet cable winch",
+      "summary": "A hand-cranked cable winch: a printed spool with an integral ratchet wheel on a printed shaft in two 608 bearings, held by a pawl on an M3 pivot that a cited compression spring keeps in the teeth; pressing the pawl's lever swings it clear to let the drum unwind.",
+      "teaches": "A ratchet wheel cut as one tooth gap patterned N times (solid.pattern.circular of the cut, count from a parameter) and a pawl derived from the same tooth so it seats on the locking face at every tooth count; the pivot placed above the top of the locking face so the face's push turns the pawl further in (self-engaging); a release lever that swings the pawl clear of the tip circle.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length.",
+      "related": [
+        "cam-follower-mechanism",
+        "bearing-pillow-block",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "knob-on-shaft"
+      ],
+      "tags": [
+        "winch",
+        "ratchet",
+        "pawl",
+        "ratchet wheel",
+        "release lever",
+        "spool",
+        "drum",
+        "cable",
+        "compression spring",
+        "608 bearing",
+        "d-shaft",
+        "crank",
+        "mechanism",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Shaft in two 608 bearings flush in counterbored seats (22.1 x 7 mm, 15 mm shoulder) in the cheeks; the shaft's collar and the crank keep 0.5 mm end play each side",
+        "Spool on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); 1 mm printed washers between the spool and the bearings' inner rings",
+        "Pawl in the ratchet: its end on the locking face from 0.3 mm above the root to the tip, its underside 0.3 mm over the back flank of the tooth before; the pivot sits 0.95 mm (N 12) to 3.45 mm (N 24) above the face's tip, so a load on the face turns the pawl further in",
+        "Pawl on its pivot: 3.4 mm hole on the 3 mm shank of an M3 x 16 socket screw, through the pawl and a 1 mm boss into a heat-set insert in the right cheek",
+        "Spring: Lee Spring LC 026BC 09S between a 3.5 mm pin under the pawl's lever and a ledge on the right cheek, 23.4 mm held (2 mm preload) and about 19.5 mm with the lever pressed",
+        "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line and sketch.arc.center_point from expressions (tooth gap, pawl, D-profiles)",
+        "solid.pattern.circular of a cut feature with count from a parameter",
+        "solid.extrude join and cut on YZ and XY planes",
+        "solid.hole counterbore (bearing seats) and simple (pivot hole, insert hole)",
+        "solid.move rotate about the shaft axis and about the pawl's pivot",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly and both poses"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/ratchet-cable-winch",
+      "parameters": [
+        "N",
+        "tooth_h",
+        "rel",
+        "wheel_ang"
+      ]
+    },
+    {
       "id": "removable-aa-battery-cartridge",
       "name": "Removable AA battery cartridge",
       "summary": "A service module: a printed cartridge carrying an MPD SBH-321AS enclosed 2 x AA holder slides into a printed bay built into a product, on two keyed rails of different sizes and heights so it goes in only one way; a hook on a cantilever tongue latches behind the bay's lip, and pressing the tongue's fingertip pad, which stands out of the mouth, releases it.",

@@ -134,6 +134,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
+| [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Removable AA battery cartridge](removable-aa-battery-cartridge/) | Put the datum at the mouth: rails, latch, lip and window, and the component's pocket from X = 0, the depth only at the back; key the module with rails of different widths at different heights, and check each wrong orientation part way in; cut the latch tongue from a solid block with a void under it and slots beside it, and run it out of the mouth as the release pad; check the latch by pulling 0.3 mm (held) and with the hook pressed flush (slides out). | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -192,6 +193,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
+| [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -865,6 +867,20 @@ A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics
 - **Related:** electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [raspberry-pi-4-case-with-fan/](raspberry-pi-4-case-with-fan/)
+
+### Ratchet cable winch
+
+Folder and id: `ratchet-cable-winch`
+
+A hand-cranked cable winch: a printed spool with an integral ratchet wheel on a printed shaft in two 608 bearings, held by a pawl on an M3 pivot that a cited compression spring keeps in the teeth; pressing the pawl's lever swings it clear to let the drum unwind.
+
+- **Teaches:** A ratchet wheel cut as one tooth gap patterned N times (solid.pattern.circular of the cut, count from a parameter) and a pawl derived from the same tooth so it seats on the locking face at every tooth count; the pivot placed above the top of the locking face so the face's push turns the pawl further in (self-engaging); a release lever that swings the pawl clear of the tip circle.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `N`, `tooth_h`, `rel`, `wheel_ang`
+- **SolidCraft features:** sketch.line and sketch.arc.center_point from expressions (tooth gap, pawl, D-profiles), solid.pattern.circular of a cut feature with count from a parameter, solid.extrude join and cut on YZ and XY planes, solid.hole counterbore (bearing seats) and simple (pivot hole, insert hole), solid.move rotate about the shaft axis and about the pawl's pivot, body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly and both poses
+- **Related:** cam-follower-mechanism, bearing-pillow-block, fit-test-coupon, screw-and-insert-bosses, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [ratchet-cable-winch/](ratchet-cable-winch/)
 
 ### Removable AA battery cartridge
 
