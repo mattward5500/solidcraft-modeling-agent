@@ -66,6 +66,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
+| [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
@@ -98,6 +99,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
@@ -292,6 +294,20 @@ A one-piece printed pillow block that holds a 608 ball bearing (8 x 22 x 7 mm) o
 - **Related:** fit-test-coupon, screw-and-insert-bosses, knob-on-shaft
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [bearing-pillow-block/](bearing-pillow-block/)
+
+### Benchtop electronics dock (bent aluminium)
+
+Folder and id: `benchtop-electronics-dock`
+
+A benchtop dock for an Arduino UNO R3: a bent 0.080 in 5052-H32 aluminium chassis (floor, two walls, two inward lips, one contour flange with its flat pattern), a printed faceplate, a printed PCB sled with the board's standoffs, and a printed rear connector panel with cut-outs for the USB-B and DC jack. The sled and rear panel slide out of the back together.
+
+- **Teaches:** Two datums in one assembly: the chassis is built from its inner width, and everything the board touches (standoffs, the sled's bars, the port cut-outs, the panel screws) from the board's centre line and rear edge, so the chassis can be made wider or narrower without moving a port relative to the board. Bent sheet comes from a sheet metal rule (thickness, inside radius, K-factor) with the shop's bend rules checked on the flat pattern, and printed parts keep off the inside of every bend.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `cw`, `dk`, `H`, `side_clear`, `conn_clear`
+- **SolidCraft features:** sheet.manage_rules (thickness, inside radius, K-factor), sheet.flange contour from an open chain, sheet.flat_pattern, sheet.export_dxf, solid.extrude join and cut on XY and XZ planes, solid.hole simple and counterbore, on sheet and printed bodies, solid.move translate (slide check, exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** arduino-uno-bumper, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [benchtop-electronics-dock/](benchtop-electronics-dock/)
 
 ### Box with lift-off lid
 
