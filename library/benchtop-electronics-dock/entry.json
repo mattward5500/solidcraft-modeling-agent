@@ -1,0 +1,531 @@
+{
+  "id": "benchtop-electronics-dock",
+  "name": "Benchtop electronics dock (bent aluminium)",
+  "summary": "A benchtop dock for an Arduino UNO R3: a bent 0.080 in 5052-H32 aluminium chassis (floor, two walls, two inward lips, one contour flange with its flat pattern), a printed faceplate, a printed PCB sled with the board's standoffs, and a printed rear connector panel with cut-outs for the USB-B and DC jack. The sled and rear panel slide out of the back together.",
+  "teaches": "Two datums in one assembly: the chassis is built from its inner width, and everything the board touches (standoffs, the sled's bars, the port cut-outs, the panel screws) from the board's centre line and rear edge, so the chassis can be made wider or narrower without moving a port relative to the board. Bent sheet comes from a sheet metal rule (thickness, inside radius, K-factor) with the shop's bend rules checked on the flat pattern, and printed parts keep off the inside of every bend.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range.",
+  "related": [
+    "arduino-uno-bumper",
+    "electronics-enclosure",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "dock",
+    "enclosure",
+    "chassis",
+    "sheet metal",
+    "aluminium",
+    "aluminum",
+    "5052",
+    "bend",
+    "flat pattern",
+    "dxf",
+    "contour flange",
+    "faceplate",
+    "pcb sled",
+    "rear panel",
+    "arduino",
+    "uno",
+    "usb-b",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Chassis: one bent 5052-H32 sheet, 0.080 in; floor, two side walls and an inward lip on each wall; four 3.4 mm holes in the walls",
+    "Faceplate: between the walls at the front, under the lips; one M3 x 8 through each wall into an insert in a side boss",
+    "Rear panel: between the walls at the back, under the lips; one M3 x 8 through each wall into an insert in a side boss",
+    "Sled to rear panel: two M3 x 10 through counterbored holes in the panel into inserts in the sled's bars",
+    "Board on the sled: three M3 x 8 through the board into inserts in the standoffs; the fourth standoff, by the DC jack, is a plain support (as arduino-uno-bumper)",
+    "Ports: the USB-B and DC jack run into cut-outs in the rear panel with conn_clear all round; the USB-B ends 0.8 mm past the panel's outside face",
+    "Printed panels and the sled keep bend_r + 0.5 mm off the inside of each bend (corner notches on the panels; a narrower sled)"
+  ],
+  "process": [
+    "sheet-metal",
+    "fdm"
+  ],
+  "native_features": [
+    "sheet.manage_rules (thickness, inside radius, K-factor)",
+    "sheet.flange contour from an open chain",
+    "sheet.flat_pattern",
+    "sheet.export_dxf",
+    "solid.extrude join and cut on XY and XZ planes",
+    "solid.hole simple and counterbore, on sheet and printed bodies",
+    "solid.move translate (slide check, exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "cw",
+      "default": 110.0,
+      "min": 90.0,
+      "max": 160.0,
+      "unit": "mm",
+      "purpose": "Chassis inner width, wall to wall.",
+      "source": "Proposed default; the width test runs 90 to 150 mm"
+    },
+    {
+      "name": "dk",
+      "default": 140.0,
+      "min": 130.0,
+      "max": 180.0,
+      "unit": "mm",
+      "purpose": "Chassis depth, front edge to back edge.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "H",
+      "default": 45.0,
+      "min": 40.0,
+      "max": 60.0,
+      "unit": "mm",
+      "purpose": "Chassis height over the outside of the floor and lips.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "side_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap each side between a printed panel and the wall. Covers the bend angle tolerance (assumed).",
+      "source": "Assumed: covers the bend angle tolerance; check against your first bent chassis"
+    },
+    {
+      "name": "conn_clear",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Gap round the USB-B and DC jack in the rear panel cut-outs.",
+      "source": "Proposed default, as arduino-uno-bumper (covers about 0.3 mm of scaling in the connector positions)"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Chassis",
+      "volume_mm3": 60880.903,
+      "bbox_min": [
+        -57.032,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        57.032,
+        140.0,
+        45.0
+      ],
+      "note": "Defaults (cw 110 mm). Chassis: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Faceplate",
+      "volume_mm3": 18649.513,
+      "bbox_min": [
+        -54.5,
+        0.0,
+        2.032
+      ],
+      "bbox_max": [
+        54.5,
+        13.0,
+        42.468
+      ],
+      "note": "Defaults (cw 110 mm). Faceplate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Sled",
+      "volume_mm3": 25171.862,
+      "bbox_min": [
+        -52.214,
+        61.4,
+        2.032
+      ],
+      "bbox_max": [
+        52.214,
+        135.0,
+        15.032
+      ],
+      "note": "Defaults (cw 110 mm). Sled: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Rear Panel",
+      "volume_mm3": 21332.604,
+      "bbox_min": [
+        -54.5,
+        126.0,
+        2.032
+      ],
+      "bbox_max": [
+        54.5,
+        140.0,
+        42.468
+      ],
+      "note": "Defaults (cw 110 mm). Rear Panel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "160 mm",
+        "dk": "180 mm",
+        "H": "60 mm",
+        "side_clear": "1 mm",
+        "conn_clear": "1.5 mm"
+      },
+      "body": "Chassis",
+      "volume_mm3": 107557.331,
+      "bbox_min": [
+        -82.032,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        82.032,
+        180.0,
+        60.0
+      ],
+      "note": "Every parameter at its maximum. Chassis: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "160 mm",
+        "dk": "180 mm",
+        "H": "60 mm",
+        "side_clear": "1 mm",
+        "conn_clear": "1.5 mm"
+      },
+      "body": "Faceplate",
+      "volume_mm3": 36075.257,
+      "bbox_min": [
+        -79.0,
+        0.0,
+        2.032
+      ],
+      "bbox_max": [
+        79.0,
+        13.0,
+        57.468
+      ],
+      "note": "Every parameter at its maximum. Faceplate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "160 mm",
+        "dk": "180 mm",
+        "H": "60 mm",
+        "side_clear": "1 mm",
+        "conn_clear": "1.5 mm"
+      },
+      "body": "Sled",
+      "volume_mm3": 36211.862,
+      "bbox_min": [
+        -77.214,
+        101.4,
+        2.032
+      ],
+      "bbox_max": [
+        77.214,
+        175.0,
+        15.032
+      ],
+      "note": "Every parameter at its maximum. Sled: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "160 mm",
+        "dk": "180 mm",
+        "H": "60 mm",
+        "side_clear": "1 mm",
+        "conn_clear": "1.5 mm"
+      },
+      "body": "Rear Panel",
+      "volume_mm3": 42847.284,
+      "bbox_min": [
+        -79.0,
+        166.0,
+        2.032
+      ],
+      "bbox_max": [
+        79.0,
+        180.0,
+        57.468
+      ],
+      "note": "Every parameter at its maximum. Rear Panel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "90 mm",
+        "dk": "130 mm",
+        "H": "40 mm",
+        "side_clear": "0.3 mm",
+        "conn_clear": "0.6 mm"
+      },
+      "body": "Chassis",
+      "volume_mm3": 48602.196,
+      "bbox_min": [
+        -47.032,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        47.032,
+        130.0,
+        40.0
+      ],
+      "note": "Every parameter at its minimum. Chassis: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "90 mm",
+        "dk": "130 mm",
+        "H": "40 mm",
+        "side_clear": "0.3 mm",
+        "conn_clear": "0.6 mm"
+      },
+      "body": "Faceplate",
+      "volume_mm3": 13683.215,
+      "bbox_min": [
+        -44.7,
+        0.0,
+        2.032
+      ],
+      "bbox_max": [
+        44.7,
+        13.0,
+        37.468
+      ],
+      "note": "Every parameter at its minimum. Faceplate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "90 mm",
+        "dk": "130 mm",
+        "H": "40 mm",
+        "side_clear": "0.3 mm",
+        "conn_clear": "0.6 mm"
+      },
+      "body": "Sled",
+      "volume_mm3": 20755.862,
+      "bbox_min": [
+        -42.214,
+        51.4,
+        2.032
+      ],
+      "bbox_max": [
+        42.214,
+        125.0,
+        15.032
+      ],
+      "note": "Every parameter at its minimum. Sled: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "90 mm",
+        "dk": "130 mm",
+        "H": "40 mm",
+        "side_clear": "0.3 mm",
+        "conn_clear": "0.6 mm"
+      },
+      "body": "Rear Panel",
+      "volume_mm3": 15324.332,
+      "bbox_min": [
+        -44.7,
+        116.0,
+        2.032
+      ],
+      "bbox_max": [
+        44.7,
+        130.0,
+        37.468
+      ],
+      "note": "Every parameter at its minimum. Rear Panel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cw": "90 mm"
+      },
+      "body": "Chassis",
+      "volume_mm3": 55191.303,
+      "bbox_min": [
+        -47.032,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        47.032,
+        140.0,
+        45.0
+      ],
+      "note": "Width test, before: cw 90 mm. Chassis: volume and box worked by hand (hand.py). Only the floor's width changes; the bends, lips and wall holes keep their size."
+    },
+    {
+      "case": {
+        "cw": "90 mm"
+      },
+      "body": "Faceplate",
+      "volume_mm3": 15414.633,
+      "bbox_min": [
+        -44.5,
+        0.0,
+        2.032
+      ],
+      "bbox_max": [
+        44.5,
+        13.0,
+        42.468
+      ],
+      "note": "Width test, before: cw 90 mm. Faceplate: volume and box worked by hand (hand.py). Only its width and the side bosses' X change."
+    },
+    {
+      "case": {
+        "cw": "90 mm"
+      },
+      "body": "Sled",
+      "volume_mm3": 20755.862,
+      "bbox_min": [
+        -42.214,
+        61.4,
+        2.032
+      ],
+      "bbox_max": [
+        42.214,
+        135.0,
+        15.032
+      ],
+      "note": "Width test, before: cw 90 mm. Sled: volume and box worked by hand (hand.py). Only the plate's width changes; standoffs and bars stay where the board puts them."
+    },
+    {
+      "case": {
+        "cw": "90 mm"
+      },
+      "body": "Rear Panel",
+      "volume_mm3": 17289.004,
+      "bbox_min": [
+        -44.5,
+        126.0,
+        2.032
+      ],
+      "bbox_max": [
+        44.5,
+        140.0,
+        42.468
+      ],
+      "note": "Width test, before: cw 90 mm. Rear Panel: volume and box worked by hand (hand.py). Only its width and the side bosses change; the port cut-outs and panel screw holes stay put on the board."
+    },
+    {
+      "case": {
+        "cw": "150 mm"
+      },
+      "body": "Chassis",
+      "volume_mm3": 72260.103,
+      "bbox_min": [
+        -77.032,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        77.032,
+        140.0,
+        45.0
+      ],
+      "note": "Width test, after: cw 150 mm. Chassis: volume and box worked by hand (hand.py). Only the floor's width changes; the bends, lips and wall holes keep their size."
+    },
+    {
+      "case": {
+        "cw": "150 mm"
+      },
+      "body": "Faceplate",
+      "volume_mm3": 25119.273,
+      "bbox_min": [
+        -74.5,
+        0.0,
+        2.032
+      ],
+      "bbox_max": [
+        74.5,
+        13.0,
+        42.468
+      ],
+      "note": "Width test, after: cw 150 mm. Faceplate: volume and box worked by hand (hand.py). Only its width and the side bosses' X change."
+    },
+    {
+      "case": {
+        "cw": "150 mm"
+      },
+      "body": "Sled",
+      "volume_mm3": 34003.862,
+      "bbox_min": [
+        -72.214,
+        61.4,
+        2.032
+      ],
+      "bbox_max": [
+        72.214,
+        135.0,
+        15.032
+      ],
+      "note": "Width test, after: cw 150 mm. Sled: volume and box worked by hand (hand.py). Only the plate's width changes; standoffs and bars stay where the board puts them."
+    },
+    {
+      "case": {
+        "cw": "150 mm"
+      },
+      "body": "Rear Panel",
+      "volume_mm3": 29419.804,
+      "bbox_min": [
+        -74.5,
+        126.0,
+        2.032
+      ],
+      "bbox_max": [
+        74.5,
+        140.0,
+        42.468
+      ],
+      "note": "Width test, after: cw 150 mm. Rear Panel: volume and box worked by hand (hand.py). Only its width and the side bosses change; the port cut-outs and panel screw holes stay put on the board."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 7,
+      "role": "Four through the walls into the faceplate and rear panel, three through the board"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Rear panel to the sled's bars"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 9,
+      "role": "Two in the faceplate, two in the rear panel, three in the standoffs, two in the sled's bars"
+    }
+  ],
+  "sources": [
+    "AlClosure by 0xPIT (https://github.com/0xPIT/AlClosure), via Hackaday, 26 Dec 2021 (https://hackaday.com/2021/12/26/planning-custom-aluminum-enclosures-with-openscad): cited as a layout reference for an aluminium enclosure with front and rear panels around a board. Its sides are machined, not bent; no geometry or files were taken from it; this design is original",
+    "SendCutSend, 5052-H32 aluminium (https://sendcutsend.com/materials/5052-aluminum/): 0.080 in (2.03 mm) stock; minimum inside bend radius 'as low as 1x material thickness in many cases (depending on temper)'",
+    "Protolabs sheet metal design guidelines (https://www.protolabs.com/services/sheet-metal-fabrication/design-guidelines/): flange at least 4 x thickness; features within 4 x thickness of a bend may deform; holes at least 0.125 in from an edge in sheet over 0.036 in; inside radius options include 0.090 in (2.286 mm)",
+    "OSH Cut, aluminium 5052-H32 (https://www.oshcut.com/materialdetails/aluminum-5052-h32): 'The K-factor is around 0.4 for soft metals like aluminum'",
+    "Arduino UNO R3 hole positions, board size and connector positions as library/arduino-uno-bumper (Arduino A000066 datasheet section 5.4 and the Arduino store's tech specs)",
+    "M3 screws and heat-set inserts from hardware/INVENTORY.md",
+    "Assumed: the USB-B and DC jack height (11 mm above the board) and their length on the board; board thickness 1.6 mm; side_clear covering the bend angle tolerance; the faceplate's two 5 mm LED holes",
+    "Untested: the bent part from a shop, and whether a 2.286 mm inside radius is the shop's tooling for 0.080 in"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

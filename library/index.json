@@ -120,6 +120,82 @@
       ]
     },
     {
+      "id": "benchtop-electronics-dock",
+      "name": "Benchtop electronics dock (bent aluminium)",
+      "summary": "A benchtop dock for an Arduino UNO R3: a bent 0.080 in 5052-H32 aluminium chassis (floor, two walls, two inward lips, one contour flange with its flat pattern), a printed faceplate, a printed PCB sled with the board's standoffs, and a printed rear connector panel with cut-outs for the USB-B and DC jack. The sled and rear panel slide out of the back together.",
+      "teaches": "Two datums in one assembly: the chassis is built from its inner width, and everything the board touches (standoffs, the sled's bars, the port cut-outs, the panel screws) from the board's centre line and rear edge, so the chassis can be made wider or narrower without moving a port relative to the board. Bent sheet comes from a sheet metal rule (thickness, inside radius, K-factor) with the shop's bend rules checked on the flat pattern, and printed parts keep off the inside of every bend.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range.",
+      "related": [
+        "arduino-uno-bumper",
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "dock",
+        "enclosure",
+        "chassis",
+        "sheet metal",
+        "aluminium",
+        "aluminum",
+        "5052",
+        "bend",
+        "flat pattern",
+        "dxf",
+        "contour flange",
+        "faceplate",
+        "pcb sled",
+        "rear panel",
+        "arduino",
+        "uno",
+        "usb-b",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Chassis: one bent 5052-H32 sheet, 0.080 in; floor, two side walls and an inward lip on each wall; four 3.4 mm holes in the walls",
+        "Faceplate: between the walls at the front, under the lips; one M3 x 8 through each wall into an insert in a side boss",
+        "Rear panel: between the walls at the back, under the lips; one M3 x 8 through each wall into an insert in a side boss",
+        "Sled to rear panel: two M3 x 10 through counterbored holes in the panel into inserts in the sled's bars",
+        "Board on the sled: three M3 x 8 through the board into inserts in the standoffs; the fourth standoff, by the DC jack, is a plain support (as arduino-uno-bumper)",
+        "Ports: the USB-B and DC jack run into cut-outs in the rear panel with conn_clear all round; the USB-B ends 0.8 mm past the panel's outside face",
+        "Printed panels and the sled keep bend_r + 0.5 mm off the inside of each bend (corner notches on the panels; a narrower sled)"
+      ],
+      "process": [
+        "sheet-metal",
+        "fdm"
+      ],
+      "native_features": [
+        "sheet.manage_rules (thickness, inside radius, K-factor)",
+        "sheet.flange contour from an open chain",
+        "sheet.flat_pattern",
+        "sheet.export_dxf",
+        "solid.extrude join and cut on XY and XZ planes",
+        "solid.hole simple and counterbore, on sheet and printed bodies",
+        "solid.move translate (slide check, exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/benchtop-electronics-dock",
+      "parameters": [
+        "cw",
+        "dk",
+        "H",
+        "side_clear",
+        "conn_clear"
+      ]
+    },
+    {
       "id": "box-with-lift-off-lid",
       "name": "Box with lift-off lid",
       "summary": "A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.",
