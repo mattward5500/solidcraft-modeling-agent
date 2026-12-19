@@ -19,6 +19,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -54,6 +55,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
+| [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -100,6 +102,8 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
+| [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -177,7 +181,16 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Planter or garden product
+
+Pots, self-watering planters, reservoirs and trays for plants.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 
 ### Motorized product
 
@@ -482,6 +495,34 @@ A hollow product body lofted through four elliptical sections (foot, belly, shou
 - **Related:** box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [lofted-freeform-shell/](lofted-freeform-shell/)
+
+### Modular drawer unit
+
+Folder and id: `modular-drawer-unit`
+
+A stackable three-drawer unit for FDM printing: a frame with a slide rail on each side of each bay, three open-tray drawers that ride on the rails, a pull-out stop bump under each bay ceiling, bolt-on D-handles, and stacking keys that register one unit on the next.
+
+- **Teaches:** A multi-part sliding assembly built from a few shared parameters: the drawer is the bay less named clearances, one groove-on-rail slide gives alignment and travel, the pull-out stop is a ramped bump the drawer back wall snaps past, and every other fit is a diametral clearance from fit-test-coupon.
+- **Use for:** organizer-system, multi-part-printed-assembly, storage-box
+- **Parameters:** `unit_w`, `unit_d`, `drawer_h`, `wall`, `cap_t`, `shelf_t`, `gap_z`, `side_clear`, `back_gap`, `slide_clear`, `rail_h`, `rail_w`, `drawer_wall`, `floor_t`, `front_t`, `stop_y`, `bump_h`, `bump_w`, `ramp_l`, `bump_flat`, `handle_pitch`, `post_d`, `bar_h`, `bar_t`, `handle_reach`, `bar_end`, `insert_d`, `insert_len`, `insert_bore_d`, `insert_hole_d`, `key_l`, `key_w`, `key_h`, `key_lead`, `key_clear`, `key_x`, `pull`, `explode`
+- **SolidCraft features:** sketch.line closed polylines from expressions, solid.extrude join, cut and symmetric profiles on one body, solid.hole clearance with ISO 4762 head counterbore, parts.insert socket_head_cap_screw seated on counterbored holes, body.print_face, inspect.interference with declared exclude_pairs, inspect.clearance, parameters.change walk of pull and explode
+- **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, gridfinity-bin-and-baseplate, filament-spool-holder
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [modular-drawer-unit/](modular-drawer-unit/)
+
+### Parametric planter with reservoir
+
+Folder and id: `parametric-planter-with-reservoir`
+
+A self-watering planter: a tapered outer pot that holds the water, an inner planting pot that nests in it, a wick sleeve through the inner floor, and a fill tower with a float whose flag shows the water level in a window above the rim.
+
+- **Teaches:** Building a nested multi-part assembly from revolved half-sections that share one taper, so a single clearance separates the parts; building off-axis parts on the axis and moving them out with an expression; a sealed ring-cavity float whose buoyancy is checked from a derived volume; and the interference sweep that finds which parameter pairs must be kept apart.
+- **Use for:** planter, multi-part-printed-assembly, freeform-product-shell
+- **Parameters:** `pot_d`, `pot_h`, `taper`, `wall`, `floor_t`, `res_h`, `ip_wall`, `ip_floor`, `flange_t`, `rim_lip`, `nest_gap`, `plug_clear`, `wick_d`, `wick_clear`, `sleeve_wall`, `sleeve_foot`, `sleeve_rise`, `collar_w`, `collar_t`, `wick_rise`, `float_r`, `float_clear`, `float_h`, `shell_t`, `core_r`, `stem_d`, `flag_r`, `flag_h`, `petg_rho`, `tube_wall`, `lip_t`, `stop_w`, `foot_gap`, `full_gap`, `tower_gap`, `guide_h`, `guide_w`, `win_w`, `win_rim`, `top_margin`, `overflow_d`
+- **SolidCraft features:** sketch.line closed half-section with expression points, solid.revolve, solid.revolve cut for a sealed cavity, solid.extrude join and cut with plane offsets, solid.move with an expression translate, min() in a derived parameter, derived check parameters, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-top-jar, box-with-lift-off-lid
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [parametric-planter-with-reservoir/](parametric-planter-with-reservoir/)
 
 ### Pegboard hook
 
