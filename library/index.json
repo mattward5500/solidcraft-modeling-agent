@@ -2562,6 +2562,95 @@
       ]
     },
     {
+      "id": "peristaltic-dosing-pump",
+      "name": "Peristaltic dosing pump",
+      "summary": "A small peristaltic pump: a NEMA 17 under a printed mount, a three-roller rotor on its shaft (each roller two 623 bearings on an M3 x 16 axle between a disc and a cap), a removable tubing cassette located on the mount by two pegs and held by two screws, and a separate box for an UNO-format controller with a stepper shield.",
+      "teaches": "Keeping a purchased-part interface fixed while a consumable changes size: the motor mount, the rotor and the cassette's pegs and screws are driven by the motor and the rotor alone, and only the cassette's track radius and band follow the tube, so a new tube size is a new cassette. Also: a cassette that lifts straight off because every rotor part stays inside its lips' radius.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size.",
+      "related": [
+        "motorized-camera-slider",
+        "bearing-pillow-block",
+        "arduino-uno-bumper",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "peristaltic pump",
+        "dosing pump",
+        "pump",
+        "tubing",
+        "silicone tube",
+        "cassette",
+        "removable",
+        "rotor",
+        "rollers",
+        "623 bearing",
+        "nema 17",
+        "stepper",
+        "arduino uno",
+        "controller box",
+        "motor mount",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "NEMA 17 under the mount plate: pilot boss in a 22.4 mm hole, four M3 x 6 in counterbores into the motor's 31 mm square",
+        "Rotor on the 5 mm shaft: bored hub, one M3 x 8 into a radial insert against the shaft",
+        "Rollers: two 623 bearings stacked on each of three M3 x 16 axles, from counterbores in the cap into inserts in the disc, between spacers touching only the inner rings",
+        "Cassette on the mount: two pegs in two holes locate it, two M3 x 10 in deep counterbores into inserts in the plate hold it; it lifts straight off",
+        "Tube: lies in the cassette's band against the track at r_t, between two lips, and leaves through the open end of the U towards -X",
+        "UNO-format board in the controller box: three M3 x 6 into inserts in standoffs, a plain support by the DC jack (as arduino-uno-bumper); USB-B and DC jack out through notches; the motor cable through a hole in the far wall; the lid on four M3 x 8 into inserts in four ears"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut on XY and YZ planes",
+        "solid.hole simple and counterbore, and a radial hole into a bore",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/peristaltic-dosing-pump",
+      "parameters": [
+        "tube_od",
+        "tube_wall",
+        "squeeze_k",
+        "roll_r",
+        "arm_l",
+        "lip_d",
+        "band_clear",
+        "lip_top",
+        "plate_t",
+        "foot_t",
+        "rotor_gap",
+        "hub_h",
+        "disc_t",
+        "top_t",
+        "bearing_gap",
+        "shaft_clear",
+        "box_clear",
+        "box_wall",
+        "standoff_h",
+        "stack_h",
+        "box_top_clear",
+        "conn_clear",
+        "cable_d",
+        "end_room"
+      ]
+    },
+    {
       "id": "pi-timelapse-camera-pod",
       "name": "Pi timelapse camera pod",
       "summary": "A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.",
