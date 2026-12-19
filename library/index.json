@@ -1873,6 +1873,77 @@
       ]
     },
     {
+      "id": "gt2-belt-pulley-tensioner",
+      "name": "GT2 belt pulley tensioner",
+      "summary": "A GT2 belt drive between two printed plates: a 20 tooth and a 40 tooth pulley, each pressed on a printed D shaft that runs in a 608 in each plate, and a 608 idler on a block that slides in a pocket in the back plate and presses on the back of the slack span, clamped by one M3 screw from outside. Centre distance and belt slack are parameters; the belt length and the slot follow from them.",
+      "teaches": "Sizing a tensioner slot from the belt geometry instead of by eye: the open belt length over two pitch circles, the slack a real belt adds, and the idler deflection that takes that slack up, so the slot runs from where the belt can be fitted to past the deflection for the longest belt within tolerance, at any centre distance. Also: shafts supported at both ends in 608s with the pulley and two washers clamped between the inner rings; D shafts printed lying on their flat; parts built at the origin and moved, so their print faces hold at every parameter value.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Derive the belt length from the centre distance and the pitch radii (2 Ls + r1 (pi - 2 beta) + r2 (pi + 2 beta)), take up slack with an idler on the back of the slack span, and size its slot from the deflection for the belt's length range plus a margin; check the exact belt path, the slot's ends and the gap between the spans; put a stop at each end of travel (the block against the pocket's ends).",
+      "related": [
+        "nema17-planetary-gearbox",
+        "bearing-pillow-block",
+        "motorized-display-turntable",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "belt",
+        "gt2",
+        "timing belt",
+        "pulley",
+        "tensioner",
+        "idler",
+        "slot",
+        "608 bearing",
+        "shaft",
+        "centre distance",
+        "belt length",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Each shaft in two 608s, one in each plate (22.1 mm seats, 7 mm deep, 16 mm shoulders); the pulley and a 1 mm washer each side clamped between the inner rings",
+        "Pulleys on the shafts: a D bore on the shaft's flat, press fit",
+        "Shaft stubs: 8 mm with a flat 3.5 mm from the axis, 12 mm beyond the front plate, to couple the drive in and take the drive out",
+        "GT2 belt, 2 mm pitch, 6 mm wide, pitch length belt_len (223.0 mm at the defaults)",
+        "Idler: a 608 on the block's 8 mm post, on a 0.5 mm collar under its inner ring; the block slides in the back plate's pocket and one M3 x 8 from outside clamps it through the slot",
+        "Front plate on the back plate's four posts: four M3 x 10 into inserts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with asin, sqrt, sin, cos and max (belt length, idler deflection, slot ends)",
+        "sketch.line closed with expression points (pocket and slot along the span's normal)",
+        "solid.pattern.circular of a groove cut with an expression count",
+        "sketch.arc.three_point (D shafts and bores)",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore",
+        "solid.move translate and rotate (driven set, idler, exploded build, slot ends in the fit check)",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/gt2-belt-pulley-tensioner",
+      "parameters": [
+        "C",
+        "slack",
+        "axle_clear",
+        "bore_clear",
+        "brg_clear",
+        "slide_clear",
+        "washer_clear"
+      ]
+    },
+    {
       "id": "hand-operated-iris",
       "name": "Hand-operated iris",
       "summary": "A hand-operated iris: six identical printed blades in two layers pivot on M3 socket screws standing up through the housing's base, and their pegs run in radial slots in a control ring; turning the ring's lever between two stops in the housing wall closes a centred hexagonal aperture from the 30 mm bore to 8 mm across flats. Checked at three poses only: full open, midpoint and minimum opening.",
