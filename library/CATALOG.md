@@ -88,6 +88,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 
 ### Multi-part printed assembly
 
@@ -129,6 +130,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 
 ### Cable management
 
@@ -846,6 +848,20 @@ A square baffle that carries a purchased full-range speaker driver: a flush rece
 - **Related:** screw-and-insert-bosses, lofted-freeform-shell
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [speaker-driver-mount/](speaker-driver-mount/)
+
+### USB foot pedal (Hall effect)
+
+Folder and id: `usb-foot-pedal`
+
+A Hall-effect USB foot pedal: a pedal arm pivots on printed stub axles in slotted cheeks held by two pivot caps, a compression spring lifts it to a rest post, and pressing it swings a 6 x 2 mm magnet in a carrier towards an A1324 linear Hall sensor on a bracket until the arm meets an adjustable M3 stop screw; a QT Py RP2040 in a pocket at the back reads the sensor and talks USB.
+
+- **Teaches:** Placing every fixed part that meets a swinging arm from the arm's own geometry at a named angle: the rest post at rest_angle, the stop boss, sensor and spring seat at the lowest stop the base allows. The stop screw then sets the travel without reprinting anything, and a swing check at rest, mid travel and stop shows the clearances and the magnet-to-sensor gap at each.
+- **Use for:** multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `arm_l`, `aw`, `at`, `rest_angle`, `stop_angle`, `sensor_gap`, `ax_clear`, `pin_clear`
+- **SolidCraft features:** solid.extrude join and cut on XY, XZ and YZ planes, solid.hole simple and counterbore, solid.move rotate (rest angle, swing check) and translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** screw-and-insert-bosses, fit-test-coupon, snap-fit-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [usb-foot-pedal/](usb-foot-pedal/)
 
 ### Wall hook with keyhole mount
 

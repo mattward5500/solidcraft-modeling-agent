@@ -1,0 +1,880 @@
+{
+  "id": "usb-foot-pedal",
+  "name": "USB foot pedal (Hall effect)",
+  "summary": "A Hall-effect USB foot pedal: a pedal arm pivots on printed stub axles in slotted cheeks held by two pivot caps, a compression spring lifts it to a rest post, and pressing it swings a 6 x 2 mm magnet in a carrier towards an A1324 linear Hall sensor on a bracket until the arm meets an adjustable M3 stop screw; a QT Py RP2040 in a pocket at the back reads the sensor and talks USB.",
+  "teaches": "Placing every fixed part that meets a swinging arm from the arm's own geometry at a named angle: the rest post at rest_angle, the stop boss, sensor and spring seat at the lowest stop the base allows. The stop screw then sets the travel without reprinting anything, and a swing check at rest, mid travel and stop shows the clearances and the magnet-to-sensor gap at each.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin.",
+  "related": [
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "snap-fit-latch"
+  ],
+  "tags": [
+    "foot pedal",
+    "pedal",
+    "hall effect",
+    "hall sensor",
+    "a1324",
+    "magnet",
+    "usb",
+    "qt py",
+    "rp2040",
+    "pivot",
+    "spring",
+    "adjustable stop",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Pivot: two 8 mm stub axles on the arm in keyhole slots in the base's cheeks; each held down by a pivot cap on two M3 x 10 into cheek inserts",
+    "Rest: the arm's tail on the rest post behind the pivot, pushed there by the spring",
+    "Stop: an M3 x 10 in an insert in the stop boss; its head height sets the stop angle",
+    "Spring: a 9 mm OD compression spring over 6 mm posts on the arm and the base's seat",
+    "Magnet carrier under the arm: a 3 mm pin, and an M3 x 8 up into an arm insert; the 6 x 2 mm magnet in a pocket in its underside",
+    "Sensor bracket on the floor: two 3 mm pins, and an M3 x 8 up through the floor into its insert; the A1324 flat in a pocket on top, branded face up, leads down a slot",
+    "QT Py RP2040 in the board block's pocket, USB-C through the back wall; the cover on two M3 x 8 into inserts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY, XZ and YZ planes",
+    "solid.hole simple and counterbore",
+    "solid.move rotate (rest angle, swing check) and translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "arm_l",
+      "default": 200.0,
+      "min": 160.0,
+      "max": 240.0,
+      "unit": "mm",
+      "purpose": "Pedal arm length from the pivot to the toe.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "aw",
+      "default": 70.0,
+      "min": 60.0,
+      "max": 90.0,
+      "unit": "mm",
+      "purpose": "Pedal arm width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "at",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Pedal arm thickness; also the stub axles' diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rest_angle",
+      "default": 15.0,
+      "min": 12.0,
+      "max": 18.0,
+      "unit": "deg",
+      "purpose": "Arm angle at rest, held by the spring against the rest post.",
+      "source": "Proposed default; the rest post is placed for it"
+    },
+    {
+      "name": "stop_angle",
+      "default": 4.5,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "deg",
+      "purpose": "Arm angle at full press, set by turning the stop screw.",
+      "source": "The stop test runs 3 to 6 deg; the stop screw sets it, nothing printed changes"
+    },
+    {
+      "name": "sensor_gap",
+      "default": 1.5,
+      "min": 1.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Magnet to sensor face at the lowest stop (stop_lo).",
+      "source": "Proposed default; the A1324's response is untested"
+    },
+    {
+      "name": "ax_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each stub axle in its cheek.",
+      "source": "Set from fit-test-coupon (running fit)"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each locating pin.",
+      "source": "Set from fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 147366.613,
+      "bbox_min": [
+        -65.0,
+        -45.5,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.5,
+        40.0
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pivot Cap L",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        -43.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        -35.5,
+        44.0
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Pivot Cap L: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pivot Cap R",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        35.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        43.5,
+        44.0
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Pivot Cap R: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pedal Arm",
+      "volume_mm3": 121326.063,
+      "bbox_min": [
+        -15.524,
+        -43.5,
+        22.254
+      ],
+      "bbox_max": [
+        194.22,
+        43.5,
+        85.628
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Pedal Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Magnet Carrier",
+      "volume_mm3": 1467.825,
+      "bbox_min": [
+        24.217,
+        -8.0,
+        26.552
+      ],
+      "bbox_max": [
+        42.191,
+        8.0,
+        38.033
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Magnet Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Sensor Bracket",
+      "volume_mm3": 2131.022,
+      "bbox_min": [
+        18.482,
+        -8.0,
+        5.0
+      ],
+      "bbox_max": [
+        42.482,
+        8.0,
+        20.084
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Sensor Bracket: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Board Cover",
+      "volume_mm3": 3617.525,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        12.8
+      ],
+      "bbox_max": [
+        -28.0,
+        18.0,
+        15.8
+      ],
+      "note": "Defaults (stop_angle 4.5 deg). Board Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 196036.548,
+      "bbox_min": [
+        -65.0,
+        -55.5,
+        0.0
+      ],
+      "bbox_max": [
+        250.0,
+        55.5,
+        40.0
+      ],
+      "note": "Every parameter at its maximum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Pivot Cap L",
+      "volume_mm3": 1086.406,
+      "bbox_min": [
+        -12.0,
+        -53.5,
+        35.3
+      ],
+      "bbox_max": [
+        12.0,
+        -45.5,
+        44.0
+      ],
+      "note": "Every parameter at its maximum. Pivot Cap L: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Pivot Cap R",
+      "volume_mm3": 1086.406,
+      "bbox_min": [
+        -12.0,
+        45.5,
+        35.3
+      ],
+      "bbox_max": [
+        12.0,
+        53.5,
+        44.0
+      ],
+      "note": "Every parameter at its maximum. Pivot Cap R: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Pedal Arm",
+      "volume_mm3": 230903.978,
+      "bbox_min": [
+        -15.811,
+        -53.5,
+        20.609
+      ],
+      "bbox_max": [
+        229.799,
+        53.5,
+        108.919
+      ],
+      "note": "Every parameter at its maximum. Pedal Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Magnet Carrier",
+      "volume_mm3": 1467.825,
+      "bbox_min": [
+        24.37,
+        -8.0,
+        26.955
+      ],
+      "bbox_max": [
+        42.393,
+        8.0,
+        39.044
+      ],
+      "note": "Every parameter at its maximum. Magnet Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Sensor Bracket",
+      "volume_mm3": 1888.934,
+      "bbox_min": [
+        18.535,
+        -8.0,
+        5.0
+      ],
+      "bbox_max": [
+        42.535,
+        8.0,
+        17.585
+      ],
+      "note": "Every parameter at its maximum. Sensor Bracket: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "240 mm",
+        "aw": "90 mm",
+        "at": "10 mm",
+        "rest_angle": "18 deg",
+        "stop_angle": "6 deg",
+        "sensor_gap": "3 mm",
+        "ax_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Board Cover",
+      "volume_mm3": 3617.525,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        12.8
+      ],
+      "bbox_max": [
+        -28.0,
+        18.0,
+        15.8
+      ],
+      "note": "Every parameter at its maximum. Board Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 117528.748,
+      "bbox_min": [
+        -65.0,
+        -40.5,
+        0.0
+      ],
+      "bbox_max": [
+        170.0,
+        40.5,
+        40.0
+      ],
+      "note": "Every parameter at its minimum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Pivot Cap L",
+      "volume_mm3": 1060.166,
+      "bbox_min": [
+        -12.0,
+        -38.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        -30.5,
+        44.0
+      ],
+      "note": "Every parameter at its minimum. Pivot Cap L: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Pivot Cap R",
+      "volume_mm3": 1060.166,
+      "bbox_min": [
+        -12.0,
+        30.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        38.5,
+        44.0
+      ],
+      "note": "Every parameter at its minimum. Pivot Cap R: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Pedal Arm",
+      "volume_mm3": 84928.655,
+      "bbox_min": [
+        -15.504,
+        -38.5,
+        22.969
+      ],
+      "bbox_max": [
+        157.335,
+        38.5,
+        67.178
+      ],
+      "note": "Every parameter at its minimum. Pedal Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Magnet Carrier",
+      "volume_mm3": 1467.825,
+      "bbox_min": [
+        24.307,
+        -8.0,
+        25.208
+      ],
+      "bbox_max": [
+        42.183,
+        8.0,
+        36.048
+      ],
+      "note": "Every parameter at its minimum. Magnet Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Sensor Bracket",
+      "volume_mm3": 2183.55,
+      "bbox_min": [
+        18.482,
+        -8.0,
+        5.0
+      ],
+      "bbox_max": [
+        42.482,
+        8.0,
+        20.584
+      ],
+      "note": "Every parameter at its minimum. Sensor Bracket: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "arm_l": "160 mm",
+        "aw": "60 mm",
+        "at": "8 mm",
+        "rest_angle": "12 deg",
+        "stop_angle": "3 deg",
+        "sensor_gap": "1 mm",
+        "ax_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Board Cover",
+      "volume_mm3": 3617.525,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        12.8
+      ],
+      "bbox_max": [
+        -28.0,
+        18.0,
+        15.8
+      ],
+      "note": "Every parameter at its minimum. Board Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Base",
+      "volume_mm3": 147366.613,
+      "bbox_min": [
+        -65.0,
+        -45.5,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.5,
+        40.0
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Base: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Pivot Cap L",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        -43.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        -35.5,
+        44.0
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Pivot Cap L: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Pivot Cap R",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        35.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        43.5,
+        44.0
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Pivot Cap R: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Pedal Arm",
+      "volume_mm3": 121326.063,
+      "bbox_min": [
+        -15.524,
+        -43.5,
+        22.254
+      ],
+      "bbox_max": [
+        194.22,
+        43.5,
+        85.628
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Pedal Arm: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Magnet Carrier",
+      "volume_mm3": 1467.825,
+      "bbox_min": [
+        24.217,
+        -8.0,
+        26.552
+      ],
+      "bbox_max": [
+        42.191,
+        8.0,
+        38.033
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Magnet Carrier: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Sensor Bracket",
+      "volume_mm3": 2131.022,
+      "bbox_min": [
+        18.482,
+        -8.0,
+        5.0
+      ],
+      "bbox_max": [
+        42.482,
+        8.0,
+        20.084
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Sensor Bracket: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "3 deg"
+      },
+      "body": "Board Cover",
+      "volume_mm3": 3617.525,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        12.8
+      ],
+      "bbox_max": [
+        -28.0,
+        18.0,
+        15.8
+      ],
+      "note": "Stop test, before: stop_angle 3 deg. Board Cover: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Base",
+      "volume_mm3": 147366.613,
+      "bbox_min": [
+        -65.0,
+        -45.5,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.5,
+        40.0
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Base: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Pivot Cap L",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        -43.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        -35.5,
+        44.0
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Pivot Cap L: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Pivot Cap R",
+      "volume_mm3": 1064.726,
+      "bbox_min": [
+        -12.0,
+        35.5,
+        34.3
+      ],
+      "bbox_max": [
+        12.0,
+        43.5,
+        44.0
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Pivot Cap R: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Pedal Arm",
+      "volume_mm3": 121326.063,
+      "bbox_min": [
+        -15.524,
+        -43.5,
+        22.254
+      ],
+      "bbox_max": [
+        194.22,
+        43.5,
+        85.628
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Pedal Arm: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Magnet Carrier",
+      "volume_mm3": 1467.825,
+      "bbox_min": [
+        24.217,
+        -8.0,
+        26.552
+      ],
+      "bbox_max": [
+        42.191,
+        8.0,
+        38.033
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Magnet Carrier: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Sensor Bracket",
+      "volume_mm3": 2131.022,
+      "bbox_min": [
+        18.482,
+        -8.0,
+        5.0
+      ],
+      "bbox_max": [
+        42.482,
+        8.0,
+        20.084
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Sensor Bracket: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    },
+    {
+      "case": {
+        "stop_angle": "6 deg"
+      },
+      "body": "Board Cover",
+      "volume_mm3": 3617.525,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        12.8
+      ],
+      "bbox_max": [
+        -28.0,
+        18.0,
+        15.8
+      ],
+      "note": "Stop test, after: stop_angle 6 deg. Board Cover: volume and box worked by hand (hand.py). Identical to the defaults: only the stop screw turns."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "6x2-disc-magnet",
+      "quantity": 1,
+      "role": "In the magnet carrier"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 5,
+      "role": "Four pivot cap screws and the stop screw"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 4,
+      "role": "Magnet carrier, sensor bracket, two board cover"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 9,
+      "role": "Four in the cheeks, the stop boss, the arm (carrier), the sensor bracket, two in the board block"
+    }
+  ],
+  "sources": [
+    "OpenSimPedals (https://www.github.com/manoukianv/OpenSimPedals): cited for the idea of a printed pedal read by a microcontroller that shows up over USB as a joystick; its page gives no mechanism geometry, and it senses with load cells, not a Hall sensor. No geometry or files were taken from it; this design is original",
+    "Allegro A1324 datasheet (https://www.farnell.com/datasheets/2354215.pdf): UA package about 4.09 x 3.02 x 1.52 mm, Hall element 0.50 mm below the branded face, 5 mV/G, 5 V supply",
+    "Adafruit QT Py RP2040 (product 4900): 21.8 x 17.8 x 5.8 mm, USB-C",
+    "6 x 2 mm magnet and M3 hardware from hardware/INVENTORY.md",
+    "Assumed: the compression spring (9 mm OD, 1 mm wire, 50 mm free, under 13 mm solid); the UA package dimensions are read from the datasheet's text, not its drawing; the QT Py's USB-C height",
+    "Untested: the sensor's response, the spring force and the pivot's wear"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
