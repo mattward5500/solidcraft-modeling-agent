@@ -67,6 +67,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
@@ -95,6 +96,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
@@ -114,6 +116,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
+| [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 | [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
@@ -194,6 +197,7 @@ Air-quality, environment and data-logging devices with a swappable sensor module
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 
 ### Freeform product shell
@@ -223,6 +227,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+| [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 
 ### Wearable or body-fit product
 
@@ -305,6 +310,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Compact bench scale
+
+Folder and id: `compact-bench-scale`
+
+A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.
+
+- **Teaches:** Routing force through a sensor instead of around it: the platform touches only the load cell (boss on its free end), the cell touches only the pedestal, and every other gap (shell wall, stop posts, tray) is a named clearance, so the platform can be resized without moving the mounting pattern or letting it rub the shell.
+- **Use for:** sensor-product, electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `plat_w`, `plat_d`, `plat_t`, `rim_gap`, `stop_gap`, `wall`, `loc_clear`, `tray_clear`, `cab_w`, `cab_h`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, solid.extrude join and cut, parts.insert M4, M3 and M2.5 socket head screws, solid.move (exploded build), inspect.interference, inspect.clearance, document.inspect
+- **Related:** smart-sensor-node, desktop-air-quality-monitor, screw-and-insert-bosses, fit-test-coupon, desktop-label-dispenser
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [compact-bench-scale/](compact-bench-scale/)
 
 ### Desk cable grommet
 
@@ -627,6 +646,20 @@ A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusio
 - **Related:** extrusion-corner-bracket, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [motorized-camera-slider/](motorized-camera-slider/)
+
+### Motorized display turntable
+
+Folder and id: `motorized-display-turntable`
+
+A slow display turntable: a NEMA 17 hangs under a motor mount on two posts of the base and drives a printed 14 tooth involute pinion on its D shaft, which turns a 70 tooth gear on a hub. The hub carries a 608 bearing in its underside and rides on a printed stub axle on the base's centre column; the platter lifts off the hub, located by a spigot and turned by a drive pin.
+
+- **Teaches:** Stacking an assembly so the part that changes most sits on top of everything that must not move: the platter rests on the hub above the gears, so its diameter and thickness change nothing in the gear mesh, the hub or the motor mount. Also: a printed involute gear pair drawn from computed points with backlash, checked through a full tooth pitch; a bearing carried in the turning part on a fixed stub axle, loaded only through its rings.
+- **Use for:** motorized-product, multi-part-printed-assembly
+- **Parameters:** `platter_d`, `platter_t`, `base_w`, `floor_t`, `mp_t`, `brg_clear`, `axle_clear`, `shaft_clear`, `spig_clear`, `pin_clear`
+- **SolidCraft features:** sketch.line closed (involute gear outlines from computed points), sketch.arc.three_point (D bore), solid.extrude join and cut, solid.hole simple, solid.move translate and rotate (exploded build, mesh check), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** motorized-camera-slider, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [motorized-display-turntable/](motorized-display-turntable/)
 
 ### Over-ear headphones
 
