@@ -1,0 +1,1265 @@
+{
+  "id": "self-centering-bench-gripper",
+  "name": "Self-centering bench gripper",
+  "summary": "A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.",
+  "teaches": "Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.",
+  "use_for": [
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash.",
+  "related": [
+    "knob-on-shaft",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "motorized-camera-slider"
+  ],
+  "tags": [
+    "gripper",
+    "self-centering",
+    "vise",
+    "rack and pinion",
+    "spur gear",
+    "involute",
+    "module 1.5",
+    "jaw pads",
+    "linear motion",
+    "synchronised motion",
+    "hex drive",
+    "knob",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Pinion and racks: module 1.5, 20 degree pressure angle, 20 tooth pinion on pitch lines at Y = +15 and -15 mm, gear_bl backlash per mesh",
+    "Racks between the pinion and the side walls, on the housing floor; the cover over them (vgap), the posts in cover slots (slot_clear)",
+    "Pinion: 10 mm shafts in floor and cover bores (shaft_clear); captured between the floor and the cover",
+    "Knob on the pinion's 8.5 mm hex, seated on the shaft's shoulder, held by one M3 x 8 into an insert in the hex end",
+    "Pad on its post: located by a pocket over the post (post_clear), held by one M3 x 8 from the top into an insert in the post",
+    "Cover on the housing: four M3 x 10 into inserts in the wall corners"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes)",
+    "solid.hole simple and counterbore",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "opening",
+      "default": 40.0,
+      "min": 10.0,
+      "max": 70.0,
+      "unit": "mm",
+      "purpose": "Jaw opening: the pad faces sit at X = -opening/2 and +opening/2.",
+      "source": "Proposed default; the housing is sized for 70 mm (open_max)"
+    },
+    {
+      "name": "gear_bl",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Backlash per mesh on the pitch line, half taken off each rack tooth and half off each pinion tooth.",
+      "source": "Proposed for FDM gears; set with fit-test-coupon"
+    },
+    {
+      "name": "face_w",
+      "default": 8.0,
+      "min": 6.0,
+      "max": 12.0,
+      "unit": "mm",
+      "purpose": "Gear face width: rack and pinion height above the floor.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rack_back",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Rack body behind the tooth roots; also the post's width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "side_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap from each rack's back to its side wall.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "vgap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap from the racks' and pinion's tops to the cover.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "wall_t",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Side wall thickness: holds the cover inserts.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "end_t",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "End wall thickness; the end walls are the racks' travel stops.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Housing floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cover_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Cover thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap round each post in its cover slot.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pad_t",
+      "default": 10.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Jaw pad thickness along X.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_w",
+      "default": 60.0,
+      "min": 56.0,
+      "max": 70.0,
+      "unit": "mm",
+      "purpose": "Jaw pad width along Y.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_h",
+      "default": 20.0,
+      "min": 15.0,
+      "max": 30.0,
+      "unit": "mm",
+      "purpose": "Jaw pad height.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_gap",
+      "default": 0.5,
+      "min": 0.5,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap from the cover's top to the pads' undersides.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "post_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap round the post in the pad's pocket.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "shaft_clear",
+      "default": 0.2,
+      "min": 0.15,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round the pinion's shafts in the floor and cover bores.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "hex_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap per flat round the pinion's hex in the knob.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "knob_d",
+      "default": 64.0,
+      "min": 40.0,
+      "max": 70.0,
+      "unit": "mm",
+      "purpose": "Knob diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "knob_h",
+      "default": 14.0,
+      "min": 14.0,
+      "max": 16.0,
+      "unit": "mm",
+      "purpose": "Knob height.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "foot_t",
+      "default": 6.0,
+      "min": 5.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Foot wall thickness under each end.",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 63596.306,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        -20.5
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        8.3
+      ],
+      "note": "Defaults. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Cover",
+      "volume_mm3": 26171.897,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        8.3
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        12.3
+      ],
+      "note": "Defaults. Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pinion",
+      "volume_mm3": 6506.509,
+      "bbox_min": [
+        -16.476,
+        -16.476,
+        -12.5
+      ],
+      "bbox_max": [
+        16.476,
+        16.476,
+        11.8
+      ],
+      "note": "Defaults. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Knob",
+      "volume_mm3": 44351.404,
+      "bbox_min": [
+        -32.0,
+        -32.0,
+        -18.5
+      ],
+      "bbox_max": [
+        32.0,
+        32.0,
+        -4.5
+      ],
+      "note": "Defaults. Knob: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Rack A",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -29.48,
+        13.5,
+        0
+      ],
+      "bbox_max": [
+        31.781,
+        24.875,
+        14.8
+      ],
+      "note": "Defaults. Rack A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Rack B",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -31.781,
+        -24.875,
+        0
+      ],
+      "bbox_max": [
+        29.48,
+        -13.5,
+        14.8
+      ],
+      "note": "Defaults. Rack B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pad A",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        20.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        30.0,
+        30.0,
+        32.8
+      ],
+      "note": "Defaults. Pad A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pad B",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        -30.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        -20.0,
+        30.0,
+        32.8
+      ],
+      "note": "Defaults. Pad B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 115692.388,
+      "bbox_min": [
+        -57.781,
+        -37.375,
+        -24.5
+      ],
+      "bbox_max": [
+        57.781,
+        37.375,
+        12.5
+      ],
+      "note": "Every parameter at its maximum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Cover",
+      "volume_mm3": 45366.43,
+      "bbox_min": [
+        -57.781,
+        -37.375,
+        12.5
+      ],
+      "bbox_max": [
+        57.781,
+        37.375,
+        18.5
+      ],
+      "note": "Every parameter at its maximum. Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 9472.105,
+      "bbox_min": [
+        -16.5,
+        -16.5,
+        -14.5
+      ],
+      "bbox_max": [
+        16.5,
+        16.5,
+        18.0
+      ],
+      "note": "Every parameter at its maximum. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Knob",
+      "volume_mm3": 60831.06,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        -22.5
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        -6.5
+      ],
+      "note": "Every parameter at its maximum. Knob: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Rack A",
+      "volume_mm3": 9214.188,
+      "bbox_min": [
+        -14.48,
+        13.5,
+        0
+      ],
+      "bbox_max": [
+        46.781,
+        26.875,
+        21.5
+      ],
+      "note": "Every parameter at its maximum. Rack A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Rack B",
+      "volume_mm3": 9214.188,
+      "bbox_min": [
+        -46.781,
+        -26.875,
+        0
+      ],
+      "bbox_max": [
+        14.48,
+        -13.5,
+        21.5
+      ],
+      "note": "Every parameter at its maximum. Rack B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Pad A",
+      "volume_mm3": 20059.826,
+      "bbox_min": [
+        35.0,
+        -35.0,
+        19.5
+      ],
+      "bbox_max": [
+        45.0,
+        35.0,
+        49.5
+      ],
+      "note": "Every parameter at its maximum. Pad A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm",
+        "gear_bl": "0.5 mm",
+        "face_w": "12 mm",
+        "rack_back": "10 mm",
+        "side_clear": "0.5 mm",
+        "vgap": "0.5 mm",
+        "wall_t": "10 mm",
+        "end_t": "10 mm",
+        "base_t": "6 mm",
+        "cover_t": "6 mm",
+        "slot_clear": "0.5 mm",
+        "pad_t": "10 mm",
+        "pad_w": "70 mm",
+        "pad_h": "30 mm",
+        "pad_gap": "1 mm",
+        "post_clear": "0.3 mm",
+        "shaft_clear": "0.3 mm",
+        "hex_clear": "0.3 mm",
+        "knob_d": "70 mm",
+        "knob_h": "16 mm",
+        "foot_t": "8 mm"
+      },
+      "body": "Pad B",
+      "volume_mm3": 20059.826,
+      "bbox_min": [
+        -45.0,
+        -35.0,
+        19.5
+      ],
+      "bbox_max": [
+        -35.0,
+        35.0,
+        49.5
+      ],
+      "note": "Every parameter at its maximum. Pad B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 55830.928,
+      "bbox_min": [
+        -55.781,
+        -33.075,
+        -20.5
+      ],
+      "bbox_max": [
+        55.781,
+        33.075,
+        6.2
+      ],
+      "note": "Every parameter at its minimum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Cover",
+      "volume_mm3": 26305.632,
+      "bbox_min": [
+        -55.781,
+        -33.075,
+        6.2
+      ],
+      "bbox_max": [
+        55.781,
+        33.075,
+        10.2
+      ],
+      "note": "Every parameter at its minimum. Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 5160.716,
+      "bbox_min": [
+        -16.401,
+        -16.401,
+        -12.5
+      ],
+      "bbox_max": [
+        16.401,
+        16.401,
+        9.7
+      ],
+      "note": "Every parameter at its minimum. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Knob",
+      "volume_mm3": 16919.333,
+      "bbox_min": [
+        -20.0,
+        -20.0,
+        -18.5
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        -4.5
+      ],
+      "note": "Every parameter at its minimum. Knob: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Rack A",
+      "volume_mm3": 3814.093,
+      "bbox_min": [
+        -44.48,
+        13.5,
+        0
+      ],
+      "bbox_max": [
+        16.781,
+        24.875,
+        12.7
+      ],
+      "note": "Every parameter at its minimum. Rack A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Rack B",
+      "volume_mm3": 3814.093,
+      "bbox_min": [
+        -16.781,
+        -24.875,
+        0
+      ],
+      "bbox_max": [
+        44.48,
+        -13.5,
+        12.7
+      ],
+      "note": "Every parameter at its minimum. Rack B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Pad A",
+      "volume_mm3": 6298.836,
+      "bbox_min": [
+        5.0,
+        -28.0,
+        10.7
+      ],
+      "bbox_max": [
+        13.0,
+        28.0,
+        25.7
+      ],
+      "note": "Every parameter at its minimum. Pad A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm",
+        "gear_bl": "0.2 mm",
+        "face_w": "6 mm",
+        "rack_back": "8 mm",
+        "side_clear": "0.2 mm",
+        "vgap": "0.2 mm",
+        "wall_t": "8 mm",
+        "end_t": "8 mm",
+        "base_t": "4 mm",
+        "cover_t": "4 mm",
+        "slot_clear": "0.2 mm",
+        "pad_t": "8 mm",
+        "pad_w": "56 mm",
+        "pad_h": "15 mm",
+        "pad_gap": "0.5 mm",
+        "post_clear": "0.1 mm",
+        "shaft_clear": "0.15 mm",
+        "hex_clear": "0.1 mm",
+        "knob_d": "40 mm",
+        "knob_h": "14 mm",
+        "foot_t": "5 mm"
+      },
+      "body": "Pad B",
+      "volume_mm3": 6298.836,
+      "bbox_min": [
+        -13.0,
+        -28.0,
+        10.7
+      ],
+      "bbox_max": [
+        -5.0,
+        28.0,
+        25.7
+      ],
+      "note": "Every parameter at its minimum. Pad B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 63596.306,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        -20.5
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        8.3
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Cover",
+      "volume_mm3": 26171.897,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        8.3
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        12.3
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 6506.509,
+      "bbox_min": [
+        -16.398,
+        -16.398,
+        -12.5
+      ],
+      "bbox_max": [
+        16.398,
+        16.398,
+        11.8
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Rack A",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -44.48,
+        13.5,
+        0
+      ],
+      "bbox_max": [
+        16.781,
+        24.875,
+        14.8
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Rack A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Rack B",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -16.781,
+        -24.875,
+        0
+      ],
+      "bbox_max": [
+        44.48,
+        -13.5,
+        14.8
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Rack B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Pad A",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        5.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        15.0,
+        30.0,
+        32.8
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Pad A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "10 mm"
+      },
+      "body": "Pad B",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        -15.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        -5.0,
+        30.0,
+        32.8
+      ],
+      "note": "Opening 10 (before): pad faces at -5 and +5, Base and Cover as at the defaults. Pad B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 63596.306,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        -20.5
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        8.3
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Cover",
+      "volume_mm3": 26171.897,
+      "bbox_min": [
+        -55.781,
+        -33.175,
+        8.3
+      ],
+      "bbox_max": [
+        55.781,
+        33.175,
+        12.3
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 6506.509,
+      "bbox_min": [
+        -16.5,
+        -16.5,
+        -12.5
+      ],
+      "bbox_max": [
+        16.5,
+        16.5,
+        11.8
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Rack A",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -14.48,
+        13.5,
+        0
+      ],
+      "bbox_max": [
+        46.781,
+        24.875,
+        14.8
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Rack A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Rack B",
+      "volume_mm3": 5100.278,
+      "bbox_min": [
+        -46.781,
+        -24.875,
+        0
+      ],
+      "bbox_max": [
+        14.48,
+        -13.5,
+        14.8
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Rack B: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Pad A",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        35.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        45.0,
+        30.0,
+        32.8
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Pad A: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "opening": "70 mm"
+      },
+      "body": "Pad B",
+      "volume_mm3": 11396.612,
+      "bbox_min": [
+        -45.0,
+        -30.0,
+        12.8
+      ],
+      "bbox_max": [
+        -35.0,
+        30.0,
+        32.8
+      ],
+      "note": "Opening 70 (after): pad faces at -35 and +35, Base and Cover as at the defaults. Pad B: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Cover to the wall corners"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 3,
+      "role": "One per pad into its post, one knob into the pinion's hex"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 7,
+      "role": "Four in the wall corners, one in each post, one in the pinion's hex end"
+    }
+  ],
+  "sources": [
+    "Standard basic rack, 20 degree full depth: addendum 1.0 m, dedendum 1.25 m, tooth half the pitch on the reference line; 20 teeth as the count that avoids undercut without profile shift (University of Cambridge gear notes, https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/gears/generation/generation.html)",
+    "DIN 867 basic rack: 20 degree pressure angle, clearance 0.25 m with root fillet 0.38 m (Engineers Edge summary, https://www.engineersedge.com/gears/basic_rack_tooth_gear_profiles_din_867_13217.htm)",
+    "M3 screws and the M3 x 5.7 insert from hardware/INVENTORY.md; M3 clearance 3.4 mm (ISO 273 normal)",
+    "Adafruit Rack and Pinion Bot guide (https://learn.adafruit.com/rack-and-pinion-bot/3d-printing): used only as a mechanism reference for a printed pinion driving printed racks; no geometry or files taken from it",
+    "Assumed: module 1.5 (proposed for FDM teeth); involute flanks drawn as five-segment polylines through points on the true involute; the root fillet is a straight radial line, not the 0.38 m fillet; backlash 0.3 mm per mesh untested"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

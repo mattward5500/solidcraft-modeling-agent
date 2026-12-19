@@ -2484,6 +2484,87 @@
       ]
     },
     {
+      "id": "self-centering-bench-gripper",
+      "name": "Self-centering bench gripper",
+      "summary": "A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.",
+      "teaches": "Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.",
+      "use_for": [
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash.",
+      "related": [
+        "knob-on-shaft",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "motorized-camera-slider"
+      ],
+      "tags": [
+        "gripper",
+        "self-centering",
+        "vise",
+        "rack and pinion",
+        "spur gear",
+        "involute",
+        "module 1.5",
+        "jaw pads",
+        "linear motion",
+        "synchronised motion",
+        "hex drive",
+        "knob",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Pinion and racks: module 1.5, 20 degree pressure angle, 20 tooth pinion on pitch lines at Y = +15 and -15 mm, gear_bl backlash per mesh",
+        "Racks between the pinion and the side walls, on the housing floor; the cover over them (vgap), the posts in cover slots (slot_clear)",
+        "Pinion: 10 mm shafts in floor and cover bores (shaft_clear); captured between the floor and the cover",
+        "Knob on the pinion's 8.5 mm hex, seated on the shaft's shoulder, held by one M3 x 8 into an insert in the hex end",
+        "Pad on its post: located by a pocket over the post (post_clear), held by one M3 x 8 from the top into an insert in the post",
+        "Cover on the housing: four M3 x 10 into inserts in the wall corners"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes)",
+        "solid.hole simple and counterbore",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/self-centering-bench-gripper",
+      "parameters": [
+        "opening",
+        "gear_bl",
+        "face_w",
+        "rack_back",
+        "side_clear",
+        "vgap",
+        "wall_t",
+        "end_t",
+        "base_t",
+        "cover_t",
+        "slot_clear",
+        "pad_t",
+        "pad_w",
+        "pad_h",
+        "pad_gap",
+        "post_clear",
+        "shaft_clear",
+        "hex_clear",
+        "knob_d",
+        "knob_h",
+        "foot_t"
+      ]
+    },
+    {
       "id": "smart-sensor-node",
       "name": "Smart sensor node",
       "summary": "A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.",

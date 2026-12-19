@@ -1,0 +1,1926 @@
+{
+  "format": "solidcraft/95",
+  "name": "housing",
+  "units": "mm",
+  "params": [
+    {
+      "name": "opening",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Jaw opening: the pad faces sit at X = -opening/2 and +opening/2. Range 10 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "gear_bl",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Backlash per mesh on the pitch line, half taken off each rack tooth and half off each pinion tooth. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "face_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Gear face width: rack and pinion height above the floor. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "rack_back",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Rack body behind the tooth roots; also the post's width. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "side_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from each rack's back to its side wall. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "vgap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from the racks' and pinion's tops to the cover. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Side wall thickness: holds the cover inserts. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "end_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "End wall thickness; the end walls are the racks' travel stops. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Housing floor thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "cover_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Cover thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap round each post in its cover slot. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Jaw pad thickness along X. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_w",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Jaw pad width along Y. Range 56 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Jaw pad height. Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Gap from the cover's top to the pads' undersides. Range 0.5 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "post_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap round the post in the pad's pocket. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the pinion's shafts in the floor and cover bores. Range 0.15 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "hex_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap per flat round the pinion's hex in the knob. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "64 mm",
+      "unit": "mm",
+      "comment": "Knob diameter. Range 40 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_h",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Knob height. Range 14 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Foot wall thickness under each end. Range 5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear module (pitch diameter / teeth). 20 teeth are a generator constant.",
+      "model": false
+    },
+    {
+      "name": "galpha",
+      "expr": "20 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Pressure angle of the standard basic rack (Cambridge gear notes; DIN 867).",
+      "model": false
+    },
+    {
+      "name": "open_max",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Largest opening the housing is sized for: the top of the opening range.",
+      "model": false
+    },
+    {
+      "name": "end_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rack A's +X end to the end wall at open_max.",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion shaft diameter above and below the gear.",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex across flats (across corners 9.81 mm, so it passes the floor bore).",
+      "model": false
+    },
+    {
+      "name": "hex_l",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex length, into the knob.",
+      "model": false
+    },
+    {
+      "name": "kgap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap from the floor's underside to the knob's top (the knob seats on the shaft's shoulder).",
+      "model": false
+    },
+    {
+      "name": "pk",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Depth of the pad's locating pocket over the post.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 head diameter.",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 head: head_d + 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "pp",
+      "expr": "pi*gm",
+      "unit": "mm",
+      "comment": "Derived: Circular pitch.",
+      "model": false
+    },
+    {
+      "name": "rp",
+      "expr": "20*gm/2",
+      "unit": "mm",
+      "comment": "Derived: Pinion pitch radius; also the racks' pitch lines at Y = +rp and -rp.",
+      "model": false
+    },
+    {
+      "name": "ra",
+      "expr": "rp + gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion tip radius (addendum 1.0 m).",
+      "model": false
+    },
+    {
+      "name": "rf",
+      "expr": "rp - 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion root radius (dedendum 1.25 m).",
+      "model": false
+    },
+    {
+      "name": "rb",
+      "expr": "rp*cos(galpha)",
+      "unit": "mm",
+      "comment": "Derived: Pinion base circle radius.",
+      "model": false
+    },
+    {
+      "name": "inv_al",
+      "expr": "tan(galpha) - galpha/(1 rad)",
+      "unit": "",
+      "comment": "Derived: Involute function of the pressure angle.",
+      "model": false
+    },
+    {
+      "name": "bp",
+      "expr": "(pp/2 - gear_bl/2)/(2*rp)",
+      "unit": "",
+      "comment": "Derived: Half the pinion tooth's angle on the pitch circle, radians.",
+      "model": false
+    },
+    {
+      "name": "s",
+      "expr": "opening/2",
+      "unit": "mm",
+      "comment": "Derived: Rack travel from the centred position: each pad face is s from X = 0.",
+      "model": false
+    },
+    {
+      "name": "rot",
+      "expr": "-s/rp",
+      "unit": "",
+      "comment": "Derived: Pinion angle, radians: clockwise as rack A moves +X.",
+      "model": false
+    },
+    {
+      "name": "y_tip",
+      "expr": "rp - gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth tips.",
+      "model": false
+    },
+    {
+      "name": "y_root",
+      "expr": "rp + 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth roots.",
+      "model": false
+    },
+    {
+      "name": "y_back",
+      "expr": "y_root + rack_back",
+      "unit": "mm",
+      "comment": "Derived: Rack A's back face.",
+      "model": false
+    },
+    {
+      "name": "hp",
+      "expr": "pp/4 - gear_bl/4",
+      "unit": "mm",
+      "comment": "Derived: Half a rack tooth's thickness on the pitch line.",
+      "model": false
+    },
+    {
+      "name": "r_off",
+      "expr": "2.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's +X end from s (half a gap past its last tooth).",
+      "model": false
+    },
+    {
+      "name": "l_off",
+      "expr": "10.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's -X end before s.",
+      "model": false
+    },
+    {
+      "name": "hl",
+      "expr": "open_max/2 + r_off + end_clear",
+      "unit": "mm",
+      "comment": "Derived: Inside half-length of the housing: the end walls stop the racks.",
+      "model": false
+    },
+    {
+      "name": "y_in",
+      "expr": "y_back + side_clear",
+      "unit": "mm",
+      "comment": "Derived: Side walls' inner faces.",
+      "model": false
+    },
+    {
+      "name": "y_out",
+      "expr": "y_in + wall_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-width.",
+      "model": false
+    },
+    {
+      "name": "x_out",
+      "expr": "hl + end_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-length.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "face_w + vgap",
+      "unit": "mm",
+      "comment": "Derived: Wall tops and the cover's underside.",
+      "model": false
+    },
+    {
+      "name": "z_tc",
+      "expr": "z_ct + cover_t",
+      "unit": "mm",
+      "comment": "Derived: Cover top.",
+      "model": false
+    },
+    {
+      "name": "z_pb",
+      "expr": "z_tc + pad_gap",
+      "unit": "mm",
+      "comment": "Derived: Pad undersides.",
+      "model": false
+    },
+    {
+      "name": "z_post",
+      "expr": "z_pb + pk",
+      "unit": "mm",
+      "comment": "Derived: Post tops: the pads' pocket ceilings rest on them.",
+      "model": false
+    },
+    {
+      "name": "s_lo",
+      "expr": "l_off - hl",
+      "unit": "mm",
+      "comment": "Derived: Smallest s the end walls allow (rack B's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "s_hi",
+      "expr": "hl - r_off",
+      "unit": "mm",
+      "comment": "Derived: Largest s the end walls allow (rack A's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "z_kt",
+      "expr": "-base_t - kgap",
+      "unit": "mm",
+      "comment": "Derived: Knob top: the shaft's shoulder.",
+      "model": false
+    },
+    {
+      "name": "z_kb",
+      "expr": "z_kt - knob_h",
+      "unit": "mm",
+      "comment": "Derived: Knob underside.",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "z_kb - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Feet: 2 mm under the knob.",
+      "model": false
+    },
+    {
+      "name": "y_post",
+      "expr": "(y_root + y_back)/2",
+      "unit": "mm",
+      "comment": "Derived: Post and pad screw centre, Y (rack A).",
+      "model": false
+    },
+    {
+      "name": "fr0",
+      "expr": "rb + 0*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 0 radius.",
+      "model": false
+    },
+    {
+      "name": "fth0",
+      "expr": "bp + inv_al - (tan(acos(rb/fr0)) - acos(rb/fr0)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr0, radians.",
+      "model": false
+    },
+    {
+      "name": "fr1",
+      "expr": "rb + 1*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 1 radius.",
+      "model": false
+    },
+    {
+      "name": "fth1",
+      "expr": "bp + inv_al - (tan(acos(rb/fr1)) - acos(rb/fr1)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr1, radians.",
+      "model": false
+    },
+    {
+      "name": "fr2",
+      "expr": "rb + 2*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 2 radius.",
+      "model": false
+    },
+    {
+      "name": "fth2",
+      "expr": "bp + inv_al - (tan(acos(rb/fr2)) - acos(rb/fr2)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr2, radians.",
+      "model": false
+    },
+    {
+      "name": "fr3",
+      "expr": "rb + 3*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 3 radius.",
+      "model": false
+    },
+    {
+      "name": "fth3",
+      "expr": "bp + inv_al - (tan(acos(rb/fr3)) - acos(rb/fr3)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr3, radians.",
+      "model": false
+    },
+    {
+      "name": "fr4",
+      "expr": "rb + 4*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 4 radius.",
+      "model": false
+    },
+    {
+      "name": "fth4",
+      "expr": "bp + inv_al - (tan(acos(rb/fr4)) - acos(rb/fr4)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr4, radians.",
+      "model": false
+    },
+    {
+      "name": "fr5",
+      "expr": "rb + 5*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 5 radius.",
+      "model": false
+    },
+    {
+      "name": "fth5",
+      "expr": "bp + inv_al - (tan(acos(rb/fr5)) - acos(rb/fr5)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr5, radians.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Floor",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-base_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-55.78097245096173, -33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "-y_out"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [55.78097245096173, -33.175],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [55.78097245096173, 33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "y_out"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-55.78097245096173, 33.175],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Floor",
+      "suppressed": false,
+      "body_names": [
+        "Base"
+      ],
+      "requested_body_names": [
+        "Base"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Side Walls",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-55.78097245096173, 25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "y_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [55.78097245096173, 25.175],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [55.78097245096173, 33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "y_out"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-55.78097245096173, 33.175],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-55.78097245096173, -33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "-y_out"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [55.78097245096173, -33.175],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [55.78097245096173, -25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "-y_in"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-55.78097245096173, -25.175],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Side Walls",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_ct",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "End Walls",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [47.78097245096173, -25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "hl",
+              "y": "-y_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [55.78097245096173, -25.175],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [55.78097245096173, 25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "y_in"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [47.78097245096173, 25.175],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-55.78097245096173, -25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "-y_in"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-47.78097245096173, -25.175],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [-47.78097245096173, 25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-hl",
+              "y": "y_in"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-55.78097245096173, 25.175],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "End Walls",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_ct",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Feet",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-base_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [49.78097245096173, -33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out - foot_t",
+              "y": "-y_out"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [55.78097245096173, -33.175],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [55.78097245096173, 33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "y_out"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [49.78097245096173, 33.175],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-55.78097245096173, -33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "-y_out"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-49.78097245096173, -33.175],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [-49.78097245096173, 33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out + foot_t",
+              "y": "y_out"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-55.78097245096173, 33.175],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Feet",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kgap + knob_h + 2 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Floor Shaft Bore",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 0.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "shaft_d + 2*shaft_clear",
+      "depth": "base_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Cover Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F4:top#[F2:side:l1,F4:side:l7]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [51.78097245096173, 29.175, 8.3],
+      "at": [
+        "hl + end_t/2",
+        "y_in + wall_t/2",
+        "z_ct"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Cover Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "face_names": [
+        "F4:top#[F2:side:l1,F4:side:l7]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [51.78097245096173, -29.175, 8.3],
+      "at": [
+        "hl + end_t/2",
+        "-(y_in + wall_t/2)",
+        "z_ct"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Cover Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F4:top#[F2:side:l1,F4:side:l7]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-51.78097245096173, 29.175, 8.3],
+      "at": [
+        "-(hl + end_t/2)",
+        "y_in + wall_t/2",
+        "z_ct"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Cover Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F4:top#[F2:side:l1,F4:side:l7]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-51.78097245096173, -29.175, 8.3],
+      "at": [
+        "-(hl + end_t/2)",
+        "-(y_in + wall_t/2)",
+        "z_ct"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Cover Plate",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ct"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-55.78097245096173, -33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-x_out",
+              "y": "-y_out"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [55.78097245096173, -33.175],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [55.78097245096173, 33.175],
+            "fixed": true,
+            "exprs": {
+              "x": "x_out",
+              "y": "y_out"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-55.78097245096173, 33.175],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Cover Plate",
+      "suppressed": false,
+      "body_names": [
+        "Cover"
+      ],
+      "requested_body_names": [
+        "Cover"
+      ],
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cover_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 16,
+      "name": "Cover Slots",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ct"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [2.3991118430775176, 16.575],
+            "fixed": true,
+            "exprs": {
+              "x": "s_lo + 1 mm - slot_clear",
+              "y": "y_root - slot_clear"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [45.3, 16.575],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [45.3, 25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "s_hi + pad_t - 1 mm + slot_clear",
+              "y": "y_back + slot_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [2.3991118430775176, 25.175],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-45.3, -25.175],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s_hi + pad_t - 1 mm + slot_clear)",
+              "y": "-(y_back + slot_clear)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-2.3991118430775202, -25.175],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [-2.3991118430775176, -16.575],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s_lo + 1 mm - slot_clear)",
+              "y": "-(y_root - slot_clear)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-45.3, -16.575],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Cover Slots",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cover_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Cover"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Cover Shaft Bore",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Cover"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 12.3],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_tc"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "shaft_d + 2*shaft_clear",
+      "depth": "cover_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Cover Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Cover"
+      ],
+      "type": "hole",
+      "position": [51.78097245096173, 29.175, 12.3],
+      "at": [
+        "hl + end_t/2",
+        "y_in + wall_t/2",
+        "z_tc"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cover_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Cover Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Cover"
+      ],
+      "type": "hole",
+      "position": [51.78097245096173, -29.175, 12.3],
+      "at": [
+        "hl + end_t/2",
+        "-(y_in + wall_t/2)",
+        "z_tc"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cover_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Cover Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Cover"
+      ],
+      "type": "hole",
+      "position": [-51.78097245096173, 29.175, 12.3],
+      "at": [
+        "-(hl + end_t/2)",
+        "y_in + wall_t/2",
+        "z_tc"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cover_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Cover Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Cover"
+      ],
+      "type": "hole",
+      "position": [-51.78097245096173, -29.175, 12.3],
+      "at": [
+        "-(hl + end_t/2)",
+        "-(y_in + wall_t/2)",
+        "z_tc"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cover_t",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 23,
+  "next_component_color_index": 0,
+  "favorites": [
+    "face_w",
+    "gear_bl",
+    "knob_d",
+    "opening",
+    "pad_h",
+    "pad_t",
+    "pad_w"
+  ]
+}
