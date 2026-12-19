@@ -1,0 +1,851 @@
+{
+  "id": "quick-change-pcb-test-fixture",
+  "name": "Quick-change PCB test fixture",
+  "summary": "A bench fixture that holds a small PCB and presses four spring probes onto its test pads, in four printed parts: a base (the fixed datum) with a pocket, two locating pegs and four stop pads; a board nest that swaps with the board; a probe plate that swaps with the board and holds the pogo pins; and a clamp frame that screws the plate down. Reference bodies show the board, its pads and the probes at their working compression.",
+  "teaches": "Aligning electrical contacts across removable assemblies: every board-specific feature (pocket size and depth, probe positions) lives in two swappable parts with fixed outsides, so the base never changes; the pads and probes share the same parameters, the probe plate rests on stop pads whose height is derived from the probe's travel, and a written error budget (pad radius against stacked clearances) says whether every probe lands on its pad.",
+  "use_for": [
+    "test-fixture",
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "smart-sensor-node",
+    "arduino-uno-bumper",
+    "desktop-label-dispenser",
+    "electronics-enclosure"
+  ],
+  "tags": [
+    "test fixture",
+    "pogo pin",
+    "spring probe",
+    "pcb",
+    "board nest",
+    "jig",
+    "bed of nails",
+    "probe plate",
+    "clamp",
+    "swappable",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "error budget"
+  ],
+  "interfaces": [
+    "Nest in the base pocket: located by the pocket walls (nest_clear per side) and its floor; held by gravity and the probe plate above it (lifted out by two thumb notches)",
+    "Board in the nest: located by the nest pocket (board_clear per side), its face flush with the nest's top; the probes press it down onto the pocket floor",
+    "Probe plate on the base: located by two pegs in 4.4 mm holes (peg_clear per side), resting on four stop pads that set its height (alignment: pegs and pads)",
+    "Clamp on the plate: four M3 x 10 through the clamp and plate into M3 heat-set inserts in the stop pads (retention: screws), the pegs end 0.5 mm below the plate's top",
+    "Probes in the plate: 1.05 mm holes (probe_clear over the 1 mm barrel), held by friction and their solder wires; heads at the pads"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.two_point",
+    "sketch.circle.center",
+    "solid.extrude new body, join and cut",
+    "solid.extrude direction negative",
+    "solid.hole simple and counterbore",
+    "parts.insert with at",
+    "solid.move (exploded build and assembly-path test)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.holes",
+    "document.inspect"
+  ],
+  "parameters": [
+    {
+      "name": "board_l",
+      "default": 40.0,
+      "min": 30,
+      "max": 44,
+      "unit": "mm",
+      "purpose": "Board length (X). Range 30 to 44 mm. Board A default; board B is 30.",
+      "source": "Proposed board A: a generic 40 x 28 x 1.6 mm module"
+    },
+    {
+      "name": "board_w",
+      "default": 28.0,
+      "min": 20,
+      "max": 32,
+      "unit": "mm",
+      "purpose": "Board width (Y). Range 20 to 32 mm. Board B is 20.",
+      "source": "Proposed board A"
+    },
+    {
+      "name": "pcb_t",
+      "default": 1.6,
+      "min": 0.8,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Board thickness. Range 0.8 to 2.4 mm (the nest floor is 5 - pcb_t thick). Board B is 1.0.",
+      "source": "Proposed: 1.6 mm is the common FR-4 thickness"
+    },
+    {
+      "name": "pad_a_x",
+      "default": -13.0,
+      "min": -13,
+      "max": -3,
+      "unit": "mm",
+      "purpose": "Pad A X from the board's centre, which is also probe A's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_a_y",
+      "default": 8.0,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Pad A Y from the board's centre, also probe A's Y. Range 3 to 8 mm.",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_b_x",
+      "default": 13.0,
+      "min": 3,
+      "max": 13,
+      "unit": "mm",
+      "purpose": "Pad B X from the board's centre, which is also probe B's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_b_y",
+      "default": 8.0,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Pad B Y from the board's centre, also probe B's Y. Range 3 to 8 mm.",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_c_x",
+      "default": -13.0,
+      "min": -13,
+      "max": -3,
+      "unit": "mm",
+      "purpose": "Pad C X from the board's centre, which is also probe C's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_c_y",
+      "default": -8.0,
+      "min": -8,
+      "max": -3,
+      "unit": "mm",
+      "purpose": "Pad C Y from the board's centre, also probe C's Y. Range -8 to -3 mm.",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_d_x",
+      "default": 13.0,
+      "min": 3,
+      "max": 13,
+      "unit": "mm",
+      "purpose": "Pad D X from the board's centre, which is also probe D's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_d_y",
+      "default": -8.0,
+      "min": -8,
+      "max": -3,
+      "unit": "mm",
+      "purpose": "Pad D Y from the board's centre, also probe D's Y. Range -8 to -3 mm.",
+      "source": "Proposed pad pattern"
+    },
+    {
+      "name": "pad_d",
+      "default": 2.5,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Test pad diameter. Range 2 to 4 mm. Must be at least head_d + 2 x pos_err (see the margin check in the README).",
+      "source": "Proposed; sized from the error budget"
+    },
+    {
+      "name": "c_nom",
+      "default": 1.5,
+      "min": 0.8,
+      "max": 2.2,
+      "unit": "mm",
+      "purpose": "Probe compression at the pads. Range 0.8 to 2.2 mm (inside c_lo to c_hi with margin for pcb_tol).",
+      "source": "Proposed: the middle of the 3 mm stroke"
+    },
+    {
+      "name": "pcb_tol",
+      "default": 0.15,
+      "min": 0,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Board thickness tolerance. Range 0 to 0.3 mm.",
+      "source": "Assumed: typical FR-4 +-10 percent"
+    },
+    {
+      "name": "b_below",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Barrel end below the plate's underside. Range 0.5 to 2 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "nest_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Clearance per side, nest in the base pocket. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "board_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Clearance per side, board in the nest pocket. Range 0.15 to 0.6 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "peg_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Clearance per side, peg in the probe plate's hole. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "probe_clear",
+      "default": 0.05,
+      "min": 0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Probe hole diameter over the barrel. Range 0 to 0.15 mm. The probe is held by friction and its wire: bench test.",
+      "source": "Set from fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 44650.427,
+      "bbox_min": [
+        -46,
+        -36,
+        -8
+      ],
+      "bbox_max": [
+        46,
+        36,
+        8.535
+      ],
+      "note": "defaults. Hand: plate 92 x 72 x 8 less the nest pocket ((50 + 2 nest_clear) x (40 + 2 nest_clear) x 4), less two thumb notches (16 x 7 x 4 outside the pocket), plus four stop pads (pi/4 x 8^2 x z_stop) and two pegs (pi/4 x 4^2 x peg_h), less four insert holes (pi/4 x 4^2 x 6.5); z_stop = z_pad - c_nom + tip_out = 1.035 - c_nom + 4.5, peg_h = z_stop + 4.5"
+    },
+    {
+      "case": {},
+      "body": "Clamp",
+      "volume_mm3": 15213.12,
+      "bbox_min": [
+        -43,
+        -33,
+        9.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        13.535
+      ],
+      "note": "defaults. Hand: 86 x 66 x 4.5 less the 52 x 42 window, less four counterbored holes (pi/4 x 6.5^2 x 3.5 + pi/4 x 3.4^2 x 1); sits on the plate, so its underside is z_stop + 5"
+    },
+    {
+      "case": {},
+      "body": "Nest",
+      "volume_mm3": 8142.144,
+      "bbox_min": [
+        -25,
+        -20,
+        -4
+      ],
+      "bbox_max": [
+        25,
+        20,
+        1
+      ],
+      "note": "defaults. Hand: 50 x 40 x 5 less the board pocket ((board_l + 2 board_clear) x (board_w + 2 board_clear) x pcb_t); spans Z -4 to 1"
+    },
+    {
+      "case": {},
+      "body": "Probe Plate",
+      "volume_mm3": 28029.045,
+      "bbox_min": [
+        -43,
+        -33,
+        4.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        9.035
+      ],
+      "note": "defaults. Hand: 86 x 66 x 5 less four probe holes (pi/4 x (1 + probe_clear)^2 x 5), two peg holes (pi/4 x (4 + 2 peg_clear)^2 x 5) and four 3.4 mm screw holes; from Z z_stop to z_stop + 5. The volume does not depend on the board"
+    },
+    {
+      "case": {},
+      "body": "Ref Probe A",
+      "volume_mm3": 10.587,
+      "bbox_min": [
+        -13.5,
+        7.5,
+        1.035
+      ],
+      "bbox_max": [
+        -12.5,
+        8.5,
+        15.535
+      ],
+      "note": "defaults. Hand: barrel pi/4 x 1^2 x 12.5 plus the head below it, pi/4 x 0.7^2 x (z_stop - 1 - z_pad) (the head's 1 mm inside the barrel adds nothing); the barrel spans z_stop - 1 up 12.5 mm and the tip is at z_pad"
+    },
+    {
+      "case": {},
+      "body": "Ref Board",
+      "volume_mm3": 1792.0,
+      "bbox_min": [
+        -20.0,
+        -14.0,
+        -0.6
+      ],
+      "bbox_max": [
+        20.0,
+        14.0,
+        1
+      ],
+      "note": "defaults. Hand: board_l x board_w x pcb_t, its top face flush with the nest's top at Z 1"
+    },
+    {
+      "case": {},
+      "body": "Ref Pad A",
+      "volume_mm3": 0.172,
+      "bbox_min": [
+        -14.25,
+        6.75,
+        1
+      ],
+      "bbox_max": [
+        -11.75,
+        9.25,
+        1.035
+      ],
+      "note": "defaults. Hand: pi/4 x pad_d^2 x 0.035 copper on the board face at Z 1, centred on pad A"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 44650.427,
+      "bbox_min": [
+        -46,
+        -36,
+        -8
+      ],
+      "bbox_max": [
+        46,
+        36,
+        8.535
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: plate 92 x 72 x 8 less the nest pocket ((50 + 2 nest_clear) x (40 + 2 nest_clear) x 4), less two thumb notches (16 x 7 x 4 outside the pocket), plus four stop pads (pi/4 x 8^2 x z_stop) and two pegs (pi/4 x 4^2 x peg_h), less four insert holes (pi/4 x 4^2 x 6.5); z_stop = z_pad - c_nom + tip_out = 1.035 - c_nom + 4.5, peg_h = z_stop + 4.5"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Clamp",
+      "volume_mm3": 15213.12,
+      "bbox_min": [
+        -43,
+        -33,
+        9.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        13.535
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: 86 x 66 x 4.5 less the 52 x 42 window, less four counterbored holes (pi/4 x 6.5^2 x 3.5 + pi/4 x 3.4^2 x 1); sits on the plate, so its underside is z_stop + 5"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Nest",
+      "volume_mm3": 9369.64,
+      "bbox_min": [
+        -25,
+        -20,
+        -4
+      ],
+      "bbox_max": [
+        25,
+        20,
+        1
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: 50 x 40 x 5 less the board pocket ((board_l + 2 board_clear) x (board_w + 2 board_clear) x pcb_t); spans Z -4 to 1"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Probe Plate",
+      "volume_mm3": 28029.045,
+      "bbox_min": [
+        -43,
+        -33,
+        4.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        9.035
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: 86 x 66 x 5 less four probe holes (pi/4 x (1 + probe_clear)^2 x 5), two peg holes (pi/4 x (4 + 2 peg_clear)^2 x 5) and four 3.4 mm screw holes; from Z z_stop to z_stop + 5. The volume does not depend on the board"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Ref Probe A",
+      "volume_mm3": 10.587,
+      "bbox_min": [
+        -10.5,
+        5.5,
+        1.035
+      ],
+      "bbox_max": [
+        -9.5,
+        6.5,
+        15.535
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: barrel pi/4 x 1^2 x 12.5 plus the head below it, pi/4 x 0.7^2 x (z_stop - 1 - z_pad) (the head's 1 mm inside the barrel adds nothing); the barrel spans z_stop - 1 up 12.5 mm and the tip is at z_pad"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Ref Board",
+      "volume_mm3": 600,
+      "bbox_min": [
+        -15.0,
+        -10.0,
+        0
+      ],
+      "bbox_max": [
+        15.0,
+        10.0,
+        1
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: board_l x board_w x pcb_t, its top face flush with the nest's top at Z 1"
+    },
+    {
+      "case": {
+        "board_l": "30 mm",
+        "board_w": "20 mm",
+        "pcb_t": "1 mm",
+        "pad_a_x": "-10 mm",
+        "pad_a_y": "6 mm",
+        "pad_b_x": "10 mm",
+        "pad_b_y": "6 mm",
+        "pad_c_x": "-10 mm",
+        "pad_c_y": "-6 mm",
+        "pad_d_x": "6 mm",
+        "pad_d_y": "-8 mm"
+      },
+      "body": "Ref Pad A",
+      "volume_mm3": 0.172,
+      "bbox_min": [
+        -11.25,
+        4.75,
+        1
+      ],
+      "bbox_max": [
+        -8.75,
+        7.25,
+        1.035
+      ],
+      "note": "board B: 30 x 20 x 1.0 mm, pads moved (the second nest). Hand: pi/4 x pad_d^2 x 0.035 copper on the board face at Z 1, centred on pad A"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 44492.091,
+      "bbox_min": [
+        -46,
+        -36,
+        -8
+      ],
+      "bbox_max": [
+        46,
+        36,
+        7.835
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: plate 92 x 72 x 8 less the nest pocket ((50 + 2 nest_clear) x (40 + 2 nest_clear) x 4), less two thumb notches (16 x 7 x 4 outside the pocket), plus four stop pads (pi/4 x 8^2 x z_stop) and two pegs (pi/4 x 4^2 x peg_h), less four insert holes (pi/4 x 4^2 x 6.5); z_stop = z_pad - c_nom + tip_out = 1.035 - c_nom + 4.5, peg_h = z_stop + 4.5"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Clamp",
+      "volume_mm3": 15213.12,
+      "bbox_min": [
+        -43,
+        -33,
+        8.335
+      ],
+      "bbox_max": [
+        43,
+        33,
+        12.835
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: 86 x 66 x 4.5 less the 52 x 42 window, less four counterbored holes (pi/4 x 6.5^2 x 3.5 + pi/4 x 3.4^2 x 1); sits on the plate, so its underside is z_stop + 5"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Nest",
+      "volume_mm3": 8142.144,
+      "bbox_min": [
+        -25,
+        -20,
+        -4
+      ],
+      "bbox_max": [
+        25,
+        20,
+        1
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: 50 x 40 x 5 less the board pocket ((board_l + 2 board_clear) x (board_w + 2 board_clear) x pcb_t); spans Z -4 to 1"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Probe Plate",
+      "volume_mm3": 28029.045,
+      "bbox_min": [
+        -43,
+        -33,
+        3.335
+      ],
+      "bbox_max": [
+        43,
+        33,
+        8.335
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: 86 x 66 x 5 less four probe holes (pi/4 x (1 + probe_clear)^2 x 5), two peg holes (pi/4 x (4 + 2 peg_clear)^2 x 5) and four 3.4 mm screw holes; from Z z_stop to z_stop + 5. The volume does not depend on the board"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Ref Probe A",
+      "volume_mm3": 10.318,
+      "bbox_min": [
+        -13.5,
+        7.5,
+        1.035
+      ],
+      "bbox_max": [
+        -12.5,
+        8.5,
+        14.835
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: barrel pi/4 x 1^2 x 12.5 plus the head below it, pi/4 x 0.7^2 x (z_stop - 1 - z_pad) (the head's 1 mm inside the barrel adds nothing); the barrel spans z_stop - 1 up 12.5 mm and the tip is at z_pad"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Ref Board",
+      "volume_mm3": 1792.0,
+      "bbox_min": [
+        -20.0,
+        -14.0,
+        -0.6
+      ],
+      "bbox_max": [
+        20.0,
+        14.0,
+        1
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: board_l x board_w x pcb_t, its top face flush with the nest's top at Z 1"
+    },
+    {
+      "case": {
+        "c_nom": "2.2 mm"
+      },
+      "body": "Ref Pad A",
+      "volume_mm3": 0.172,
+      "bbox_min": [
+        -14.25,
+        6.75,
+        1
+      ],
+      "bbox_max": [
+        -11.75,
+        9.25,
+        1.035
+      ],
+      "note": "compression 2.2 mm: the stop pads and plate move down. Hand: pi/4 x pad_d^2 x 0.035 copper on the board face at Z 1, centred on pad A"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 44504.507,
+      "bbox_min": [
+        -46,
+        -36,
+        -8
+      ],
+      "bbox_max": [
+        46,
+        36,
+        8.535
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: plate 92 x 72 x 8 less the nest pocket ((50 + 2 nest_clear) x (40 + 2 nest_clear) x 4), less two thumb notches (16 x 7 x 4 outside the pocket), plus four stop pads (pi/4 x 8^2 x z_stop) and two pegs (pi/4 x 4^2 x peg_h), less four insert holes (pi/4 x 4^2 x 6.5); z_stop = z_pad - c_nom + tip_out = 1.035 - c_nom + 4.5, peg_h = z_stop + 4.5"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Clamp",
+      "volume_mm3": 15213.12,
+      "bbox_min": [
+        -43,
+        -33,
+        9.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        13.535
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: 86 x 66 x 4.5 less the 52 x 42 window, less four counterbored holes (pi/4 x 6.5^2 x 3.5 + pi/4 x 3.4^2 x 1); sits on the plate, so its underside is z_stop + 5"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Nest",
+      "volume_mm3": 8075.136,
+      "bbox_min": [
+        -25,
+        -20,
+        -4
+      ],
+      "bbox_max": [
+        25,
+        20,
+        1
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: 50 x 40 x 5 less the board pocket ((board_l + 2 board_clear) x (board_w + 2 board_clear) x pcb_t); spans Z -4 to 1"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Probe Plate",
+      "volume_mm3": 27996.686,
+      "bbox_min": [
+        -43,
+        -33,
+        4.035
+      ],
+      "bbox_max": [
+        43,
+        33,
+        9.035
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: 86 x 66 x 5 less four probe holes (pi/4 x (1 + probe_clear)^2 x 5), two peg holes (pi/4 x (4 + 2 peg_clear)^2 x 5) and four 3.4 mm screw holes; from Z z_stop to z_stop + 5. The volume does not depend on the board"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Ref Probe A",
+      "volume_mm3": 10.587,
+      "bbox_min": [
+        -13.5,
+        7.5,
+        1.035
+      ],
+      "bbox_max": [
+        -12.5,
+        8.5,
+        15.535
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: barrel pi/4 x 1^2 x 12.5 plus the head below it, pi/4 x 0.7^2 x (z_stop - 1 - z_pad) (the head's 1 mm inside the barrel adds nothing); the barrel spans z_stop - 1 up 12.5 mm and the tip is at z_pad"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Ref Board",
+      "volume_mm3": 1792.0,
+      "bbox_min": [
+        -20.0,
+        -14.0,
+        -0.6
+      ],
+      "bbox_max": [
+        20.0,
+        14.0,
+        1
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: board_l x board_w x pcb_t, its top face flush with the nest's top at Z 1"
+    },
+    {
+      "case": {
+        "nest_clear": "0.4 mm",
+        "board_clear": "0.6 mm",
+        "peg_clear": "0.4 mm",
+        "probe_clear": "0.15 mm",
+        "pad_d": "4 mm"
+      },
+      "body": "Ref Pad A",
+      "volume_mm3": 0.44,
+      "bbox_min": [
+        -15.0,
+        6.0,
+        1
+      ],
+      "bbox_max": [
+        -11.0,
+        10.0,
+        1.035
+      ],
+      "note": "loosest fits, 4 mm pads. Hand: pi/4 x pad_d^2 x 0.035 copper on the board face at Z 1, centred on pad A"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "One in each stop pad, for the clamp screws"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Clamp to stop pads, through the plate"
+    },
+    {
+      "part": "p75-b1-pogo-pin",
+      "quantity": 4,
+      "role": "Spring probes in the probe plate (reference bodies only; barrel length assumed)"
+    }
+  ],
+  "sources": [
+    "Adafruit product 2430, Pogo Pins 'Needle Head' (10 pack), P75-B1: body 1.0 mm, contact head 0.7 mm, 16 mm long uncompressed and 13 mm compressed, so a 3 mm stroke (derived: the page does not state it) (https://www.adafruit.com/products/2430)",
+    "Adafruit Learn, How to Build a Testing Fixture, 'Solder Pogo Pins': mechanism reference only (a jig board with pogo pins pushed into holes, standoffs, the board under test screwed down); no dimensions or geometry taken (https://learn.adafruit.com/how-to-build-a-testing-fixture/solder-pogo-pins)",
+    "ASSUMED, not cited: probe barrel length 12.5 mm (so the free plunger is 3.5 mm), 1 oz copper pad height 0.035 mm, board thicknesses 1.0 to 2.4 mm and tolerance 0.15 mm, the 40 x 28 and 30 x 20 mm boards and every pad position (proposals), single-sided boards with no components on the underside, every clearance other than those from library/fit-test-coupon",
+    "UNCONFIRMED until a bench test: the probe's contact force at the working compression, its retention in the printed hole, wear of the printed plate, and electrical contact resistance",
+    "M3 head 5.5 x 3 mm (ISO 4762), insert hole 4 mm and wall 1.6 mm from hardware/INVENTORY.md; clearances from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

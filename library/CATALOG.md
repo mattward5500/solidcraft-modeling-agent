@@ -67,6 +67,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
@@ -76,10 +77,12 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
+| [Gasketed outdoor sensor hub](gasketed-outdoor-sensor-hub/) | Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
@@ -94,6 +97,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
@@ -113,12 +117,15 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
+| [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 | [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
+| [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -192,7 +199,9 @@ Air-quality, environment and data-logging devices with a swappable sensor module
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
+| [Gasketed outdoor sensor hub](gasketed-outdoor-sensor-hub/) | Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes. | validated_cad |
 
 ### Freeform product shell
 
@@ -221,6 +230,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+| [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 
 ### Wearable or body-fit product
 
@@ -237,6 +247,15 @@ Dispensers, spoolers and feeders for labels, tape, film and filament: roll cradl
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
+
+### Test fixture or jig
+
+Fixtures that locate a part and make contact with it: board nests, spring-probe plates, clamps and swappable personalities on a fixed base.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
+| [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
 
@@ -295,6 +314,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Compact bench scale
+
+Folder and id: `compact-bench-scale`
+
+A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.
+
+- **Teaches:** Routing force through a sensor instead of around it: the platform touches only the load cell (boss on its free end), the cell touches only the pedestal, and every other gap (shell wall, stop posts, tray) is a named clearance, so the platform can be resized without moving the mounting pattern or letting it rub the shell.
+- **Use for:** sensor-product, electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `plat_w`, `plat_d`, `plat_t`, `rim_gap`, `stop_gap`, `wall`, `loc_clear`, `tray_clear`, `cab_w`, `cab_h`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, solid.extrude join and cut, parts.insert M4, M3 and M2.5 socket head screws, solid.move (exploded build), inspect.interference, inspect.clearance, document.inspect
+- **Related:** smart-sensor-node, desktop-air-quality-monitor, screw-and-insert-bosses, fit-test-coupon, desktop-label-dispenser
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [compact-bench-scale/](compact-bench-scale/)
 
 ### Desk cable grommet
 
@@ -506,6 +539,20 @@ A small transmitted-light microscope round a printed flexure XY stage: one print
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [flexure-microscope-stage/](flexure-microscope-stage/)
 
+### Gasketed outdoor sensor hub
+
+Folder and id: `gasketed-outdoor-sensor-hub`
+
+A printed sensor housing that seals its lid on a 3.53 mm silicone cord: a box with a flanged rim carrying the gasket channel, a lid located by a lip inside the cavity and screwed through ears outside the seal line, an M16 x 1.5 cable gland in one end wall, and a removable sensor tray on four floor pillars.
+
+- **Teaches:** Keeping a seal's section when the housing is resized: the gasket channel and its two lands are offsets from the cavity wall, with depth and width taken from a face-seal gland table for the cord, and the lands are the lid's compression stops, so the cord is squeezed by the same 0.888 mm at any size. Also: lid screws outside the seal line, a lip that locates the lid separately from the screws that hold it, and a gland placed from the floor so resizing moves it with its wall.
+- **Use for:** sensor-product, electronics-enclosure
+- **Parameters:** `in_l`, `in_w`, `in_h`, `floor_t`, `land`, `rim_h`, `lid_t`, `lip_h`, `lip_clear`, `tray_z`, `tray_t`, `bp_x`, `bp_y`
+- **SolidCraft features:** sketch.rectangle.rounded nested pairs (rim flange, gasket channel and lid lip as rings), solid.extrude join and cut, solid.hole simple, along -X for the gland, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** box-with-lift-off-lid, screw-and-insert-bosses, smart-sensor-node, electronics-enclosure, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [gasketed-outdoor-sensor-hub/](gasketed-outdoor-sensor-hub/)
+
 ### Gridfinity-compatible bin and baseplate
 
 Folder and id: `gridfinity-bin-and-baseplate`
@@ -618,6 +665,20 @@ A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusio
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [motorized-camera-slider/](motorized-camera-slider/)
 
+### Motorized display turntable
+
+Folder and id: `motorized-display-turntable`
+
+A slow display turntable: a NEMA 17 hangs under a motor mount on two posts of the base and drives a printed 14 tooth involute pinion on its D shaft, which turns a 70 tooth gear on a hub. The hub carries a 608 bearing in its underside and rides on a printed stub axle on the base's centre column; the platter lifts off the hub, located by a spigot and turned by a drive pin.
+
+- **Teaches:** Stacking an assembly so the part that changes most sits on top of everything that must not move: the platter rests on the hub above the gears, so its diameter and thickness change nothing in the gear mesh, the hub or the motor mount. Also: a printed involute gear pair drawn from computed points with backlash, checked through a full tooth pitch; a bearing carried in the turning part on a fixed stub axle, loaded only through its rings.
+- **Use for:** motorized-product, multi-part-printed-assembly
+- **Parameters:** `platter_d`, `platter_t`, `base_w`, `floor_t`, `mp_t`, `brg_clear`, `axle_clear`, `shaft_clear`, `spig_clear`, `pin_clear`
+- **SolidCraft features:** sketch.line closed (involute gear outlines from computed points), sketch.arc.three_point (D bore), solid.extrude join and cut, solid.hole simple, solid.move translate and rotate (exploded build, mesh check), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** motorized-camera-slider, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [motorized-display-turntable/](motorized-display-turntable/)
+
 ### Over-ear headphones
 
 Folder and id: `over-ear-headphones`
@@ -674,6 +735,20 @@ A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosu
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [pi-timelapse-camera-pod/](pi-timelapse-camera-pod/)
 
+### Quick-change PCB test fixture
+
+Folder and id: `quick-change-pcb-test-fixture`
+
+A bench fixture that holds a small PCB and presses four spring probes onto its test pads, in four printed parts: a base (the fixed datum) with a pocket, two locating pegs and four stop pads; a board nest that swaps with the board; a probe plate that swaps with the board and holds the pogo pins; and a clamp frame that screws the plate down. Reference bodies show the board, its pads and the probes at their working compression.
+
+- **Teaches:** Aligning electrical contacts across removable assemblies: every board-specific feature (pocket size and depth, probe positions) lives in two swappable parts with fixed outsides, so the base never changes; the pads and probes share the same parameters, the probe plate rests on stop pads whose height is derived from the probe's travel, and a written error budget (pad radius against stacked clearances) says whether every probe lands on its pad.
+- **Use for:** test-fixture, multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `board_l`, `board_w`, `pcb_t`, `pad_a_x`, `pad_a_y`, `pad_b_x`, `pad_b_y`, `pad_c_x`, `pad_c_y`, `pad_d_x`, `pad_d_y`, `pad_d`, `c_nom`, `pcb_tol`, `b_below`, `nest_clear`, `board_clear`, `peg_clear`, `probe_clear`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, solid.extrude new body, join and cut, solid.extrude direction negative, solid.hole simple and counterbore, parts.insert with at, solid.move (exploded build and assembly-path test), body.print_face, inspect.interference, inspect.holes, document.inspect
+- **Related:** fit-test-coupon, screw-and-insert-bosses, smart-sensor-node, arduino-uno-bumper, desktop-label-dispenser, electronics-enclosure
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [quick-change-pcb-test-fixture/](quick-change-pcb-test-fixture/)
+
 ### Raspberry Pi 4 case with fan
 
 Folder and id: `raspberry-pi-4-case-with-fan`
@@ -715,6 +790,20 @@ A round jar with a threaded neck and a screw-on lid whose internal thread clears
 - **Related:** fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [screw-top-jar/](screw-top-jar/)
+
+### Self-centering bench gripper
+
+Folder and id: `self-centering-bench-gripper`
+
+A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.
+
+- **Teaches:** Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.
+- **Use for:** multi-part-printed-assembly, test-fixture
+- **Parameters:** `opening`, `gear_bl`, `face_w`, `rack_back`, `side_clear`, `vgap`, `wall_t`, `end_t`, `base_t`, `cover_t`, `slot_clear`, `pad_t`, `pad_w`, `pad_h`, `pad_gap`, `post_clear`, `shaft_clear`, `hex_clear`, `knob_d`, `knob_h`, `foot_t`
+- **SolidCraft features:** solid.extrude join and cut, sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes), solid.hole simple and counterbore, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** knob-on-shaft, screw-and-insert-bosses, fit-test-coupon, motorized-camera-slider
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [self-centering-bench-gripper/](self-centering-bench-gripper/)
 
 ### Smart sensor node
 

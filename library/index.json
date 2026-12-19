@@ -233,6 +233,76 @@
       ]
     },
     {
+      "id": "compact-bench-scale",
+      "name": "Compact bench scale",
+      "summary": "A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.",
+      "teaches": "Routing force through a sensor instead of around it: the platform touches only the load cell (boss on its free end), the cell touches only the pedestal, and every other gap (shell wall, stop posts, tray) is a named clearance, so the platform can be resized without moving the mounting pattern or letting it rub the shell.",
+      "use_for": [
+        "sensor-product",
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test.",
+      "related": [
+        "smart-sensor-node",
+        "desktop-air-quality-monitor",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "desktop-label-dispenser"
+      ],
+      "tags": [
+        "scale",
+        "load cell",
+        "bar load cell",
+        "nau7802",
+        "strain gauge",
+        "platform",
+        "overload stop",
+        "float",
+        "force path",
+        "electronics tray",
+        "assembly",
+        "exploded",
+        "bench"
+      ],
+      "interfaces": [
+        "Load cell fixed end in a pocket on the base's pedestal (location, loc_clear per side), two M4 x 16 from underneath through the base into the cell's tapped holes (retention)",
+        "Platform's boss on the cell's free end in a pocket (location), two M4 x 16 from above through the platform and boss (retention)",
+        "Platform floats rim_gap inside the shell wall; four stop posts stop_gap under its underside (overload)",
+        "Electronics tray in a 1 mm pocket in the base floor (location, tray_clear per side), two M3 x 6 into M3 inserts in the floor (retention)",
+        "NAU7802 board on two standoffs of the tray: two M2.5 x 6 into M2.5 x 4 inserts",
+        "Cable slot in the +Y wall for the USB or STEMMA QT cable"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "solid.extrude join and cut",
+        "parts.insert M4, M3 and M2.5 socket head screws",
+        "solid.move (exploded build)",
+        "inspect.interference",
+        "inspect.clearance",
+        "document.inspect"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/compact-bench-scale",
+      "parameters": [
+        "plat_w",
+        "plat_d",
+        "plat_t",
+        "rim_gap",
+        "stop_gap",
+        "wall",
+        "loc_clear",
+        "tray_clear",
+        "cab_w",
+        "cab_h"
+      ]
+    },
+    {
       "id": "desk-cable-grommet",
       "name": "Desk cable grommet",
       "summary": "A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that lines the hole with a flange on the desk top, and a cap that drops flush into the flange with a slot for the cables.",
@@ -1304,6 +1374,81 @@
       ]
     },
     {
+      "id": "gasketed-outdoor-sensor-hub",
+      "name": "Gasketed outdoor sensor hub",
+      "summary": "A printed sensor housing that seals its lid on a 3.53 mm silicone cord: a box with a flanged rim carrying the gasket channel, a lid located by a lip inside the cavity and screwed through ears outside the seal line, an M16 x 1.5 cable gland in one end wall, and a removable sensor tray on four floor pillars.",
+      "teaches": "Keeping a seal's section when the housing is resized: the gasket channel and its two lands are offsets from the cavity wall, with depth and width taken from a face-seal gland table for the cord, and the lands are the lid's compression stops, so the cord is squeezed by the same 0.888 mm at any size. Also: lid screws outside the seal line, a lip that locates the lid separately from the screws that hold it, and a gland placed from the floor so resizing moves it with its wall.",
+      "use_for": [
+        "sensor-product",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes.",
+      "related": [
+        "box-with-lift-off-lid",
+        "screw-and-insert-bosses",
+        "smart-sensor-node",
+        "electronics-enclosure",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "outdoor",
+        "enclosure",
+        "gasket",
+        "o-ring cord",
+        "face seal",
+        "seal channel",
+        "compression stop",
+        "cable gland",
+        "m16",
+        "lock nut",
+        "sensor tray",
+        "removable tray",
+        "lid lip",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Lid on the rim: located by its lip inside the cavity (lip_clear), held by four M3 x 10 through ears into inserts in the box's ears, outside the seal",
+        "Seal: 0.139 in silicone cord in a 4.953 x 2.642 mm channel in the rim top; the lid bears on the rim's two lands, squeezing the cord 0.888 mm (25.2%)",
+        "Cable gland: LAPP SKINTOP ST-M 16 x 1.5 through a 16.3 mm hole in the 3 mm +X wall, gl_z above the floor, with its GMP-GL-M lock nut inside",
+        "Tray on four floor pillars: four M3 x 8 into pillar inserts",
+        "Sensor board on the tray: four M2.5 x 6 into M2.5 inserts in bosses at bp_x x bp_y"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded nested pairs (rim flange, gasket channel and lid lip as rings)",
+        "solid.extrude join and cut",
+        "solid.hole simple, along -X for the gland",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/gasketed-outdoor-sensor-hub",
+      "parameters": [
+        "in_l",
+        "in_w",
+        "in_h",
+        "floor_t",
+        "land",
+        "rim_h",
+        "lid_t",
+        "lip_h",
+        "lip_clear",
+        "tray_z",
+        "tray_t",
+        "bp_x",
+        "bp_y"
+      ]
+    },
+    {
       "id": "gridfinity-bin-and-baseplate",
       "name": "Gridfinity-compatible bin and baseplate",
       "summary": "A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.",
@@ -1911,6 +2056,77 @@
       ]
     },
     {
+      "id": "motorized-display-turntable",
+      "name": "Motorized display turntable",
+      "summary": "A slow display turntable: a NEMA 17 hangs under a motor mount on two posts of the base and drives a printed 14 tooth involute pinion on its D shaft, which turns a 70 tooth gear on a hub. The hub carries a 608 bearing in its underside and rides on a printed stub axle on the base's centre column; the platter lifts off the hub, located by a spigot and turned by a drive pin.",
+      "teaches": "Stacking an assembly so the part that changes most sits on top of everything that must not move: the platter rests on the hub above the gears, so its diameter and thickness change nothing in the gear mesh, the hub or the motor mount. Also: a printed involute gear pair drawn from computed points with backlash, checked through a full tooth pitch; a bearing carried in the turning part on a fixed stub axle, loaded only through its rings.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side.",
+      "related": [
+        "motorized-camera-slider",
+        "bearing-pillow-block",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "turntable",
+        "display",
+        "gear",
+        "spur gear",
+        "involute",
+        "pinion",
+        "nema 17",
+        "stepper",
+        "608 bearing",
+        "platter",
+        "removable",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "NEMA 17 under the motor mount: pilot boss in a 22.4 mm hole, four M3 x 8 into the motor's 31 mm square",
+        "Motor mount on two posts of the base: a 3 mm pin each, and an M3 x 10 each into an insert",
+        "Pinion on the motor's 5 mm D shaft: a D bore, press fit",
+        "608 in the hub's underside pocket; its bore on the base's stub axle; its inner ring on a 0.5 mm spacer on the centre column",
+        "Gear pair: module 1.5, 14 and 70 teeth, 63 mm centre distance, 0.1 mm backlash",
+        "Platter on the hub: a 20 mm spigot locates it, a 4 mm drive pin turns it, gravity holds it"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed (involute gear outlines from computed points)",
+        "sketch.arc.three_point (D bore)",
+        "solid.extrude join and cut",
+        "solid.hole simple",
+        "solid.move translate and rotate (exploded build, mesh check)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/motorized-display-turntable",
+      "parameters": [
+        "platter_d",
+        "platter_t",
+        "base_w",
+        "floor_t",
+        "mp_t",
+        "brg_clear",
+        "axle_clear",
+        "shaft_clear",
+        "spig_clear",
+        "pin_clear"
+      ]
+    },
+    {
       "id": "over-ear-headphones",
       "name": "Over-ear headphones",
       "summary": "Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.",
@@ -2267,6 +2483,89 @@
       ]
     },
     {
+      "id": "quick-change-pcb-test-fixture",
+      "name": "Quick-change PCB test fixture",
+      "summary": "A bench fixture that holds a small PCB and presses four spring probes onto its test pads, in four printed parts: a base (the fixed datum) with a pocket, two locating pegs and four stop pads; a board nest that swaps with the board; a probe plate that swaps with the board and holds the pogo pins; and a clamp frame that screws the plate down. Reference bodies show the board, its pads and the probes at their working compression.",
+      "teaches": "Aligning electrical contacts across removable assemblies: every board-specific feature (pocket size and depth, probe positions) lives in two swappable parts with fixed outsides, so the base never changes; the pads and probes share the same parameters, the probe plate rests on stop pads whose height is derived from the probe's travel, and a written error budget (pad radius against stacked clearances) says whether every probe lands on its pad.",
+      "use_for": [
+        "test-fixture",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "smart-sensor-node",
+        "arduino-uno-bumper",
+        "desktop-label-dispenser",
+        "electronics-enclosure"
+      ],
+      "tags": [
+        "test fixture",
+        "pogo pin",
+        "spring probe",
+        "pcb",
+        "board nest",
+        "jig",
+        "bed of nails",
+        "probe plate",
+        "clamp",
+        "swappable",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "error budget"
+      ],
+      "interfaces": [
+        "Nest in the base pocket: located by the pocket walls (nest_clear per side) and its floor; held by gravity and the probe plate above it (lifted out by two thumb notches)",
+        "Board in the nest: located by the nest pocket (board_clear per side), its face flush with the nest's top; the probes press it down onto the pocket floor",
+        "Probe plate on the base: located by two pegs in 4.4 mm holes (peg_clear per side), resting on four stop pads that set its height (alignment: pegs and pads)",
+        "Clamp on the plate: four M3 x 10 through the clamp and plate into M3 heat-set inserts in the stop pads (retention: screws), the pegs end 0.5 mm below the plate's top",
+        "Probes in the plate: 1.05 mm holes (probe_clear over the 1 mm barrel), held by friction and their solder wires; heads at the pads"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "solid.extrude new body, join and cut",
+        "solid.extrude direction negative",
+        "solid.hole simple and counterbore",
+        "parts.insert with at",
+        "solid.move (exploded build and assembly-path test)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.holes",
+        "document.inspect"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/quick-change-pcb-test-fixture",
+      "parameters": [
+        "board_l",
+        "board_w",
+        "pcb_t",
+        "pad_a_x",
+        "pad_a_y",
+        "pad_b_x",
+        "pad_b_y",
+        "pad_c_x",
+        "pad_c_y",
+        "pad_d_x",
+        "pad_d_y",
+        "pad_d",
+        "c_nom",
+        "pcb_tol",
+        "b_below",
+        "nest_clear",
+        "board_clear",
+        "peg_clear",
+        "probe_clear"
+      ]
+    },
+    {
       "id": "raspberry-pi-4-case-with-fan",
       "name": "Raspberry Pi 4 case with fan",
       "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",
@@ -2481,6 +2780,88 @@
         "thread_margin",
         "shoulder_gap",
         "lid_t"
+      ]
+    },
+    {
+      "id": "self-centering-bench-gripper",
+      "name": "Self-centering bench gripper",
+      "summary": "A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.",
+      "teaches": "Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "test-fixture"
+      ],
+      "take_from_it": "Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash.",
+      "related": [
+        "knob-on-shaft",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "motorized-camera-slider"
+      ],
+      "tags": [
+        "gripper",
+        "self-centering",
+        "vise",
+        "rack and pinion",
+        "spur gear",
+        "involute",
+        "module 1.5",
+        "jaw pads",
+        "linear motion",
+        "synchronised motion",
+        "hex drive",
+        "knob",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Pinion and racks: module 1.5, 20 degree pressure angle, 20 tooth pinion on pitch lines at Y = +15 and -15 mm, gear_bl backlash per mesh",
+        "Racks between the pinion and the side walls, on the housing floor; the cover over them (vgap), the posts in cover slots (slot_clear)",
+        "Pinion: 10 mm shafts in floor and cover bores (shaft_clear); captured between the floor and the cover",
+        "Knob on the pinion's 8.5 mm hex, seated on the shaft's shoulder, held by one M3 x 8 into an insert in the hex end",
+        "Pad on its post: located by a pocket over the post (post_clear), held by one M3 x 8 from the top into an insert in the post",
+        "Cover on the housing: four M3 x 10 into inserts in the wall corners"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes)",
+        "solid.hole simple and counterbore",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/self-centering-bench-gripper",
+      "parameters": [
+        "opening",
+        "gear_bl",
+        "face_w",
+        "rack_back",
+        "side_clear",
+        "vgap",
+        "wall_t",
+        "end_t",
+        "base_t",
+        "cover_t",
+        "slot_clear",
+        "pad_t",
+        "pad_w",
+        "pad_h",
+        "pad_gap",
+        "post_clear",
+        "shaft_clear",
+        "hex_clear",
+        "knob_d",
+        "knob_h",
+        "foot_t"
       ]
     },
     {
