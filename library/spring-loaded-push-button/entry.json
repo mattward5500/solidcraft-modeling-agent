@@ -1,0 +1,343 @@
+{
+  "id": "spring-loaded-push-button",
+  "name": "Spring-loaded push button",
+  "summary": "A square panel push button: a printed plunger in a flanged housing, pushed up by a Lee Spring LC 022B 05 S compression spring and held by two snap hooks in windows in the housing walls; half way down two flexing bumps click over ridges, and the cap landing on the flange is the travel stop, placed so the spring is never pressed closer than 1.6 mm to its solid height.",
+  "teaches": "Sizing a spring pocket from a purchased spring's datasheet so the travel stop protects it: the installed length is the free length less a preload, the housing depth follows the travel, and the spring's length on the stop (installed length less travel) is checked against its solid height plus a margin over the whole travel range; retention, stop and detent are three separate features, each placed from the same travel parameter.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "replacement-part"
+  ],
+  "take_from_it": "Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel.",
+  "related": [
+    "snap-fit-latch",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "bayonet-twist-lock-mount",
+    "knob-on-shaft"
+  ],
+  "tags": [
+    "push button",
+    "button",
+    "compression spring",
+    "spring pocket",
+    "travel stop",
+    "snap hook",
+    "snap fit",
+    "retention",
+    "detent",
+    "click",
+    "flexure",
+    "cantilever",
+    "panel mount",
+    "Lee Spring",
+    "poses",
+    "mechanism",
+    "fdm"
+  ],
+  "interfaces": [
+    "Spring: Lee Spring LC 022B 05 S, from the housing's 6 mm pedestal (over a 3 mm guide post, under the spring's 3.25 mm rod limit) to the cap's underside inside the plunger's tube (over a second 3 mm guide post); installed 12.2 mm long (0.5 mm preload), 12.2 mm less the travel on the stop",
+    "Plunger in the housing: its 10 mm square tube in a 10.4 mm square bore (0.2 mm each side)",
+    "Retention: two snap hooks on flexing arms on the +X and -X walls, 0.6 mm proud of the tube (0.4 mm past the bore), resting against the tops of 6 mm wide windows in the housing walls; a 0.8 mm lead-in on each hook's underside",
+    "Detent: two 0.45 mm bumps on flexing arms on the +Y and -Y walls run in 0.4 mm deep channels in the housing walls, open to the top for assembly; a ridge in each channel overlaps its bump by 0.3 mm at half travel",
+    "Travel stop: the cap's underside on the flange's top",
+    "Panel: the flange's top is the panel's top face (Z = 0); the 14 mm square body goes through the panel; the housing is not held to the panel (see Known limits)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.two_point and sketch.circle.center",
+    "sketch.line closed profiles on the XZ and YZ planes (hooks, bumps, ridges)",
+    "solid.extrude join and cut",
+    "solid.move translate (press poses)",
+    "body.print_face",
+    "inspect.interference",
+    "file.save of each subassembly and of each checked pose"
+  ],
+  "parameters": [
+    {
+      "name": "travel",
+      "default": 3.0,
+      "min": 2.5,
+      "max": 5.5,
+      "unit": "mm",
+      "purpose": "Plunger travel from rest to the stop; the housing depth, tube length, windows, channels and ridges follow it.",
+      "source": "Proposed default; above 5.82 mm the spring on the stop would be within 1.6 mm of its solid height"
+    },
+    {
+      "name": "cap_hw",
+      "default": 6.5,
+      "min": 5.8,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Cap half width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "press",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "How far it is pressed: 0 at rest, 0.5 at the click, 1 on the stop.",
+      "source": "Set to 0, 0.5 and 1 for the checked poses"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Housing",
+      "volume_mm3": 1662.36,
+      "bbox_min": [
+        -9.0,
+        -9.0,
+        -15.2
+      ],
+      "bbox_max": [
+        9.0,
+        9.0,
+        0
+      ],
+      "note": "Defaults, at rest. Housing: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {},
+      "body": "Plunger",
+      "volume_mm3": 1076.807,
+      "bbox_min": [
+        -6.5,
+        -6.5,
+        -9.7
+      ],
+      "bbox_max": [
+        6.5,
+        6.5,
+        6.0
+      ],
+      "note": "Defaults, at rest. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "press": "1"
+      },
+      "body": "Plunger",
+      "volume_mm3": 1076.807,
+      "bbox_min": [
+        -6.5,
+        -6.5,
+        -12.7
+      ],
+      "bbox_max": [
+        6.5,
+        6.5,
+        3.0
+      ],
+      "note": "On the stop (press 1). Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "press": "0.5"
+      },
+      "body": "Plunger",
+      "volume_mm3": 1076.807,
+      "bbox_min": [
+        -6.5,
+        -6.5,
+        -11.2
+      ],
+      "bbox_max": [
+        6.5,
+        6.5,
+        4.5
+      ],
+      "note": "Bumps crossing the ridges (press 0.5). Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "2.5 mm"
+      },
+      "body": "Housing",
+      "volume_mm3": 1714.68,
+      "bbox_min": [
+        -9.0,
+        -9.0,
+        -15.7
+      ],
+      "bbox_max": [
+        9.0,
+        9.0,
+        0
+      ],
+      "note": "travel 2.5 mm. Housing: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "2.5 mm"
+      },
+      "body": "Plunger",
+      "volume_mm3": 1097.307,
+      "bbox_min": [
+        -6.5,
+        -6.5,
+        -10.7
+      ],
+      "bbox_max": [
+        6.5,
+        6.5,
+        5.5
+      ],
+      "note": "travel 2.5 mm. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "5.5 mm"
+      },
+      "body": "Housing",
+      "volume_mm3": 1400.76,
+      "bbox_min": [
+        -9.0,
+        -9.0,
+        -12.7
+      ],
+      "bbox_max": [
+        9.0,
+        9.0,
+        0
+      ],
+      "note": "travel 5.5 mm. Housing: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "5.5 mm"
+      },
+      "body": "Plunger",
+      "volume_mm3": 974.307,
+      "bbox_min": [
+        -6.5,
+        -6.5,
+        -4.7
+      ],
+      "bbox_max": [
+        6.5,
+        6.5,
+        8.5
+      ],
+      "note": "travel 5.5 mm. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "cap_hw": "8 mm"
+      },
+      "body": "Plunger",
+      "volume_mm3": 1337.807,
+      "bbox_min": [
+        -8.0,
+        -8.0,
+        -9.7
+      ],
+      "bbox_max": [
+        8.0,
+        8.0,
+        6.0
+      ],
+      "note": "cap_hw 8 mm. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "5.5 mm",
+        "cap_hw": "8 mm",
+        "press": "1"
+      },
+      "body": "Housing",
+      "volume_mm3": 1400.76,
+      "bbox_min": [
+        -9.0,
+        -9.0,
+        -12.7
+      ],
+      "bbox_max": [
+        9.0,
+        9.0,
+        0
+      ],
+      "note": "All at max, on the stop. Housing: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "5.5 mm",
+        "cap_hw": "8 mm",
+        "press": "1"
+      },
+      "body": "Plunger",
+      "volume_mm3": 1235.307,
+      "bbox_min": [
+        -8.0,
+        -8.0,
+        -10.2
+      ],
+      "bbox_max": [
+        8.0,
+        8.0,
+        3.0
+      ],
+      "note": "All at max, on the stop. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "2.5 mm",
+        "cap_hw": "5.8 mm"
+      },
+      "body": "Housing",
+      "volume_mm3": 1714.68,
+      "bbox_min": [
+        -9.0,
+        -9.0,
+        -15.7
+      ],
+      "bbox_max": [
+        9.0,
+        9.0,
+        0
+      ],
+      "note": "All at min, at rest. Housing: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    },
+    {
+      "case": {
+        "travel": "2.5 mm",
+        "cap_hw": "5.8 mm"
+      },
+      "body": "Plunger",
+      "volume_mm3": 993.987,
+      "bbox_min": [
+        -5.8,
+        -5.8,
+        -10.7
+      ],
+      "bbox_max": [
+        5.8,
+        5.8,
+        5.5
+      ],
+      "note": "All at min, at rest. Plunger: volume and box worked by hand (hand.py: layer by layer, plus the hook, bump and ridge prisms from their profiles' areas)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "lee-spring-lc022b05s",
+      "quantity": 1,
+      "role": "Return spring"
+    }
+  ],
+  "sources": [
+    "Lee Spring LC 022B 05 S product page (https://www.leespring.com/product/compression-spring-lc022b05s-stainless-steel): OD 4.57 mm, hole 4.78 mm, rod 3.25 mm, wire 0.56 mm, free length 12.7 mm, rate 2.049 N/mm, solid height 4.78 mm at 14.82 N, squared and ground ends, stainless steel",
+    "The margin over solid height (1.6 mm, so the spring on the stop is deflected at most 80% of its full 7.92 mm) is a design choice for this entry, not a Lee Spring rule",
+    "Clearances from library/fit-test-coupon; snap hook pattern from library/snap-fit-latch",
+    "The housing, plunger, hooks, bumps, ridges and stop were designed for this entry and are original",
+    "Untested: the click's feel and force, the arms' flex (0.4 mm for the hooks on assembly, 0.3 mm for the bumps at each click) and their fatigue in PETG, and wear on the bumps and ridges"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

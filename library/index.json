@@ -3789,6 +3789,71 @@
       ]
     },
     {
+      "id": "spring-loaded-push-button",
+      "name": "Spring-loaded push button",
+      "summary": "A square panel push button: a printed plunger in a flanged housing, pushed up by a Lee Spring LC 022B 05 S compression spring and held by two snap hooks in windows in the housing walls; half way down two flexing bumps click over ridges, and the cap landing on the flange is the travel stop, placed so the spring is never pressed closer than 1.6 mm to its solid height.",
+      "teaches": "Sizing a spring pocket from a purchased spring's datasheet so the travel stop protects it: the installed length is the free length less a preload, the housing depth follows the travel, and the spring's length on the stop (installed length less travel) is checked against its solid height plus a margin over the whole travel range; retention, stop and detent are three separate features, each placed from the same travel parameter.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel.",
+      "related": [
+        "snap-fit-latch",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "bayonet-twist-lock-mount",
+        "knob-on-shaft"
+      ],
+      "tags": [
+        "push button",
+        "button",
+        "compression spring",
+        "spring pocket",
+        "travel stop",
+        "snap hook",
+        "snap fit",
+        "retention",
+        "detent",
+        "click",
+        "flexure",
+        "cantilever",
+        "panel mount",
+        "Lee Spring",
+        "poses",
+        "mechanism",
+        "fdm"
+      ],
+      "interfaces": [
+        "Spring: Lee Spring LC 022B 05 S, from the housing's 6 mm pedestal (over a 3 mm guide post, under the spring's 3.25 mm rod limit) to the cap's underside inside the plunger's tube (over a second 3 mm guide post); installed 12.2 mm long (0.5 mm preload), 12.2 mm less the travel on the stop",
+        "Plunger in the housing: its 10 mm square tube in a 10.4 mm square bore (0.2 mm each side)",
+        "Retention: two snap hooks on flexing arms on the +X and -X walls, 0.6 mm proud of the tube (0.4 mm past the bore), resting against the tops of 6 mm wide windows in the housing walls; a 0.8 mm lead-in on each hook's underside",
+        "Detent: two 0.45 mm bumps on flexing arms on the +Y and -Y walls run in 0.4 mm deep channels in the housing walls, open to the top for assembly; a ridge in each channel overlaps its bump by 0.3 mm at half travel",
+        "Travel stop: the cap's underside on the flange's top",
+        "Panel: the flange's top is the panel's top face (Z = 0); the 14 mm square body goes through the panel; the housing is not held to the panel (see Known limits)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point and sketch.circle.center",
+        "sketch.line closed profiles on the XZ and YZ planes (hooks, bumps, ridges)",
+        "solid.extrude join and cut",
+        "solid.move translate (press poses)",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly and of each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/spring-loaded-push-button",
+      "parameters": [
+        "travel",
+        "cap_hw",
+        "press"
+      ]
+    },
+    {
       "id": "usb-foot-pedal",
       "name": "USB foot pedal (Hall effect)",
       "summary": "A Hall-effect USB foot pedal: a pedal arm pivots on printed stub axles in slotted cheeks held by two pivot caps, a compression spring lifts it to a rest post, and pressing it swings a 6 x 2 mm magnet in a carrier towards an A1324 linear Hall sensor on a bracket until the arm meets an adjustable M3 stop screw; a QT Py RP2040 in a pocket at the back reads the sensor and talks USB.",
