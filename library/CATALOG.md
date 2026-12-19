@@ -81,6 +81,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
@@ -119,6 +120,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -242,6 +244,14 @@ Dispensers, spoolers and feeders for labels, tape, film and filament: roll cradl
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
+
+### Test fixture or jig
+
+Fixtures that locate a part and make contact with it: board nests, spring-probe plates, clamps and swappable personalities on a fixed base.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 
 ## All models
 
@@ -706,6 +716,20 @@ A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosu
 - **Related:** raspberry-pi-4-case-with-fan, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, device-stand
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [pi-timelapse-camera-pod/](pi-timelapse-camera-pod/)
+
+### Quick-change PCB test fixture
+
+Folder and id: `quick-change-pcb-test-fixture`
+
+A bench fixture that holds a small PCB and presses four spring probes onto its test pads, in four printed parts: a base (the fixed datum) with a pocket, two locating pegs and four stop pads; a board nest that swaps with the board; a probe plate that swaps with the board and holds the pogo pins; and a clamp frame that screws the plate down. Reference bodies show the board, its pads and the probes at their working compression.
+
+- **Teaches:** Aligning electrical contacts across removable assemblies: every board-specific feature (pocket size and depth, probe positions) lives in two swappable parts with fixed outsides, so the base never changes; the pads and probes share the same parameters, the probe plate rests on stop pads whose height is derived from the probe's travel, and a written error budget (pad radius against stacked clearances) says whether every probe lands on its pad.
+- **Use for:** test-fixture, multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `board_l`, `board_w`, `pcb_t`, `pad_a_x`, `pad_a_y`, `pad_b_x`, `pad_b_y`, `pad_c_x`, `pad_c_y`, `pad_d_x`, `pad_d_y`, `pad_d`, `c_nom`, `pcb_tol`, `b_below`, `nest_clear`, `board_clear`, `peg_clear`, `probe_clear`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, solid.extrude new body, join and cut, solid.extrude direction negative, solid.hole simple and counterbore, parts.insert with at, solid.move (exploded build and assembly-path test), body.print_face, inspect.interference, inspect.holes, document.inspect
+- **Related:** fit-test-coupon, screw-and-insert-bosses, smart-sensor-node, arduino-uno-bumper, desktop-label-dispenser, electronics-enclosure
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [quick-change-pcb-test-fixture/](quick-change-pcb-test-fixture/)
 
 ### Raspberry Pi 4 case with fan
 
