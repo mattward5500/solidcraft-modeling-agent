@@ -2267,6 +2267,89 @@
       ]
     },
     {
+      "id": "quick-change-pcb-test-fixture",
+      "name": "Quick-change PCB test fixture",
+      "summary": "A bench fixture that holds a small PCB and presses four spring probes onto its test pads, in four printed parts: a base (the fixed datum) with a pocket, two locating pegs and four stop pads; a board nest that swaps with the board; a probe plate that swaps with the board and holds the pogo pins; and a clamp frame that screws the plate down. Reference bodies show the board, its pads and the probes at their working compression.",
+      "teaches": "Aligning electrical contacts across removable assemblies: every board-specific feature (pocket size and depth, probe positions) lives in two swappable parts with fixed outsides, so the base never changes; the pads and probes share the same parameters, the probe plate rests on stop pads whose height is derived from the probe's travel, and a written error budget (pad radius against stacked clearances) says whether every probe lands on its pad.",
+      "use_for": [
+        "test-fixture",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "smart-sensor-node",
+        "arduino-uno-bumper",
+        "desktop-label-dispenser",
+        "electronics-enclosure"
+      ],
+      "tags": [
+        "test fixture",
+        "pogo pin",
+        "spring probe",
+        "pcb",
+        "board nest",
+        "jig",
+        "bed of nails",
+        "probe plate",
+        "clamp",
+        "swappable",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "error budget"
+      ],
+      "interfaces": [
+        "Nest in the base pocket: located by the pocket walls (nest_clear per side) and its floor; held by gravity and the probe plate above it (lifted out by two thumb notches)",
+        "Board in the nest: located by the nest pocket (board_clear per side), its face flush with the nest's top; the probes press it down onto the pocket floor",
+        "Probe plate on the base: located by two pegs in 4.4 mm holes (peg_clear per side), resting on four stop pads that set its height (alignment: pegs and pads)",
+        "Clamp on the plate: four M3 x 10 through the clamp and plate into M3 heat-set inserts in the stop pads (retention: screws), the pegs end 0.5 mm below the plate's top",
+        "Probes in the plate: 1.05 mm holes (probe_clear over the 1 mm barrel), held by friction and their solder wires; heads at the pads"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "solid.extrude new body, join and cut",
+        "solid.extrude direction negative",
+        "solid.hole simple and counterbore",
+        "parts.insert with at",
+        "solid.move (exploded build and assembly-path test)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.holes",
+        "document.inspect"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/quick-change-pcb-test-fixture",
+      "parameters": [
+        "board_l",
+        "board_w",
+        "pcb_t",
+        "pad_a_x",
+        "pad_a_y",
+        "pad_b_x",
+        "pad_b_y",
+        "pad_c_x",
+        "pad_c_y",
+        "pad_d_x",
+        "pad_d_y",
+        "pad_d",
+        "c_nom",
+        "pcb_tol",
+        "b_below",
+        "nest_clear",
+        "board_clear",
+        "peg_clear",
+        "probe_clear"
+      ]
+    },
+    {
       "id": "raspberry-pi-4-case-with-fan",
       "name": "Raspberry Pi 4 case with fan",
       "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",

@@ -1,0 +1,1051 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_l",
+    "expression": "40 mm",
+    "comment": "Board length (X). Range 30 to 44 mm. Board A default; board B is 30.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_w",
+    "expression": "28 mm",
+    "comment": "Board width (Y). Range 20 to 32 mm. Board B is 20.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_t",
+    "expression": "1.6 mm",
+    "comment": "Board thickness. Range 0.8 to 2.4 mm (the nest floor is 5 - pcb_t thick). Board B is 1.0.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_a_x",
+    "expression": "-13 mm",
+    "comment": "Pad A X from the board's centre, which is also probe A's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_a_y",
+    "expression": "8 mm",
+    "comment": "Pad A Y from the board's centre, also probe A's Y. Range 3 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_b_x",
+    "expression": "13 mm",
+    "comment": "Pad B X from the board's centre, which is also probe B's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_b_y",
+    "expression": "8 mm",
+    "comment": "Pad B Y from the board's centre, also probe B's Y. Range 3 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_c_x",
+    "expression": "-13 mm",
+    "comment": "Pad C X from the board's centre, which is also probe C's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_c_y",
+    "expression": "-8 mm",
+    "comment": "Pad C Y from the board's centre, also probe C's Y. Range -8 to -3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_d_x",
+    "expression": "13 mm",
+    "comment": "Pad D X from the board's centre, which is also probe D's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_d_y",
+    "expression": "-8 mm",
+    "comment": "Pad D Y from the board's centre, also probe D's Y. Range -8 to -3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_d",
+    "expression": "2.5 mm",
+    "comment": "Test pad diameter. Range 2 to 4 mm. Must be at least head_d + 2 x pos_err (see the margin check in the README).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cu_t",
+    "expression": "0.035 mm",
+    "comment": "Pad copper height above the board face (1 oz copper: assumed).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "probe_free_len",
+    "expression": "16 mm",
+    "comment": "Cited: P75-B1 total length uncompressed (Adafruit product 2430).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "probe_comp_len",
+    "expression": "13 mm",
+    "comment": "Cited: P75-B1 total length compressed (Adafruit product 2430).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stroke",
+    "expression": "probe_free_len - probe_comp_len",
+    "comment": "Derived: working stroke, 3 mm (the listing does not state it directly).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "barrel_d",
+    "expression": "1 mm",
+    "comment": "Cited: P75-B1 body diameter (Adafruit product 2430).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "0.7 mm",
+    "comment": "Cited: P75-B1 contact head diameter (Adafruit product 2430).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "barrel_len",
+    "expression": "12.5 mm",
+    "comment": "ASSUMED: barrel length, not on the listing. Measure with calipers; head_free follows.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_free",
+    "expression": "probe_free_len - barrel_len",
+    "comment": "Derived: plunger length out of the barrel when free, 3.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "c_lo",
+    "expression": "0.5 mm",
+    "comment": "Fixed: least compression accepted (contact force and board flatness margin).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "c_hi",
+    "expression": "stroke - 0.5 mm",
+    "comment": "Derived: largest compression accepted, leaves 0.5 mm before the plunger bottoms out.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "c_nom",
+    "expression": "1.5 mm",
+    "comment": "Probe compression at the pads. Range 0.8 to 2.2 mm (inside c_lo to c_hi with margin for pcb_tol).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_tol",
+    "expression": "0.15 mm",
+    "comment": "Board thickness tolerance. Range 0 to 0.3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b_below",
+    "expression": "1 mm",
+    "comment": "Barrel end below the plate's underside. Range 0.5 to 2 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nest_clear",
+    "expression": "0.2 mm",
+    "comment": "Clearance per side, nest in the base pocket. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_clear",
+    "expression": "0.3 mm",
+    "comment": "Clearance per side, board in the nest pocket. Range 0.15 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_clear",
+    "expression": "0.2 mm",
+    "comment": "Clearance per side, peg in the probe plate's hole. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "probe_clear",
+    "expression": "0.05 mm",
+    "comment": "Probe hole diameter over the barrel. Range 0 to 0.15 mm. The probe is held by friction and its wire: bench test.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nest_l",
+    "expression": "50 mm",
+    "comment": "Fixed: nest length (X), the same for every board.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nest_w",
+    "expression": "40 mm",
+    "comment": "Fixed: nest width (Y), the same for every board.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seat_d",
+    "expression": "4 mm",
+    "comment": "Fixed: depth of the base pocket.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nest_up",
+    "expression": "1 mm",
+    "comment": "Fixed: how far the nest's top stands above the base's top.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nest_t",
+    "expression": "seat_d + nest_up",
+    "comment": "Derived: nest height.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "8 mm",
+    "comment": "Fixed: base plate thickness.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_l",
+    "expression": "92 mm",
+    "comment": "Fixed: base length (X).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_w",
+    "expression": "72 mm",
+    "comment": "Fixed: base width (Y).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stop_x",
+    "expression": "38 mm",
+    "comment": "Fixed: stop pads and screws at +-stop_x (X).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stop_y",
+    "expression": "28 mm",
+    "comment": "Fixed: stop pads and screws at +-stop_y (Y).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stop_d",
+    "expression": "8 mm",
+    "comment": "Fixed: stop pad diameter: insert 4 mm hole plus 2 mm wall each side.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_x",
+    "expression": "30 mm",
+    "comment": "Fixed: locating pegs at +-peg_x on the X axis.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_d",
+    "expression": "4 mm",
+    "comment": "Fixed: peg diameter.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_l",
+    "expression": "86 mm",
+    "comment": "Fixed: probe plate and clamp length (X).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_w",
+    "expression": "66 mm",
+    "comment": "Fixed: probe plate and clamp width (Y).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "5 mm",
+    "comment": "Fixed: probe plate thickness, 5 x the probe's diameter to hold it upright.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_t",
+    "expression": "4.5 mm",
+    "comment": "Fixed: clamp frame thickness (3.5 mm counterbore plus 1 mm).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "win_l",
+    "expression": "52 mm",
+    "comment": "Fixed: clamp window length (X), over the probes' tails.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "win_w",
+    "expression": "42 mm",
+    "comment": "Fixed: clamp window width (Y).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4 mm",
+    "comment": "Fixed: hole for the M3 x 5.7 heat-set insert (hardware/INVENTORY.md).",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_deep",
+    "expression": "6.5 mm",
+    "comment": "Fixed: insert hole depth.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed: M3 clearance hole.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cbore_d",
+    "expression": "6.5 mm",
+    "comment": "Fixed: counterbore for the M3 head, 5.5 mm plus 1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cbore_h",
+    "expression": "3.5 mm",
+    "comment": "Fixed: counterbore depth, the 3 mm head plus 0.5 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "notch_w",
+    "expression": "16 mm",
+    "comment": "Fixed: width of the two thumb notches that let the nest be lifted out.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pad",
+    "expression": "nest_up + cu_t",
+    "comment": "Derived: Z of the pad tops, where the probe tips land. The board's face is flush with the nest's top.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_out",
+    "expression": "b_below + head_free",
+    "comment": "Derived: how far a free plunger sticks out below the plate.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_stop",
+    "expression": "z_pad - c_nom + tip_out",
+    "comment": "Derived: Z of the stop pads' top and the probe plate's underside.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_clamp",
+    "expression": "z_stop + plate_t",
+    "comment": "Derived: Z of the plate's top and the clamp's underside.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_screw",
+    "expression": "z_clamp + clamp_t - cbore_h",
+    "comment": "Derived: Z of the screw head's seat in the counterbore.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_h",
+    "expression": "z_clamp - 0.5 mm",
+    "comment": "Derived: peg height: it ends 0.5 mm below the plate's top, clear of the clamp.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "barrel_d + probe_clear",
+    "comment": "Derived: probe hole diameter.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_hole_d",
+    "expression": "peg_d + 2*peg_clear",
+    "comment": "Derived: peg hole diameter.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pos_err",
+    "expression": "nest_clear + board_clear + peg_clear + probe_clear/2",
+    "comment": "Derived: worst-case offset of a probe from its pad's centre along one axis.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Outline",
+    "offset": "-base_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(base_l/2)",
+     "-(base_w/2)"
+    ],
+    "p1": [
+     "base_l/2",
+     "base_w/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Outline",
+    "distance": "base_t",
+    "name": "Base Plate",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nest Pocket",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(nest_l/2 + nest_clear)",
+     "-(nest_w/2 + nest_clear)"
+    ],
+    "p1": [
+     "nest_l/2 + nest_clear",
+     "nest_w/2 + nest_clear"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Nest Pocket",
+    "distance": "seat_d",
+    "name": "Nest Pocket",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Thumb Notches",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-notch_w/2",
+     "nest_w/2 + nest_clear - 1 mm"
+    ],
+    "p1": [
+     "notch_w/2",
+     "nest_w/2 + nest_clear + 7 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-notch_w/2",
+     "-(nest_w/2 + nest_clear - 1 mm)"
+    ],
+    "p1": [
+     "notch_w/2",
+     "-(nest_w/2 + nest_clear + 7 mm)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Thumb Notches",
+    "distance": "seat_d",
+    "name": "Thumb Notches",
+    "direction": "negative",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Stop Pads",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-stop_x",
+     "-stop_y"
+    ],
+    "diameter": "stop_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "stop_x",
+     "-stop_y"
+    ],
+    "diameter": "stop_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-stop_x",
+     "stop_y"
+    ],
+    "diameter": "stop_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "stop_x",
+     "stop_y"
+    ],
+    "diameter": "stop_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Stop Pads",
+    "distance": "z_stop",
+    "name": "Stop Pads",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Locating Pegs",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "-peg_x",
+     "0 mm"
+    ],
+    "diameter": "peg_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "peg_x",
+     "0 mm"
+    ],
+    "diameter": "peg_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Locating Pegs",
+    "distance": "peg_h",
+    "name": "Locating Pegs",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-stop_x",
+     "-stop_y",
+     "z_stop"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_deep",
+    "type": "simple",
+    "name": "Insert Hole 1",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "stop_x",
+     "-stop_y",
+     "z_stop"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_deep",
+    "type": "simple",
+    "name": "Insert Hole 2",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-stop_x",
+     "stop_y",
+     "z_stop"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_deep",
+    "type": "simple",
+    "name": "Insert Hole 3",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "stop_x",
+     "stop_y",
+     "z_stop"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_deep",
+    "type": "simple",
+    "name": "Insert Hole 4",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Clamp Outline",
+    "offset": "z_clamp"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(plate_l/2)",
+     "-(plate_w/2)"
+    ],
+    "p1": [
+     "plate_l/2",
+     "plate_w/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clamp Outline",
+    "distance": "clamp_t",
+    "name": "Clamp Frame",
+    "body_name": "Clamp"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Clamp Window",
+    "offset": "z_clamp"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(win_l/2)",
+     "-(win_w/2)"
+    ],
+    "p1": [
+     "win_l/2",
+     "win_w/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clamp Window",
+    "distance": "clamp_t",
+    "name": "Clamp Window",
+    "operation": "cut",
+    "targets": [
+     "Clamp"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-stop_x",
+     "-stop_y",
+     "z_clamp + clamp_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "clamp_t",
+    "type": "counterbore",
+    "cb_diameter": "cbore_d",
+    "cb_depth": "cbore_h",
+    "name": "Clamp Screw Hole 1",
+    "targets": [
+     "Clamp"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "stop_x",
+     "-stop_y",
+     "z_clamp + clamp_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "clamp_t",
+    "type": "counterbore",
+    "cb_diameter": "cbore_d",
+    "cb_depth": "cbore_h",
+    "name": "Clamp Screw Hole 2",
+    "targets": [
+     "Clamp"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-stop_x",
+     "stop_y",
+     "z_clamp + clamp_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "clamp_t",
+    "type": "counterbore",
+    "cb_diameter": "cbore_d",
+    "cb_depth": "cbore_h",
+    "name": "Clamp Screw Hole 3",
+    "targets": [
+     "Clamp"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "stop_x",
+     "stop_y",
+     "z_clamp + clamp_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "clamp_t",
+    "type": "counterbore",
+    "cb_diameter": "cbore_d",
+    "cb_depth": "cbore_h",
+    "name": "Clamp Screw Hole 4",
+    "targets": [
+     "Clamp"
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 10,
+    "name": "Clamp Screws",
+    "at": [
+     [
+      -36.3,
+      -28,
+      10.035
+     ],
+     [
+      39.7,
+      -28,
+      10.035
+     ],
+     [
+      -36.3,
+      28,
+      10.035
+     ],
+     [
+      39.7,
+      28,
+      10.035
+     ]
+    ]
+   }
+  }
+ ]
+}
