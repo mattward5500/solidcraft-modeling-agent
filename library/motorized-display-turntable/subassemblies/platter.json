@@ -1,0 +1,563 @@
+{
+  "format": "solidcraft/95",
+  "name": "platter",
+  "units": "mm",
+  "params": [
+    {
+      "name": "platter_d",
+      "expr": "160 mm",
+      "unit": "mm",
+      "comment": "Platter diameter. Range 100 to 250 mm.",
+      "model": false
+    },
+    {
+      "name": "platter_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Platter thickness: 3 mm of skin over the spigot pocket at the least. Range 6 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "base_w",
+      "expr": "150 mm",
+      "unit": "mm",
+      "comment": "Base floor size across Y, and its -X half-length. Range 120 to 200 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Base floor thickness. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "mp_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Motor mount plate thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the 608 in the hub's pocket (a snug push fit). Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the stub axle and the 608's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Gap round the motor's D shaft in the pinion (a press fit). Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "spig_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the hub's spigot in the platter. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round each locating pin: the platter's drive pin and the motor mount's pins. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear module (both gears; generator constant).",
+      "model": false
+    },
+    {
+      "name": "z_hub",
+      "expr": "70",
+      "unit": "",
+      "comment": "Fixed constant: Hub gear teeth (generator constant).",
+      "model": false
+    },
+    {
+      "name": "z_pin",
+      "expr": "14",
+      "unit": "",
+      "comment": "Fixed constant: Pinion teeth (generator constant).",
+      "model": false
+    },
+    {
+      "name": "gf",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear face width.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor hole square, M3 (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor pilot boss diameter (NEMA 17, assumed).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft diameter (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length from its front face (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "flat_d",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Across the shaft's flat (assumed: a 0.5 mm flat).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_d1",
+      "expr": "11.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md): the spacer stays inside it.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cd",
+      "expr": "gm*(z_hub + z_pin)/2",
+      "unit": "mm",
+      "comment": "Derived: Gear centre distance: the motor axis X.",
+      "model": false
+    },
+    {
+      "name": "gx0",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Derived: Turntable axis X (the hub gear's centre).",
+      "model": false
+    },
+    {
+      "name": "col_r",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Derived: Centre column radius.",
+      "model": false
+    },
+    {
+      "name": "riser_r",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Derived: Hub riser radius.",
+      "model": false
+    },
+    {
+      "name": "z_ft",
+      "expr": "floor_t",
+      "unit": "mm",
+      "comment": "Derived: Floor top.",
+      "model": false
+    },
+    {
+      "name": "z_mpb",
+      "expr": "z_ft + 2 mm + motor_len",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate's underside, the motor's front face: 2 mm of room under the motor.",
+      "model": false
+    },
+    {
+      "name": "z_mp",
+      "expr": "z_mpb + mp_t",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate's top.",
+      "model": false
+    },
+    {
+      "name": "z_st",
+      "expr": "z_mpb + shaft_l",
+      "unit": "mm",
+      "comment": "Derived: Motor shaft's top.",
+      "model": false
+    },
+    {
+      "name": "z_g0",
+      "expr": "z_st - gf",
+      "unit": "mm",
+      "comment": "Derived: Gear zone bottom: the pinion's top is level with the shaft's top.",
+      "model": false
+    },
+    {
+      "name": "z_p0",
+      "expr": "z_mp + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: Pinion's underside, 1 mm over the mount plate.",
+      "model": false
+    },
+    {
+      "name": "pin_hub_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Derived: Pinion hub diameter below its teeth.",
+      "model": false
+    },
+    {
+      "name": "z_bb",
+      "expr": "z_g0",
+      "unit": "mm",
+      "comment": "Derived: 608 bottom: flush with the hub's underside.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "z_bb - 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Centre column's top: the 0.5 mm spacer lifts the bearing's inner ring off it.",
+      "model": false
+    },
+    {
+      "name": "z_pl",
+      "expr": "z_st + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Platter's underside: 2 mm above the shaft's top.",
+      "model": false
+    },
+    {
+      "name": "spig_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Derived: Hub spigot diameter.",
+      "model": false
+    },
+    {
+      "name": "spig_h",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Hub spigot and drive pin height.",
+      "model": false
+    },
+    {
+      "name": "dpin_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Derived: Drive pin diameter.",
+      "model": false
+    },
+    {
+      "name": "dpin_r",
+      "expr": "12.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Drive pin's distance from the axis.",
+      "model": false
+    },
+    {
+      "name": "post_s",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor post size.",
+      "model": false
+    },
+    {
+      "name": "post_y",
+      "expr": "motor_s/2 + 2 mm + post_s/2",
+      "unit": "mm",
+      "comment": "Derived: Motor posts either side of the motor axis.",
+      "model": false
+    },
+    {
+      "name": "mpin_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount locating pin diameter.",
+      "model": false
+    },
+    {
+      "name": "mpin_dx",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Derived: Locating pins' offset from the post centre, along +X.",
+      "model": false
+    },
+    {
+      "name": "mscr_dx",
+      "expr": "-2.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Post screws' offset from the post centre, along X.",
+      "model": false
+    },
+    {
+      "name": "fx1",
+      "expr": "max(base_w/2, cd + motor_s/2 + 6 mm)",
+      "unit": "mm",
+      "comment": "Derived: Floor's +X end: past the motor.",
+      "model": false
+    },
+    {
+      "name": "mp_x0",
+      "expr": "cd - motor_s/2 - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate -X edge.",
+      "model": false
+    },
+    {
+      "name": "mp_x1",
+      "expr": "cd + motor_s/2 + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate +X edge.",
+      "model": false
+    },
+    {
+      "name": "mp_hy",
+      "expr": "post_y + post_s/2",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate half-width.",
+      "model": false
+    },
+    {
+      "name": "fr",
+      "expr": "shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Pinion bore radius.",
+      "model": false
+    },
+    {
+      "name": "ff",
+      "expr": "flat_d - shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Pinion bore flat's distance from the axis.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "platter_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Platter Disc",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 80.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 160.0,
+            "param": "d2"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Platter Disc",
+      "suppressed": false,
+      "body_names": [
+        "Platter"
+      ],
+      "requested_body_names": [
+        "Platter"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "platter_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Spigot Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Platter"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 66.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_pl"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "spig_d + 2*spig_clear",
+      "depth": "spig_h + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Drive Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Platter"
+      ],
+      "type": "hole",
+      "position": [12.5, 0.0, 66.0],
+      "at": [
+        "dpin_r",
+        "0 mm",
+        "z_pl"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "dpin_d + 2*pin_clear",
+      "depth": "spig_h + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "favorites": [
+    "base_w",
+    "brg_clear",
+    "platter_d",
+    "platter_t",
+    "shaft_clear"
+  ]
+}
