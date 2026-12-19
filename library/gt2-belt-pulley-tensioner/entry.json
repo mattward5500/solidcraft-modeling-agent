@@ -1,0 +1,1073 @@
+{
+  "id": "gt2-belt-pulley-tensioner",
+  "name": "GT2 belt pulley tensioner",
+  "summary": "A GT2 belt drive between two printed plates: a 20 tooth and a 40 tooth pulley, each pressed on a printed D shaft that runs in a 608 in each plate, and a 608 idler on a block that slides in a pocket in the back plate and presses on the back of the slack span, clamped by one M3 screw from outside. Centre distance and belt slack are parameters; the belt length and the slot follow from them.",
+  "teaches": "Sizing a tensioner slot from the belt geometry instead of by eye: the open belt length over two pitch circles, the slack a real belt adds, and the idler deflection that takes that slack up, so the slot runs from where the belt can be fitted to past the deflection for the longest belt within tolerance, at any centre distance. Also: shafts supported at both ends in 608s with the pulley and two washers clamped between the inner rings; D shafts printed lying on their flat; parts built at the origin and moved, so their print faces hold at every parameter value.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Derive the belt length from the centre distance and the pitch radii (2 Ls + r1 (pi - 2 beta) + r2 (pi + 2 beta)), take up slack with an idler on the back of the slack span, and size its slot from the deflection for the belt's length range plus a margin; check the exact belt path, the slot's ends and the gap between the spans; put a stop at each end of travel (the block against the pocket's ends).",
+  "related": [
+    "nema17-planetary-gearbox",
+    "bearing-pillow-block",
+    "motorized-display-turntable",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "belt",
+    "gt2",
+    "timing belt",
+    "pulley",
+    "tensioner",
+    "idler",
+    "slot",
+    "608 bearing",
+    "shaft",
+    "centre distance",
+    "belt length",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Each shaft in two 608s, one in each plate (22.1 mm seats, 7 mm deep, 16 mm shoulders); the pulley and a 1 mm washer each side clamped between the inner rings",
+    "Pulleys on the shafts: a D bore on the shaft's flat, press fit",
+    "Shaft stubs: 8 mm with a flat 3.5 mm from the axis, 12 mm beyond the front plate, to couple the drive in and take the drive out",
+    "GT2 belt, 2 mm pitch, 6 mm wide, pitch length belt_len (223.0 mm at the defaults)",
+    "Idler: a 608 on the block's 8 mm post, on a 0.5 mm collar under its inner ring; the block slides in the back plate's pocket and one M3 x 8 from outside clamps it through the slot",
+    "Front plate on the back plate's four posts: four M3 x 10 into inserts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions with asin, sqrt, sin, cos and max (belt length, idler deflection, slot ends)",
+    "sketch.line closed with expression points (pocket and slot along the span's normal)",
+    "solid.pattern.circular of a groove cut with an expression count",
+    "sketch.arc.three_point (D shafts and bores)",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore",
+    "solid.move translate and rotate (driven set, idler, exploded build, slot ends in the fit check)",
+    "body.print_face before a move",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "C",
+      "default": 80.0,
+      "min": 60.0,
+      "max": 100.0,
+      "unit": "mm",
+      "purpose": "Centre distance between the pulley axes.",
+      "source": "Centre distance test runs 80 and 100 mm"
+    },
+    {
+      "name": "slack",
+      "default": 2.5,
+      "min": 1.5,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Belt length over the open belt (no idler) at this centre distance: the idler takes it up.",
+      "source": "Test runs 2.5 and 3 mm; at 3 mm and C 100 mm the belt's teeth stay over 4 mm apart at the slot's end"
+    },
+    {
+      "name": "axle_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap between each shaft and its 608's bore.",
+      "source": "Set from fit-test-coupon (snug fit in the 608's 8 mm bore)"
+    },
+    {
+      "name": "bore_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap round the shaft in each pulley's D bore (a press fit).",
+      "source": "Set from fit-test-coupon (press fit), as motorized-display-turntable"
+    },
+    {
+      "name": "brg_clear",
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Diametral clearance of each 608 seat over the outer ring, as bearing-pillow-block.",
+      "source": "As bearing-pillow-block (fit-test-coupon press fit)"
+    },
+    {
+      "name": "slide_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap each side of the idler block in its pocket.",
+      "source": "Set from fit-test-coupon (sliding fit)"
+    },
+    {
+      "name": "washer_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round the shaft in each washer.",
+      "source": "Set from fit-test-coupon (free fit)"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Drive Shaft",
+      "volume_mm3": 1868.293,
+      "bbox_min": [
+        -3.95,
+        -3.95,
+        2.0
+      ],
+      "bbox_max": [
+        3.5,
+        3.95,
+        41.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Drive Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Drive Pulley",
+      "volume_mm3": 662.122,
+      "bbox_min": [
+        -7.866,
+        -7.866,
+        10.0
+      ],
+      "bbox_max": [
+        7.866,
+        7.866,
+        19.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Drive Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Drive Back Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        10.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Drive Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Drive Front Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        20.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Drive Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driven Shaft",
+      "volume_mm3": 1868.293,
+      "bbox_min": [
+        76.05,
+        -3.95,
+        2.0
+      ],
+      "bbox_max": [
+        83.5,
+        3.95,
+        41.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Driven Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driven Pulley",
+      "volume_mm3": 4051.308,
+      "bbox_min": [
+        65.768,
+        -14.232,
+        10.0
+      ],
+      "bbox_max": [
+        94.232,
+        14.232,
+        19.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Driven Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driven Back Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        74.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        85.5,
+        5.5,
+        10.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Driven Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driven Front Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        74.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        85.5,
+        5.5,
+        20.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Driven Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Idler Block",
+      "volume_mm3": 1680.952,
+      "bbox_min": [
+        31.601,
+        -18.364,
+        3.5
+      ],
+      "bbox_max": [
+        46.67,
+        -3.294,
+        18.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Idler Block: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Back Plate",
+      "volume_mm3": 54238.451,
+      "bbox_min": [
+        -14.05,
+        -35.095,
+        0.0
+      ],
+      "bbox_max": [
+        97.232,
+        25.232,
+        20.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Back Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Front Plate",
+      "volume_mm3": 53673.261,
+      "bbox_min": [
+        -14.05,
+        -35.095,
+        20.0
+      ],
+      "bbox_max": [
+        97.232,
+        25.232,
+        29.0
+      ],
+      "note": "Defaults (C 80 mm, slack 2.5 mm). Front Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Drive Shaft",
+      "volume_mm3": 1786.617,
+      "bbox_min": [
+        -3.85,
+        -3.85,
+        2.0
+      ],
+      "bbox_max": [
+        3.5,
+        3.85,
+        41.0
+      ],
+      "note": "Every parameter at its maximum. Drive Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Drive Pulley",
+      "volume_mm3": 639.088,
+      "bbox_min": [
+        -7.866,
+        -7.866,
+        10.0
+      ],
+      "bbox_max": [
+        7.866,
+        7.866,
+        19.0
+      ],
+      "note": "Every parameter at its maximum. Drive Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Drive Back Washer",
+      "volume_mm3": 36.945,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Drive Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Drive Front Washer",
+      "volume_mm3": 36.945,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Drive Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Driven Shaft",
+      "volume_mm3": 1786.617,
+      "bbox_min": [
+        96.15,
+        -3.85,
+        2.0
+      ],
+      "bbox_max": [
+        103.5,
+        3.85,
+        41.0
+      ],
+      "note": "Every parameter at its maximum. Driven Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Driven Pulley",
+      "volume_mm3": 4028.274,
+      "bbox_min": [
+        85.768,
+        -14.232,
+        10.0
+      ],
+      "bbox_max": [
+        114.232,
+        14.232,
+        19.0
+      ],
+      "note": "Every parameter at its maximum. Driven Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Driven Back Washer",
+      "volume_mm3": 36.945,
+      "bbox_min": [
+        94.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        105.5,
+        5.5,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Driven Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Driven Front Washer",
+      "volume_mm3": 36.945,
+      "bbox_min": [
+        94.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        105.5,
+        5.5,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Driven Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Idler Block",
+      "volume_mm3": 1663.799,
+      "bbox_min": [
+        42.021,
+        -16.013,
+        3.5
+      ],
+      "bbox_max": [
+        56.884,
+        -1.15,
+        18.0
+      ],
+      "note": "Every parameter at its maximum. Idler Block: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Back Plate",
+      "volume_mm3": 64823.676,
+      "bbox_min": [
+        -14.05,
+        -35.106,
+        0.0
+      ],
+      "bbox_max": [
+        117.232,
+        25.232,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Back Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm",
+        "axle_clear": "0.15 mm",
+        "bore_clear": "0.15 mm",
+        "brg_clear": "0.15 mm",
+        "slide_clear": "0.3 mm",
+        "washer_clear": "0.3 mm"
+      },
+      "body": "Front Plate",
+      "volume_mm3": 64520.762,
+      "bbox_min": [
+        -14.05,
+        -35.106,
+        20.0
+      ],
+      "bbox_max": [
+        117.232,
+        25.232,
+        29.0
+      ],
+      "note": "Every parameter at its maximum. Front Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Drive Shaft",
+      "volume_mm3": 1909.34,
+      "bbox_min": [
+        -4.0,
+        -4.0,
+        2.0
+      ],
+      "bbox_max": [
+        3.5,
+        4.0,
+        41.0
+      ],
+      "note": "Every parameter at its minimum. Drive Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Drive Pulley",
+      "volume_mm3": 673.427,
+      "bbox_min": [
+        -7.866,
+        -7.866,
+        10.0
+      ],
+      "bbox_max": [
+        7.866,
+        7.866,
+        19.0
+      ],
+      "note": "Every parameter at its minimum. Drive Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Drive Back Washer",
+      "volume_mm3": 42.223,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        10.0
+      ],
+      "note": "Every parameter at its minimum. Drive Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Drive Front Washer",
+      "volume_mm3": 42.223,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Drive Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Driven Shaft",
+      "volume_mm3": 1909.34,
+      "bbox_min": [
+        56.0,
+        -4.0,
+        2.0
+      ],
+      "bbox_max": [
+        63.5,
+        4.0,
+        41.0
+      ],
+      "note": "Every parameter at its minimum. Driven Shaft: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Driven Pulley",
+      "volume_mm3": 4062.612,
+      "bbox_min": [
+        45.768,
+        -14.232,
+        10.0
+      ],
+      "bbox_max": [
+        74.232,
+        14.232,
+        19.0
+      ],
+      "note": "Every parameter at its minimum. Driven Pulley: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Driven Back Washer",
+      "volume_mm3": 42.223,
+      "bbox_min": [
+        54.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        65.5,
+        5.5,
+        10.0
+      ],
+      "note": "Every parameter at its minimum. Driven Back Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Driven Front Washer",
+      "volume_mm3": 42.223,
+      "bbox_min": [
+        54.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        65.5,
+        5.5,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Driven Front Washer: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Idler Block",
+      "volume_mm3": 1689.694,
+      "bbox_min": [
+        20.791,
+        -21.817,
+        3.5
+      ],
+      "bbox_max": [
+        36.197,
+        -6.411,
+        18.0
+      ],
+      "note": "Every parameter at its minimum. Idler Block: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Back Plate",
+      "volume_mm3": 43721.219,
+      "bbox_min": [
+        -14.05,
+        -35.071,
+        0.0
+      ],
+      "bbox_max": [
+        77.232,
+        25.232,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Back Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "60 mm",
+        "slack": "1.5 mm",
+        "axle_clear": "0 mm",
+        "bore_clear": "0 mm",
+        "brg_clear": "0.05 mm",
+        "slide_clear": "0.1 mm",
+        "washer_clear": "0.1 mm"
+      },
+      "body": "Front Plate",
+      "volume_mm3": 42819.195,
+      "bbox_min": [
+        -14.05,
+        -35.071,
+        20.0
+      ],
+      "bbox_max": [
+        77.232,
+        25.232,
+        29.0
+      ],
+      "note": "Every parameter at its minimum. Front Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Drive Shaft",
+      "volume_mm3": 1868.293,
+      "bbox_min": [
+        -3.95,
+        -3.95,
+        2.0
+      ],
+      "bbox_max": [
+        3.5,
+        3.95,
+        41.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Drive Shaft: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Drive Pulley",
+      "volume_mm3": 662.122,
+      "bbox_min": [
+        -7.866,
+        -7.866,
+        10.0
+      ],
+      "bbox_max": [
+        7.866,
+        7.866,
+        19.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Drive Pulley: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Drive Back Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        10.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Drive Back Washer: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Drive Front Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        -5.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        5.5,
+        5.5,
+        20.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Drive Front Washer: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Driven Shaft",
+      "volume_mm3": 1868.293,
+      "bbox_min": [
+        96.05,
+        -3.95,
+        2.0
+      ],
+      "bbox_max": [
+        103.5,
+        3.95,
+        41.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Driven Shaft: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Driven Pulley",
+      "volume_mm3": 4051.308,
+      "bbox_min": [
+        85.768,
+        -14.232,
+        10.0
+      ],
+      "bbox_max": [
+        114.232,
+        14.232,
+        19.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Driven Pulley: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Driven Back Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        94.5,
+        -5.5,
+        9.0
+      ],
+      "bbox_max": [
+        105.5,
+        5.5,
+        10.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Driven Back Washer: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Driven Front Washer",
+      "volume_mm3": 39.615,
+      "bbox_min": [
+        94.5,
+        -5.5,
+        19.0
+      ],
+      "bbox_max": [
+        105.5,
+        5.5,
+        20.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Driven Front Washer: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Idler Block",
+      "volume_mm3": 1680.952,
+      "bbox_min": [
+        42.021,
+        -16.013,
+        3.5
+      ],
+      "bbox_max": [
+        56.884,
+        -1.15,
+        18.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Idler Block: volume and box worked by hand (hand.py). Same part as at the defaults, moved with the centre distance or the slot."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Back Plate",
+      "volume_mm3": 64898.349,
+      "bbox_min": [
+        -14.05,
+        -35.106,
+        0.0
+      ],
+      "bbox_max": [
+        117.232,
+        25.232,
+        20.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Back Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "C": "100 mm",
+        "slack": "3 mm"
+      },
+      "body": "Front Plate",
+      "volume_mm3": 64545.089,
+      "bbox_min": [
+        -14.05,
+        -35.106,
+        20.0
+      ],
+      "bbox_max": [
+        117.232,
+        25.232,
+        29.0
+      ],
+      "note": "Centre distance test, after: C 100 mm, slack 3 mm. Front Plate: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 5,
+      "role": "Two per shaft, one for the idler"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 1,
+      "role": "Idler clamp"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Front plate to the posts"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 5,
+      "role": "Four in the posts, one in the idler block"
+    }
+  ],
+  "sources": [
+    "GT2 belt: naylamp GT2 belt sheet (https://naylampmechatronics.com/img/cms/000117/000117%20gt2-belt-B.pdf): 2 mm pitch, 6 mm wide, 1.38 mm high, 0.75 mm teeth",
+    "608 bearing and M3 hardware from hardware/INVENTORY.md; the 608 seats as bearing-pillow-block",
+    "Open belt length: L0 = 2 Ls + r1 (pi - 2 beta) + r2 (pi + 2 beta), with beta = asin((r2 - r1)/C) and Ls = sqrt(C^2 - (r2 - r1)^2), the standard open belt formula; checked against an exact path of tangents and arcs (belt.py)",
+    "Assumed: GT2 pitch line 0.254 mm outside the pulley's outside diameter (the GT2 standard figure, not on the naylamp sheet); round grooves of 0.555 mm radius, 0.75 mm deep, as common printed GT2 pulleys; belt length tolerance and stretch of 1 mm each way",
+    "Untested: belt tension and how it holds over time, printed groove fit on a real belt, tooth skip under load, shaft stiffness, the D shafts' strength"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

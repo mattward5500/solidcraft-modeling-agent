@@ -1,0 +1,1432 @@
+{
+  "format": "solidcraft/95",
+  "name": "drive",
+  "units": "mm",
+  "params": [
+    {
+      "name": "C",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Centre distance between the pulley axes. Range 60 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "slack",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Belt length over the open belt (no idler) at this centre distance: the idler takes it up. Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap between each shaft and its 608's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "bore_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the shaft in each pulley's D bore (a press fit). Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of each 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "slide_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap each side of the idler block in its pocket. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "washer_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the shaft in each washer. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "z1",
+      "expr": "20",
+      "unit": "",
+      "comment": "Fixed constant: Drive pulley teeth.",
+      "model": false
+    },
+    {
+      "name": "z2",
+      "expr": "40",
+      "unit": "",
+      "comment": "Fixed constant: Driven pulley teeth.",
+      "model": false
+    },
+    {
+      "name": "pitch",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 belt pitch (naylamp GT2 belt sheet).",
+      "model": false
+    },
+    {
+      "name": "belt_t",
+      "expr": "1.38 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 belt height (naylamp GT2 belt sheet).",
+      "model": false
+    },
+    {
+      "name": "tooth_h",
+      "expr": "0.75 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 belt tooth height (naylamp GT2 belt sheet).",
+      "model": false
+    },
+    {
+      "name": "belt_w",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Belt width (naylamp GT2 belt sheet).",
+      "model": false
+    },
+    {
+      "name": "pld",
+      "expr": "0.254 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pitch line to the pulley's outside diameter (GT2 standard, assumed).",
+      "model": false
+    },
+    {
+      "name": "groove_r",
+      "expr": "0.555 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Groove radius in the pulleys (assumed round groove, as common printed GT2 pulleys).",
+      "model": false
+    },
+    {
+      "name": "belt_tol",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Belt length tolerance and stretch the slot covers, each way (assumed).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_d1",
+      "expr": "11.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "shoulder_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hole through each seat's shoulder, as bearing-pillow-block.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm, ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "tp",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Plate thickness: a 608 and a 2 mm shoulder.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "11 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Between the plates: two 1 mm washers and a 9 mm pulley.",
+      "model": false
+    },
+    {
+      "name": "flat",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shafts' flat, from the axis: it keys the pulleys and is the face each shaft prints on.",
+      "model": false
+    },
+    {
+      "name": "out_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shaft stub beyond the front plate.",
+      "model": false
+    },
+    {
+      "name": "blk",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Idler block size.",
+      "model": false
+    },
+    {
+      "name": "r1",
+      "expr": "z1*pitch/(2*pi)",
+      "unit": "mm",
+      "comment": "Derived: Drive pulley pitch radius.",
+      "model": false
+    },
+    {
+      "name": "r2",
+      "expr": "z2*pitch/(2*pi)",
+      "unit": "mm",
+      "comment": "Derived: Driven pulley pitch radius.",
+      "model": false
+    },
+    {
+      "name": "ro1",
+      "expr": "r1 - pld",
+      "unit": "mm",
+      "comment": "Derived: Drive pulley outside radius.",
+      "model": false
+    },
+    {
+      "name": "ro2",
+      "expr": "r2 - pld",
+      "unit": "mm",
+      "comment": "Derived: Driven pulley outside radius.",
+      "model": false
+    },
+    {
+      "name": "rf1",
+      "expr": "r1 + 1.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Drive pulley flange radius.",
+      "model": false
+    },
+    {
+      "name": "rf2",
+      "expr": "r2 + 1.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Driven pulley flange radius.",
+      "model": false
+    },
+    {
+      "name": "beta",
+      "expr": "asin((r2 - r1)/C)",
+      "unit": "deg",
+      "comment": "Derived: Tilt of the belt's straight spans.",
+      "model": false
+    },
+    {
+      "name": "Ls",
+      "expr": "sqrt(C^2 - (r2 - r1)^2)",
+      "unit": "mm",
+      "comment": "Derived: Length of each straight span.",
+      "model": false
+    },
+    {
+      "name": "L0",
+      "expr": "2*Ls + r1*(pi - 2*beta/(1 rad)) + r2*(pi + 2*beta/(1 rad))",
+      "unit": "mm",
+      "comment": "Derived: Open belt length over the pitch circles.",
+      "model": false
+    },
+    {
+      "name": "belt_len",
+      "expr": "L0 + slack",
+      "unit": "mm",
+      "comment": "Derived: Belt length this drive takes: round it to a belt you can buy and set slack to match.",
+      "model": false
+    },
+    {
+      "name": "y_n",
+      "expr": "sqrt(((Ls + slack)/2)^2 - (Ls/2)^2)",
+      "unit": "mm",
+      "comment": "Derived: Idler deflection of the slack span at the belt's length (point contact).",
+      "model": false
+    },
+    {
+      "name": "y_hi",
+      "expr": "sqrt(((Ls + slack + belt_tol)/2)^2 - (Ls/2)^2)",
+      "unit": "mm",
+      "comment": "Derived: Deflection for a belt belt_tol longer.",
+      "model": false
+    },
+    {
+      "name": "y_out",
+      "expr": "y_hi + 1.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Slot's inner end: 1.5 mm past y_hi.",
+      "model": false
+    },
+    {
+      "name": "y_in",
+      "expr": "-1 mm",
+      "unit": "mm",
+      "comment": "Derived: Slot's outer end: the idler 1 mm clear of the straight span, to fit the belt.",
+      "model": false
+    },
+    {
+      "name": "pb",
+      "expr": "belt_t - tooth_h - pld",
+      "unit": "mm",
+      "comment": "Derived: Belt's back, out from its pitch line.",
+      "model": false
+    },
+    {
+      "name": "ri",
+      "expr": "brg_od/2 + pb",
+      "unit": "mm",
+      "comment": "Derived: Idler's pitch radius.",
+      "model": false
+    },
+    {
+      "name": "Mx",
+      "expr": "(C - (r1 + r2)*sin(beta))/2",
+      "unit": "mm",
+      "comment": "Derived: Slack span's midpoint X.",
+      "model": false
+    },
+    {
+      "name": "My",
+      "expr": "-(r1 + r2)*cos(beta)/2",
+      "unit": "mm",
+      "comment": "Derived: Slack span's midpoint Y.",
+      "model": false
+    },
+    {
+      "name": "Qx",
+      "expr": "Mx - (ri - y_n)*sin(beta)",
+      "unit": "mm",
+      "comment": "Derived: Idler axis X at the belt's length.",
+      "model": false
+    },
+    {
+      "name": "Qy",
+      "expr": "My - (ri - y_n)*cos(beta)",
+      "unit": "mm",
+      "comment": "Derived: Idler axis Y.",
+      "model": false
+    },
+    {
+      "name": "hw",
+      "expr": "blk/2 + slide_clear",
+      "unit": "mm",
+      "comment": "Derived: Pocket half width.",
+      "model": false
+    },
+    {
+      "name": "x0",
+      "expr": "-(max(rf1, brg_od/2 + 0.05 mm) + 3 mm)",
+      "unit": "mm",
+      "comment": "Derived: Plates' -X edge.",
+      "model": false
+    },
+    {
+      "name": "x1",
+      "expr": "C + max(rf2, brg_od/2 + 0.05 mm) + 3 mm",
+      "unit": "mm",
+      "comment": "Derived: Plates' +X edge.",
+      "model": false
+    },
+    {
+      "name": "yt",
+      "expr": "max(rf2, brg_od/2 + 0.05 mm) + 11 mm",
+      "unit": "mm",
+      "comment": "Derived: Plates' +Y edge: room for the posts above the flanges.",
+      "model": false
+    },
+    {
+      "name": "yb",
+      "expr": "My - ri - 14.2 mm",
+      "unit": "mm",
+      "comment": "Derived: Plates' -Y edge: past the pocket's outer end.",
+      "model": false
+    },
+    {
+      "name": "z_fi",
+      "expr": "tp + gap",
+      "unit": "mm",
+      "comment": "Derived: Front plate's inner face.",
+      "model": false
+    },
+    {
+      "name": "z_fo",
+      "expr": "z_fi + tp",
+      "unit": "mm",
+      "comment": "Derived: Front plate's outer face.",
+      "model": false
+    },
+    {
+      "name": "rs",
+      "expr": "brg_id/2 - axle_clear",
+      "unit": "mm",
+      "comment": "Derived: Shaft radius.",
+      "model": false
+    },
+    {
+      "name": "z_s0",
+      "expr": "tp - brg_w",
+      "unit": "mm",
+      "comment": "Derived: Shaft's back end, flush with the back 608.",
+      "model": false
+    },
+    {
+      "name": "z_p0",
+      "expr": "tp + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: Pulley's back face, over a 1 mm washer.",
+      "model": false
+    },
+    {
+      "name": "z_bk",
+      "expr": "tp - 5.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Pocket floor and the idler block's underside.",
+      "model": false
+    },
+    {
+      "name": "pr",
+      "expr": "brg_id/2 + bore_clear",
+      "unit": "mm",
+      "comment": "Derived: Pulley bore radius.",
+      "model": false
+    },
+    {
+      "name": "pf",
+      "expr": "flat + bore_clear",
+      "unit": "mm",
+      "comment": "Derived: Pulley bore flat, from the axis.",
+      "model": false
+    },
+    {
+      "name": "d4",
+      "expr": "2*rf1",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "2*ro1",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "2*groove_r",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "2*rf1",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d20",
+      "expr": "brg_d1 - 0.2 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d21",
+      "expr": "brg_id + 2*washer_clear",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d24",
+      "expr": "brg_d1 - 0.2 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d25",
+      "expr": "brg_id + 2*washer_clear",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Drive Shaft",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_s0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.5, 1.8309833423600557],
+            "fixed": true,
+            "exprs": {
+              "x": "flat",
+              "y": "sqrt(rs^2 - flat^2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.5, -1.8309833423600557],
+            "fixed": true,
+            "exprs": {
+              "x": "flat",
+              "y": "-sqrt(rs^2 - flat^2)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-3.95, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-rs"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.5, -1.8309833423600557],
+            "fixed": true,
+            "exprs": {
+              "x": "flat",
+              "y": "-sqrt(rs^2 - flat^2)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [3.5, 1.8309833423600557],
+            "fixed": true,
+            "exprs": {
+              "x": "flat",
+              "y": "sqrt(rs^2 - flat^2)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 2,
+          "l": 1,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Drive Shaft",
+      "suppressed": false,
+      "body_names": [
+        "Drive Shaft"
+      ],
+      "requested_body_names": [
+        "Drive Shaft"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_fo + out_l - z_s0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Drive Back Flange",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_p0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 7.866197723675814,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 15.732395447351628,
+            "param": "d4"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Drive Back Flange",
+      "suppressed": false,
+      "body_names": [
+        "Drive Pulley"
+      ],
+      "requested_body_names": [
+        "Drive Pulley"
+      ],
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "Drive Teeth",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_p0 + 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 6.1121977236758145,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 12.224395447351629,
+            "param": "d7"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Drive Teeth",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "7 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Pulley"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Drive Groove",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_p0 + 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [5.917197723675814, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ro1 - tooth_h + groove_r"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.555,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 1.11,
+            "param": "d10"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Drive Groove",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "7 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Drive Pulley"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Drive Grooves",
+      "suppressed": false,
+      "param_names": [
+        "d12",
+        "d13"
+      ],
+      "type": "pattern",
+      "features": [8],
+      "pattern": {
+        "type": "circular",
+        "origin": [0.0, 0.0, 0.0],
+        "axis": [0.0, 0.0, 1.0],
+        "count": "z1",
+        "angle": "360 deg"
+      },
+      "blend_copies_together": true
+    },
+    {
+      "id": 10,
+      "name": "Drive Front Flange",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_p0 + 8 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 7.866197723675814,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 15.732395447351628,
+            "param": "d15"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Drive Front Flange",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Pulley"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Drive Bore",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_p0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.55, 1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "pf",
+              "y": "sqrt(pr^2 - pf^2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.55, -1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "pf",
+              "y": "-sqrt(pr^2 - pf^2)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-4.05, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-pr"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.55, -1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "pf",
+              "y": "-sqrt(pr^2 - pf^2)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [3.55, 1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "pf",
+              "y": "sqrt(pr^2 - pf^2)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 2,
+          "l": 1,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Drive Bore",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "9 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Drive Pulley"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Drive Back Washer",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tp"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.5,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.2,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.0,
+            "param": "d20"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.4,
+            "param": "d21"
+          },
+          {
+            "id": "k4",
+            "type": "coincident",
+            "p": 0,
+            "q": 2
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Drive Back Washer",
+      "suppressed": false,
+      "body_names": [
+        "Drive Back Washer"
+      ],
+      "requested_body_names": [
+        "Drive Back Washer"
+      ],
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "c1"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 16,
+      "name": "Drive Front Washer",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_fi - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.5,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.2,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.0,
+            "param": "d24"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.4,
+            "param": "d25"
+          },
+          {
+            "id": "k4",
+            "type": "coincident",
+            "p": 0,
+            "q": 2
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 4
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Drive Front Washer",
+      "suppressed": false,
+      "body_names": [
+        "Drive Front Washer"
+      ],
+      "requested_body_names": [
+        "Drive Front Washer"
+      ],
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "c1"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 18,
+  "next_component_color_index": 0,
+  "favorites": [
+    "C",
+    "bore_clear",
+    "brg_clear",
+    "slack",
+    "slide_clear"
+  ],
+  "print_faces": {
+    "Drive Back Washer": {
+      "body": "Drive Back Washer",
+      "origin_feature": 15,
+      "name": "F15:cap:low:8076742905b38d53ed4f29ec2f780edd48440dc59894b2ed31d515efff7b6d12",
+      "point": [0.0, 0.0, 9.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 14,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": [
+          [
+            "c2"
+          ]
+        ]
+      }
+    },
+    "Drive Front Washer": {
+      "body": "Drive Front Washer",
+      "origin_feature": 17,
+      "name": "F17:cap:low:8076742905b38d53ed4f29ec2f780edd48440dc59894b2ed31d515efff7b6d12",
+      "point": [0.0, 0.0, 19.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 16,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": [
+          [
+            "c2"
+          ]
+        ]
+      }
+    },
+    "Drive Pulley": {
+      "body": "Drive Pulley",
+      "origin_feature": 4,
+      "name": "F4:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 10.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 3,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Drive Shaft": {
+      "body": "Drive Shaft",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [3.5, 0.0, 2.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l1"
+      }
+    }
+  }
+}
