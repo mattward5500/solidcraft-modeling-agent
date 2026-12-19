@@ -73,6 +73,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -100,6 +101,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -434,6 +436,20 @@ A flat coupon with a ladder of six round holes and six rectangular slots, each a
 - **Related:** none
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [fit-test-coupon/](fit-test-coupon/)
+
+### Flexure microscope stage
+
+Folder and id: `flexure-microscope-stage`
+
+A small transmitted-light microscope round a printed flexure XY stage: one printed plate with a fixed outer frame, an X frame on four leaf flexures and a platform on four more, moved by two M3 push screws in heat-set inserts; a sample table on the platform; an optics tube on a bridge under the stage, with the camera's own lens reversed at its top, the camera board in a pocket at its foot and a clamp screw for focus; a 5 mm LED on an arm above; a stand; and a separate box for the Raspberry Pi 4.
+
+- **Teaches:** Making the optical axis the datum so the housing and the electronics can change without moving anything on it: X = Y = 0 on the axis and Z = 0 at the sample surface, the stage, optics and LED placed from there, the stand hung below the frame and the electronics box placed beside the stand. Also: a two-level flexure stage cut from one plate, with push pads set so each screw's travel is a parameter; separating location (pins, pocket, bore) from retention (screws) at every joint.
+- **Use for:** multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `pl_w`, `ap_d`, `stage_t`, `flex_t`, `flex_l`, `flex_in`, `ring_w`, `frame_w`, `frame_h`, `act_travel`, `tube_l`, `tube_od`, `tube_gap`, `focus`, `slide_clear`, `lens_clear`, `pin_clear`, `pocket_clear`, `led_z`, `stand_h`, `stand_w`, `box_gap`, `box_margin`, `top_clear`, `clamp_gap`
+- **SolidCraft features:** solid.extrude join and cut on XY, XZ and YZ planes, solid.hole simple and counterbore, along X, Y and Z, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** raspberry-pi-4-case-with-fan, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [flexure-microscope-stage/](flexure-microscope-stage/)
 
 ### Gridfinity-compatible bin and baseplate
 

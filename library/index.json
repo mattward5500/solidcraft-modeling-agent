@@ -1060,6 +1060,97 @@
       ]
     },
     {
+      "id": "flexure-microscope-stage",
+      "name": "Flexure microscope stage",
+      "summary": "A small transmitted-light microscope round a printed flexure XY stage: one printed plate with a fixed outer frame, an X frame on four leaf flexures and a platform on four more, moved by two M3 push screws in heat-set inserts; a sample table on the platform; an optics tube on a bridge under the stage, with the camera's own lens reversed at its top, the camera board in a pocket at its foot and a clamp screw for focus; a 5 mm LED on an arm above; a stand; and a separate box for the Raspberry Pi 4.",
+      "teaches": "Making the optical axis the datum so the housing and the electronics can change without moving anything on it: X = Y = 0 on the axis and Z = 0 at the sample surface, the stage, optics and LED placed from there, the stand hung below the frame and the electronics box placed beside the stand. Also: a two-level flexure stage cut from one plate, with push pads set so each screw's travel is a parameter; separating location (pins, pocket, bore) from retention (screws) at every joint.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3.",
+      "related": [
+        "raspberry-pi-4-case-with-fan",
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "microscope",
+        "flexure",
+        "compliant mechanism",
+        "xy stage",
+        "leaf flexure",
+        "parallelogram",
+        "push screw",
+        "raspberry pi camera",
+        "raspberry pi 4",
+        "led",
+        "optics",
+        "focus",
+        "optical axis",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "X push screw: M3 x 10 in an insert in the outer frame's +X wall, its tip on the X frame's pad",
+        "Y push screw: M3 x 10 in an insert in a boss on the X frame's -Y side, its tip on the platform's pad; key access through the outer frame",
+        "Sample table on the platform: two 3 mm pins in holes, two M3 x 8 up through counterbores into its inserts",
+        "Optics bridge under the outer frame: four M3 x 10 down through counterbores into its post inserts",
+        "Optics tube in the bridge's bore (sliding fit), held at its focus by an M3 x 8 in an insert on the bridge's +X side",
+        "Camera board edges in a pocket under the camera plate; the cover's two posts hold it there; four M3 x 8 down into the cover's pillar inserts",
+        "Reversed camera lens in a seat at the tube's top",
+        "LED in a counterbored bore in the arm's beam, its flange on the seat",
+        "LED arm on the outer frame's +Y face: two M3 x 10 into inserts",
+        "Stage on the stand's four legs: four M3 x 10 down through counterbores into leg inserts",
+        "Raspberry Pi 4 on four pins in the box, held by the lid's posts; four M3 x 10 into lug inserts; ribbon slot in the lid over the camera connector"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut on XY, XZ and YZ planes",
+        "solid.hole simple and counterbore, along X, Y and Z",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/flexure-microscope-stage",
+      "parameters": [
+        "pl_w",
+        "ap_d",
+        "stage_t",
+        "flex_t",
+        "flex_l",
+        "flex_in",
+        "ring_w",
+        "frame_w",
+        "frame_h",
+        "act_travel",
+        "tube_l",
+        "tube_od",
+        "tube_gap",
+        "focus",
+        "slide_clear",
+        "lens_clear",
+        "pin_clear",
+        "pocket_clear",
+        "led_z",
+        "stand_h",
+        "stand_w",
+        "box_gap",
+        "box_margin",
+        "top_clear",
+        "clamp_gap"
+      ]
+    },
+    {
       "id": "gridfinity-bin-and-baseplate",
       "name": "Gridfinity-compatible bin and baseplate",
       "summary": "A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.",
