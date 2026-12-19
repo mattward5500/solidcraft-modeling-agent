@@ -1,0 +1,868 @@
+{
+  "format": "solidcraft/95",
+  "name": "tray",
+  "units": "mm",
+  "params": [
+    {
+      "name": "in_l",
+      "expr": "100 mm",
+      "unit": "mm",
+      "comment": "Cavity length along X. Range 80 to 160 mm.",
+      "model": false
+    },
+    {
+      "name": "in_w",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Cavity width along Y. Range 60 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "in_h",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Cavity depth, floor top to rim top. Range 45 to 90 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Floor thickness. Range 3 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "land",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Rim land each side of the gasket channel: the lid's compression stops. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "rim_h",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Height of the rim flange below its top. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "lid_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Lid plate thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Depth of the lid's locating lip inside the cavity. Range 3 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from the lid's lip to the cavity wall. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "tray_z",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Pillar height: the tray's underside above the floor. Range 8 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "tray_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Tray thickness. Range 3 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "bp_x",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Board hole spacing along X on the tray (set to your sensor board). Range 20 to 50 mm.",
+      "model": false
+    },
+    {
+      "name": "bp_y",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Board hole spacing along Y on the tray (set to your sensor board). Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wall thickness: the gland's 8 mm thread holds the wall and its lock nut (assumed 5 mm) together.",
+      "model": false
+    },
+    {
+      "name": "r_in",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cavity corner radius.",
+      "model": false
+    },
+    {
+      "name": "cord_d",
+      "expr": "3.53 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gasket cord diameter: 0.139 in silicone cord (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "groove_d",
+      "expr": "2.642 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gasket channel depth: 0.104 in, the middle of the 0.100 to 0.108 in axial gland depth for 0.139 in cord (Apple Rubber static gland table).",
+      "model": false
+    },
+    {
+      "name": "groove_w",
+      "expr": "4.953 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gasket channel width: 0.195 in, no backup ring (same table).",
+      "model": false
+    },
+    {
+      "name": "gl_hole",
+      "expr": "16.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M16 x 1.5 gland's hole (LAPP T21 table).",
+      "model": false
+    },
+    {
+      "name": "gl_z",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gland axis above the floor's top: the lock nut (22 mm across flats, 25.4 across corners) clears the floor.",
+      "model": false
+    },
+    {
+      "name": "gland_keep",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Space kept clear between the tray's +X end and the gland wall, for the lock nut and the cable's bend.",
+      "model": false
+    },
+    {
+      "name": "ear_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Screw ear length along X.",
+      "model": false
+    },
+    {
+      "name": "ear_w",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Screw ear width out from the rim.",
+      "model": false
+    },
+    {
+      "name": "ear_x",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Screw ears' centres in from the cavity's ends.",
+      "model": false
+    },
+    {
+      "name": "pil_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tray pillar diameter.",
+      "model": false
+    },
+    {
+      "name": "pil_in",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tray pillars' centres in from the cavity walls.",
+      "model": false
+    },
+    {
+      "name": "tray_in",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tray edges in from the cavity walls.",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board boss diameter (M2.5 insert, 1.6 mm wall).",
+      "model": false
+    },
+    {
+      "name": "boss_h",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board boss height above the tray.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "ins25_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2.5 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins25_len",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2.5 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "z_top",
+      "expr": "floor_t + in_h",
+      "unit": "mm",
+      "comment": "Derived: Rim top: the lid's underside.",
+      "model": false
+    },
+    {
+      "name": "rim_w",
+      "expr": "land + groove_w + land",
+      "unit": "mm",
+      "comment": "Derived: Rim width from the cavity wall: land, channel, land.",
+      "model": false
+    },
+    {
+      "name": "z_g",
+      "expr": "floor_t + gl_z",
+      "unit": "mm",
+      "comment": "Derived: Gland axis height.",
+      "model": false
+    },
+    {
+      "name": "ear_y",
+      "expr": "in_w/2 + rim_w",
+      "unit": "mm",
+      "comment": "Derived: Ears' inner edge: the rim's outer face.",
+      "model": false
+    },
+    {
+      "name": "tx0",
+      "expr": "-in_l/2 + tray_in",
+      "unit": "mm",
+      "comment": "Derived: Tray -X edge.",
+      "model": false
+    },
+    {
+      "name": "tx1",
+      "expr": "in_l/2 - gland_keep",
+      "unit": "mm",
+      "comment": "Derived: Tray +X edge.",
+      "model": false
+    },
+    {
+      "name": "tcx",
+      "expr": "(tx0 + tx1)/2",
+      "unit": "mm",
+      "comment": "Derived: Tray centre X: the board pattern's centre.",
+      "model": false
+    },
+    {
+      "name": "px0",
+      "expr": "-in_l/2 + pil_in",
+      "unit": "mm",
+      "comment": "Derived: Pillars at the -X end.",
+      "model": false
+    },
+    {
+      "name": "px1",
+      "expr": "tx1 - 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Pillars at the tray's +X end.",
+      "model": false
+    },
+    {
+      "name": "py",
+      "expr": "in_w/2 - pil_in",
+      "unit": "mm",
+      "comment": "Derived: Pillars either side of Y = 0.",
+      "model": false
+    },
+    {
+      "name": "z_tray",
+      "expr": "floor_t + tray_z",
+      "unit": "mm",
+      "comment": "Derived: Tray underside.",
+      "model": false
+    },
+    {
+      "name": "d12",
+      "expr": "boss_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "boss_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "boss_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "boss_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Tray Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_tray"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-48.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "tx0",
+              "y": "-(in_w/2 - tray_in)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [32.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [32.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "tx1",
+              "y": "in_w/2 - tray_in"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-48.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Tray Plate",
+      "suppressed": false,
+      "body_names": [
+        "Tray"
+      ],
+      "requested_body_names": [
+        "Tray"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tray_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Tray Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [-43.0, 28.0, 14.0],
+      "at": [
+        "px0",
+        "py",
+        "z_tray + tray_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tray_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Tray Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [-43.0, -28.0, 14.0],
+      "at": [
+        "px0",
+        "-py",
+        "z_tray + tray_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tray_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Tray Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [27.0, 28.0, 14.0],
+      "at": [
+        "px1",
+        "py",
+        "z_tray + tray_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tray_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Tray Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [27.0, -28.0, 14.0],
+      "at": [
+        "px1",
+        "-py",
+        "z_tray + tray_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tray_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Board Bosses",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_tray + tray_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [12.0, 12.5],
+            "fixed": true,
+            "exprs": {
+              "x": "tcx + bp_x/2",
+              "y": "bp_y/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.0, -12.5],
+            "fixed": true,
+            "exprs": {
+              "x": "tcx + bp_x/2",
+              "y": "-bp_y/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-28.0, 12.5],
+            "fixed": true,
+            "exprs": {
+              "x": "tcx - bp_x/2",
+              "y": "bp_y/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-28.0, -12.5],
+            "fixed": true,
+            "exprs": {
+              "x": "tcx - bp_x/2",
+              "y": "-bp_y/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d12"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d13"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 8.0,
+            "param": "d14"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 8.0,
+            "param": "d15"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Board Bosses",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "boss_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Tray"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Board Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c1]"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [12.0, 12.5, 19.0],
+      "at": [
+        "tcx + bp_x/2",
+        "bp_y/2",
+        "z_tray + tray_t + boss_h"
+      ],
+      "direction": [-0.0, 1.4273567806216133e-16, -1.0],
+      "diameter": "ins25_hole",
+      "depth": "ins25_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Board Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c2]"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [12.0, -12.5, 19.0],
+      "at": [
+        "tcx + bp_x/2",
+        "-bp_y/2",
+        "z_tray + tray_t + boss_h"
+      ],
+      "direction": [-1.4273567806216133e-16, 1.4273567806216133e-16, -1.0],
+      "diameter": "ins25_hole",
+      "depth": "ins25_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Board Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c3]"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [-28.0, 12.5, 19.0],
+      "at": [
+        "tcx - bp_x/2",
+        "bp_y/2",
+        "z_tray + tray_t + boss_h"
+      ],
+      "direction": [-0.0, 1.4273567806216133e-16, -1.0],
+      "diameter": "ins25_hole",
+      "depth": "ins25_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Board Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c4]"
+      ],
+      "participants": [
+        "Tray"
+      ],
+      "type": "hole",
+      "position": [-28.0, -12.5, 19.0],
+      "at": [
+        "tcx - bp_x/2",
+        "-bp_y/2",
+        "z_tray + tray_t + boss_h"
+      ],
+      "direction": [-1.4273567806216133e-16, 1.4273567806216133e-16, -1.0],
+      "diameter": "ins25_hole",
+      "depth": "ins25_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 13,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bp_x",
+    "bp_y",
+    "in_h",
+    "in_l",
+    "in_w",
+    "land",
+    "tray_z"
+  ]
+}

@@ -77,6 +77,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
+| [Gasketed outdoor sensor hub](gasketed-outdoor-sensor-hub/) | Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -200,6 +201,7 @@ Air-quality, environment and data-logging devices with a swappable sensor module
 | --- | --- | --- |
 | [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
+| [Gasketed outdoor sensor hub](gasketed-outdoor-sensor-hub/) | Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes. | validated_cad |
 
 ### Freeform product shell
 
@@ -536,6 +538,20 @@ A small transmitted-light microscope round a printed flexure XY stage: one print
 - **Related:** raspberry-pi-4-case-with-fan, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [flexure-microscope-stage/](flexure-microscope-stage/)
+
+### Gasketed outdoor sensor hub
+
+Folder and id: `gasketed-outdoor-sensor-hub`
+
+A printed sensor housing that seals its lid on a 3.53 mm silicone cord: a box with a flanged rim carrying the gasket channel, a lid located by a lip inside the cavity and screwed through ears outside the seal line, an M16 x 1.5 cable gland in one end wall, and a removable sensor tray on four floor pillars.
+
+- **Teaches:** Keeping a seal's section when the housing is resized: the gasket channel and its two lands are offsets from the cavity wall, with depth and width taken from a face-seal gland table for the cord, and the lands are the lid's compression stops, so the cord is squeezed by the same 0.888 mm at any size. Also: lid screws outside the seal line, a lip that locates the lid separately from the screws that hold it, and a gland placed from the floor so resizing moves it with its wall.
+- **Use for:** sensor-product, electronics-enclosure
+- **Parameters:** `in_l`, `in_w`, `in_h`, `floor_t`, `land`, `rim_h`, `lid_t`, `lip_h`, `lip_clear`, `tray_z`, `tray_t`, `bp_x`, `bp_y`
+- **SolidCraft features:** sketch.rectangle.rounded nested pairs (rim flange, gasket channel and lid lip as rings), solid.extrude join and cut, solid.hole simple, along -X for the gland, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** box-with-lift-off-lid, screw-and-insert-bosses, smart-sensor-node, electronics-enclosure, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [gasketed-outdoor-sensor-hub/](gasketed-outdoor-sensor-hub/)
 
 ### Gridfinity-compatible bin and baseplate
 
