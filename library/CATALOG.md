@@ -30,6 +30,7 @@ Tool, card and gift boxes with hinges, stops and latches.
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -52,6 +53,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -63,11 +65,16 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
+| [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
+| [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
@@ -81,14 +88,20 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
+| [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
+| [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
@@ -100,6 +113,7 @@ Cable clips, channels, winders and pass-throughs.
 | --- | --- | --- |
 | [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 
 ### Wall mount or hook
 
@@ -110,6 +124,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
 
 ### Device stand or holder
@@ -144,6 +159,7 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -155,6 +171,8 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
+| [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -253,6 +271,34 @@ A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top 
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
 
+### Desk lamp with hinged arm
+
+Folder and id: `desk-lamp-with-hinged-arm`
+
+A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 friction hinges, and a lamp head that holds a 20 mm LED star board, with cable channels in the base and both links.
+
+- **Teaches:** Building a posed multi-part assembly whose joints are friction hinges: three lap joints each clamped by one M3 screw into a heat-set insert, with the pose, link lengths and head tilt all driven by parameters, plus the interference sweep that finds where the pose parameters collide.
+- **Use for:** multi-part-printed-assembly, freeform-product-shell, cable-management, electronics-enclosure
+- **Parameters:** `base_d`, `base_h`, `pocket_d`, `weight_h`, `cover_t`, `cover_clear`, `arm_w`, `arm_t`, `hinge_gap`, `pivot_h`, `link1_len`, `link2_len`, `a1`, `a2`, `a3`, `head_d`, `head_len`, `head_wall`, `head_back`, `head_off`, `vent_d`, `cable_w`, `cable_d`, `vent_r`, `cable_x`, `cable_hole_d`, `led_d`, `led_t`, `led_pitch`, `led_hole_d`, `led_pocket_clear`, `insert_hole_d`, `insert_len`, `boss_wall`
+- **SolidCraft features:** sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and counterbore with ISO 4762 head, solid.move rotation about a pivot with an expression angle, parts.insert on bore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** screw-and-insert-bosses, fit-test-coupon, lofted-freeform-shell, speaker-driver-mount, hinged-box-with-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-lamp-with-hinged-arm/](desk-lamp-with-hinged-arm/)
+
+### Desktop Bluetooth speaker
+
+Folder and id: `desktop-bluetooth-speaker`
+
+An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in four PETG parts on one axis: a base with the Dayton KABM-30M amp board, the volume pot and a USB-C port; a grille frame with a band for fabric mesh; a connector ring; and a top whose face carries a Dayton DMA70-4 driver facing up.
+
+- **Teaches:** Stacking a round product from revolved parts: each part is one half-section revolved about the axis, every joint is a spigot ring (location) with three radial M3 screws into inserts (retention), and the driver mount from speaker-driver-mount sits in the top face. The unconfirmed driver dimensions stay parameters.
+- **Use for:** audio-product, freeform-product-shell, multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `D`, `H`, `d_foot`, `d_top`, `base_h`, `top_h`, `ring_h`, `wall`, `joint_clear`, `fabric_t`, `drv_bolt_circle`, `drv_flange_t`, `pocket_gap`, `baffle_t`
+- **SolidCraft features:** sketch.line closed half-section, solid.revolve about Z, solid.extrude cut from a tangent plane, solid.pattern.circular of cut features, solid.hole simple, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** speaker-driver-mount, lofted-freeform-shell, screw-and-insert-bosses, fit-test-coupon, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desktop-bluetooth-speaker/](desktop-bluetooth-speaker/)
+
 ### Device stand
 
 Folder and id: `device-stand`
@@ -280,6 +326,20 @@ A clip that snaps onto 35 mm top-hat DIN rail (EN 60715 TH35, 7.5 or 15 mm deep)
 - **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, extrusion-corner-bracket
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [din-rail-mount-clip/](din-rail-mount-clip/)
+
+### Electronics enclosure
+
+Folder and id: `electronics-enclosure`
+
+A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standoffs on the board's mounting pattern, cutouts for every edge connector sized from the official drawing, floor and lid vents, and a lid held by four M3 screws into heat-set inserts in corner bosses.
+
+- **Teaches:** Driving a whole enclosure from a block of fixed board constants: the cavity, bosses, standoffs and port cutouts are all derived from the drawing's positions, so another board needs only a new constants block.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `wall`, `floor_t`, `board_gap`, `standoff_h`, `top_clear`, `port_clear`, `plug_margin`, `lid_t`, `boss_wall`, `boss_clear`, `standoff_wall`, `tip_gap`, `vent_count`, `vent_w`, `vent_pitch`, `vent_len`
+- **SolidCraft features:** sketch.rectangle.rounded with expression corners, solid.extrude join and cut, solid.hole, solid.pattern.rectangular, parts.insert (ISO 4762 screws), body.print_face, inspect.interference
+- **Related:** box-with-lift-off-lid, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [electronics-enclosure/](electronics-enclosure/)
 
 ### 2020 extrusion corner bracket
 
@@ -351,6 +411,20 @@ A shelled box and a flat lid joined by a five-knuckle pin hinge behind the back 
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [hinged-box-with-latch/](hinged-box-with-latch/)
 
+### Hinged tool case with inserts
+
+Folder and id: `hinged-tool-case-with-inserts`
+
+A printed tool case: a bottom shell and a deep lid joined by a five-knuckle printed pin hinge, closed by two snap latches, located by a lip on the lid, with three removable organizer trays on a grid. Inside size and grid are parameters.
+
+- **Teaches:** Assembling a case from library pieces: the hinge and catch of hinged-box-with-latch and the arm of snap-fit-latch on two shells, alignment (the lid lip) kept apart from retention (the latches), the hinge axis set on the parting plane so a deep lid swings clear, and trays laid out on a grid that one pair of counts drives.
+- **Use for:** hinged-box, organizer-system, multi-part-printed-assembly
+- **Parameters:** `inner_l`, `inner_w`, `inner_h`, `lid_h`, `wall`, `corner_r`, `lip_h`, `lip_clear`, `knuckle_od`, `pin_d`, `pin_clear`, `pin_hold`, `knuckle_gap`, `hinge_gap`, `latch_w`, `beam_len`, `beam_t`, `hook_depth`, `lead_in_angle`, `slot_clear`, `snap_gap`, `cols`, `rows`, `insert_clear`, `insert_wall`
+- **SolidCraft features:** sketch.rectangle.rounded, solid.extrude cut to a floor, sketch.line closed polyline, solid.extrude symmetric on offset YZ planes, solid.extrude cut through_all, sketch.circle.center, solid.move rotation (swing check), solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** hinged-box-with-latch, snap-fit-latch, fit-test-coupon, gridfinity-bin-and-baseplate, box-with-lift-off-lid
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [hinged-tool-case-with-inserts/](hinged-tool-case-with-inserts/)
+
 ### Knob on shaft
 
 Folder and id: `knob-on-shaft`
@@ -407,6 +481,20 @@ A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [pegboard-hook/](pegboard-hook/)
 
+### Raspberry Pi 4 case with fan
+
+Folder and id: `raspberry-pi-4-case-with-fan`
+
+A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.
+
+- **Teaches:** Keeping location and retention apart in an electronics case: pins on the standoffs locate the board through its own holes, posts under the lid trap it, a pocket locates the fan and a guard traps it, and a flange traps the light pipe, so the board itself needs no screws.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `wall`, `floor_t`, `board_gap`, `standoff_h`, `top_clear`, `port_clear`, `plug_margin`, `lid_t`, `boss_wall`, `boss_clear`, `tip_gap`, `vent_count`, `vent_w`, `vent_pitch`, `vent_len`, `post_od`, `pin_clear`, `pin_proud`, `clamp_gap`, `fan_clear`, `pocket_d`, `fan_open_d`, `fan_clamp`, `guard_wall`, `guard_flange_t`, `guard_top_t`, `slot_w`, `pipe_d`, `pipe_clear`, `pipe_gap`
+- **SolidCraft features:** sketch.rectangle.rounded, sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and ISO 4762 clearance, solid.pattern.rectangular, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, box-with-lift-off-lid
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [raspberry-pi-4-case-with-fan/](raspberry-pi-4-case-with-fan/)
+
 ### Screw and insert bosses
 
 Folder and id: `screw-and-insert-bosses`
@@ -434,6 +522,20 @@ A round jar with a threaded neck and a screw-on lid whose internal thread clears
 - **Related:** fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [screw-top-jar/](screw-top-jar/)
+
+### Smart sensor node
+
+Folder and id: `smart-sensor-node`
+
+A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.
+
+- **Teaches:** Building an electronics enclosure around bought parts that have no mounting holes: the board is located by its own header bodies and pins (slots open at one end, rails with lips, a stop), the holder by a frame, and each joint separates location (tongue and pocket, rails, lip) from retention (one screw, the door, two screws), with the assembly paths checked as well as the final positions.
+- **Use for:** electronics-enclosure, wall-mount, multi-part-printed-assembly
+- **Parameters:** `in_w`, `in_d`, `in_h`, `en_wall`, `mount_clear`, `tongue_w`, `tongue_h`, `carrier_clear`, `board_clear`, `door_clear`, `holder_clear`, `win_w`, `win_h`, `vent_w`, `vent_l`, `head_clear`, `shank_clear`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.line closed polyline, sketch.slot.center_to_center, sketch.circle.center, solid.extrude join and cut, solid.extrude symmetric through two walls, solid.hole simple and counterbore, parts.insert in counterbores, solid.move translate (assembly paths and exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** wall-hook-keyhole, screw-and-insert-bosses, fit-test-coupon, arduino-uno-bumper, din-rail-mount-clip
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [smart-sensor-node/](smart-sensor-node/)
 
 ### Snap-fit latch
 
