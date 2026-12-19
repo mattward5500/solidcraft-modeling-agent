@@ -1,0 +1,800 @@
+{
+  "id": "flip-up-desk-display",
+  "name": "Flip-up desk display",
+  "summary": "A Raspberry Pi Touch Display 2 (5 inch) in a printed carrier under a screwed bezel, on two friction lap hinges at the front of a base that holds a Raspberry Pi 4; it folds flat, screen up, and flips up to stand upright against a stop, with the 15-way ribbon from the display to the Pi crossing the hinge line between the two hinges.",
+  "teaches": "Routing a flat cable across a hinge without letting it be pinched or stretched: put the hinge axis in the cable's own plane and let the cable cross the axis between two separate hinges, so its length changes only by the small bend at the axis, and keep every part a fixed bend radius clear of the crossing so no two faces can close on it at any angle.",
+  "use_for": [
+    "electronics-enclosure",
+    "device-stand",
+    "multi-part-printed-assembly",
+    "cable-management"
+  ],
+  "take_from_it": "Put the hinge axis on the flat cable, split the hinge into two with the cable between them, drop the cable straight down at the axis into a connector placed under it, keep the moving part's end wall bend_r + 1.5 mm from the axis, and check the cable as a body at several angles from closed to the stop.",
+  "related": [
+    "raspberry-pi-4-case-with-fan",
+    "desk-lamp-with-hinged-arm",
+    "hinged-box-with-latch",
+    "electronics-enclosure",
+    "pi-timelapse-camera-pod",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "display",
+    "touch display",
+    "raspberry pi",
+    "raspberry pi 4",
+    "dsi",
+    "ffc",
+    "ribbon cable",
+    "flat cable",
+    "hinge",
+    "friction hinge",
+    "lap hinge",
+    "cable through hinge",
+    "pinch point",
+    "swing",
+    "stop",
+    "bezel",
+    "flip-up",
+    "fold flat",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Touch Display 2 (5 inch) in the carrier's pocket: located by its outline, resting on two side ledges under its panel's rim outside the rear frame, clamped by the bezel over its glass",
+    "Bezel to carrier: four M3 x 8 into inserts in four bosses outside the side walls",
+    "Carrier to base: two lap hinges on the axis X; each an M3 x 10 through the lid's cheek into an insert in the carrier's tab",
+    "Ribbon (15-way 1 mm FFC): along the display's rear channel, out through the carrier's end wall at the axis plane, across the axis between the hinges, straight down through the lid into the Pi 4's DSI connector under the axis",
+    "Raspberry Pi 4 on four standoffs: four M2.5 x 6 through its holes into M2.5 x 4.0 inserts (as electronics-enclosure)",
+    "Lid to tray: four M3 x 6 in counterbores into inserts in the tray's corner blocks",
+    "Stops: closed, the carrier's back rests on the lid; upright, the tabs' tails land on the lid"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY and YZ planes",
+    "solid.hole simple and counterbore",
+    "solid.move rotate about an axis by a parameter (the swing)",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "swing",
+      "default": 75.0,
+      "min": 0.0,
+      "max": 90.0,
+      "unit": "deg",
+      "purpose": "Carrier angle about the hinge: 0 lies closed on the base, screen up; 90 stands upright against its stop.",
+      "source": "0 and 90 are the two stops: the carrier resting on the lid, and the hinge tails landing on the lid"
+    },
+    {
+      "name": "bend_r",
+      "default": 5.0,
+      "min": 4.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Least bend radius the ribbon is given where it turns at the hinge: the carrier's end wall stays bend_r + 1.5 mm from the axis.",
+      "source": "Proposed: no bend radius is published for the Pi's FFC; set it from the cable you use"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.75,
+      "min": 0.5,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Gap round the ribbon in the end wall and lid slots, per side.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "disp_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Gap round the display in its pocket, per side.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 2.0,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Carrier wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_t",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Carrier back plate thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Gap between the display's deepest rear part and the carrier's back plate.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ledge_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap between the display's rear frame and the two ledges its panel rests on.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bezel_t",
+      "default": 2.5,
+      "min": 2.0,
+      "max": 3.5,
+      "unit": "mm",
+      "purpose": "Bezel thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bezel_margin",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Bezel window beyond the display's viewing area, per side.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "boss_w",
+      "default": 5.4,
+      "min": 5.4,
+      "max": 7.0,
+      "unit": "mm",
+      "purpose": "How far the four bezel screw bosses stand out from the carrier's side walls.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tab_t",
+      "default": 7.0,
+      "min": 7.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Hinge tab thickness along the axis: holds the M3 x 5.7 insert.",
+      "source": "M3 x 5.7 insert plus 0.5 mm, and 0.8 mm behind it"
+    },
+    {
+      "name": "knuckle_r",
+      "default": 5.0,
+      "min": 5.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Hinge knuckle radius round the axis.",
+      "source": "Holds the M3 x 5.7 insert with 1.6 mm round it (hardware/INVENTORY.md)"
+    },
+    {
+      "name": "hinge_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap between each carrier tab and its base cheek along the axis.",
+      "source": "As desk-lamp-with-hinged-arm: the screw closes it for friction"
+    },
+    {
+      "name": "cheek_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Base cheek thickness along the axis.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 5.0,
+      "min": 4.8,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Base lid thickness: holds the 3.3 mm counterbores.",
+      "source": "M3 ISO 4762 head 3 mm plus 0.3 mm, and 1.5 mm under it"
+    },
+    {
+      "name": "top_clear",
+      "default": 0.5,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Gap between the Pi's USB and Ethernet tops and the lid.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "standoff_h",
+      "default": 6.0,
+      "min": 5.5,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Pi standoff height above the base floor: holds the M2.5 insert and the screw's 0.5 mm tip gap.",
+      "source": "M2.5 x 4.0 insert hole 5.1 deep plus 0.9 mm under it (as electronics-enclosure)"
+    },
+    {
+      "name": "base_wall",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Base tray wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_floor",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Base tray floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plug_margin",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Room per side round each port in its cutout, for the plug's moulding.",
+      "source": "As electronics-enclosure"
+    },
+    {
+      "name": "port_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap between the Pi's USB and Ethernet fronts and the rear wall.",
+      "source": "As electronics-enclosure"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Carrier",
+      "volume_mm3": 83569.714,
+      "bbox_min": [
+        -53.83,
+        -53.882,
+        -13.687
+      ],
+      "bbox_max": [
+        53.83,
+        8.497,
+        150.849
+      ],
+      "note": "Defaults (swing 75 deg). Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Bezel",
+      "volume_mm3": 20600.378,
+      "bbox_min": [
+        -53.83,
+        -37.055,
+        7.12
+      ],
+      "bbox_max": [
+        53.83,
+        3.872,
+        151.496
+      ],
+      "note": "Defaults (swing 75 deg). Bezel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Base Tray",
+      "volume_mm3": 42890.057,
+      "bbox_min": [
+        -52.63,
+        -87.0,
+        -45.07
+      ],
+      "bbox_max": [
+        52.63,
+        7,
+        -19.17
+      ],
+      "note": "Defaults (swing 75 deg). Base Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Base Lid",
+      "volume_mm3": 50242.321,
+      "bbox_min": [
+        -52.63,
+        -87.0,
+        -19.17
+      ],
+      "bbox_max": [
+        52.63,
+        7,
+        5
+      ],
+      "note": "Defaults (swing 75 deg). Base Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg",
+        "bend_r": "8 mm",
+        "slot_clear": "1.5 mm",
+        "disp_clear": "0.6 mm",
+        "wall": "3.2 mm",
+        "floor_t": "3 mm",
+        "floor_gap": "1.5 mm",
+        "ledge_clear": "1 mm",
+        "bezel_t": "3.5 mm",
+        "bezel_margin": "4 mm",
+        "boss_w": "7 mm",
+        "tab_t": "8 mm",
+        "knuckle_r": "6 mm",
+        "hinge_gap": "0.4 mm",
+        "cheek_t": "6 mm",
+        "lid_t": "6 mm",
+        "top_clear": "2 mm",
+        "standoff_h": "8 mm",
+        "base_wall": "3 mm",
+        "base_floor": "3 mm",
+        "plug_margin": "3 mm",
+        "port_clear": "1 mm"
+      },
+      "body": "Carrier",
+      "volume_mm3": 112240.739,
+      "bbox_min": [
+        -56.53,
+        -16.17,
+        -16.17
+      ],
+      "bbox_max": [
+        56.53,
+        6.0,
+        160.5
+      ],
+      "note": "Every parameter at its maximum (swing 90 deg, against the stop). Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg",
+        "bend_r": "8 mm",
+        "slot_clear": "1.5 mm",
+        "disp_clear": "0.6 mm",
+        "wall": "3.2 mm",
+        "floor_t": "3 mm",
+        "floor_gap": "1.5 mm",
+        "ledge_clear": "1 mm",
+        "bezel_t": "3.5 mm",
+        "bezel_margin": "4 mm",
+        "boss_w": "7 mm",
+        "tab_t": "8 mm",
+        "knuckle_r": "6 mm",
+        "hinge_gap": "0.4 mm",
+        "cheek_t": "6 mm",
+        "lid_t": "6 mm",
+        "top_clear": "2 mm",
+        "standoff_h": "8 mm",
+        "base_wall": "3 mm",
+        "base_floor": "3 mm",
+        "plug_margin": "3 mm",
+        "port_clear": "1 mm"
+      },
+      "body": "Bezel",
+      "volume_mm3": 29912.411,
+      "bbox_min": [
+        -56.53,
+        3.25,
+        9.5
+      ],
+      "bbox_max": [
+        56.53,
+        6.75,
+        160.5
+      ],
+      "note": "Every parameter at its maximum (swing 90 deg, against the stop). Bezel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg",
+        "bend_r": "8 mm",
+        "slot_clear": "1.5 mm",
+        "disp_clear": "0.6 mm",
+        "wall": "3.2 mm",
+        "floor_t": "3 mm",
+        "floor_gap": "1.5 mm",
+        "ledge_clear": "1 mm",
+        "bezel_t": "3.5 mm",
+        "bezel_margin": "4 mm",
+        "boss_w": "7 mm",
+        "tab_t": "8 mm",
+        "knuckle_r": "6 mm",
+        "hinge_gap": "0.4 mm",
+        "cheek_t": "6 mm",
+        "lid_t": "6 mm",
+        "top_clear": "2 mm",
+        "standoff_h": "8 mm",
+        "base_wall": "3 mm",
+        "base_floor": "3 mm",
+        "plug_margin": "3 mm",
+        "port_clear": "1 mm"
+      },
+      "body": "Base Tray",
+      "volume_mm3": 69397.325,
+      "bbox_min": [
+        -55.93,
+        -88.5,
+        -52.57
+      ],
+      "bbox_max": [
+        55.93,
+        8,
+        -22.17
+      ],
+      "note": "Every parameter at its maximum (swing 90 deg, against the stop). Base Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg",
+        "bend_r": "8 mm",
+        "slot_clear": "1.5 mm",
+        "disp_clear": "0.6 mm",
+        "wall": "3.2 mm",
+        "floor_t": "3 mm",
+        "floor_gap": "1.5 mm",
+        "ledge_clear": "1 mm",
+        "bezel_t": "3.5 mm",
+        "bezel_margin": "4 mm",
+        "boss_w": "7 mm",
+        "tab_t": "8 mm",
+        "knuckle_r": "6 mm",
+        "hinge_gap": "0.4 mm",
+        "cheek_t": "6 mm",
+        "lid_t": "6 mm",
+        "top_clear": "2 mm",
+        "standoff_h": "8 mm",
+        "base_wall": "3 mm",
+        "base_floor": "3 mm",
+        "plug_margin": "3 mm",
+        "port_clear": "1 mm"
+      },
+      "body": "Base Lid",
+      "volume_mm3": 66805.033,
+      "bbox_min": [
+        -55.93,
+        -88.5,
+        -22.17
+      ],
+      "bbox_max": [
+        55.93,
+        8,
+        6
+      ],
+      "note": "Every parameter at its maximum (swing 90 deg, against the stop). Base Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg",
+        "bend_r": "4 mm",
+        "slot_clear": "0.5 mm",
+        "disp_clear": "0.2 mm",
+        "wall": "2 mm",
+        "floor_t": "2 mm",
+        "floor_gap": "0.3 mm",
+        "ledge_clear": "0.3 mm",
+        "bezel_t": "2 mm",
+        "bezel_margin": "1 mm",
+        "boss_w": "5.4 mm",
+        "tab_t": "7 mm",
+        "knuckle_r": "5 mm",
+        "hinge_gap": "0.1 mm",
+        "cheek_t": "4 mm",
+        "lid_t": "4.8 mm",
+        "top_clear": "0.5 mm",
+        "standoff_h": "5.5 mm",
+        "base_wall": "2 mm",
+        "base_floor": "2 mm",
+        "plug_margin": "0.5 mm",
+        "port_clear": "0.3 mm"
+      },
+      "body": "Carrier",
+      "volume_mm3": 79482.472,
+      "bbox_min": [
+        -53.33,
+        -153.3,
+        -13.97
+      ],
+      "bbox_max": [
+        53.33,
+        13.97,
+        5.0
+      ],
+      "note": "Every parameter at its minimum (swing 0, closed). Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg",
+        "bend_r": "4 mm",
+        "slot_clear": "0.5 mm",
+        "disp_clear": "0.2 mm",
+        "wall": "2 mm",
+        "floor_t": "2 mm",
+        "floor_gap": "0.3 mm",
+        "ledge_clear": "0.3 mm",
+        "bezel_t": "2 mm",
+        "bezel_margin": "1 mm",
+        "boss_w": "5.4 mm",
+        "tab_t": "7 mm",
+        "knuckle_r": "5 mm",
+        "hinge_gap": "0.1 mm",
+        "cheek_t": "4 mm",
+        "lid_t": "4.8 mm",
+        "top_clear": "0.5 mm",
+        "standoff_h": "5.5 mm",
+        "base_wall": "2 mm",
+        "base_floor": "2 mm",
+        "plug_margin": "0.5 mm",
+        "port_clear": "0.3 mm"
+      },
+      "body": "Bezel",
+      "volume_mm3": 16691.382,
+      "bbox_min": [
+        -53.33,
+        -153.3,
+        3.25
+      ],
+      "bbox_max": [
+        53.33,
+        -5.5,
+        5.25
+      ],
+      "note": "Every parameter at its minimum (swing 0, closed). Bezel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg",
+        "bend_r": "4 mm",
+        "slot_clear": "0.5 mm",
+        "disp_clear": "0.2 mm",
+        "wall": "2 mm",
+        "floor_t": "2 mm",
+        "floor_gap": "0.3 mm",
+        "ledge_clear": "0.3 mm",
+        "bezel_t": "2 mm",
+        "bezel_margin": "1 mm",
+        "boss_w": "5.4 mm",
+        "tab_t": "7 mm",
+        "knuckle_r": "5 mm",
+        "hinge_gap": "0.1 mm",
+        "cheek_t": "4 mm",
+        "lid_t": "4.8 mm",
+        "top_clear": "0.5 mm",
+        "standoff_h": "5.5 mm",
+        "base_wall": "2 mm",
+        "base_floor": "2 mm",
+        "plug_margin": "0.5 mm",
+        "port_clear": "0.3 mm"
+      },
+      "body": "Base Tray",
+      "volume_mm3": 42131.343,
+      "bbox_min": [
+        -52.03,
+        -86.8,
+        -44.17
+      ],
+      "bbox_max": [
+        52.03,
+        7,
+        -18.77
+      ],
+      "note": "Every parameter at its minimum (swing 0, closed). Base Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg",
+        "bend_r": "4 mm",
+        "slot_clear": "0.5 mm",
+        "disp_clear": "0.2 mm",
+        "wall": "2 mm",
+        "floor_t": "2 mm",
+        "floor_gap": "0.3 mm",
+        "ledge_clear": "0.3 mm",
+        "bezel_t": "2 mm",
+        "bezel_margin": "1 mm",
+        "boss_w": "5.4 mm",
+        "tab_t": "7 mm",
+        "knuckle_r": "5 mm",
+        "hinge_gap": "0.1 mm",
+        "cheek_t": "4 mm",
+        "lid_t": "4.8 mm",
+        "top_clear": "0.5 mm",
+        "standoff_h": "5.5 mm",
+        "base_wall": "2 mm",
+        "base_floor": "2 mm",
+        "plug_margin": "0.5 mm",
+        "port_clear": "0.3 mm"
+      },
+      "body": "Base Lid",
+      "volume_mm3": 47664.779,
+      "bbox_min": [
+        -52.03,
+        -86.8,
+        -18.77
+      ],
+      "bbox_max": [
+        52.03,
+        7,
+        5
+      ],
+      "note": "Every parameter at its minimum (swing 0, closed). Base Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg"
+      },
+      "body": "Carrier",
+      "volume_mm3": 83569.714,
+      "bbox_min": [
+        -53.83,
+        -155.3,
+        -14.17
+      ],
+      "bbox_max": [
+        53.83,
+        14.17,
+        5.0
+      ],
+      "note": "Swing test, closed: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg"
+      },
+      "body": "Bezel",
+      "volume_mm3": 20600.378,
+      "bbox_min": [
+        -53.83,
+        -155.3,
+        3.25
+      ],
+      "bbox_max": [
+        53.83,
+        -6.5,
+        5.75
+      ],
+      "note": "Swing test, closed: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Bezel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "0 deg"
+      },
+      "body": "Base Lid",
+      "volume_mm3": 50242.321,
+      "bbox_min": [
+        -52.63,
+        -87.0,
+        -19.17
+      ],
+      "bbox_max": [
+        52.63,
+        7,
+        5
+      ],
+      "note": "Swing test, closed: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Base Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg"
+      },
+      "body": "Carrier",
+      "volume_mm3": 83569.714,
+      "bbox_min": [
+        -53.83,
+        -14.17,
+        -14.17
+      ],
+      "bbox_max": [
+        53.83,
+        5.0,
+        155.3
+      ],
+      "note": "Swing test, upright: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Carrier: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg"
+      },
+      "body": "Bezel",
+      "volume_mm3": 20600.378,
+      "bbox_min": [
+        -53.83,
+        3.25,
+        6.5
+      ],
+      "bbox_max": [
+        53.83,
+        5.75,
+        155.3
+      ],
+      "note": "Swing test, upright: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Bezel: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "swing": "90 deg"
+      },
+      "body": "Base Lid",
+      "volume_mm3": 50242.321,
+      "bbox_min": [
+        -52.63,
+        -87.0,
+        -19.17
+      ],
+      "bbox_max": [
+        52.63,
+        7,
+        5
+      ],
+      "note": "Swing test, upright: the carrier and bezel turn about the axis and keep their volumes; the base is unchanged. Base Lid: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 10,
+      "role": "Four in the bezel bosses, two in the hinge tabs, four in the tray's corner blocks"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Hinge screws, through the cheeks into the tabs"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 4,
+      "role": "Bezel to carrier"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Lid to tray"
+    },
+    {
+      "part": "m2.5x4-heat-set-insert",
+      "quantity": 4,
+      "role": "Pi standoffs"
+    },
+    {
+      "part": "m2.5x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Pi to standoffs"
+    }
+  ],
+  "sources": [
+    "Raspberry Pi Touch Display 2, 5 inch, product brief RP-010430-MM (https://pip-assets.raspberrypi.com/categories/1083-raspberry-pi-touch-display-2/documents/RP-010430-MM-1-touch-display-2-5-inch-product-brief.pdf), physical specification drawing (approximate, reference only): outline 91.46 x 143.4, active area 62.1 x 110.4, viewing area 63.1 x 111.4, front to panel back 3, to deepest rear part 14.92 without film; rear frame 72.96 x 122.74, 9.25 in from each side and 7.86 below the top; rear cable channel 22.6 wide, 29.43 from the side (read from the rear), running from the frame's top towards the DSI connector",
+    "Raspberry Pi documentation, Touch Display 2 (https://raspberrypi.com/documentation/accessories/touch-display-2.html): 5 inch depth 16 mm; a Pi 4 connects with the 15-way to 15-way FFC; power from GPIO pin 2 (5 V) and pin 6 (GND) to the display's J1",
+    "Raspberry Pi 4 Model B product brief RP-008344-DS (https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-2-raspberry-pi-4-product-brief.pdf) and its mechanical drawing (as electronics-enclosure): board 85 x 56, holes 3.5 in at 58 x 49, 2.7 mm; USB-C at 11.2, USB at 9 and 27, Ethernet at 45.75, USB 16 tall; DSI connector at the left edge, its body from 20.5 mm (dimensioned) to about 39.3 mm (scaled) along the edge and 2.3 to 5.4 mm in (scaled)",
+    "Molex Premo-Flex FFC tech guide 987652-1121 (https://supplychain.molex.com/content/dam/molex/molex-dot-com/en_us/pdf/solutions-guide/987652-1121.pdf): 1.00 mm pitch Flexible series 0.27 mm insulated thickness; no bend radius is published there",
+    "Adafruit Articulated Pi Display V2 Mount guide (https://learn.adafruit.com/pi-wall-mount): used only for which parts such a mount has (display carrier, base, hinge, a protected cable path). No geometry or files were taken from it",
+    "M3 x 5.7 and M2.5 x 4.0 inserts and ISO 4762 screws from hardware/INVENTORY.md; Pi standoffs and port margins as electronics-enclosure",
+    "Assumed: the ribbon is 16 mm wide and 0.3 mm thick; the Pi's DSI connector is 5.5 mm tall; the display's viewing area is centred on its outline; the ribbon leaves the display's connector along its rear channel towards the display's top edge; the Pi's board is 1.4 mm thick"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
