@@ -3072,6 +3072,74 @@
       ]
     },
     {
+      "id": "usb-foot-pedal",
+      "name": "USB foot pedal (Hall effect)",
+      "summary": "A Hall-effect USB foot pedal: a pedal arm pivots on printed stub axles in slotted cheeks held by two pivot caps, a compression spring lifts it to a rest post, and pressing it swings a 6 x 2 mm magnet in a carrier towards an A1324 linear Hall sensor on a bracket until the arm meets an adjustable M3 stop screw; a QT Py RP2040 in a pocket at the back reads the sensor and talks USB.",
+      "teaches": "Placing every fixed part that meets a swinging arm from the arm's own geometry at a named angle: the rest post at rest_angle, the stop boss, sensor and spring seat at the lowest stop the base allows. The stop screw then sets the travel without reprinting anything, and a swing check at rest, mid travel and stop shows the clearances and the magnet-to-sensor gap at each.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin.",
+      "related": [
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "snap-fit-latch"
+      ],
+      "tags": [
+        "foot pedal",
+        "pedal",
+        "hall effect",
+        "hall sensor",
+        "a1324",
+        "magnet",
+        "usb",
+        "qt py",
+        "rp2040",
+        "pivot",
+        "spring",
+        "adjustable stop",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Pivot: two 8 mm stub axles on the arm in keyhole slots in the base's cheeks; each held down by a pivot cap on two M3 x 10 into cheek inserts",
+        "Rest: the arm's tail on the rest post behind the pivot, pushed there by the spring",
+        "Stop: an M3 x 10 in an insert in the stop boss; its head height sets the stop angle",
+        "Spring: a 9 mm OD compression spring over 6 mm posts on the arm and the base's seat",
+        "Magnet carrier under the arm: a 3 mm pin, and an M3 x 8 up into an arm insert; the 6 x 2 mm magnet in a pocket in its underside",
+        "Sensor bracket on the floor: two 3 mm pins, and an M3 x 8 up through the floor into its insert; the A1324 flat in a pocket on top, branded face up, leads down a slot",
+        "QT Py RP2040 in the board block's pocket, USB-C through the back wall; the cover on two M3 x 8 into inserts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut on XY, XZ and YZ planes",
+        "solid.hole simple and counterbore",
+        "solid.move rotate (rest angle, swing check) and translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/usb-foot-pedal",
+      "parameters": [
+        "arm_l",
+        "aw",
+        "at",
+        "rest_angle",
+        "stop_angle",
+        "sensor_gap",
+        "ax_clear",
+        "pin_clear"
+      ]
+    },
+    {
       "id": "wall-hook-keyhole",
       "name": "Wall hook with keyhole mount",
       "summary": "A wall hook with a gusseted arm and upturned tip that hangs on one M3 socket head screw through a keyhole in its back plate.",
