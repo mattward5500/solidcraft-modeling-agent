@@ -68,10 +68,12 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
@@ -92,12 +94,14 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
+| [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
@@ -170,6 +174,14 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Sensor or monitoring product
+
+Air-quality, environment and data-logging devices with a swappable sensor module, an airflow path, a controller board and a service route.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 
 ### Freeform product shell
 
@@ -321,6 +333,20 @@ A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-lamp-with-hinged-arm/](desk-lamp-with-hinged-arm/)
 
+### Desktop air-quality monitor
+
+Folder and id: `desktop-air-quality-monitor`
+
+A desktop air-quality monitor in three printed parts: a vented front shell, a removable sensor-and-controller tray that slides in from the back on rails, and a rear cover with a USB cable notch, built round a particulate-sensor module envelope (PMS5003 defaults), a controller-board envelope and a right-angle USB-C plug.
+
+- **Teaches:** Splitting a product so one module can be swapped without touching the exterior: the module's size drives only the tray's cradle, the tray sits at a fixed depth set by the largest module, the air path is a centreline plus keep-out boxes between the module's ports and the vents, and the tray slides out the back for service while the cable stays plugged in.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly, sensor-product
+- **Parameters:** `in_w`, `in_h`, `in_d`, `wall`, `sm_l`, `sm_w`, `sm_h`, `sm_clear`, `carrier_clear`, `cover_clear`, `usb_clear`, `vent_w`, `vent_pitch`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and counterbore, parts.insert (at, and point with direction), solid.move (assembly paths), body.print_face, inspect.interference
+- **Related:** smart-sensor-node, electronics-enclosure, raspberry-pi-4-case-with-fan, screw-and-insert-bosses, fit-test-coupon, snap-fit-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desktop-air-quality-monitor/](desktop-air-quality-monitor/)
+
 ### Desktop Bluetooth speaker
 
 Folder and id: `desktop-bluetooth-speaker`
@@ -432,6 +458,20 @@ A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height un
 - **Related:** box-with-lift-off-lid, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [gridfinity-bin-and-baseplate/](gridfinity-bin-and-baseplate/)
+
+### Handheld drawing toy
+
+Folder and id: `handheld-drawing-toy`
+
+A two-knob drawing toy held in landscape: a 2.4 in TFT FeatherWing behind a window in the face, a rotary encoder under a knob at each lower corner, a pushbutton and a toggle at the top, and a LiPo battery in the bottom shell. The two shells close with two cantilever snap latches; the knobs are knob-on-shaft knobs.
+
+- **Teaches:** Placing every control from the one part whose size may change: the encoders, button and toggle are placed from the display board's size, and each control's opening in the face is cut from the same placement, so a bigger or smaller display moves each control and its opening together. Also: snap-fit-latch arms rising from one shell into windows in the other, with the parting plane set from the latch so the arm always fits under the face.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `wing_l`, `wing_w`, `wall`, `floor_t`, `face_t`, `corner_r`, `side_gap`, `edge`, `end_gap`, `win_margin`, `ctrl_clear`, `batt_clear`, `batt_gap`, `post_od`, `pin_clear`, `pin_proud`, `clamp_gap`, `latch_w`, `beam_len`, `beam_t`, `hook_depth`, `lead_in_angle`, `slot_clear`, `snap_gap`
+- **SolidCraft features:** sketch.rectangle.rounded, sketch.line closed (latch arm and hook, knob key), solid.extrude join and cut on XY, XZ and YZ planes, solid.extrude symmetric, solid.pattern.circular about an offset axis, solid.hole simple, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** snap-fit-latch, knob-on-shaft, raspberry-pi-4-case-with-fan, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [handheld-drawing-toy/](handheld-drawing-toy/)
 
 ### Hinged box with latch
 
