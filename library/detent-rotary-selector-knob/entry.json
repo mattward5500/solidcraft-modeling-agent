@@ -1,0 +1,343 @@
+{
+  "id": "detent-rotary-selector-knob",
+  "name": "Detent rotary selector knob",
+  "summary": "A rotary selector knob with click stops: knob-on-shaft's D-bore, flutes and pointer on a skirt with one V-notch per position, and a detent plate clamped under the control's nut whose curved flexure arm drops a V-nub into the notch facing it; ticks on the plate mark the positions. Changing the position count keeps every notch on the nub and every tick under the pointer.",
+  "teaches": "Indexing a detent from one parameter: the notch under the nub and the tick under the pointer are each one feature, patterned npos times about the axis from that start, so any count keeps the detent and the marks aligned; the click comes from a curved flexure arm long enough (an arc, not a short upright) to take the notch depth at a low strain.",
+  "use_for": [
+    "replacement-part",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick.",
+  "related": [
+    "knob-on-shaft",
+    "fit-test-coupon",
+    "snap-fit-latch",
+    "hand-operated-iris"
+  ],
+  "tags": [
+    "knob",
+    "rotary selector",
+    "detent",
+    "click",
+    "indexed",
+    "notches",
+    "flexure",
+    "cantilever",
+    "pointer",
+    "position marks",
+    "D-shaft",
+    "potentiometer",
+    "encoder",
+    "switch",
+    "pattern",
+    "fdm"
+  ],
+  "interfaces": [
+    "Knob on the shaft: knob-on-shaft's D-bore (6 mm shaft, 1.5 mm flat, 0.2 mm clearance, 8 mm engagement); measure your shaft",
+    "Detent plate on the panel: clamped under the control's nut on its threaded bushing (7.2 mm hole, M7 assumed), with two M3 panel screw holes on a 33 mm circle stopping it turning",
+    "Detent: a 90 deg V-nub on a 1.2 mm arc arm (50 deg long at 10.4 mm) in a 0.6 mm deep 90 deg V-notch on the knob's skirt; seated, the nub's tip stops 0.02 mm short of the notch's root",
+    "Marks: npos ticks on the plate, 0.8 mm wide, from 12.8 to 14.6 mm out, the first under the pointer at position 0",
+    "Knob over the plate: the skirt 0.5 mm above the plate; the skirt's 14 mm bore clears the nut and washer"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.pattern.circular of features with a parameter count (notches, ticks, flutes)",
+    "sketch.arc.center_point annular sectors (post, flexure arm)",
+    "sketch.line closed triangles (notch, nub)",
+    "solid.extrude join and cut",
+    "solid.hole simple",
+    "solid.move rotate (knob position)",
+    "body.print_face",
+    "inspect.interference",
+    "file.save of each subassembly and of each checked pose"
+  ],
+  "parameters": [
+    {
+      "name": "npos",
+      "default": 12,
+      "min": 6,
+      "max": 24,
+      "unit": "",
+      "purpose": "Number of positions round the turn; the notches and ticks follow.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pos",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "unit": "",
+      "purpose": "Which position the knob is at; each step turns it clockwise by 360 deg / npos.",
+      "source": "Set to 0, 1, 3 and 5 for the checks"
+    },
+    {
+      "name": "arm_ang",
+      "default": 50.0,
+      "min": 40.0,
+      "max": 60.0,
+      "unit": "deg",
+      "purpose": "Flexure arm's sweep from its post to the nub.",
+      "source": "Proposed default; longer is softer"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Knob",
+      "volume_mm3": 6996.144,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        2.1
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        22.1
+      ],
+      "note": "Defaults (12 positions, position 0). Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {},
+      "body": "Detent Plate",
+      "volume_mm3": 1672.707,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "Defaults (12 positions, position 0). Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "6"
+      },
+      "body": "Knob",
+      "volume_mm3": 7004.618,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        2.1
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        22.1
+      ],
+      "note": "npos 6. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "6"
+      },
+      "body": "Detent Plate",
+      "volume_mm3": 1676.163,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "npos 6. Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "24"
+      },
+      "body": "Knob",
+      "volume_mm3": 6979.195,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        2.1
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        22.1
+      ],
+      "note": "npos 24. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "24"
+      },
+      "body": "Detent Plate",
+      "volume_mm3": 1665.795,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "npos 24. Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "pos": "5"
+      },
+      "body": "Knob",
+      "volume_mm3": 6996.144,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        2.1
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        22.1
+      ],
+      "note": "Position 5 of 12. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "24",
+        "pos": "5"
+      },
+      "body": "Knob",
+      "volume_mm3": 6979.195,
+      "bbox_min": [
+        -11.906,
+        -11.906,
+        2.1
+      ],
+      "bbox_max": [
+        11.906,
+        11.906,
+        22.1
+      ],
+      "note": "Position 5 of 24. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "arm_ang": "40 deg"
+      },
+      "body": "Detent Plate",
+      "volume_mm3": 1665.795,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "arm_ang 40 deg. Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "24",
+        "pos": "5",
+        "arm_ang": "60 deg"
+      },
+      "body": "Knob",
+      "volume_mm3": 6979.195,
+      "bbox_min": [
+        -11.906,
+        -11.906,
+        2.1
+      ],
+      "bbox_max": [
+        11.906,
+        11.906,
+        22.1
+      ],
+      "note": "All at max. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "24",
+        "pos": "5",
+        "arm_ang": "60 deg"
+      },
+      "body": "Detent Plate",
+      "volume_mm3": 1672.706,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "All at max. Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "6",
+        "arm_ang": "40 deg"
+      },
+      "body": "Knob",
+      "volume_mm3": 7004.618,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        2.1
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        22.1
+      ],
+      "note": "All at min. Knob: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    },
+    {
+      "case": {
+        "npos": "6",
+        "arm_ang": "40 deg"
+      },
+      "body": "Detent Plate",
+      "volume_mm3": 1669.251,
+      "bbox_min": [
+        -18.5,
+        -18.5,
+        0
+      ],
+      "bbox_max": [
+        18.5,
+        18.5,
+        5.6
+      ],
+      "note": "All at min. Detent Plate: worked by hand (hand.py: each body's outline layer by layer, the notches and ticks patterned, the knob turned by the position)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Hold the detent plate to the panel so it can't turn (nut or insert behind the panel not included)"
+    }
+  ],
+  "sources": [
+    "Knob body, D-bore, flutes and pointer from library/knob-on-shaft (its proposed 6 mm shaft and 1.5 mm flat; measure yours)",
+    "Assumed: an M7 threaded bushing on the control (7.2 mm hole); match it to yours",
+    "Clearances from library/fit-test-coupon",
+    "The skirt, notches, detent plate, flexure arm, nub and ticks were designed for this entry and are original",
+    "Untested: the click's torque and feel, the arm's flex (0.58 mm at each click) and fatigue in PETG, and wear on the notches"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
