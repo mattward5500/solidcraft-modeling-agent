@@ -253,6 +253,7 @@ Fixtures that locate a part and make contact with it: board nests, spring-probe 
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
+| [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
 
@@ -781,7 +782,7 @@ Folder and id: `self-centering-bench-gripper`
 A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.
 
 - **Teaches:** Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.
-- **Use for:** multi-part-printed-assembly
+- **Use for:** multi-part-printed-assembly, test-fixture
 - **Parameters:** `opening`, `gear_bl`, `face_w`, `rack_back`, `side_clear`, `vgap`, `wall_t`, `end_t`, `base_t`, `cover_t`, `slot_clear`, `pad_t`, `pad_w`, `pad_h`, `pad_gap`, `post_clear`, `shaft_clear`, `hex_clear`, `knob_d`, `knob_h`, `foot_t`
 - **SolidCraft features:** solid.extrude join and cut, sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes), solid.hole simple and counterbore, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
 - **Related:** knob-on-shaft, screw-and-insert-bosses, fit-test-coupon, motorized-camera-slider
