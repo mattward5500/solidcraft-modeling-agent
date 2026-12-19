@@ -1,0 +1,2321 @@
+{
+  "format": "solidcraft/95",
+  "name": "parametric-planter-with-reservoir",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pot_d",
+      "expr": "150 mm",
+      "unit": "mm",
+      "comment": "Outside diameter of the outer pot at its rim. Keep tower_room above 2 mm. Range 140 to 200 mm.",
+      "model": false
+    },
+    {
+      "name": "pot_h",
+      "expr": "120 mm",
+      "unit": "mm",
+      "comment": "Outer pot height. Keep it at least res_h + 70 mm. Range 100 to 200 mm.",
+      "model": false
+    },
+    {
+      "name": "taper",
+      "expr": "4 deg",
+      "unit": "deg",
+      "comment": "Wall draft from vertical, shared by the outer and inner pot so they nest. Range 0 to 8 deg.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Outer pot wall and floor thickness (6 perimeters of a 0.4 mm line is about 2.4). Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Outer pot floor thickness. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "res_h",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "Reservoir depth: the underside of the inner pot floor above the outer floor. Range 35 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "ip_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Inner pot wall thickness, measured level. Range 1.6 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "ip_floor",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "comment": "Inner pot floor thickness. Must exceed collar_t + 1.2 mm. Range 2.8 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "flange_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Thickness of the flange on the outer rim. Range 2 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "rim_lip",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "How far the flange reaches past the outer pot's outside. Range 4 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "nest_gap",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the nested pots. Take it from fit-test-coupon (a sliding fit between two cones). Range 0.3 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "plug_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Radial clearance of the sleeve and tower in their floor holes. Take it from fit-test-coupon. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wick_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Diameter of the cotton wick cord. ASSUMPTION: measure the cord you buy. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "wick_clear",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Radial clearance of the wick in the sleeve bore. Range 0.3 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "sleeve_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Wick sleeve wall thickness. Range 1.6 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "sleeve_foot",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Gap from the outer pot floor to the bottom of the sleeve. Range 2 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "sleeve_rise",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Sleeve height above the inner pot floor, so soil cannot fall in. Range 4 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "collar_w",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Width of the sleeve's seating collar. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "collar_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Depth of the collar recess in the inner pot floor. Range 1.2 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "wick_rise",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Height of the wick above the inner pot floor, buried in the soil. Range 10 to 50 mm.",
+      "model": false
+    },
+    {
+      "name": "float_r",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Float disc radius. Sets the tower bore. Keep tower_room above 2 mm. Range 14 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "float_clear",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Radial clearance of the float in the tower bore. Take it from fit-test-coupon. Range 0.4 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "float_h",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Float disc height. Range 18 to 32 mm.",
+      "model": false
+    },
+    {
+      "name": "shell_t",
+      "expr": "1.2 mm",
+      "unit": "mm",
+      "comment": "Wall of the float's sealed cavity (three 0.4 mm perimeters). Range 0.8 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "core_r",
+      "expr": "6.8 mm",
+      "unit": "mm",
+      "comment": "Radius of the solid core inside the cavity ring, which keeps the cavity roof bridge to float_r - shell_t - core_r. Range 5 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "stem_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Float stem diameter. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "flag_r",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Radius of the flag at the stem top. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "flag_h",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Flag height, a 45 degree cone plus a short cylinder. Must exceed flag_r - stem_d/2. Range 10 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "petg_rho",
+      "expr": "1.27",
+      "unit": "",
+      "comment": "ASSUMPTION: PETG density in g/cm3, a typical datasheet value; the float is only as good as this and the cavity seal. Range 1.2 to 1.35.",
+      "model": false
+    },
+    {
+      "name": "tube_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fill tower wall thickness. Range 1.6 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Thickness of the stop plate at the tower foot. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "stop_w",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "How far the foot plate reaches under the float's edge. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_gap",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Gap from the outer pot floor to the tower foot. Range 3 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "full_gap",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Distance from the full water line down from the underside of the inner pot floor. Must exceed overflow_d + 3 mm. Range 6 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "tower_gap",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Clearance from the tower to the outer pot wall. Range 1 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "guide_h",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Height of the guide ring that the tower passes through and rests on. Range 8 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "guide_w",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Radial width of the guide ring and of the collar resting on it. Range 2.4 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "win_w",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Float window width. Range 6 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "win_rim",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Height of the window's bottom edge above the flange top. Range 4 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "top_margin",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Tower wall left above the window. Range 3 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "overflow_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Overflow hole diameter in the outer pot wall. Range 3 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "ovl",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed: overlap of a joined feature into its base.",
+      "model": false
+    },
+    {
+      "name": "r_top",
+      "expr": "pot_d / 2",
+      "unit": "mm",
+      "comment": "Derived: outer pot outside radius at the rim.",
+      "model": false
+    },
+    {
+      "name": "r_base",
+      "expr": "r_top - pot_h * tan(taper)",
+      "unit": "mm",
+      "comment": "Derived: outer pot outside radius at the bottom.",
+      "model": false
+    },
+    {
+      "name": "r_in_top",
+      "expr": "r_top - wall",
+      "unit": "mm",
+      "comment": "Derived: outer pot inside radius at the rim.",
+      "model": false
+    },
+    {
+      "name": "r_in_floor",
+      "expr": "r_in_top - (pot_h - floor_t) * tan(taper)",
+      "unit": "mm",
+      "comment": "Derived: outer pot inside radius at the floor.",
+      "model": false
+    },
+    {
+      "name": "z_ipb",
+      "expr": "floor_t + res_h",
+      "unit": "mm",
+      "comment": "Derived: height of the underside of the inner pot floor.",
+      "model": false
+    },
+    {
+      "name": "z_ift",
+      "expr": "z_ipb + ip_floor",
+      "unit": "mm",
+      "comment": "Derived: height of the top of the inner pot floor.",
+      "model": false
+    },
+    {
+      "name": "z_full",
+      "expr": "z_ipb - full_gap",
+      "unit": "mm",
+      "comment": "Derived: full water line.",
+      "model": false
+    },
+    {
+      "name": "r_o_ipb",
+      "expr": "r_in_top - (pot_h - z_ipb) * tan(taper) - nest_gap",
+      "unit": "mm",
+      "comment": "Derived: inner pot outside radius at its floor.",
+      "model": false
+    },
+    {
+      "name": "r_o_top",
+      "expr": "r_in_top - nest_gap",
+      "unit": "mm",
+      "comment": "Derived: inner pot outside radius at the rim.",
+      "model": false
+    },
+    {
+      "name": "r_flange",
+      "expr": "r_top + rim_lip",
+      "unit": "mm",
+      "comment": "Derived: flange outside radius.",
+      "model": false
+    },
+    {
+      "name": "sl_bi",
+      "expr": "wick_d / 2 + wick_clear",
+      "unit": "mm",
+      "comment": "Derived: sleeve bore radius.",
+      "model": false
+    },
+    {
+      "name": "sl_ro",
+      "expr": "sl_bi + sleeve_wall",
+      "unit": "mm",
+      "comment": "Derived: sleeve outside radius.",
+      "model": false
+    },
+    {
+      "name": "collar_r",
+      "expr": "sl_ro + collar_w",
+      "unit": "mm",
+      "comment": "Derived: sleeve collar radius.",
+      "model": false
+    },
+    {
+      "name": "z_sl_bot",
+      "expr": "floor_t + sleeve_foot",
+      "unit": "mm",
+      "comment": "Derived: sleeve bottom.",
+      "model": false
+    },
+    {
+      "name": "z_seat",
+      "expr": "z_ift - collar_t",
+      "unit": "mm",
+      "comment": "Derived: height of the collar recess floor, where the sleeve collar sits.",
+      "model": false
+    },
+    {
+      "name": "tube_ri",
+      "expr": "float_r + float_clear",
+      "unit": "mm",
+      "comment": "Derived: tower bore radius.",
+      "model": false
+    },
+    {
+      "name": "tube_ro",
+      "expr": "tube_ri + tube_wall",
+      "unit": "mm",
+      "comment": "Derived: tower outside radius.",
+      "model": false
+    },
+    {
+      "name": "guide_ro",
+      "expr": "tube_ro + plug_clear + guide_w",
+      "unit": "mm",
+      "comment": "Derived: guide ring and tower collar radius.",
+      "model": false
+    },
+    {
+      "name": "z_gt",
+      "expr": "z_ift + guide_h",
+      "unit": "mm",
+      "comment": "Derived: top of the guide ring, where the tower collar sits.",
+      "model": false
+    },
+    {
+      "name": "fill_x",
+      "expr": "min(r_in_top - (pot_h - z_gt) * tan(taper) - nest_gap - ip_wall - guide_ro - tower_gap, r_in_floor - tube_ro - tower_gap)",
+      "unit": "mm",
+      "comment": "Derived: tower axis distance from the pot axis: the smaller of the position that clears the inner pot wall at the guide ring (tower_gap) and the one that clears the outer pot wall at the tower foot.",
+      "model": false
+    },
+    {
+      "name": "tower_room",
+      "expr": "fill_x - guide_ro - collar_r",
+      "unit": "mm",
+      "comment": "Derived, for checking: radial gap between the tower collar and the sleeve collar. Keep above 2 mm.",
+      "model": false
+    },
+    {
+      "name": "z_tb",
+      "expr": "floor_t + foot_gap",
+      "unit": "mm",
+      "comment": "Derived: tower foot.",
+      "model": false
+    },
+    {
+      "name": "z_empty",
+      "expr": "z_tb + lip_t",
+      "unit": "mm",
+      "comment": "Derived: height of the float's underside resting on the foot plate.",
+      "model": false
+    },
+    {
+      "name": "win_z0",
+      "expr": "pot_h + flange_t + win_rim",
+      "unit": "mm",
+      "comment": "Derived: bottom edge of the float window.",
+      "model": false
+    },
+    {
+      "name": "float_len",
+      "expr": "win_z0 - z_empty + flag_h",
+      "unit": "mm",
+      "comment": "Derived: float length from its underside to the flag top, so the flag sits at the window bottom when the float rests.",
+      "model": false
+    },
+    {
+      "name": "rc_out",
+      "expr": "float_r - shell_t",
+      "unit": "mm",
+      "comment": "Derived: outer radius of the float cavity ring.",
+      "model": false
+    },
+    {
+      "name": "cav_h",
+      "expr": "float_h - 2 * shell_t",
+      "unit": "mm",
+      "comment": "Derived: float cavity height.",
+      "model": false
+    },
+    {
+      "name": "flag_c",
+      "expr": "flag_r - stem_d / 2",
+      "unit": "mm",
+      "comment": "Derived: height of the flag's 45 degree cone.",
+      "model": false
+    },
+    {
+      "name": "stem_len",
+      "expr": "float_len - flag_h - float_h",
+      "unit": "mm",
+      "comment": "Derived: stem length between disc and flag.",
+      "model": false
+    },
+    {
+      "name": "float_vol",
+      "expr": "pi * float_r^2 * float_h - pi * (rc_out^2 - core_r^2) * cav_h + pi * (stem_d / 2)^2 * stem_len + pi * flag_c / 3 * ((stem_d / 2)^2 + (stem_d / 2) * flag_r + flag_r^2) + pi * flag_r^2 * (flag_h - flag_c)",
+      "unit": "mm³",
+      "comment": "Derived, for checking: float solid volume in mm3 (disc less the sealed ring cavity, stem, flag).",
+      "model": false
+    },
+    {
+      "name": "float_draft",
+      "expr": "petg_rho * float_vol / (pi * float_r^2)",
+      "unit": "mm",
+      "comment": "Derived, for checking: depth the float disc sinks to carry its own weight, mass = petg_rho * float_vol, ignoring the stem. Must stay below float_h.",
+      "model": false
+    },
+    {
+      "name": "float_rise",
+      "expr": "z_full - z_empty - float_draft",
+      "unit": "mm",
+      "comment": "Derived, for checking: how far the float rises between its resting level and a full reservoir. Must be positive; below it the flag shows empty.",
+      "model": false
+    },
+    {
+      "name": "win_z1",
+      "expr": "win_z0 + flag_h + float_rise",
+      "unit": "mm",
+      "comment": "Derived: top edge of the float window.",
+      "model": false
+    },
+    {
+      "name": "z_tt",
+      "expr": "win_z1 + top_margin",
+      "unit": "mm",
+      "comment": "Derived: tower top.",
+      "model": false
+    },
+    {
+      "name": "ovf_z",
+      "expr": "z_full + overflow_d / 2 + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: overflow hole axis height, its bottom 1 mm above the full line.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "overflow_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "2 * guide_ro",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "2 * (tube_ro + plug_clear)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "2 * (sl_ro + plug_clear)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d16",
+      "expr": "2 * (collar_r + plug_clear)",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Outer Pot Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "0 mm + 0 * pot_d"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [66.60878256677876, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_base",
+              "y": "0 mm + 0 * pot_d"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [75.0, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_top",
+              "y": "pot_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [72.6, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_in_top",
+              "y": "pot_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [64.37660691544318, 2.4],
+            "fixed": true,
+            "exprs": {
+              "x": "r_in_floor",
+              "y": "floor_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [0.0, 2.4],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "floor_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Outer Pot Body",
+      "suppressed": false,
+      "body_names": [
+        "Outer Pot"
+      ],
+      "requested_body_names": [
+        "Outer Pot"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Overflow Sketch",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-pot_d / 4"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -42.9],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "-ovf_z"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d3"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Overflow Hole",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pot_d / 2",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Outer Pot"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Inner Pot Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 47.4],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "z_ipb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [67.12331345290113, 47.4],
+            "fixed": true,
+            "exprs": {
+              "x": "r_o_ipb",
+              "y": "z_ipb"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [72.19999999999999, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_o_top",
+              "y": "pot_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [81.0, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_flange",
+              "y": "pot_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [81.0, 123.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_flange",
+              "y": "pot_h + flange_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [70.19999999999999, 123.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_o_top - ip_wall",
+              "y": "pot_h + flange_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [65.12331345290113, 50.6],
+            "fixed": true,
+            "exprs": {
+              "x": "r_o_ipb - ip_wall",
+              "y": "z_ift"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 50.6],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "z_ift"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Inner Pot Body",
+      "suppressed": false,
+      "body_names": [
+        "Inner Pot"
+      ],
+      "requested_body_names": [
+        "Inner Pot"
+      ],
+      "param_names": [
+        "d5"
+      ],
+      "type": "revolve",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 7,
+      "name": "Guide Ring Sketch",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ift - ovl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [42.78620099444248, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "fill_x",
+              "y": "0 mm + 0 * pot_d + 0 * fill_x"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 21.900000000000002,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 43.800000000000004,
+            "param": "d7"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Guide Ring",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "guide_h + ovl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Inner Pot"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Tower Hole Sketch",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ipb - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [42.78620099444248, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "fill_x",
+              "y": "0 mm + 0 * pot_d + 0 * fill_x"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 18.900000000000002,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 37.800000000000004,
+            "param": "d10"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Tower Hole",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ip_floor + guide_h + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Inner Pot"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Sleeve Hole Sketch",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ipb - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "0 mm + 0 * pot_d"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.8,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.6,
+            "param": "d13"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Sleeve Hole",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ip_floor + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Inner Pot"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Collar Recess Sketch",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_seat"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "0 mm + 0 * pot_d"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 9.8,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 19.6,
+            "param": "d16"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Collar Recess",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "collar_t + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Inner Pot"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Sleeve Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.5, 5.4],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_bi",
+              "y": "z_sl_bot"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.5, 5.4],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_ro",
+              "y": "z_sl_bot"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [5.5, 49.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_ro",
+              "y": "z_seat"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [9.5, 49.0],
+            "fixed": true,
+            "exprs": {
+              "x": "collar_r",
+              "y": "z_seat"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [9.5, 49.8],
+            "fixed": true,
+            "exprs": {
+              "x": "collar_r",
+              "y": "z_seat + 0.8 mm"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [5.5, 53.8],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_ro",
+              "y": "z_seat + 0.8 mm + collar_w"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [5.5, 58.6],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_ro",
+              "y": "z_ift + sleeve_rise"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [3.5, 58.6],
+            "fixed": true,
+            "exprs": {
+              "x": "sl_bi",
+              "y": "z_ift + sleeve_rise"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Sleeve Body",
+      "suppressed": false,
+      "body_names": [
+        "Wick Sleeve"
+      ],
+      "requested_body_names": [
+        "Wick Sleeve"
+      ],
+      "param_names": [
+        "d18"
+      ],
+      "type": "revolve",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 17,
+      "name": "Tower Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [10.0, 7.4],
+            "fixed": true,
+            "exprs": {
+              "x": "float_r - stop_w",
+              "y": "z_tb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [18.6, 7.4],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ro",
+              "y": "z_tb"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [18.6, 62.6],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ro",
+              "y": "z_gt"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [21.900000000000002, 62.6],
+            "fixed": true,
+            "exprs": {
+              "x": "guide_ro",
+              "y": "z_gt"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [21.900000000000002, 63.4],
+            "fixed": true,
+            "exprs": {
+              "x": "guide_ro",
+              "y": "z_gt + 0.8 mm"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [18.6, 66.69999999999999],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ro",
+              "y": "z_gt + 0.8 mm + guide_ro - tube_ro"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [18.6, 159.0090375],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ro",
+              "y": "z_tt"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [16.6, 159.0090375],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ri",
+              "y": "z_tt"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [16.6, 9.8],
+            "fixed": true,
+            "exprs": {
+              "x": "tube_ri",
+              "y": "z_empty"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [10.0, 9.8],
+            "fixed": true,
+            "exprs": {
+              "x": "float_r - stop_w",
+              "y": "z_empty"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 10,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Tower Body",
+      "suppressed": false,
+      "body_names": [
+        "Fill Tower"
+      ],
+      "requested_body_names": [
+        "Fill Tower"
+      ],
+      "param_names": [
+        "d19"
+      ],
+      "type": "revolve",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 19,
+      "name": "Window Sketch",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.0, 129.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-win_w / 2",
+              "y": "win_z0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, 129.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, 154.0090375],
+            "fixed": true,
+            "exprs": {
+              "x": "win_w / 2",
+              "y": "win_z1"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.0, 154.0090375],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Float Window",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tube_ro + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Fill Tower"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Place Tower",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "move",
+      "bodies": [
+        "Fill Tower"
+      ],
+      "translate": [
+        "fill_x",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Float Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 9.8],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "z_empty"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.0, 9.8],
+            "fixed": true,
+            "exprs": {
+              "x": "float_r",
+              "y": "z_empty"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [16.0, 33.8],
+            "fixed": true,
+            "exprs": {
+              "x": "float_r",
+              "y": "z_empty + float_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [2.0, 33.8],
+            "fixed": true,
+            "exprs": {
+              "x": "stem_d / 2",
+              "y": "z_empty + float_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [2.0, 129.0],
+            "fixed": true,
+            "exprs": {
+              "x": "stem_d / 2",
+              "y": "z_empty + float_len - flag_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [8.0, 135.0],
+            "fixed": true,
+            "exprs": {
+              "x": "flag_r",
+              "y": "z_empty + float_len - flag_h + flag_c"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [8.0, 141.0],
+            "fixed": true,
+            "exprs": {
+              "x": "flag_r",
+              "y": "z_empty + float_len"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 141.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "z_empty + float_len"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Float Body",
+      "suppressed": false,
+      "body_names": [
+        "Float"
+      ],
+      "requested_body_names": [
+        "Float"
+      ],
+      "param_names": [
+        "d24"
+      ],
+      "type": "revolve",
+      "sketch": 22,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 24,
+      "name": "Float Cavity Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [6.8, 11.0],
+            "fixed": true,
+            "exprs": {
+              "x": "core_r",
+              "y": "z_empty + shell_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.8, 11.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rc_out",
+              "y": "z_empty + shell_t"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [14.8, 32.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "rc_out",
+              "y": "z_empty + float_h - shell_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [6.8, 32.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "core_r",
+              "y": "z_empty + float_h - shell_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "Float Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "revolve",
+      "sketch": 24,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "cut",
+      "targets": [
+        "Float"
+      ],
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 26,
+      "name": "Place Float",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27",
+        "d28"
+      ],
+      "type": "move",
+      "bodies": [
+        "Float"
+      ],
+      "translate": [
+        "fill_x",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Wick Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 3.4],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "floor_t + 1 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.0, 3.4],
+            "fixed": true,
+            "exprs": {
+              "x": "wick_d / 2",
+              "y": "floor_t + 1 mm"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [3.0, 75.6],
+            "fixed": true,
+            "exprs": {
+              "x": "wick_d / 2",
+              "y": "z_ift + wick_rise"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 75.6],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + 0 * pot_d",
+              "y": "z_ift + wick_rise"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Wick Body",
+      "suppressed": false,
+      "body_names": [
+        "Wick"
+      ],
+      "requested_body_names": [
+        "Wick"
+      ],
+      "param_names": [
+        "d29"
+      ],
+      "type": "revolve",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    }
+  ],
+  "next_id": 29,
+  "next_component_color_index": 0,
+  "favorites": [
+    "float_clear",
+    "float_r",
+    "full_gap",
+    "nest_gap",
+    "plug_clear",
+    "pot_d",
+    "pot_h",
+    "res_h",
+    "taper",
+    "wall",
+    "wick_d",
+    "win_w"
+  ],
+  "print_faces": {
+    "Inner Pot": {
+      "body": "Inner Pot",
+      "origin_feature": 6,
+      "name": "F6:side:l1",
+      "point": [-104.41937026016457, -104.41937026016457, 47.39999999999999],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Outer Pot": {
+      "body": "Outer Pot",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [-103.61894804700906, -103.61894804700906, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
