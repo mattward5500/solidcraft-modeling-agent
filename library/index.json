@@ -564,6 +564,81 @@
       ]
     },
     {
+      "id": "desktop-air-quality-monitor",
+      "name": "Desktop air-quality monitor",
+      "summary": "A desktop air-quality monitor in three printed parts: a vented front shell, a removable sensor-and-controller tray that slides in from the back on rails, and a rear cover with a USB cable notch, built round a particulate-sensor module envelope (PMS5003 defaults), a controller-board envelope and a right-angle USB-C plug.",
+      "teaches": "Splitting a product so one module can be swapped without touching the exterior: the module's size drives only the tray's cradle, the tray sits at a fixed depth set by the largest module, the air path is a centreline plus keep-out boxes between the module's ports and the vents, and the tray slides out the back for service while the cable stays plugged in.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "sensor-product"
+      ],
+      "take_from_it": "Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off.",
+      "related": [
+        "smart-sensor-node",
+        "electronics-enclosure",
+        "raspberry-pi-4-case-with-fan",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "snap-fit-latch"
+      ],
+      "tags": [
+        "air quality",
+        "particulate sensor",
+        "pms5003",
+        "airgradient",
+        "tray",
+        "sensor swap",
+        "vents",
+        "airflow",
+        "usb cable",
+        "service",
+        "assembly",
+        "exploded",
+        "subassemblies"
+      ],
+      "interfaces": [
+        "Tray to shell: four tongues on the tray slide along four rail-rib pairs on the side walls from the back (location), stopped at the front by four stop blocks; the cover holds the tray forward (retention)",
+        "Sensor module to tray: rails on both sides (location), lips over its front face and rests under it (retention); inserted from the top, its two port ends open to the vents",
+        "Controller board to tray: four M2.5 x 6 screws into four M2.5 x 4.0 heat-set inserts in standoffs on the tray's back",
+        "Rear cover to shell: lip in the opening (location), two M3 x 8 into M3 x 5.7 inserts in side pads (retention)",
+        "USB cable: right-angle USB-C plug on the board's lower edge, cable out the back through a notch open to the cover's bottom edge",
+        "Air path: bottom-wall slots, sensor inlet port, outlet port, top-wall slots"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore",
+        "parts.insert (at, and point with direction)",
+        "solid.move (assembly paths)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-air-quality-monitor",
+      "parameters": [
+        "in_w",
+        "in_h",
+        "in_d",
+        "wall",
+        "sm_l",
+        "sm_w",
+        "sm_h",
+        "sm_clear",
+        "carrier_clear",
+        "cover_clear",
+        "usb_clear",
+        "vent_w",
+        "vent_pitch"
+      ]
+    },
+    {
       "id": "desktop-bluetooth-speaker",
       "name": "Desktop Bluetooth speaker",
       "summary": "An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in four PETG parts on one axis: a base with the Dayton KABM-30M amp board, the volume pot and a USB-C port; a grille frame with a band for fabric mesh; a connector ring; and a top whose face carries a Dayton DMA70-4 driver facing up.",
@@ -1116,6 +1191,91 @@
         "bin_gap",
         "magnet_d",
         "magnet_depth"
+      ]
+    },
+    {
+      "id": "handheld-drawing-toy",
+      "name": "Handheld drawing toy",
+      "summary": "A two-knob drawing toy held in landscape: a 2.4 in TFT FeatherWing behind a window in the face, a rotary encoder under a knob at each lower corner, a pushbutton and a toggle at the top, and a LiPo battery in the bottom shell. The two shells close with two cantilever snap latches; the knobs are knob-on-shaft knobs.",
+      "teaches": "Placing every control from the one part whose size may change: the encoders, button and toggle are placed from the display board's size, and each control's opening in the face is cut from the same placement, so a bigger or smaller display moves each control and its opening together. Also: snap-fit-latch arms rising from one shell into windows in the other, with the parting plane set from the latch so the arm always fits under the face.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell.",
+      "related": [
+        "snap-fit-latch",
+        "knob-on-shaft",
+        "raspberry-pi-4-case-with-fan",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "handheld",
+        "drawing toy",
+        "tft featherwing",
+        "rotary encoder",
+        "pec11r",
+        "pushbutton",
+        "toggle switch",
+        "lipo battery",
+        "snap fit",
+        "knob",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Top shell to bottom shell: two snap-fit-latch arms on the bottom shell's end walls, hooks through windows in the top shell's end walls",
+        "TFT FeatherWing on four pins from posts under the face, trapped by four posts from the bottom shell",
+        "Two PEC11R encoders, the 16 mm pushbutton and the 6 mm toggle panel mounted through the face with their own nuts",
+        "knob-on-shaft knobs on the encoders' 6 mm D-shafts",
+        "LiPo battery in a ribbed cradle on the bottom shell's floor"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "sketch.line closed (latch arm and hook, knob key)",
+        "solid.extrude join and cut on XY, XZ and YZ planes",
+        "solid.extrude symmetric",
+        "solid.pattern.circular about an offset axis",
+        "solid.hole simple",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/handheld-drawing-toy",
+      "parameters": [
+        "wing_l",
+        "wing_w",
+        "wall",
+        "floor_t",
+        "face_t",
+        "corner_r",
+        "side_gap",
+        "edge",
+        "end_gap",
+        "win_margin",
+        "ctrl_clear",
+        "batt_clear",
+        "batt_gap",
+        "post_od",
+        "pin_clear",
+        "pin_proud",
+        "clamp_gap",
+        "latch_w",
+        "beam_len",
+        "beam_t",
+        "hook_depth",
+        "lead_in_angle",
+        "slot_clear",
+        "snap_gap"
       ]
     },
     {
