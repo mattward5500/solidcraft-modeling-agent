@@ -1,0 +1,1571 @@
+{
+  "id": "flexure-microscope-stage",
+  "name": "Flexure microscope stage",
+  "summary": "A small transmitted-light microscope round a printed flexure XY stage: one printed plate with a fixed outer frame, an X frame on four leaf flexures and a platform on four more, moved by two M3 push screws in heat-set inserts; a sample table on the platform; an optics tube on a bridge under the stage, with the camera's own lens reversed at its top, the camera board in a pocket at its foot and a clamp screw for focus; a 5 mm LED on an arm above; a stand; and a separate box for the Raspberry Pi 4.",
+  "teaches": "Making the optical axis the datum so the housing and the electronics can change without moving anything on it: X = Y = 0 on the axis and Z = 0 at the sample surface, the stage, optics and LED placed from there, the stand hung below the frame and the electronics box placed beside the stand. Also: a two-level flexure stage cut from one plate, with push pads set so each screw's travel is a parameter; separating location (pins, pocket, bore) from retention (screws) at every joint.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3.",
+  "related": [
+    "raspberry-pi-4-case-with-fan",
+    "electronics-enclosure",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "microscope",
+    "flexure",
+    "compliant mechanism",
+    "xy stage",
+    "leaf flexure",
+    "parallelogram",
+    "push screw",
+    "raspberry pi camera",
+    "raspberry pi 4",
+    "led",
+    "optics",
+    "focus",
+    "optical axis",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "X push screw: M3 x 10 in an insert in the outer frame's +X wall, its tip on the X frame's pad",
+    "Y push screw: M3 x 10 in an insert in a boss on the X frame's -Y side, its tip on the platform's pad; key access through the outer frame",
+    "Sample table on the platform: two 3 mm pins in holes, two M3 x 8 up through counterbores into its inserts",
+    "Optics bridge under the outer frame: four M3 x 10 down through counterbores into its post inserts",
+    "Optics tube in the bridge's bore (sliding fit), held at its focus by an M3 x 8 in an insert on the bridge's +X side",
+    "Camera board edges in a pocket under the camera plate; the cover's two posts hold it there; four M3 x 8 down into the cover's pillar inserts",
+    "Reversed camera lens in a seat at the tube's top",
+    "LED in a counterbored bore in the arm's beam, its flange on the seat",
+    "LED arm on the outer frame's +Y face: two M3 x 10 into inserts",
+    "Stage on the stand's four legs: four M3 x 10 down through counterbores into leg inserts",
+    "Raspberry Pi 4 on four pins in the box, held by the lid's posts; four M3 x 10 into lug inserts; ribbon slot in the lid over the camera connector"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY, XZ and YZ planes",
+    "solid.hole simple and counterbore, along X, Y and Z",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "pl_w",
+      "default": 40.0,
+      "min": 40.0,
+      "max": 56.0,
+      "unit": "mm",
+      "purpose": "Sample platform and table size (square).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ap_d",
+      "default": 14.0,
+      "min": 10.0,
+      "max": 18.0,
+      "unit": "mm",
+      "purpose": "Light aperture through the sample table's top skin.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stage_t",
+      "default": 6.0,
+      "min": 5.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Thickness of the moving plate: platform, X frame and flexures.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flex_t",
+      "default": 0.8,
+      "min": 0.6,
+      "max": 1.2,
+      "unit": "mm",
+      "purpose": "Leaf flexure thickness. Stiffness is untested.",
+      "source": "Proposed default: 2 to 3 perimeters of a 0.4 mm nozzle. Flexure stiffness and fatigue are untested"
+    },
+    {
+      "name": "flex_l",
+      "default": 10.0,
+      "min": 8.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "Leaf flexure length, and every gap between the moving frames.",
+      "source": "Proposed default; also every gap the frames move in. Stiffness untested"
+    },
+    {
+      "name": "flex_in",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Each flexure's inset from the end of the face it hangs from.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ring_w",
+      "default": 6.0,
+      "min": 6.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "X frame ring width; carries the Y push screw's insert.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "frame_w",
+      "default": 10.0,
+      "min": 10.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "Outer frame ring width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "frame_h",
+      "default": 12.0,
+      "min": 12.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "Outer frame height; the push screws run at half of it.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "act_travel",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Push screw travel on each axis before the screw head seats.",
+      "source": "Derived from the M3 x 10 and the 5.7 mm insert: the screw stands 4.3 mm past its insert when seated"
+    },
+    {
+      "name": "tube_l",
+      "default": 36.0,
+      "min": 36.0,
+      "max": 50.0,
+      "unit": "mm",
+      "purpose": "Camera board's front face to the lens seat's top (assumed optics, set by the lens used; under 36 mm the camera plate can reach the bridge).",
+      "source": "Assumed optics: the camera's own lens reversed, as the OpenFlexure low-cost optics use; not verified optically"
+    },
+    {
+      "name": "tube_od",
+      "default": 16.0,
+      "min": 14.0,
+      "max": 20.0,
+      "unit": "mm",
+      "purpose": "Optics tube outside diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tube_gap",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Gap from the tube's top to the sample table's skin at the top of the focus range.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "focus",
+      "default": 1.5,
+      "min": 0.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "How far the tube is lowered from the top of its focus range.",
+      "source": "Proposed default: mid-range, so focus can go either way"
+    },
+    {
+      "name": "slide_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round the tube in the bridge's bore.",
+      "source": "Set from fit-test-coupon (sliding fit)"
+    },
+    {
+      "name": "lens_clear",
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.2,
+      "unit": "mm",
+      "purpose": "Radial gap round the lens in its seat.",
+      "source": "Set from fit-test-coupon (snug fit)"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each locating pin: sample table and Pi.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pocket_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap round the camera board in its pocket.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "led_z",
+      "default": 25.0,
+      "min": 15.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "LED tip height above the sample surface.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stand_h",
+      "default": 90.0,
+      "min": 85.0,
+      "max": 130.0,
+      "unit": "mm",
+      "purpose": "Sample surface height above the table.",
+      "source": "Housing test runs 90 to 120 mm"
+    },
+    {
+      "name": "stand_w",
+      "default": 160.0,
+      "min": 150.0,
+      "max": 200.0,
+      "unit": "mm",
+      "purpose": "Stand floor plate size (square).",
+      "source": "Housing test runs 160 to 200 mm"
+    },
+    {
+      "name": "box_gap",
+      "default": 20.0,
+      "min": 10.0,
+      "max": 60.0,
+      "unit": "mm",
+      "purpose": "Gap from the stand's floor plate to the electronics box.",
+      "source": "Electronics test runs 20 to 50 mm"
+    },
+    {
+      "name": "box_margin",
+      "default": 3.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Gap from the Pi's -X, -Y and +Y edges to the box's inside walls.",
+      "source": "Electronics test runs 3 to 6 mm"
+    },
+    {
+      "name": "top_clear",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Room between the Pi's tallest connector and the lid.",
+      "source": "Electronics test runs 3 to 10 mm"
+    },
+    {
+      "name": "clamp_gap",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap between each clamp post and the board it holds; less than pin_proud.",
+      "source": "As raspberry-pi-4-case-with-fan: less than the 1.5 mm the pins stand proud"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Stage",
+      "volume_mm3": 64015.505,
+      "bbox_min": [
+        -56.0,
+        -56.0,
+        -19.0
+      ],
+      "bbox_max": [
+        56.0,
+        56.0,
+        -7.0
+      ],
+      "note": "Defaults. Stage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Sample Table",
+      "volume_mm3": 8024.046,
+      "bbox_min": [
+        -20.0,
+        -20.0,
+        -10.0
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        0
+      ],
+      "note": "Defaults. Sample Table: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Optics Bridge",
+      "volume_mm3": 25733.203,
+      "bbox_min": [
+        -14.85,
+        -56.0,
+        -29.0
+      ],
+      "bbox_max": [
+        14.85,
+        56.0,
+        -19.0
+      ],
+      "note": "Defaults. Optics Bridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Optics Tube",
+      "volume_mm3": 12046.519,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -41.62
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -4.5
+      ],
+      "note": "Defaults. Optics Tube: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Camera Cover",
+      "volume_mm3": 4095.671,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -48.32
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -41.62
+      ],
+      "note": "Defaults. Camera Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "LED Arm",
+      "volume_mm3": 15794.382,
+      "bbox_min": [
+        -22,
+        -10,
+        -19.0
+      ],
+      "bbox_max": [
+        22,
+        62.0,
+        34.6
+      ],
+      "note": "Defaults. LED Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Stand",
+      "volume_mm3": 129800.354,
+      "bbox_min": [
+        -80.0,
+        -80.0,
+        -90
+      ],
+      "bbox_max": [
+        80.0,
+        80.0,
+        -19.0
+      ],
+      "note": "Defaults. Stand: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Electronics Box",
+      "volume_mm3": 37282.625,
+      "bbox_min": [
+        -54.1,
+        -179.2,
+        -90
+      ],
+      "bbox_max": [
+        54.6,
+        -100.0,
+        -62.6
+      ],
+      "note": "Defaults. Electronics Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Electronics Lid",
+      "volume_mm3": 28239.82,
+      "bbox_min": [
+        -54.1,
+        -179.2,
+        -81.4
+      ],
+      "bbox_max": [
+        54.6,
+        -100.0,
+        -58.6
+      ],
+      "note": "Defaults. Electronics Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Stage",
+      "volume_mm3": 153330.081,
+      "bbox_min": [
+        -78.0,
+        -78.0,
+        -21.0
+      ],
+      "bbox_max": [
+        78.0,
+        78.0,
+        -7.0
+      ],
+      "note": "Every parameter at its maximum. Stage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Sample Table",
+      "volume_mm3": 16971.464,
+      "bbox_min": [
+        -28.0,
+        -28.0,
+        -10.0
+      ],
+      "bbox_max": [
+        28.0,
+        28.0,
+        0
+      ],
+      "note": "Every parameter at its maximum. Sample Table: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Optics Bridge",
+      "volume_mm3": 41273.214,
+      "bbox_min": [
+        -17.0,
+        -78.0,
+        -31.0
+      ],
+      "bbox_max": [
+        17.0,
+        78.0,
+        -21.0
+      ],
+      "note": "Every parameter at its maximum. Optics Bridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Optics Tube",
+      "volume_mm3": 19553.694,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -58.12
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -7.0
+      ],
+      "note": "Every parameter at its maximum. Optics Tube: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Camera Cover",
+      "volume_mm3": 4086.128,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -64.82
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -58.12
+      ],
+      "note": "Every parameter at its maximum. Camera Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "LED Arm",
+      "volume_mm3": 20762.382,
+      "bbox_min": [
+        -22,
+        -10,
+        -21.0
+      ],
+      "bbox_max": [
+        22,
+        84.0,
+        49.6
+      ],
+      "note": "Every parameter at its maximum. LED Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 202792.354,
+      "bbox_min": [
+        -100.0,
+        -100.0,
+        -130.0
+      ],
+      "bbox_max": [
+        100.0,
+        100.0,
+        -21.0
+      ],
+      "note": "Every parameter at its maximum. Stand: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Electronics Box",
+      "volume_mm3": 47797.061,
+      "bbox_min": [
+        -57.1,
+        -245.2,
+        -130.0
+      ],
+      "bbox_max": [
+        54.6,
+        -160.0,
+        -95.6
+      ],
+      "note": "Every parameter at its maximum. Electronics Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "56 mm",
+        "ap_d": "18 mm",
+        "stage_t": "8 mm",
+        "flex_t": "1.2 mm",
+        "flex_l": "14 mm",
+        "flex_in": "6 mm",
+        "ring_w": "8 mm",
+        "frame_w": "14 mm",
+        "frame_h": "14 mm",
+        "act_travel": "4 mm",
+        "tube_l": "50 mm",
+        "tube_od": "20 mm",
+        "tube_gap": "2 mm",
+        "focus": "3 mm",
+        "slide_clear": "0.3 mm",
+        "lens_clear": "0.2 mm",
+        "pin_clear": "0.3 mm",
+        "pocket_clear": "0.3 mm",
+        "led_z": "40 mm",
+        "stand_h": "130 mm",
+        "stand_w": "200 mm",
+        "box_gap": "60 mm",
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "clamp_gap": "0.5 mm"
+      },
+      "body": "Electronics Lid",
+      "volume_mm3": 32075.413,
+      "bbox_min": [
+        -57.1,
+        -245.2,
+        -121.1
+      ],
+      "bbox_max": [
+        54.6,
+        -160.0,
+        -91.6
+      ],
+      "note": "Every parameter at its maximum. Electronics Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Stage",
+      "volume_mm3": 57462.787,
+      "bbox_min": [
+        -52.0,
+        -52.0,
+        -19.0
+      ],
+      "bbox_max": [
+        52.0,
+        52.0,
+        -7.0
+      ],
+      "note": "Every parameter at its minimum. Stage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Sample Table",
+      "volume_mm3": 9087.674,
+      "bbox_min": [
+        -20.0,
+        -20.0,
+        -10.0
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        0
+      ],
+      "note": "Every parameter at its minimum. Sample Table: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Optics Bridge",
+      "volume_mm3": 22403.524,
+      "bbox_min": [
+        -13.8,
+        -52.0,
+        -29.0
+      ],
+      "bbox_max": [
+        13.8,
+        52.0,
+        -19.0
+      ],
+      "note": "Every parameter at its minimum. Optics Bridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Optics Tube",
+      "volume_mm3": 10635.574,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -39.62
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -2.5
+      ],
+      "note": "Every parameter at its minimum. Optics Tube: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Camera Cover",
+      "volume_mm3": 4102.033,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -46.32
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -39.62
+      ],
+      "note": "Every parameter at its minimum. Camera Cover: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "LED Arm",
+      "volume_mm3": 14114.382,
+      "bbox_min": [
+        -22,
+        -10,
+        -19.0
+      ],
+      "bbox_max": [
+        22,
+        58.0,
+        24.6
+      ],
+      "note": "Every parameter at its minimum. LED Arm: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 116580.354,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        -85.0
+      ],
+      "bbox_max": [
+        75.0,
+        75.0,
+        -19.0
+      ],
+      "note": "Every parameter at its minimum. Stand: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Electronics Box",
+      "volume_mm3": 36224.449,
+      "bbox_min": [
+        -54.1,
+        -164.2,
+        -85.0
+      ],
+      "bbox_max": [
+        54.6,
+        -85.0,
+        -58.6
+      ],
+      "note": "Every parameter at its minimum. Electronics Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "pl_w": "40 mm",
+        "ap_d": "10 mm",
+        "stage_t": "5 mm",
+        "flex_t": "0.6 mm",
+        "flex_l": "8 mm",
+        "flex_in": "3 mm",
+        "ring_w": "6 mm",
+        "frame_w": "10 mm",
+        "frame_h": "12 mm",
+        "act_travel": "2 mm",
+        "tube_l": "36 mm",
+        "tube_od": "14 mm",
+        "tube_gap": "0.5 mm",
+        "focus": "0 mm",
+        "slide_clear": "0.1 mm",
+        "lens_clear": "0.05 mm",
+        "pin_clear": "0.1 mm",
+        "pocket_clear": "0.1 mm",
+        "led_z": "15 mm",
+        "stand_h": "85 mm",
+        "stand_w": "150 mm",
+        "box_gap": "10 mm",
+        "box_margin": "3 mm",
+        "top_clear": "2 mm",
+        "clamp_gap": "0 mm"
+      },
+      "body": "Electronics Lid",
+      "volume_mm3": 28159.213,
+      "bbox_min": [
+        -54.1,
+        -164.2,
+        -76.6
+      ],
+      "bbox_max": [
+        54.6,
+        -85.0,
+        -54.6
+      ],
+      "note": "Every parameter at its minimum. Electronics Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Stage",
+      "volume_mm3": 64015.505,
+      "bbox_min": [
+        -56.0,
+        -56.0,
+        -19.0
+      ],
+      "bbox_max": [
+        56.0,
+        56.0,
+        -7.0
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Stage: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Sample Table",
+      "volume_mm3": 8024.046,
+      "bbox_min": [
+        -20.0,
+        -20.0,
+        -10.0
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        0
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Sample Table: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Optics Bridge",
+      "volume_mm3": 25733.203,
+      "bbox_min": [
+        -14.85,
+        -56.0,
+        -29.0
+      ],
+      "bbox_max": [
+        14.85,
+        56.0,
+        -19.0
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Optics Bridge: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Optics Tube",
+      "volume_mm3": 12046.519,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -41.62
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -4.5
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Optics Tube: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Camera Cover",
+      "volume_mm3": 4095.671,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -48.32
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -41.62
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Camera Cover: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "LED Arm",
+      "volume_mm3": 15794.382,
+      "bbox_min": [
+        -22,
+        -10,
+        -19.0
+      ],
+      "bbox_max": [
+        22,
+        62.0,
+        34.6
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). LED Arm: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 196520.354,
+      "bbox_min": [
+        -100.0,
+        -100.0,
+        -120.0
+      ],
+      "bbox_max": [
+        100.0,
+        100.0,
+        -19.0
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Stand: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Electronics Box",
+      "volume_mm3": 37282.625,
+      "bbox_min": [
+        -54.1,
+        -199.2,
+        -120.0
+      ],
+      "bbox_max": [
+        54.6,
+        -120.0,
+        -92.6
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Electronics Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "stand_h": "120 mm",
+        "stand_w": "200 mm"
+      },
+      "body": "Electronics Lid",
+      "volume_mm3": 28239.82,
+      "bbox_min": [
+        -54.1,
+        -199.2,
+        -111.4
+      ],
+      "bbox_max": [
+        54.6,
+        -120.0,
+        -88.6
+      ],
+      "note": "Housing test, after: stand_h 120 mm and stand_w 200 mm (before is the defaults). Electronics Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Stage",
+      "volume_mm3": 64015.505,
+      "bbox_min": [
+        -56.0,
+        -56.0,
+        -19.0
+      ],
+      "bbox_max": [
+        56.0,
+        56.0,
+        -7.0
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Stage: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Sample Table",
+      "volume_mm3": 8024.046,
+      "bbox_min": [
+        -20.0,
+        -20.0,
+        -10.0
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        0
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Sample Table: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Optics Bridge",
+      "volume_mm3": 25733.203,
+      "bbox_min": [
+        -14.85,
+        -56.0,
+        -29.0
+      ],
+      "bbox_max": [
+        14.85,
+        56.0,
+        -19.0
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Optics Bridge: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Optics Tube",
+      "volume_mm3": 12046.519,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -41.62
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -4.5
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Optics Tube: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Camera Cover",
+      "volume_mm3": 4095.671,
+      "bbox_min": [
+        -20.8,
+        -16.8,
+        -48.32
+      ],
+      "bbox_max": [
+        20.8,
+        11.662,
+        -41.62
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Camera Cover: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "LED Arm",
+      "volume_mm3": 15794.382,
+      "bbox_min": [
+        -22,
+        -10,
+        -19.0
+      ],
+      "bbox_max": [
+        22,
+        62.0,
+        34.6
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). LED Arm: volume and box worked by hand (hand.py). Identical to the defaults: the optical axis and every part on it stay put."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Stand",
+      "volume_mm3": 129800.354,
+      "bbox_min": [
+        -80.0,
+        -80.0,
+        -90
+      ],
+      "bbox_max": [
+        80.0,
+        80.0,
+        -19.0
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Stand: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Electronics Box",
+      "volume_mm3": 47805.078,
+      "bbox_min": [
+        -57.1,
+        -215.2,
+        -90
+      ],
+      "bbox_max": [
+        54.6,
+        -130.0,
+        -55.6
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Electronics Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "box_margin": "6 mm",
+        "top_clear": "10 mm",
+        "box_gap": "50 mm"
+      },
+      "body": "Electronics Lid",
+      "volume_mm3": 32097.052,
+      "bbox_min": [
+        -57.1,
+        -215.2,
+        -81.4
+      ],
+      "bbox_max": [
+        54.6,
+        -130.0,
+        -51.6
+      ],
+      "note": "Electronics test, after: box_margin 6 mm, top_clear 10 mm and box_gap 50 mm (before is the defaults). Electronics Lid: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 16,
+      "role": "Two push screws, four stand screws, four bridge screws, two LED arm screws, four lid screws"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 7,
+      "role": "Focus clamp, four camera cover screws, two sample table screws"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 23,
+      "role": "Stage: two push screws, two LED arm; four stand legs; four bridge posts and the focus clamp; four cover pillars; two in the sample table; four box lugs"
+    }
+  ],
+  "sources": [
+    "OpenFlexure Microscope low-cost build (https://build.openflexure.org/openflexure-microscope/latest/low_cost_microscope.html) and its bill of materials: used only as a parts and assembly reference (a flexure stage moved by M3 screws, the Raspberry Pi Camera Module v2 lens reversed as the optics, a Raspberry Pi 4, a 5 mm LED in place of the illumination board). No geometry, STL, 3MF or STEP taken from it; this design is original",
+    "Raspberry Pi Camera Module 3 product brief, physical specification, as in pi-timelapse-camera-pod: board 25 x 23.862 x 1.12 mm, 2.2 mm holes on a 21 x 12.5 mm pattern, connector 3.2 mm deep; the brief says the board and holes are as Camera Module 2",
+    "Raspberry Pi 4 Model B mechanical drawing RP-008343-DS-1, as raspberry-pi-4-case-with-fan: board 85 x 56 mm, holes 2.7 mm on 58 x 49 mm from 3.5 mm in, camera connector 45 mm from the left edge, connector heights",
+    "M3 x 5.7 insert, M3 screws: hardware/INVENTORY.md; M3 clearance 3.4 mm (ISO 273); ISO 4762 head 5.5 x 3 mm",
+    "Assumed: Camera Module v2 lens holder 8.5 mm square and 4.5 mm tall; lens 6 mm across, in a 3 mm seat; tube length 32 mm and the working distance it gives; 5 mm LED with a 5.8 x 1 mm flange and 8.6 mm below it; Pi 4 board 1.4 mm thick; camera connector 11.5 mm from the board's bottom edge (scaled)",
+    "Untested: flexure stiffness, fatigue and the force the push screws need; image quality and focus"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
