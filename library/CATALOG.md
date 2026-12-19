@@ -99,6 +99,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
@@ -155,6 +156,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -167,6 +169,7 @@ Phone, tablet, headphone, controller and tool stands.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
@@ -283,6 +286,20 @@ A printed bumper tray for an Arduino UNO R3: a floor, a wall round the board and
 - **Related:** screw-and-insert-bosses, fit-test-coupon, din-rail-mount-clip
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [arduino-uno-bumper/](arduino-uno-bumper/)
+
+### Bayonet twist-lock mount
+
+Folder and id: `bayonet-twist-lock-mount`
+
+A quick-release bayonet mount: a square receiver plate, screwed to a panel from behind into four heat-set inserts, with a lip, lug notches, an undercut groove, stop blocks and a printed detent tongue; and an adapter (flange, spigot and 2 to 4 ramped lugs) that drops in through the notches and turns by lock_ang until its lugs meet the stops under the lip and the detent dome clicks into the flange.
+
+- **Teaches:** Rotary engagement: lugs that pass axially through notches, then turn under a lip to hold axially, with a ramp on each lug's leading top edge to draw it under, stops that set the lock angle, and a detent that holds it. Every angular feature (notches, stops, the detent and its holes) is set from the lug frame, so the lug count and diameter can change while the lock angle, the clamp gap and the detent position stay put.
+- **Use for:** multi-part-printed-assembly, wall-mount, device-stand
+- **Parameters:** `n`, `D`, `lock_ang`, `clamp_gap`, `fit_c`
+- **SolidCraft features:** solid.extrude join and cut on XY and YZ planes, sketch.pattern.circular with a count expression, solid.pattern.circular of a feature with a count expression, sketch.line points with cos and sin expressions (stops at lock_ang), solid.sphere join (detent dome), solid.hole simple, solid.move rotate (lock turn, lock check) and translate, body.print_face, inspect.interference, file.save of each subassembly
+- **Related:** snap-fit-latch, screw-and-insert-bosses, fit-test-coupon, wall-hook-keyhole
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [bayonet-twist-lock-mount/](bayonet-twist-lock-mount/)
 
 ### Bearing pillow block
 

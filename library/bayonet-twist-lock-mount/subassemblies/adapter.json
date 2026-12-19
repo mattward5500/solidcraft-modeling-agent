@@ -1,0 +1,793 @@
+{
+  "format": "solidcraft/95",
+  "name": "adapter",
+  "units": "mm",
+  "params": [
+    {
+      "name": "n",
+      "expr": "3",
+      "unit": "",
+      "comment": "Number of lugs, notches and stops. Range 2 to 4.",
+      "model": false
+    },
+    {
+      "name": "D",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Bore diameter: the spigot's nominal size. Range 24 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "lock_ang",
+      "expr": "35 deg",
+      "unit": "deg",
+      "comment": "Turn from unlocked to locked, set by the stops. Range 30 to 40 deg; past 40 the stops of four lugs on a 24 mm bore reach the next notch.",
+      "model": false
+    },
+    {
+      "name": "clamp_gap",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Axial gap between each lug's flat top and the lip's underside when locked: the play the lock allows. 0 is line to line. Range 0 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "fit_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap between spigot and bore. Set it from fit-test-coupon. Range 0.15 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "lug_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: lug width across.",
+      "model": false
+    },
+    {
+      "name": "lug_r",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far each lug stands out from the spigot.",
+      "model": false
+    },
+    {
+      "name": "lug_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: lug height.",
+      "model": false
+    },
+    {
+      "name": "ramp_l",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: ramp length along the lug's leading top edge.",
+      "model": false
+    },
+    {
+      "name": "ramp_h",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed: ramp drop at the lug's leading face.",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: lip thickness.",
+      "model": false
+    },
+    {
+      "name": "gb",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed: room under the lugs, above the panel.",
+      "model": false
+    },
+    {
+      "name": "lug_c",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: gap round each lug in its notch and in the groove.",
+      "model": false
+    },
+    {
+      "name": "stop_w",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: stop block width.",
+      "model": false
+    },
+    {
+      "name": "fl_t",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed: flange thickness; takes the 5.7 mm inserts with 1 mm under them.",
+      "model": false
+    },
+    {
+      "name": "tw",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: detent tongue width.",
+      "model": false
+    },
+    {
+      "name": "tl",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed: detent tongue length.",
+      "model": false
+    },
+    {
+      "name": "det_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: detent tongue thickness.",
+      "model": false
+    },
+    {
+      "name": "slot_s",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed: slot round the tongue.",
+      "model": false
+    },
+    {
+      "name": "dome_r",
+      "expr": "1.25 mm",
+      "unit": "mm",
+      "comment": "Fixed: detent dome sphere radius.",
+      "model": false
+    },
+    {
+      "name": "dome_h",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far the dome stands above the plate.",
+      "model": false
+    },
+    {
+      "name": "det_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Fixed: radial gap round the dome in the flange's holes.",
+      "model": false
+    },
+    {
+      "name": "insert_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: hole for the M3 x 5.7 heat-set insert (inventory).",
+      "model": false
+    },
+    {
+      "name": "insert_depth",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: insert hole depth.",
+      "model": false
+    },
+    {
+      "name": "r_b",
+      "expr": "D / 2",
+      "unit": "mm",
+      "comment": "Derived: bore radius.",
+      "model": false
+    },
+    {
+      "name": "r_s",
+      "expr": "D / 2 - fit_c",
+      "unit": "mm",
+      "comment": "Derived: spigot radius.",
+      "model": false
+    },
+    {
+      "name": "r_o",
+      "expr": "r_s + lug_r",
+      "unit": "mm",
+      "comment": "Derived: lug outer face, from the axis.",
+      "model": false
+    },
+    {
+      "name": "r_g",
+      "expr": "sqrt(r_o ^ 2 + (lug_w / 2) ^ 2) + lug_c",
+      "unit": "mm",
+      "comment": "Derived: groove radius, lug_c past the lugs' outer corners.",
+      "model": false
+    },
+    {
+      "name": "r_n",
+      "expr": "r_o + lug_c",
+      "unit": "mm",
+      "comment": "Derived: notch length from the axis.",
+      "model": false
+    },
+    {
+      "name": "nw",
+      "expr": "lug_w + 2 * lug_c",
+      "unit": "mm",
+      "comment": "Derived: notch width.",
+      "model": false
+    },
+    {
+      "name": "Pt",
+      "expr": "gb + lug_h + clamp_gap + lip_t",
+      "unit": "mm",
+      "comment": "Derived: receiver plate thickness.",
+      "model": false
+    },
+    {
+      "name": "z_lu",
+      "expr": "Pt - lip_t",
+      "unit": "mm",
+      "comment": "Derived: the lip's underside, top of the groove.",
+      "model": false
+    },
+    {
+      "name": "z_lt",
+      "expr": "z_lu - clamp_gap",
+      "unit": "mm",
+      "comment": "Derived: the lugs' flat tops.",
+      "model": false
+    },
+    {
+      "name": "z_lb",
+      "expr": "z_lt - lug_h",
+      "unit": "mm",
+      "comment": "Derived: the lugs' and spigot's bottom.",
+      "model": false
+    },
+    {
+      "name": "y_d",
+      "expr": "r_g + 1.5 mm + slot_s + tw / 2",
+      "unit": "mm",
+      "comment": "Derived: the detent tongue's centre line and the dome's Y; 1.5 mm of wall outside the groove.",
+      "model": false
+    },
+    {
+      "name": "tx1",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Derived: the tongue's free end, X; the dome sits at X = 0.",
+      "model": false
+    },
+    {
+      "name": "tx0",
+      "expr": "tx1 - tl",
+      "unit": "mm",
+      "comment": "Derived: the tongue's root, X.",
+      "model": false
+    },
+    {
+      "name": "Ph",
+      "expr": "y_d + tw / 2 + slot_s + 3 mm",
+      "unit": "mm",
+      "comment": "Derived: half the receiver plate's side.",
+      "model": false
+    },
+    {
+      "name": "ec",
+      "expr": "Ph - 5 mm",
+      "unit": "mm",
+      "comment": "Derived: the mounting inserts' X and Y.",
+      "model": false
+    },
+    {
+      "name": "dome_a",
+      "expr": "sqrt(dome_h * (2 * dome_r - dome_h))",
+      "unit": "mm",
+      "comment": "Derived: radius of the dome where it leaves the plate.",
+      "model": false
+    },
+    {
+      "name": "dd",
+      "expr": "2 * (dome_a + det_c)",
+      "unit": "mm",
+      "comment": "Derived: diameter of the flange's detent holes.",
+      "model": false
+    },
+    {
+      "name": "r_f",
+      "expr": "y_d + dd / 2 + 2.5 mm",
+      "unit": "mm",
+      "comment": "Derived: flange radius, 2.5 mm past the detent holes.",
+      "model": false
+    },
+    {
+      "name": "ri",
+      "expr": "r_f - 5 mm",
+      "unit": "mm",
+      "comment": "Derived: radius of the flange's two top inserts.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "2 * r_f",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "2 * r_s",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Flange",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "Pt"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 28.111610916373067,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 56.223221832746134,
+            "param": "d2"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Flange",
+      "suppressed": false,
+      "body_names": [
+        "Adapter"
+      ],
+      "requested_body_names": [
+        "Adapter"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "fl_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Spigot",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_lb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 14.8,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 29.6,
+            "param": "d5"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Spigot",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Pt - z_lb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Adapter"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lug",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "r_s - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-4.0, 0.9999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "-lug_w / 2",
+              "y": "z_lb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.0, 0.9999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "lug_w / 2",
+              "y": "z_lb"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [4.0, 2.9999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "lug_w / 2",
+              "y": "z_lt - ramp_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [1.0, 3.9999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "lug_w / 2 - ramp_l",
+              "y": "z_lt"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-4.0, 3.9999999999999996],
+            "fixed": true,
+            "exprs": {
+              "x": "-lug_w / 2",
+              "y": "z_lt"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 5,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Lug",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lug_r + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Adapter"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Lug Pattern",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "type": "pattern",
+      "features": [6],
+      "pattern": {
+        "type": "circular",
+        "origin": [
+          "0 mm",
+          "0 mm",
+          "0 mm"
+        ],
+        "axis": [0.0, 0.0, 1.0],
+        "count": "n",
+        "angle": "360 deg"
+      },
+      "blend_copies_together": true
+    },
+    {
+      "id": 8,
+      "name": "Detent Hole Entry",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Adapter"
+      ],
+      "type": "hole",
+      "position": [0.0, 24.243903091169937, 7.1],
+      "at": [
+        "y_d * cos(90 deg)",
+        "y_d * sin(90 deg)",
+        "Pt"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "dd",
+      "depth": "fl_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Detent Hole Lock",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Adapter"
+      ],
+      "type": "hole",
+      "position": [13.905731538273361, 19.859442778676062, 7.1],
+      "at": [
+        "y_d * cos(90 deg - lock_ang)",
+        "y_d * sin(90 deg - lock_ang)",
+        "Pt"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "dd",
+      "depth": "fl_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Top Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Adapter"
+      ],
+      "type": "hole",
+      "position": [23.111610916373067, 0.0, 14.1],
+      "at": [
+        "ri",
+        "0 mm",
+        "Pt + fl_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Top Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Adapter"
+      ],
+      "type": "hole",
+      "position": [-23.111610916373067, 0.0, 14.1],
+      "at": [
+        "-ri",
+        "0 mm",
+        "Pt + fl_t"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "insert_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Lock Turn",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "type": "move",
+      "bodies": [
+        "Adapter"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 0.0, 1.0],
+      "origin": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "angle": "lock_ang"
+    }
+  ],
+  "next_id": 13,
+  "next_component_color_index": 0,
+  "favorites": [
+    "D",
+    "clamp_gap",
+    "fit_c",
+    "lock_ang",
+    "n"
+  ]
+}
