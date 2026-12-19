@@ -1,0 +1,796 @@
+{
+  "id": "raspberry-pi-4-case-with-fan",
+  "name": "Raspberry Pi 4 case with fan",
+  "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",
+  "teaches": "Keeping location and retention apart in an electronics case: pins on the standoffs locate the board through its own holes, posts under the lid trap it, a pocket locates the fan and a guard traps it, and a flange traps the light pipe, so the board itself needs no screws.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid.",
+  "related": [
+    "electronics-enclosure",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "box-with-lift-off-lid"
+  ],
+  "tags": [
+    "raspberry pi",
+    "pi 4",
+    "enclosure",
+    "fan",
+    "30 mm fan",
+    "fan guard",
+    "light pipe",
+    "locating pins",
+    "heat-set insert",
+    "M3",
+    "assembly",
+    "exploded",
+    "fdm"
+  ],
+  "interfaces": [
+    "Board on four locating pins through its 2.7 mm holes, on post_od standoffs",
+    "Lid on the base rim, four M3 x 10 into corner boss inserts; four lid posts trap the board clamp_gap above it",
+    "Adafruit 3368 30 x 30 x 8 fan in a lid pocket over the SoC; fan guard over it, four M3 x 8 into lid inserts",
+    "Light pipe through a lid bore over the LEDs, trapped by its flange under the lid",
+    "Edge connector cutouts as electronics-enclosure"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded",
+    "sketch.slot.center_to_center",
+    "solid.extrude join and cut",
+    "solid.hole simple and ISO 4762 clearance",
+    "solid.pattern.rectangular",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Side wall thickness",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "floor_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Base floor thickness",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "board_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Least gap from the board's long edges to the inside walls",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "standoff_h",
+      "default": 5,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Standoff height: room under the board for its underside parts",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "top_clear",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Space between the tallest connector and the lid",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "port_clear",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Least gap between a connector's front and the inside wall",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "plug_margin",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Room per side round each connector face in its cutout, for the plug moulding",
+      "source": "electronics-enclosure default; measure your cables"
+    },
+    {
+      "name": "lid_t",
+      "default": 5,
+      "min": 4.5,
+      "max": 7,
+      "unit": "mm",
+      "purpose": "Lid thickness",
+      "source": "electronics-enclosure default; holds the 3.3 mm counterbores and the 2 mm fan pocket"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Wall round each M3 insert",
+      "source": "Insert maker's minimum 1.6 mm (hardware/INVENTORY.md)"
+    },
+    {
+      "name": "boss_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Least gap between a corner boss and the board's corner",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "tip_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Space below each screw tip",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "vent_count",
+      "default": 7,
+      "min": 3,
+      "max": 9,
+      "unit": "",
+      "purpose": "Floor vent slots",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "vent_w",
+      "default": 2,
+      "min": 1.5,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Floor vent slot width",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "vent_pitch",
+      "default": 5,
+      "min": 4,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Floor vent slot pitch",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "vent_len",
+      "default": 30,
+      "min": 15,
+      "max": 34,
+      "unit": "mm",
+      "purpose": "Floor vent slot length",
+      "source": "electronics-enclosure default"
+    },
+    {
+      "name": "post_od",
+      "default": 5.5,
+      "min": 5,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Standoff and clamp post diameter",
+      "source": "Inside the 6 mm keep-out pad round each hole on the Raspberry Pi 4 mechanical drawing"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap between each locating pin and the 2.7 mm board hole, and round the pin tip in its post bore",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pin_proud",
+      "default": 1.5,
+      "min": 1,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "How far each pin stands above the board's top",
+      "source": "Proposed default; more than clamp_gap so the board can't leave its pins"
+    },
+    {
+      "name": "clamp_gap",
+      "default": 0.2,
+      "min": 0,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap between each clamp post and the board's top",
+      "source": "Proposed default: the board is held captive, not squeezed"
+    },
+    {
+      "name": "fan_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap per side round the fan in its pocket and in the guard",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pocket_d",
+      "default": 2,
+      "min": 1.5,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Fan pocket depth in the lid",
+      "source": "Proposed default"
+    },
+    {
+      "name": "fan_open_d",
+      "default": 28,
+      "min": 24,
+      "max": 29,
+      "unit": "mm",
+      "purpose": "Air opening through the lid under the fan",
+      "source": "Proposed default: just inside the 30 mm frame"
+    },
+    {
+      "name": "fan_clamp",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap between the fan's top and the guard",
+      "source": "Proposed default"
+    },
+    {
+      "name": "guard_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Guard wall round the fan",
+      "source": "Proposed default"
+    },
+    {
+      "name": "guard_flange_t",
+      "default": 3,
+      "min": 2.5,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Guard flange thickness under the screw heads",
+      "source": "Proposed default; an M3 x 8 then reaches 5 mm into a 5.7 mm insert"
+    },
+    {
+      "name": "guard_top_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Guard grille plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slot_w",
+      "default": 2,
+      "min": 1.5,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Guard grille slot width",
+      "source": "Proposed default; under 2.5 mm against fingers"
+    },
+    {
+      "name": "pipe_d",
+      "default": 5,
+      "min": 4,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Light pipe diameter",
+      "source": "Proposed default; 5 mm covers both LEDs"
+    },
+    {
+      "name": "pipe_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round the light pipe in its lid bore",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pipe_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Gap from the light pipe's end down to the board's top",
+      "source": "Proposed default: above the LEDs"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 29469.365,
+      "bbox_min": [
+        -49.844,
+        -33.0,
+        0
+      ],
+      "bbox_max": [
+        54.0,
+        33.0,
+        26.4
+      ],
+      "note": "Bounding boxes worked by hand (hand.py): cav_hw = 28 + max(board_gap, audio overhang 2.5 + port_clear) = 31; corner_hl = 42.5 - 3 + 2 + sqrt(7.5^2 - 4^2) = 47.844; cav_xp = 42.5 + 3 + 0.5 + 4 + 2 = 52; z_rim = 2 + 5 + 1.4 + 16 + 2 = 26.4; lid to 31.4, clamp posts down to the board's top + clamp_gap = 8.6. Base volume frozen from the build (cutouts through the rounded corner bosses are not worked by hand)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 31727.61,
+      "bbox_min": [
+        -49.844,
+        -33.0,
+        8.6
+      ],
+      "bbox_max": [
+        54.0,
+        33.0,
+        31.4
+      ],
+      "note": "Bounding box worked by hand as for the Base. Volume frozen from the build (the counterbores come from SolidCraft's ISO 4762 clearance table)."
+    },
+    {
+      "case": {},
+      "body": "Fan Guard",
+      "volume_mm3": 3792.717,
+      "bbox_min": [
+        -37.2,
+        -19.45,
+        31.4
+      ],
+      "bbox_max": [
+        10.7,
+        28.45,
+        39.6
+      ],
+      "note": "Worked by hand: two flange arms (slots 2*gs long, ear_r 3.5) x 3 + wall square 34.4^2 x 8.2 - their overlap x 3 - pocket 30.4^2 x 6.2 - six 2 x 24 slots x 2 - four 3.4 mm holes x 3 = 3792.717; gs = 15.2 + 2 + 2.75 + 0.5 = 20.45."
+    },
+    {
+      "case": {},
+      "body": "Light Pipe",
+      "volume_mm3": 462.109,
+      "bbox_min": [
+        -43.25,
+        -21.4,
+        9.4
+      ],
+      "bbox_max": [
+        -36.75,
+        -14.9,
+        31.9
+      ],
+      "note": "Worked by hand: pi/4 x 5^2 x (31.9 - 9.4) + pi/4 x (6.5^2 - 5^2) x 1.5 = 462.109."
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "5 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "7 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "vent_count": "9",
+        "vent_w": "2.5 mm",
+        "vent_pitch": "6 mm",
+        "vent_len": "34 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "2 mm",
+        "clamp_gap": "0.5 mm",
+        "fan_clear": "0.5 mm",
+        "pocket_d": "2.5 mm",
+        "fan_open_d": "29 mm",
+        "fan_clamp": "0.4 mm",
+        "guard_wall": "3 mm",
+        "guard_flange_t": "4 mm",
+        "guard_top_t": "3 mm",
+        "slot_w": "2.5 mm",
+        "pipe_d": "5 mm",
+        "pipe_clear": "0.3 mm",
+        "pipe_gap": "2 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 49641.633,
+      "bbox_min": [
+        -51.483,
+        -34.5,
+        0
+      ],
+      "bbox_max": [
+        56.0,
+        34.5,
+        33.4
+      ],
+      "note": "Same method, every parameter at its maximum; volume frozen from the build"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "5 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "7 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "vent_count": "9",
+        "vent_w": "2.5 mm",
+        "vent_pitch": "6 mm",
+        "vent_len": "34 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "2 mm",
+        "clamp_gap": "0.5 mm",
+        "fan_clear": "0.5 mm",
+        "pocket_d": "2.5 mm",
+        "fan_open_d": "29 mm",
+        "fan_clamp": "0.4 mm",
+        "guard_wall": "3 mm",
+        "guard_flange_t": "4 mm",
+        "guard_top_t": "3 mm",
+        "slot_w": "2.5 mm",
+        "pipe_d": "5 mm",
+        "pipe_clear": "0.3 mm",
+        "pipe_gap": "2 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 47940.888,
+      "bbox_min": [
+        -51.483,
+        -34.5,
+        12.9
+      ],
+      "bbox_max": [
+        56.0,
+        34.5,
+        40.4
+      ],
+      "note": "Same method, every parameter at its maximum; volume frozen from the build"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "5 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "7 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "vent_count": "9",
+        "vent_w": "2.5 mm",
+        "vent_pitch": "6 mm",
+        "vent_len": "34 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "2 mm",
+        "clamp_gap": "0.5 mm",
+        "fan_clear": "0.5 mm",
+        "pocket_d": "2.5 mm",
+        "fan_open_d": "29 mm",
+        "fan_clamp": "0.4 mm",
+        "guard_wall": "3 mm",
+        "guard_flange_t": "4 mm",
+        "guard_top_t": "3 mm",
+        "slot_w": "2.5 mm",
+        "pipe_d": "5 mm",
+        "pipe_clear": "0.3 mm",
+        "pipe_gap": "2 mm"
+      },
+      "body": "Fan Guard",
+      "volume_mm3": 5960.809,
+      "bbox_min": [
+        -38.5,
+        -20.75,
+        40.4
+      ],
+      "bbox_max": [
+        12.0,
+        29.75,
+        49.3
+      ],
+      "note": "Same method, every parameter at its maximum; volume and box by hand"
+    },
+    {
+      "case": {
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "5 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "7 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "vent_count": "9",
+        "vent_w": "2.5 mm",
+        "vent_pitch": "6 mm",
+        "vent_len": "34 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "2 mm",
+        "clamp_gap": "0.5 mm",
+        "fan_clear": "0.5 mm",
+        "pocket_d": "2.5 mm",
+        "fan_open_d": "29 mm",
+        "fan_clamp": "0.4 mm",
+        "guard_wall": "3 mm",
+        "guard_flange_t": "4 mm",
+        "guard_top_t": "3 mm",
+        "slot_w": "2.5 mm",
+        "pipe_d": "5 mm",
+        "pipe_clear": "0.3 mm",
+        "pipe_gap": "2 mm"
+      },
+      "body": "Light Pipe",
+      "volume_mm3": 540.648,
+      "bbox_min": [
+        -43.25,
+        -21.4,
+        14.4
+      ],
+      "bbox_max": [
+        -36.75,
+        -14.9,
+        40.9
+      ],
+      "note": "Same method, every parameter at its maximum; volume and box by hand"
+    },
+    {
+      "case": {
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "vent_count": "3",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "4 mm",
+        "vent_len": "15 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "1 mm",
+        "clamp_gap": "0 mm",
+        "fan_clear": "0.1 mm",
+        "pocket_d": "1.5 mm",
+        "fan_open_d": "24 mm",
+        "fan_clamp": "0.1 mm",
+        "guard_wall": "1.6 mm",
+        "guard_flange_t": "2.5 mm",
+        "guard_top_t": "1.6 mm",
+        "slot_w": "1.5 mm",
+        "pipe_d": "4 mm",
+        "pipe_clear": "0.1 mm",
+        "pipe_gap": "0.5 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 22844.954,
+      "bbox_min": [
+        -48.924,
+        -32.3,
+        0
+      ],
+      "bbox_max": [
+        53.0,
+        32.3,
+        24.0
+      ],
+      "note": "Same method, every parameter at its minimum; volume frozen from the build"
+    },
+    {
+      "case": {
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "vent_count": "3",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "4 mm",
+        "vent_len": "15 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "1 mm",
+        "clamp_gap": "0 mm",
+        "fan_clear": "0.1 mm",
+        "pocket_d": "1.5 mm",
+        "fan_open_d": "24 mm",
+        "fan_clamp": "0.1 mm",
+        "guard_wall": "1.6 mm",
+        "guard_flange_t": "2.5 mm",
+        "guard_top_t": "1.6 mm",
+        "slot_w": "1.5 mm",
+        "pipe_d": "4 mm",
+        "pipe_clear": "0.1 mm",
+        "pipe_gap": "0.5 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 27791.251,
+      "bbox_min": [
+        -48.924,
+        -32.3,
+        7.0
+      ],
+      "bbox_max": [
+        53.0,
+        32.3,
+        28.5
+      ],
+      "note": "Same method, every parameter at its minimum; volume frozen from the build"
+    },
+    {
+      "case": {
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "vent_count": "3",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "4 mm",
+        "vent_len": "15 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "1 mm",
+        "clamp_gap": "0 mm",
+        "fan_clear": "0.1 mm",
+        "pocket_d": "1.5 mm",
+        "fan_open_d": "24 mm",
+        "fan_clamp": "0.1 mm",
+        "guard_wall": "1.6 mm",
+        "guard_flange_t": "2.5 mm",
+        "guard_top_t": "1.6 mm",
+        "slot_w": "1.5 mm",
+        "pipe_d": "4 mm",
+        "pipe_clear": "0.1 mm",
+        "pipe_gap": "0.5 mm"
+      },
+      "body": "Fan Guard",
+      "volume_mm3": 3111.659,
+      "bbox_min": [
+        -36.7,
+        -18.95,
+        28.5
+      ],
+      "bbox_max": [
+        10.2,
+        27.95,
+        36.7
+      ],
+      "note": "Same method, every parameter at its minimum; volume and box by hand"
+    },
+    {
+      "case": {
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "vent_count": "3",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "4 mm",
+        "vent_len": "15 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "1 mm",
+        "clamp_gap": "0 mm",
+        "fan_clear": "0.1 mm",
+        "pocket_d": "1.5 mm",
+        "fan_open_d": "24 mm",
+        "fan_clamp": "0.1 mm",
+        "guard_wall": "1.6 mm",
+        "guard_flange_t": "2.5 mm",
+        "guard_top_t": "1.6 mm",
+        "slot_w": "1.5 mm",
+        "pipe_d": "4 mm",
+        "pipe_clear": "0.1 mm",
+        "pipe_gap": "0.5 mm"
+      },
+      "body": "Light Pipe",
+      "volume_mm3": 286.965,
+      "bbox_min": [
+        -42.75,
+        -20.9,
+        7.5
+      ],
+      "bbox_max": [
+        -37.25,
+        -15.4,
+        29.0
+      ],
+      "note": "Same method, every parameter at its minimum; volume and box by hand"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 8,
+      "role": "Four in the base's corner bosses for the lid, four in the lid for the fan guard"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Lid screws into the corner boss inserts"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 4,
+      "role": "Fan guard screws into the lid inserts"
+    }
+  ],
+  "sources": [
+    "Raspberry Pi 4 Model B mechanical drawing RP-008343-DS-1 (https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf): board 85 x 56, corner radius 3, holes 3.5 in at 58 x 49 pitch, 2.7 mm, connector positions and heights (as electronics-enclosure); 40-pin header 29 mm from the first hole, Z = 8.5; SoC centre 3.5 + 25.75 from the left edge and 32.5 up, Z = 2.4; 6 mm pads round the holes",
+    "Scaled from that drawing (about +/-0.2 mm): connector widths, overhangs and depths (as electronics-enclosure), the display and camera connectors, and the two LEDs at the board's left edge, about 0.7 mm in at 8.1 and 11.6 mm up",
+    "Adafruit 3368 Miniature 5V Cooling Fan for Raspberry Pi (https://www.adafruit.com/products/3368): 30 x 30 x 8 mm, 5 V, 0.2 A, 80 mm leads",
+    "M3 x 5.7 insert (D1 4.6, L 5.7, hole 4.0, wall 1.6) and M3 ISO 4762 screws from hardware/INVENTORY.md; clearances from library/fit-test-coupon",
+    "Assumed: board thickness 1.4 mm; that the two parts at the left edge are the power and activity LEDs; the header's 50.8 x 5.08 mm body"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
