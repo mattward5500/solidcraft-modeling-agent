@@ -117,6 +117,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
+| [Detent rotary selector knob](detent-rotary-selector-knob/) | Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
@@ -197,6 +198,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [Detent rotary selector knob](detent-rotary-selector-knob/) | Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick. | validated_cad |
 | [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
@@ -518,6 +520,20 @@ A desk voice recorder in three printed parts: a faceplate with a speaker grille,
 - **Related:** desktop-bluetooth-speaker, speaker-driver-mount, raspberry-pi-4-case-with-fan, smart-sensor-node, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desktop-voice-recorder/](desktop-voice-recorder/)
+
+### Detent rotary selector knob
+
+Folder and id: `detent-rotary-selector-knob`
+
+A rotary selector knob with click stops: knob-on-shaft's D-bore, flutes and pointer on a skirt with one V-notch per position, and a detent plate clamped under the control's nut whose curved flexure arm drops a V-nub into the notch facing it; ticks on the plate mark the positions. Changing the position count keeps every notch on the nub and every tick under the pointer.
+
+- **Teaches:** Indexing a detent from one parameter: the notch under the nub and the tick under the pointer are each one feature, patterned npos times about the axis from that start, so any count keeps the detent and the marks aligned; the click comes from a curved flexure arm long enough (an arc, not a short upright) to take the notch depth at a low strain.
+- **Use for:** replacement-part, multi-part-printed-assembly
+- **Parameters:** `npos`, `pos`, `arm_ang`
+- **SolidCraft features:** solid.pattern.circular of features with a parameter count (notches, ticks, flutes), sketch.arc.center_point annular sectors (post, flexure arm), sketch.line closed triangles (notch, nub), solid.extrude join and cut, solid.hole simple, solid.move rotate (knob position), body.print_face, inspect.interference, file.save of each subassembly and of each checked pose
+- **Related:** knob-on-shaft, fit-test-coupon, snap-fit-latch, hand-operated-iris
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [detent-rotary-selector-knob/](detent-rotary-selector-knob/)
 
 ### Device stand
 

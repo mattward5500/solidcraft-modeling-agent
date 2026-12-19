@@ -1145,6 +1145,70 @@
       ]
     },
     {
+      "id": "detent-rotary-selector-knob",
+      "name": "Detent rotary selector knob",
+      "summary": "A rotary selector knob with click stops: knob-on-shaft's D-bore, flutes and pointer on a skirt with one V-notch per position, and a detent plate clamped under the control's nut whose curved flexure arm drops a V-nub into the notch facing it; ticks on the plate mark the positions. Changing the position count keeps every notch on the nub and every tick under the pointer.",
+      "teaches": "Indexing a detent from one parameter: the notch under the nub and the tick under the pointer are each one feature, patterned npos times about the axis from that start, so any count keeps the detent and the marks aligned; the click comes from a curved flexure arm long enough (an arc, not a short upright) to take the notch depth at a low strain.",
+      "use_for": [
+        "replacement-part",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick.",
+      "related": [
+        "knob-on-shaft",
+        "fit-test-coupon",
+        "snap-fit-latch",
+        "hand-operated-iris"
+      ],
+      "tags": [
+        "knob",
+        "rotary selector",
+        "detent",
+        "click",
+        "indexed",
+        "notches",
+        "flexure",
+        "cantilever",
+        "pointer",
+        "position marks",
+        "D-shaft",
+        "potentiometer",
+        "encoder",
+        "switch",
+        "pattern",
+        "fdm"
+      ],
+      "interfaces": [
+        "Knob on the shaft: knob-on-shaft's D-bore (6 mm shaft, 1.5 mm flat, 0.2 mm clearance, 8 mm engagement); measure your shaft",
+        "Detent plate on the panel: clamped under the control's nut on its threaded bushing (7.2 mm hole, M7 assumed), with two M3 panel screw holes on a 33 mm circle stopping it turning",
+        "Detent: a 90 deg V-nub on a 1.2 mm arc arm (50 deg long at 10.4 mm) in a 0.6 mm deep 90 deg V-notch on the knob's skirt; seated, the nub's tip stops 0.02 mm short of the notch's root",
+        "Marks: npos ticks on the plate, 0.8 mm wide, from 12.8 to 14.6 mm out, the first under the pointer at position 0",
+        "Knob over the plate: the skirt 0.5 mm above the plate; the skirt's 14 mm bore clears the nut and washer"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.pattern.circular of features with a parameter count (notches, ticks, flutes)",
+        "sketch.arc.center_point annular sectors (post, flexure arm)",
+        "sketch.line closed triangles (notch, nub)",
+        "solid.extrude join and cut",
+        "solid.hole simple",
+        "solid.move rotate (knob position)",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly and of each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/detent-rotary-selector-knob",
+      "parameters": [
+        "npos",
+        "pos",
+        "arm_ang"
+      ]
+    },
+    {
       "id": "device-stand",
       "name": "Device stand",
       "summary": "A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.",
