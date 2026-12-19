@@ -1,0 +1,699 @@
+{
+  "id": "servo-parallel-jaw-gripper",
+  "name": "Servo parallel-jaw gripper",
+  "summary": "A servo parallel-jaw gripper: a Hitec HS-311 standard servo hangs under a printed palm and turns a module 1 gear whose arm is one link of a parallelogram four-bar; an equal idler gear turns the other side's parallelogram the other way, so two jaws pinned to the links' far ends close from 50 mm to 4 mm with their faces parallel. Printed posts on the palm stop the links at both ends of the travel.",
+  "teaches": "Keeping a jaw parallel by mounting it on a parallelogram four-bar (two equal links on two pivots a fixed distance apart, the jaw pinned across their far ends), and driving two mirrored parallelograms from one servo through a pair of equal gears; every pose comes from one gap parameter through an asin expression, and the motion limits are printed posts placed from the same expressions, so each limit is a touch, not a guess.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Derive the link angle from the jaw gap with asin and turn every link about its own pivot by it, moving the jaws by the same angle's offset without turning them; build the left side as the right side mirrored with the left gear turned half a tooth so the pair meshes; put each stop post tangent to its link's side at its limit angle, and check it touches at the limit and overlaps 0.5 deg past it; check parallelism with two plates between the faces, one 0.1 mm narrower than the gap and one 0.2 mm wider; hang the servo in a pocket from below so the palm prints flat on its underside.",
+  "related": [
+    "self-centering-bench-gripper",
+    "motorized-display-turntable",
+    "hand-operated-iris",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "gripper",
+    "parallel jaw",
+    "end effector",
+    "robot arm",
+    "four-bar",
+    "parallelogram linkage",
+    "servo",
+    "HS-311",
+    "spur gears",
+    "gear pair",
+    "motion limits",
+    "travel stop",
+    "mechanism",
+    "poses",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Servo in the palm: the HS-311 case in a pocket from below (0.25 mm each side, its top 0.5 mm under the pocket's ceiling), its tabs against the palm's underside and held by four M3 x 8 up through the tab holes into heat-set inserts; the output boss and spline rise through a 14.6 mm hole",
+    "Driver Gear on the servo: a 6.1 mm socket over the 24 tooth, 6 mm spline, 2.5 mm deep, held by the servo's horn screw through a counterbored hole on the axis; the spline's teeth are not modelled (see Known limits)",
+    "Gear mesh: module 1, 24 teeth each, 20 degree involute, 0.1 mm backlash, centres 24 mm apart; the Idler Gear turns on an M3 x 10 pivot screw in a palm insert",
+    "Links on pivots: the Right and Left Links turn on M3 x 10 socket screws standing in palm inserts (the 3.4 mm hole on the 3 mm shank); the gears' arms and the links are the parallelograms' long sides, 30 mm, pivots 20 mm apart",
+    "Jaws to links: each jaw plate on two M3 x 8 screws into M3 x 3.4 short heat-set inserts in the links' far ends, the plate turning on the shanks",
+    "Stops: printed posts on the palm, 4 mm across: the outer links meet the open stops at gap_open, the gears' arms meet the closed stops at gap_closed",
+    "Wrist: two M3 clearance holes through the palm at X = +/-44, Y = -8 for the arm's wrist plate"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions with asin, sin and cos (link angle from the jaw gap, stop positions from the limit angles)",
+    "sketch.line closed polygon (involute gear outlines from gear.py)",
+    "sketch.rectangle.two_point and sketch.circle.center",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore, up and down",
+    "solid.move rotate about each pivot and translate (poses)",
+    "body.print_face",
+    "inspect.interference",
+    "file.save of each subassembly and of each checked pose"
+  ],
+  "parameters": [
+    {
+      "name": "gap_open",
+      "default": 50.0,
+      "min": 40.0,
+      "max": 56.0,
+      "unit": "mm",
+      "purpose": "Jaw gap at full open; the open stops are placed from it.",
+      "source": "Proposed default; links at 34.5 deg"
+    },
+    {
+      "name": "gap_closed",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Jaw gap at the closed limit; the closed stops are placed from it.",
+      "source": "Proposed default; at 3 mm the inner pins' bosses clear each other by 1 mm"
+    },
+    {
+      "name": "fl",
+      "default": 35.0,
+      "min": 25.0,
+      "max": 50.0,
+      "unit": "mm",
+      "purpose": "Finger length past the jaw plate.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pose",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Where the jaws are set: 0 full open, 0.5 half way in gap, 1 the closed limit.",
+      "source": "Set to 0, 0.5 and 1 for the checked poses"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Palm",
+      "volume_mm3": 41351.963,
+      "bbox_min": [
+        -52.0,
+        -14.0,
+        -14
+      ],
+      "bbox_max": [
+        52.0,
+        20.0,
+        5.5
+      ],
+      "note": "Full open (pose 0). Palm: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Driver Gear",
+      "volume_mm3": 3324.906,
+      "bbox_min": [
+        -0.98,
+        -12.98,
+        -4
+      ],
+      "bbox_max": [
+        34.0,
+        29.718,
+        5.5
+      ],
+      "note": "Full open (pose 0). Driver Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Idler Gear",
+      "volume_mm3": 3056.124,
+      "bbox_min": [
+        -34.0,
+        -12.995,
+        0.5
+      ],
+      "bbox_max": [
+        0.995,
+        29.718,
+        5.5
+      ],
+      "note": "Full open (pose 0). Idler Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Right Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        27.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        54.0,
+        29.718,
+        5.5
+      ],
+      "note": "Full open (pose 0). Right Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Left Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        -54.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        -27.0,
+        29.718,
+        5.5
+      ],
+      "note": "Full open (pose 0). Left Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Right Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        25.0,
+        18.718,
+        0.5
+      ],
+      "bbox_max": [
+        55.0,
+        65.718,
+        10
+      ],
+      "note": "Full open (pose 0). Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {},
+      "body": "Left Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        -55.0,
+        18.718,
+        0.5
+      ],
+      "bbox_max": [
+        -25.0,
+        65.718,
+        10
+      ],
+      "note": "Full open (pose 0). Left Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Driver Gear",
+      "volume_mm3": 3324.906,
+      "bbox_min": [
+        -0.991,
+        -12.991,
+        -4
+      ],
+      "bbox_max": [
+        24.991,
+        34.394,
+        5.5
+      ],
+      "note": "Closed limit (pose 1). Driver Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Idler Gear",
+      "volume_mm3": 3056.124,
+      "bbox_min": [
+        -24.986,
+        -12.986,
+        0.5
+      ],
+      "bbox_max": [
+        0.986,
+        34.394,
+        5.5
+      ],
+      "note": "Closed limit (pose 1). Idler Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Right Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        21.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        37.0,
+        34.394,
+        5.5
+      ],
+      "note": "Closed limit (pose 1). Right Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Left Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        -37.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        -21.0,
+        34.394,
+        5.5
+      ],
+      "note": "Closed limit (pose 1). Left Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Right Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        2.0,
+        23.394,
+        0.5
+      ],
+      "bbox_max": [
+        32.0,
+        70.394,
+        10
+      ],
+      "note": "Closed limit (pose 1). Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "1"
+      },
+      "body": "Left Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        -32.0,
+        23.394,
+        0.5
+      ],
+      "bbox_max": [
+        -2.0,
+        70.394,
+        10
+      ],
+      "note": "Closed limit (pose 1). Left Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "0.5"
+      },
+      "body": "Driver Gear",
+      "volume_mm3": 3324.906,
+      "bbox_min": [
+        -0.981,
+        -12.981,
+        -4
+      ],
+      "bbox_max": [
+        24.981,
+        34.492,
+        5.5
+      ],
+      "note": "Midpoint (pose 0.5). Driver Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "0.5"
+      },
+      "body": "Right Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        27.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        42.5,
+        34.492,
+        5.5
+      ],
+      "note": "Midpoint (pose 0.5). Right Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "pose": "0.5"
+      },
+      "body": "Right Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        13.5,
+        23.492,
+        0.5
+      ],
+      "bbox_max": [
+        43.5,
+        70.492,
+        10
+      ],
+      "note": "Midpoint (pose 0.5). Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm",
+        "pose": "1"
+      },
+      "body": "Palm",
+      "volume_mm3": 41351.963,
+      "bbox_min": [
+        -52.0,
+        -14.0,
+        -14
+      ],
+      "bbox_max": [
+        52.0,
+        20.0,
+        5.5
+      ],
+      "note": "All at max, closed limit. Palm: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm",
+        "pose": "1"
+      },
+      "body": "Driver Gear",
+      "volume_mm3": 3324.906,
+      "bbox_min": [
+        -0.962,
+        -12.962,
+        -4
+      ],
+      "bbox_max": [
+        24.962,
+        34.85,
+        5.5
+      ],
+      "note": "All at max, closed limit. Driver Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm",
+        "pose": "1"
+      },
+      "body": "Right Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        24.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        37.0,
+        34.85,
+        5.5
+      ],
+      "note": "All at max, closed limit. Right Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm",
+        "pose": "1"
+      },
+      "body": "Right Jaw",
+      "volume_mm3": 4217.366,
+      "bbox_min": [
+        5.0,
+        23.85,
+        0.5
+      ],
+      "bbox_max": [
+        35.0,
+        85.85,
+        10
+      ],
+      "note": "All at max, closed limit. Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm",
+        "pose": "1"
+      },
+      "body": "Left Jaw",
+      "volume_mm3": 4217.366,
+      "bbox_min": [
+        -35.0,
+        23.85,
+        0.5
+      ],
+      "bbox_max": [
+        -5.0,
+        85.85,
+        10
+      ],
+      "note": "All at max, closed limit. Left Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm"
+      },
+      "body": "Right Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        27.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        57.0,
+        27.361,
+        5.5
+      ],
+      "note": "All at max, full open. Right Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "56 mm",
+        "gap_closed": "10 mm",
+        "fl": "50 mm"
+      },
+      "body": "Right Jaw",
+      "volume_mm3": 4217.366,
+      "bbox_min": [
+        28.0,
+        16.361,
+        0.5
+      ],
+      "bbox_max": [
+        58.0,
+        78.361,
+        10
+      ],
+      "note": "All at max, full open. Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "40 mm",
+        "gap_closed": "3 mm",
+        "fl": "25 mm"
+      },
+      "body": "Palm",
+      "volume_mm3": 41351.963,
+      "bbox_min": [
+        -52.0,
+        -14.0,
+        -14
+      ],
+      "bbox_max": [
+        52.0,
+        20.0,
+        5.5
+      ],
+      "note": "All at min, full open. Palm: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "40 mm",
+        "gap_closed": "3 mm",
+        "fl": "25 mm"
+      },
+      "body": "Idler Gear",
+      "volume_mm3": 3056.124,
+      "bbox_min": [
+        -29.0,
+        -13.0,
+        0.5
+      ],
+      "bbox_max": [
+        1.0,
+        32.495,
+        5.5
+      ],
+      "note": "All at min, full open. Idler Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "40 mm",
+        "gap_closed": "3 mm",
+        "fl": "25 mm"
+      },
+      "body": "Left Link",
+      "volume_mm3": 1537.913,
+      "bbox_min": [
+        -49.0,
+        -5.0,
+        0.5
+      ],
+      "bbox_max": [
+        -27.0,
+        32.495,
+        5.5
+      ],
+      "note": "All at min, full open. Left Link: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_open": "40 mm",
+        "gap_closed": "3 mm",
+        "fl": "25 mm"
+      },
+      "body": "Right Jaw",
+      "volume_mm3": 2792.366,
+      "bbox_min": [
+        20.0,
+        21.495,
+        0.5
+      ],
+      "bbox_max": [
+        50.0,
+        58.495,
+        10
+      ],
+      "note": "All at min, full open. Right Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_closed": "3 mm",
+        "pose": "1"
+      },
+      "body": "Driver Gear",
+      "volume_mm3": 3324.906,
+      "bbox_min": [
+        -0.997,
+        -12.997,
+        -4
+      ],
+      "bbox_max": [
+        24.997,
+        34.287,
+        5.5
+      ],
+      "note": "gap_closed 3 mm, closed limit. Driver Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_closed": "3 mm",
+        "pose": "1"
+      },
+      "body": "Idler Gear",
+      "volume_mm3": 3056.124,
+      "bbox_min": [
+        -24.973,
+        -12.973,
+        0.5
+      ],
+      "bbox_max": [
+        0.973,
+        34.287,
+        5.5
+      ],
+      "note": "gap_closed 3 mm, closed limit. Idler Gear: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    },
+    {
+      "case": {
+        "gap_closed": "3 mm",
+        "pose": "1"
+      },
+      "body": "Left Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        -31.5,
+        23.287,
+        0.5
+      ],
+      "bbox_max": [
+        -1.5,
+        70.287,
+        10
+      ],
+      "note": "gap_closed 3 mm, closed limit. Left Jaw: volume and box worked by hand (hand.py: each body's outline layer by layer, turned or moved by the pose's link angle)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "hitec-hs-311-servo",
+      "quantity": 1,
+      "role": "Drives the Driver Gear on its 24 tooth spline"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 3,
+      "role": "Pivots for the Idler Gear and the two links"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 8,
+      "role": "Four jaw pins, four servo tab screws"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 7,
+      "role": "Three pivots in the palm's top, four servo screws in its underside"
+    },
+    {
+      "part": "m3x3.4-heat-set-insert-short",
+      "quantity": 4,
+      "role": "Jaw pins in the gears' arms and the links"
+    }
+  ],
+  "sources": [
+    "Hitec HS-311 dimension drawing and spec table, Hitec RCD product page (https://hitecrcd.com/search/product_home/HS-311): case 40 x 20 x 36.5 mm, tabs 52.8 x 2.5 mm with their underside 26.5 mm above the base, 4.5 mm holes 10.2 mm apart across and 33.9 / 13.9 mm either side of the output axis, horn seat 12.0 mm over the tab top, 24 tooth 6 mm spline, 3.0 to 3.7 kgf cm, 0.19 to 0.15 s/60 deg, 43 g",
+    "ServoCity HS-311 page (https://www.servocity.com/hs-311/): 202 deg maximum travel, about 96 deg with an average radio system",
+    "Hitec spec: operating travel 40 deg one side for a 400 us pulse change, used for the servo-travel check",
+    "M3 socket head screws (ISO 4762: head 5.5 x 3 mm), M3 x 5.7 and M3 x 3.4 heat-set inserts from hardware/INVENTORY.md",
+    "Gear outlines: 20 degree involute, module 1, 24 teeth, from gear.py (the same generator as library/motorized-display-turntable)",
+    "Mechanism: a parallelogram four-bar per jaw, the two sides coupled by equal spur gears; the link lengths, pivot spacing, jaw shape, stop positions and palm were designed for this entry and are original",
+    "Assumed (unconfirmed): the HS-311 output boss is 13.6 mm across and 2 mm tall, scaled from the drawing's side view; the horn screw's size is not on the drawing",
+    "Untested: grip force, backlash, gear and pivot wear, and the motion itself, which is checked in CAD at three poses and the two stop limits only"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
