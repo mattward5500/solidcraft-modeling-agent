@@ -1,0 +1,601 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n",
+    "expression": "3",
+    "comment": "Number of lugs, notches and stops. Range 2 to 4.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D",
+    "expression": "30 mm",
+    "comment": "Bore diameter: the spigot's nominal size. Range 24 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lock_ang",
+    "expression": "35 deg",
+    "comment": "Turn from unlocked to locked, set by the stops. Range 30 to 40 deg; past 40 the stops of four lugs on a 24 mm bore reach the next notch.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_gap",
+    "expression": "0.1 mm",
+    "comment": "Axial gap between each lug's flat top and the lip's underside when locked: the play the lock allows. 0 is line to line. Range 0 to 0.3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_c",
+    "expression": "0.2 mm",
+    "comment": "Radial gap between spigot and bore. Set it from fit-test-coupon. Range 0.15 to 0.3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lug_w",
+    "expression": "8 mm",
+    "comment": "Fixed: lug width across."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lug_r",
+    "expression": "3 mm",
+    "comment": "Fixed: how far each lug stands out from the spigot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lug_h",
+    "expression": "3 mm",
+    "comment": "Fixed: lug height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ramp_l",
+    "expression": "3 mm",
+    "comment": "Fixed: ramp length along the lug's leading top edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ramp_h",
+    "expression": "1 mm",
+    "comment": "Fixed: ramp drop at the lug's leading face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_t",
+    "expression": "3 mm",
+    "comment": "Fixed: lip thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gb",
+    "expression": "1 mm",
+    "comment": "Fixed: room under the lugs, above the panel."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lug_c",
+    "expression": "0.5 mm",
+    "comment": "Fixed: gap round each lug in its notch and in the groove."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stop_w",
+    "expression": "3 mm",
+    "comment": "Fixed: stop block width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fl_t",
+    "expression": "7 mm",
+    "comment": "Fixed: flange thickness; takes the 5.7 mm inserts with 1 mm under them."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw",
+    "expression": "6 mm",
+    "comment": "Fixed: detent tongue width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tl",
+    "expression": "14 mm",
+    "comment": "Fixed: detent tongue length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "det_t",
+    "expression": "2 mm",
+    "comment": "Fixed: detent tongue thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_s",
+    "expression": "1 mm",
+    "comment": "Fixed: slot round the tongue."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dome_r",
+    "expression": "1.25 mm",
+    "comment": "Fixed: detent dome sphere radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dome_h",
+    "expression": "0.6 mm",
+    "comment": "Fixed: how far the dome stands above the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "det_c",
+    "expression": "0.3 mm",
+    "comment": "Fixed: radial gap round the dome in the flange's holes."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_d",
+    "expression": "4 mm",
+    "comment": "Fixed: hole for the M3 x 5.7 heat-set insert (inventory)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_depth",
+    "expression": "6 mm",
+    "comment": "Fixed: insert hole depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_b",
+    "expression": "D / 2",
+    "comment": "Derived: bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_s",
+    "expression": "D / 2 - fit_c",
+    "comment": "Derived: spigot radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_o",
+    "expression": "r_s + lug_r",
+    "comment": "Derived: lug outer face, from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_g",
+    "expression": "sqrt(r_o ^ 2 + (lug_w / 2) ^ 2) + lug_c",
+    "comment": "Derived: groove radius, lug_c past the lugs' outer corners."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_n",
+    "expression": "r_o + lug_c",
+    "comment": "Derived: notch length from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nw",
+    "expression": "lug_w + 2 * lug_c",
+    "comment": "Derived: notch width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Pt",
+    "expression": "gb + lug_h + clamp_gap + lip_t",
+    "comment": "Derived: receiver plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lu",
+    "expression": "Pt - lip_t",
+    "comment": "Derived: the lip's underside, top of the groove."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lt",
+    "expression": "z_lu - clamp_gap",
+    "comment": "Derived: the lugs' flat tops."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lb",
+    "expression": "z_lt - lug_h",
+    "comment": "Derived: the lugs' and spigot's bottom."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_d",
+    "expression": "r_g + 1.5 mm + slot_s + tw / 2",
+    "comment": "Derived: the detent tongue's centre line and the dome's Y; 1.5 mm of wall outside the groove."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tx1",
+    "expression": "2.5 mm",
+    "comment": "Derived: the tongue's free end, X; the dome sits at X = 0."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tx0",
+    "expression": "tx1 - tl",
+    "comment": "Derived: the tongue's root, X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ph",
+    "expression": "y_d + tw / 2 + slot_s + 3 mm",
+    "comment": "Derived: half the receiver plate's side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ec",
+    "expression": "Ph - 5 mm",
+    "comment": "Derived: the mounting inserts' X and Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dome_a",
+    "expression": "sqrt(dome_h * (2 * dome_r - dome_h))",
+    "comment": "Derived: radius of the dome where it leaves the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dd",
+    "expression": "2 * (dome_a + det_c)",
+    "comment": "Derived: diameter of the flange's detent holes."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_f",
+    "expression": "y_d + dd / 2 + 2.5 mm",
+    "comment": "Derived: flange radius, 2.5 mm past the detent holes."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ri",
+    "expression": "r_f - 5 mm",
+    "comment": "Derived: radius of the flange's two top inserts."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Flange",
+    "offset": "Pt"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2 * r_f"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Flange",
+    "distance": "fl_t",
+    "name": "Flange",
+    "body_name": "Adapter"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Spigot",
+    "offset": "z_lb"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2 * r_s"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Spigot",
+    "distance": "Pt - z_lb",
+    "operation": "join",
+    "targets": [
+     "Adapter"
+    ],
+    "name": "Spigot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Lug",
+    "offset": "r_s - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-lug_w / 2",
+      "z_lb"
+     ],
+     [
+      "lug_w / 2",
+      "z_lb"
+     ],
+     [
+      "lug_w / 2",
+      "z_lt - ramp_h"
+     ],
+     [
+      "lug_w / 2 - ramp_l",
+      "z_lt"
+     ],
+     [
+      "-lug_w / 2",
+      "z_lt"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lug",
+    "distance": "lug_r + 1 mm",
+    "operation": "join",
+    "targets": [
+     "Adapter"
+    ],
+    "name": "Lug"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Lug"
+    ],
+    "axis": {
+     "origin": [
+      "0 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "n",
+    "name": "Lug Pattern"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "y_d * cos(90 deg)",
+     "y_d * sin(90 deg)",
+     "Pt"
+    ],
+    "diameter": "dd",
+    "depth": "fl_t",
+    "type": "simple",
+    "name": "Detent Hole Entry",
+    "targets": [
+     "Adapter"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "y_d * cos(90 deg - lock_ang)",
+     "y_d * sin(90 deg - lock_ang)",
+     "Pt"
+    ],
+    "diameter": "dd",
+    "depth": "fl_t",
+    "type": "simple",
+    "name": "Detent Hole Lock",
+    "targets": [
+     "Adapter"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "ri",
+     "0 mm",
+     "Pt + fl_t"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Top Insert 1",
+    "targets": [
+     "Adapter"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-ri",
+     "0 mm",
+     "Pt + fl_t"
+    ],
+    "diameter": "insert_d",
+    "depth": "insert_depth",
+    "type": "simple",
+    "name": "Top Insert 2",
+    "targets": [
+     "Adapter"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Adapter"
+    ],
+    "origin": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "lock_ang",
+    "name": "Lock Turn"
+   }
+  }
+ ]
+}

@@ -61,6 +61,73 @@
       ]
     },
     {
+      "id": "bayonet-twist-lock-mount",
+      "name": "Bayonet twist-lock mount",
+      "summary": "A quick-release bayonet mount: a square receiver plate, screwed to a panel from behind into four heat-set inserts, with a lip, lug notches, an undercut groove, stop blocks and a printed detent tongue; and an adapter (flange, spigot and 2 to 4 ramped lugs) that drops in through the notches and turns by lock_ang until its lugs meet the stops under the lip and the detent dome clicks into the flange.",
+      "teaches": "Rotary engagement: lugs that pass axially through notches, then turn under a lip to hold axially, with a ramp on each lug's leading top edge to draw it under, stops that set the lock angle, and a detent that holds it. Every angular feature (notches, stops, the detent and its holes) is set from the lug frame, so the lug count and diameter can change while the lock angle, the clamp gap and the detent position stay put.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "wall-mount",
+        "device-stand"
+      ],
+      "take_from_it": "Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked.",
+      "related": [
+        "snap-fit-latch",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "wall-hook-keyhole"
+      ],
+      "tags": [
+        "bayonet",
+        "twist lock",
+        "quarter turn",
+        "quick release",
+        "mount",
+        "lugs",
+        "ramp",
+        "detent",
+        "cantilever",
+        "stop",
+        "circular pattern",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Receiver to panel: four M3 screws from behind the panel into heat-set inserts in the receiver's underside",
+        "Adapter into receiver: n lugs pass down through n notches in the lip (lug_c gap round each), the spigot in the bore with fit_c radial gap, the flange seated on the plate",
+        "Lock: turn the adapter lock_ang (counterclockwise from above); each lug's ramp leads it under the lip and its leading face meets a stop block; the lug's flat top sits clamp_gap under the lip",
+        "Detent: a 1.25 mm radius dome, 0.6 mm high, on a 2 mm thick, 14 mm long tongue cut from the plate; it sits in a hole in the flange at the entry angle and another at the lock angle, and is pressed down between them",
+        "Adapter top: two heat-set inserts in the flange for whatever the adapter carries"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut on XY and YZ planes",
+        "sketch.pattern.circular with a count expression",
+        "solid.pattern.circular of a feature with a count expression",
+        "sketch.line points with cos and sin expressions (stops at lock_ang)",
+        "solid.sphere join (detent dome)",
+        "solid.hole simple",
+        "solid.move rotate (lock turn, lock check) and translate",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/bayonet-twist-lock-mount",
+      "parameters": [
+        "n",
+        "D",
+        "lock_ang",
+        "clamp_gap",
+        "fit_c"
+      ]
+    },
+    {
       "id": "bearing-pillow-block",
       "name": "Bearing pillow block",
       "summary": "A one-piece printed pillow block that holds a 608 ball bearing (8 x 22 x 7 mm) on a press fit, screwed down with two M3 socket head screws into heat-set inserts.",
