@@ -1,0 +1,1222 @@
+{
+  "format": "solidcraft/95",
+  "name": "bottle",
+  "units": "mm",
+  "params": [
+    {
+      "name": "cap_ml",
+      "expr": "500",
+      "unit": "",
+      "comment": "Brimful capacity in millilitres (to the finish top); sets the body's length. Range 250 to 750.",
+      "model": false
+    },
+    {
+      "name": "c_f",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Cap thread flank clearance, square to the flanks; changes the cap only. Range 0.2 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "fin_T",
+      "expr": "27.38 mm",
+      "unit": "mm",
+      "comment": "Fixed: 28-400 bottle finish thread outside diameter T (Cary 67BH28 sheet, 1.078 in).",
+      "model": false
+    },
+    {
+      "name": "fin_E",
+      "expr": "24.99 mm",
+      "unit": "mm",
+      "comment": "Fixed: 28-400 bottle finish neck diameter E, the thread root (0.984 in).",
+      "model": false
+    },
+    {
+      "name": "fin_I",
+      "expr": "21.69 mm",
+      "unit": "mm",
+      "comment": "Fixed: 28-400 finish bore I, the sheet's minimum (0.854 in).",
+      "model": false
+    },
+    {
+      "name": "fin_S",
+      "expr": "1.17 mm",
+      "unit": "mm",
+      "comment": "Fixed: 28-400 finish top to the top of the thread S (0.046 in).",
+      "model": false
+    },
+    {
+      "name": "fin_H",
+      "expr": "11.33 mm",
+      "unit": "mm",
+      "comment": "Fixed: 28-400 finish height H, top to the shoulder (0.446 in).",
+      "model": false
+    },
+    {
+      "name": "pitch",
+      "expr": "4.233 mm",
+      "unit": "mm",
+      "comment": "Fixed: thread pitch, 6 threads per inch.",
+      "model": false
+    },
+    {
+      "name": "cap_T",
+      "expr": "27.81 mm",
+      "unit": "mm",
+      "comment": "Fixed: cap thread root diameter T (Cary 67BH28 cap, 1.095 in).",
+      "model": false
+    },
+    {
+      "name": "cap_E",
+      "expr": "25.65 mm",
+      "unit": "mm",
+      "comment": "Fixed: cap thread crest diameter E (1.010 in).",
+      "model": false
+    },
+    {
+      "name": "cap_od",
+      "expr": "30.61 mm",
+      "unit": "mm",
+      "comment": "Fixed: cap outside diameter (1.205 in).",
+      "model": false
+    },
+    {
+      "name": "cap_h",
+      "expr": "11.3 mm",
+      "unit": "mm",
+      "comment": "Fixed: cap overall height (0.445 in).",
+      "model": false
+    },
+    {
+      "name": "cap_ih",
+      "expr": "9.91 mm",
+      "unit": "mm",
+      "comment": "Fixed: cap inside depth H (0.390 in).",
+      "model": false
+    },
+    {
+      "name": "flank",
+      "expr": "30 deg",
+      "unit": "deg",
+      "comment": "Fixed: thread flank angle from the plane square to the axis (simplified symmetric tooth).",
+      "model": false
+    },
+    {
+      "name": "crest_w",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: axial width of the bottle tooth's crest flat.",
+      "model": false
+    },
+    {
+      "name": "root_ovl",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far each tooth's root reaches into its wall, so the join overlaps.",
+      "model": false
+    },
+    {
+      "name": "R_body",
+      "expr": "35 mm",
+      "unit": "mm",
+      "comment": "Fixed: body radius at the shoulder.",
+      "model": false
+    },
+    {
+      "name": "R_waist",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed: body radius at the waist, half way down.",
+      "model": false
+    },
+    {
+      "name": "R_base",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed: body radius at the base.",
+      "model": false
+    },
+    {
+      "name": "sh_h",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Fixed: shoulder height, neck to body.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: nominal side wall, four 0.4 mm perimeters.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: base thickness.",
+      "model": false
+    },
+    {
+      "name": "k_body",
+      "expr": "2967.253602 mm^2",
+      "unit": "mm²",
+      "comment": "Fixed: inside volume per mm of inside height, from the reviewed build (README: Capacity).",
+      "model": false
+    },
+    {
+      "name": "v_top",
+      "expr": "53262.6054 mm^3",
+      "unit": "mm³",
+      "comment": "Fixed: inside volume of the shoulder and neck, from the reviewed build (README: Capacity).",
+      "model": false
+    },
+    {
+      "name": "r_crest",
+      "expr": "fin_T / 2",
+      "unit": "mm",
+      "comment": "Derived: bottle thread crest radius.",
+      "model": false
+    },
+    {
+      "name": "r_root",
+      "expr": "fin_E / 2",
+      "unit": "mm",
+      "comment": "Derived: bottle thread root radius, the neck's outside.",
+      "model": false
+    },
+    {
+      "name": "r_bore",
+      "expr": "fin_I / 2",
+      "unit": "mm",
+      "comment": "Derived: neck bore radius.",
+      "model": false
+    },
+    {
+      "name": "t_d",
+      "expr": "r_crest - r_root",
+      "unit": "mm",
+      "comment": "Derived: bottle tooth depth.",
+      "model": false
+    },
+    {
+      "name": "root_w",
+      "expr": "crest_w + 2 * (t_d + root_ovl) * tan(flank)",
+      "unit": "mm",
+      "comment": "Derived: bottle tooth's axial width at its overlapped root.",
+      "model": false
+    },
+    {
+      "name": "z_t0",
+      "expr": "-fin_S - root_w / 2 - pitch",
+      "unit": "mm",
+      "comment": "Derived: centre of the bottle tooth section where its one-turn helix starts; it ends with the tooth's top at -fin_S.",
+      "model": false
+    },
+    {
+      "name": "cap_tip",
+      "expr": "cap_E / 2",
+      "unit": "mm",
+      "comment": "Derived: cap tooth tip radius.",
+      "model": false
+    },
+    {
+      "name": "cap_rt",
+      "expr": "cap_T / 2",
+      "unit": "mm",
+      "comment": "Derived: cap bore, the cap thread's root.",
+      "model": false
+    },
+    {
+      "name": "cap_tip_hw",
+      "expr": "pitch / 2 - crest_w / 2 - (r_crest - cap_tip) * tan(flank) - c_f / cos(flank)",
+      "unit": "mm",
+      "comment": "Derived: half the cap tooth's axial width at its tip: the bottle groove at the tip radius less the flank clearance.",
+      "model": false
+    },
+    {
+      "name": "cap_root_hw",
+      "expr": "cap_tip_hw + (cap_rt + root_ovl - cap_tip) * tan(flank)",
+      "unit": "mm",
+      "comment": "Derived: half the cap tooth's width at its overlapped root.",
+      "model": false
+    },
+    {
+      "name": "z_sh",
+      "expr": "-fin_H",
+      "unit": "mm",
+      "comment": "Derived: where the neck meets the shoulder.",
+      "model": false
+    },
+    {
+      "name": "z_b1",
+      "expr": "-fin_H - sh_h",
+      "unit": "mm",
+      "comment": "Derived: the body's top, where the shoulder meets it.",
+      "model": false
+    },
+    {
+      "name": "in_h",
+      "expr": "(cap_ml * 1000 mm^3 - v_top) / k_body",
+      "unit": "mm",
+      "comment": "Derived: inside height of the body for the capacity.",
+      "model": false
+    },
+    {
+      "name": "body_h",
+      "expr": "in_h + base_t",
+      "unit": "mm",
+      "comment": "Derived: body length, shoulder to base.",
+      "model": false
+    },
+    {
+      "name": "z_b2",
+      "expr": "z_b1 - body_h",
+      "unit": "mm",
+      "comment": "Derived: the base.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "2 * (R_body)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "2 * (r_root)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "2 * (r_root)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "2 * (R_body - wall)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "2 * (r_bore)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d17",
+      "expr": "2 * (r_bore)",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Body Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [35.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "R_body",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [35.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "R_body",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [31.0, -115.60792607596606],
+            "fixed": true,
+            "exprs": {
+              "x": "R_waist",
+              "y": "z_b1 - body_h / 2"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [34.0, -191.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "R_base",
+              "y": "z_b2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [34.0, -191.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "R_base",
+              "y": "z_b2"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, -191.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b2"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, -191.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b2"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [3, 4, 5],
+            "degree": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 9,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Body",
+      "suppressed": false,
+      "body_names": [
+        "Bottle"
+      ],
+      "requested_body_names": [
+        "Bottle"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Shoulder Base",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_b1"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 35.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 70.0,
+            "param": "d3"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Shoulder Top",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_sh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.495,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.99,
+            "param": "d5"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Shoulder",
+      "suppressed": false,
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 4,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "join",
+      "targets": [
+        "Bottle"
+      ],
+      "continuity": [
+        "g1",
+        "g1"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Neck",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_sh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.495,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.99,
+            "param": "d7"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Neck",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "fin_H",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bottle"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bottle Tooth",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [12.295, -7.613807251039056],
+            "fixed": true,
+            "exprs": {
+              "x": "r_root - root_ovl",
+              "y": "z_t0 - root_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [13.69, -6.808403625519527],
+            "fixed": true,
+            "exprs": {
+              "x": "r_crest",
+              "y": "z_t0 - crest_w / 2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [13.69, -6.208403625519527],
+            "fixed": true,
+            "exprs": {
+              "x": "r_crest",
+              "y": "z_t0 + crest_w / 2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [12.295, -5.402999999999999],
+            "fixed": true,
+            "exprs": {
+              "x": "r_root - root_ovl",
+              "y": "z_t0 + root_w / 2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Bottle Thread",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "type": "coil",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0],
+      "sketch": 8,
+      "pitch": "pitch",
+      "turns": "1",
+      "section": "circular",
+      "operation": "join",
+      "targets": [
+        "Bottle"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Inside Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [33.4, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "R_body - wall",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [33.4, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "R_body - wall",
+              "y": "z_b1"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [29.4, -114.60792607596606],
+            "fixed": true,
+            "exprs": {
+              "x": "R_waist - wall",
+              "y": "z_b1 - in_h / 2"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [32.4, -189.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "R_base - wall",
+              "y": "z_b1 - in_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [32.4, -189.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "R_base - wall",
+              "y": "z_b1 - in_h"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, -189.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1 - in_h"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, -189.8858521519321],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1 - in_h"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, -39.33],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "z_b1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [3, 4, 5],
+            "degree": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 9,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Inside Body",
+      "suppressed": false,
+      "body_names": [
+        "Contents"
+      ],
+      "requested_body_names": [
+        "Contents"
+      ],
+      "param_names": [
+        "d11"
+      ],
+      "type": "revolve",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 12,
+      "name": "Inside Shoulder Base",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_b1"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 33.4,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 66.8,
+            "param": "d13"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Inside Shoulder Top",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_sh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 10.845,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 21.69,
+            "param": "d15"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Inside Shoulder",
+      "suppressed": false,
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 12,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 13,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "join",
+      "targets": [
+        "Contents"
+      ],
+      "continuity": [
+        "g1",
+        "g1"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Bore",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_sh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * R_body",
+              "y": "0 * R_body"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 10.845,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 21.69,
+            "param": "d17"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Bore",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "fin_H",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Contents"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Hollow",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Bottle",
+      "tools": [
+        "Contents"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    }
+  ],
+  "next_id": 18,
+  "next_component_color_index": 0,
+  "favorites": [
+    "c_f",
+    "cap_ml"
+  ]
+}

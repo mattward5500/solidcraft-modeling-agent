@@ -43,6 +43,7 @@ Jars, canisters and capsules closed by threads or bayonet lugs.
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
+| [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
 
 ### Modular organizer system
 
@@ -238,6 +239,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
 
 ### Planter or garden product
 
@@ -1013,6 +1015,20 @@ A square baffle that carries a purchased full-range speaker driver: a flush rece
 - **Related:** screw-and-insert-bosses, lofted-freeform-shell
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [speaker-driver-mount/](speaker-driver-mount/)
+
+### Spline-profile bottle with cap
+
+Folder and id: `spline-profile-bottle-with-cap`
+
+A printed bottle with a 28-400 neck finish and a printed screw cap: a body revolved from a spline side profile, a lofted shoulder tangent to the body and the neck, a one-turn thread at the finish's sizes, and a capacity parameter that sets the body's length while the neck, thread and cap stay fixed.
+
+- **Teaches:** A spline-profile body of revolution whose inside volume is exactly linear in its height (the spline's points sit at fixed shares of the height), so a capacity parameter can drive the length; a shoulder loft with g1 continuity at both ends; a standard neck finish (28-400) as named parameters with the cap's thread derived from the bottle's groove; the datum on the finish top so capacity changes never move the neck.
+- **Use for:** screw-top-container, freeform-product-shell
+- **Parameters:** `cap_ml`, `c_f`
+- **SolidCraft features:** sketch.spline.fit_point side profile, solid.revolve of a closed half-section, solid.loft between two circles with continuity g1 at both ends, solid.coil from a sketch section (bottle and cap threads), the cap's from a sketch plane turned to 234 deg, solid.combine cut with keep_tools (the Contents body), body.print_face, inspect.interference
+- **Related:** screw-top-jar, lofted-freeform-shell, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [spline-profile-bottle-with-cap/](spline-profile-bottle-with-cap/)
 
 ### Spring-loaded push button
 
