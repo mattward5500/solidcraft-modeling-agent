@@ -1,0 +1,275 @@
+{
+  "id": "removable-aa-battery-cartridge",
+  "name": "Removable AA battery cartridge",
+  "summary": "A service module: a printed cartridge carrying an MPD SBH-321AS enclosed 2 x AA holder slides into a printed bay built into a product, on two keyed rails of different sizes and heights so it goes in only one way; a hook on a cantilever tongue latches behind the bay's lip, and pressing the tongue's fingertip pad, which stands out of the mouth, releases it.",
+  "teaches": "A module that goes in only one way and comes out without opening the product: asymmetric rails (different widths at different heights) that block every wrong orientation, a cantilever latch whose hook catches a lip just inside the mouth and whose pad stands out of it, and every feature at the mouth set from the mouth, so the module's depth can change without moving the insertion axis or the latch.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Put the datum at the mouth: rails, latch, lip and window, and the component's pocket from X = 0, the depth only at the back; key the module with rails of different widths at different heights, and check each wrong orientation part way in; cut the latch tongue from a solid block with a void under it and slots beside it, and run it out of the mouth as the release pad; check the latch by pulling 0.3 mm (held) and with the hook pressed flush (slides out).",
+  "related": [
+    "snap-fit-latch",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "electronics-enclosure"
+  ],
+  "tags": [
+    "battery",
+    "aa",
+    "cartridge",
+    "battery holder",
+    "service module",
+    "drawer",
+    "rails",
+    "keyed",
+    "poka-yoke",
+    "latch",
+    "cantilever",
+    "snap",
+    "slide in",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Holder in the cartridge: the SBH-321AS (68.5 x 33.5 x 18.5 mm) in a pocket with 0.5 mm all round and 3 mm at the front for its slide switch tab; two snap ledges 0.8 mm over its top edges, 0.1 mm above it",
+    "Leads: the holder's 150 mm #26 AWG leads leave its back end into the lead bay and out through a 6 x 4 mm slot in the cartridge's rear wall and a 7 x 5 mm hole in the bay's end wall",
+    "Cartridge in the bay: left rail 4 mm high at 7 mm, right rail 6 mm high at 13 mm, each 2 mm out, in grooves with rail_c all round; the cartridge's back meets the bay's end wall",
+    "Latch: a 2 mm thick, 8 mm wide tongue cut from the cartridge's front block, a 1.5 mm hook with a ramp at the back and a catch face 0.2 mm behind the bay's 3 mm lip; the tongue runs 10 mm out of the mouth as the pad",
+    "Bay into the product: four M3 heat-set inserts in bosses under its floor"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY and XZ planes",
+    "solid.hole simple",
+    "solid.move translate and rotate (insertion, release and wrong-way checks, exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "cd",
+      "default": 110.0,
+      "min": 100.0,
+      "max": 130.0,
+      "unit": "mm",
+      "purpose": "Cartridge depth along the insertion axis, front face to back.",
+      "source": "Proposed default; the depth test runs 100 to 130 mm. Below 100 mm the lead bay is under 11.5 mm"
+    },
+    {
+      "name": "rail_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap round the cartridge and its rails in the bay. Set it from fit-test-coupon.",
+      "source": "Set from fit-test-coupon (sliding fit)"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Cartridge",
+      "volume_mm3": 30418.4,
+      "bbox_min": [
+        -10.0,
+        -21.25,
+        0.0
+      ],
+      "bbox_max": [
+        110.0,
+        21.25,
+        23.5
+      ],
+      "note": "Defaults (cd 110 mm). Cartridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Bay",
+      "volume_mm3": 49537.132,
+      "bbox_min": [
+        0.0,
+        -23.85,
+        -9.5
+      ],
+      "bbox_max": [
+        112.5,
+        23.85,
+        24.8
+      ],
+      "note": "Defaults (cd 110 mm). Bay: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cd": "130 mm",
+        "rail_c": "0.5 mm"
+      },
+      "body": "Cartridge",
+      "volume_mm3": 33958.4,
+      "bbox_min": [
+        -10.0,
+        -21.25,
+        0.0
+      ],
+      "bbox_max": [
+        130.0,
+        21.25,
+        23.5
+      ],
+      "note": "Every parameter at its maximum. Cartridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cd": "130 mm",
+        "rail_c": "0.5 mm"
+      },
+      "body": "Bay",
+      "volume_mm3": 59068.782,
+      "bbox_min": [
+        0.0,
+        -24.25,
+        -9.5
+      ],
+      "bbox_max": [
+        132.5,
+        24.25,
+        25.0
+      ],
+      "note": "Every parameter at its maximum. Bay: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cd": "100 mm",
+        "rail_c": "0.2 mm"
+      },
+      "body": "Cartridge",
+      "volume_mm3": 28648.4,
+      "bbox_min": [
+        -10.0,
+        -21.25,
+        0.0
+      ],
+      "bbox_max": [
+        100.0,
+        21.25,
+        23.5
+      ],
+      "note": "Every parameter at its minimum. Cartridge: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cd": "100 mm",
+        "rail_c": "0.2 mm"
+      },
+      "body": "Bay",
+      "volume_mm3": 44922.807,
+      "bbox_min": [
+        0.0,
+        -23.65,
+        -9.5
+      ],
+      "bbox_max": [
+        102.5,
+        23.65,
+        24.7
+      ],
+      "note": "Every parameter at its minimum. Bay: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "cd": "100 mm"
+      },
+      "body": "Cartridge",
+      "volume_mm3": 28648.4,
+      "bbox_min": [
+        -10.0,
+        -21.25,
+        0.0
+      ],
+      "bbox_max": [
+        100.0,
+        21.25,
+        23.5
+      ],
+      "note": "Depth test, before: cd 100 mm. Cartridge: volume and box worked by hand (hand.py). Only the lead bay, the rails' and walls' length, the bay's end stop and its back bosses move; the box's front edge stays at X = -10."
+    },
+    {
+      "case": {
+        "cd": "100 mm"
+      },
+      "body": "Bay",
+      "volume_mm3": 45491.932,
+      "bbox_min": [
+        0.0,
+        -23.85,
+        -9.5
+      ],
+      "bbox_max": [
+        102.5,
+        23.85,
+        24.8
+      ],
+      "note": "Depth test, before: cd 100 mm. Bay: volume and box worked by hand (hand.py). Only the lead bay, the rails' and walls' length, the bay's end stop and its back bosses move; the box's front edge stays at X = 0."
+    },
+    {
+      "case": {
+        "cd": "130 mm"
+      },
+      "body": "Cartridge",
+      "volume_mm3": 33958.4,
+      "bbox_min": [
+        -10.0,
+        -21.25,
+        0.0
+      ],
+      "bbox_max": [
+        130.0,
+        21.25,
+        23.5
+      ],
+      "note": "Depth test, after: cd 130 mm. Cartridge: volume and box worked by hand (hand.py). Only the lead bay, the rails' and walls' length, the bay's end stop and its back bosses move; the box's front edge stays at X = -10."
+    },
+    {
+      "case": {
+        "cd": "130 mm"
+      },
+      "body": "Bay",
+      "volume_mm3": 57627.532,
+      "bbox_min": [
+        0.0,
+        -23.85,
+        -9.5
+      ],
+      "bbox_max": [
+        132.5,
+        23.85,
+        24.8
+      ],
+      "note": "Depth test, after: cd 130 mm. Bay: volume and box worked by hand (hand.py). Only the lead bay, the rails' and walls' length, the bay's end stop and its back bosses move; the box's front edge stays at X = 0."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "In the bay's bosses, to screw it into the product"
+    }
+  ],
+  "sources": [
+    "MPD (Memory Protection Devices) SBH-321AS drawing, 2 cell AA holder with cover and switch (https://memoryprotectiondevices.com/datasheets/SBH321AS%20/SBH321AS%20-datasheet.pdf): holder 68.5 x 33.5 mm, 18.5 mm thick with its cover, cover 66.5 mm; leads UL 1007 #26 AWG, 150 mm; leads leave one end near a corner, slide switch tab at the other end",
+    "Scaled from the same drawing, about 0.5 mm uncertain: the switch tab (about 2.5 mm out) and where the leads leave (about 8.5 mm from one long edge)",
+    "M3 heat-set inserts from hardware/INVENTORY.md; rail clearance from library/fit-test-coupon",
+    "Assumed: the lead slot (6 x 4 mm) and lead bay (at least 11.5 mm) take the two leads, or a small plug on them; rail, latch and snap ledge sizes",
+    "Untested: latch force, the tongue's life and the snap ledges' hold on the holder"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
