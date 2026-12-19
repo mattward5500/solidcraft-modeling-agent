@@ -29,3 +29,16 @@ Raise conflicts between controlled requirements before modeling the affected int
 - When a freeform model defines the appearance, keep it in the design as a hidden reference component, never as final geometry. Record which sections, silhouettes, surfaces and interfaces the parametric rebuild controls, and the measured deviation.
 - Record cross-part links deliberately and keep them one way: a shared parameter source drives both parts, never each other.
 - Keep the original design unchanged and stage significant changes in a separate file or branch. Record the revision, major parameter changes, linked designs and any intentionally broken links.
+
+## Fastener sizes
+
+Choose the screw for each joint, not one size for the whole product. A purchased part's own mounting holes decide the size: never drill a board out to take a bigger screw, and give a custom board holes that match its size.
+
+| Joint | Screw and insert | Insert hole | Boss outer diameter, at least | Clearance hole |
+| --- | --- | --- | --- | --- |
+| Small boards and modules with holes of about 2.1 to 2.4 mm (Pico-class boards, button boards, small breakouts) | M2, M2 x 3 insert | 3.2 | 5.8 | 2.4 (keep the maker's 2.1 on a purchased board) |
+| Boards and modules with holes of about 2.5 to 2.9 mm (single-board computers, sensor breakouts), small covers | M2.5, M2.5 x 4 insert | 4.0 | 7.2 | 2.9 (keep the maker's 2.7 on a purchased board) |
+| Enclosure closure and printed structural joints (the default) | M3, M3 x 5.7 insert | 4.0 | 7.2 | 3.4 |
+| Motor faces, heavily loaded joints, or wherever the part's drawing calls for it | M4 or larger, from the drawing and load | from the maker's table | from the maker's table | from the screw standard |
+
+Dimensions are in mm. Insert hole and wall come from the insert maker's table in [hardware/INVENTORY.md](../hardware/INVENTORY.md). Check the screw head against nearby connectors and components before choosing: if it does not fit, use a smaller head or a locating pin there and say so. Pick the length for about 1.5 diameters of engagement, capped by the insert length, and check it does not bottom out.

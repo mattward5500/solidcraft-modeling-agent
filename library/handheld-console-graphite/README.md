@@ -18,11 +18,13 @@ A landscape handheld built from an owner's concept sketch: lofted bean-shaped bo
 | 6 x 6 x 5 tactile switches | 6 x 6 x 5 | Omron B3F envelope |
 | Button and Start/Select boards | custom | **Assumed; need a PCB or perfboard design** |
 
+Screws follow [Fastener sizes](../../docs/modeling-standards.md#fastener-sizes). The Pico's USB end has locating pins only, because an M2 socket head there overlaps the USB connector envelope.
+
 ## Assembly order
 
-1. Heat-set 8 M3 x 5.7 inserts into the front shell.
-2. Drop in the button caps, then each button board (2 x M3 x 6 each). Seat the display and speakers.
-3. In the back shell, fit the Pico, battery (foam pad) and amplifiers, wire, then fit the shoulder caps.
+1. Heat-set 4 M3 x 5.7 and 4 M2 x 3 inserts into the front shell, and 2 M2 x 3 into the Pico bosses in the back shell.
+2. Drop in the button caps, then each button board (2 x M2 x 6 each). Seat the display and speakers.
+3. In the back shell, drop the Pico onto its two pins at the USB end and fix the far end with 2 x M2 x 4, then fit the battery (foam pad) and amplifiers, wire, and fit the shoulder caps.
 4. Close with 4 x M3 x 10 from the back.
 
 ## Parameters (mm)
@@ -65,7 +67,7 @@ A landscape handheld built from an owner's concept sketch: lofted bean-shaped bo
 ## Checks
 
 - `tools/check_entry.py --export` rebuilds, walks every parameter and compares the frozen volumes.
-- Interference at the defaults: only the 8 heat-set inserts in their 4.0 mm holes (intended press fit).
+- Interference at the defaults: only the 10 heat-set inserts in their holes, 4.0 mm for M3 and 3.2 mm for M2 (intended press fit).
 - Parameters were also walked with interference at both ends, one at a time. Combined changes were not tested.
 
 ## Known limits and open risks

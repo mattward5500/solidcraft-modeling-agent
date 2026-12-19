@@ -48,8 +48,11 @@ add("explode.create", name="Exploded",
     moves=[{"occurrence": f"{b}:1", "translate": list(t)} for g, t in groups for b in g])
 add("parts.insert", family="socket_head_cap_screw", size="M3", length=10, name="Closure Screws M3x10",
     at=[[x + 1.7, y, -4] for x, y in [(-54, 27.5), (54, 27.5), (-54, -29), (54, -29)]])
-add("parts.insert", family="socket_head_cap_screw", size="M3", length=6, name="PCB Screws M3x6",
-    at=[[x + 1.7, y, 0] for x, y in [(-69, 17), (-91, -5), (91, 17), (69, -5)]])
+add("parts.insert", family="socket_head_cap_screw", size="M2", length=6, name="PCB Screws M2x6",
+    at=[[x + 1.2, y, 0] for x, y in [(-69, 17), (-91, -5), (91, 17), (69, -5)]])
+
+add("parts.insert", family="socket_head_cap_screw", size="M2", length=4, name="Pico Screws M2x4",
+    at=[[x + 1.05, 13.8, -7] for x in (-5.7, 5.7)])
 
 for color, pick in [("#4a4d52", r"Shell$"), ("#1f2023", r"Cap$|^Power Pin$"), ("#2e7d4f", r"PCB|Pico|Amp"),
                     ("#10141c", r"Display"), ("#8b98a8", r"Battery"), ("#777777", r"Speaker"),
