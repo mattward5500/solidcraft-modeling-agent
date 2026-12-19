@@ -1,0 +1,403 @@
+{
+  "id": "spline-profile-bottle-with-cap",
+  "name": "Spline-profile bottle with cap",
+  "summary": "A printed bottle with a 28-400 neck finish and a printed screw cap: a body revolved from a spline side profile, a lofted shoulder tangent to the body and the neck, a one-turn thread at the finish's sizes, and a capacity parameter that sets the body's length while the neck, thread and cap stay fixed.",
+  "teaches": "A spline-profile body of revolution whose inside volume is exactly linear in its height (the spline's points sit at fixed shares of the height), so a capacity parameter can drive the length; a shoulder loft with g1 continuity at both ends; a standard neck finish (28-400) as named parameters with the cap's thread derived from the bottle's groove; the datum on the finish top so capacity changes never move the neck.",
+  "use_for": [
+    "screw-top-container",
+    "freeform-product-shell"
+  ],
+  "take_from_it": "Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap.",
+  "related": [
+    "screw-top-jar",
+    "lofted-freeform-shell",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "bottle",
+    "cap",
+    "closure",
+    "28-400",
+    "neck finish",
+    "thread",
+    "coil",
+    "spline",
+    "revolve",
+    "loft",
+    "shoulder",
+    "capacity",
+    "screw-top",
+    "fdm"
+  ],
+  "interfaces": [
+    "Cap on the finish: the cap's top seats on the finish top at Z = 0; its thread (crest 25.65, root 27.81 mm from the 28-400 cap sheet) runs half a pitch under the bottle's (crest 27.38, root 24.99 mm) over the top 0.6 turn, with c_f square to the flanks (0.23 to 0.46 mm along the axis), 0.33 mm at the bottle's root and 0.215 mm at its crest",
+    "Neck finish: 28-400, T 27.38, E 24.99, I 21.69 (minimum), S 1.17, H 11.33 mm, 6 threads per inch, one turn (assumed); the thread is a simplified symmetric 30 deg trapezoid, not the sheet's profile"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.spline.fit_point side profile",
+    "solid.revolve of a closed half-section",
+    "solid.loft between two circles with continuity g1 at both ends",
+    "solid.coil from a sketch section (bottle and cap threads), the cap's from a sketch plane turned to 234 deg",
+    "solid.combine cut with keep_tools (the Contents body)",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "cap_ml",
+      "default": 500,
+      "min": 250,
+      "max": 750,
+      "unit": "",
+      "purpose": "Brimful capacity in millilitres; sets the body's length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "c_f",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Cap thread flank clearance; changes the cap only",
+      "source": "library/screw-top-jar and fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Cap",
+      "volume_mm3": 2436.084,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {},
+      "body": "Contents",
+      "volume_mm3": 500000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -189.886
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {},
+      "body": "Bottle",
+      "volume_mm3": 62288.292,
+      "bbox_min": [
+        -35,
+        -35,
+        -191.886
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    },
+    {
+      "case": {
+        "cap_ml": "250"
+      },
+      "body": "Cap",
+      "volume_mm3": 2436.084,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {
+        "cap_ml": "250"
+      },
+      "body": "Contents",
+      "volume_mm3": 250000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -105.633
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {
+        "cap_ml": "250"
+      },
+      "body": "Bottle",
+      "volume_mm3": 35597.18,
+      "bbox_min": [
+        -35,
+        -35,
+        -107.633
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    },
+    {
+      "case": {
+        "cap_ml": "750"
+      },
+      "body": "Cap",
+      "volume_mm3": 2436.084,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {
+        "cap_ml": "750"
+      },
+      "body": "Contents",
+      "volume_mm3": 750000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -274.139
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {
+        "cap_ml": "750"
+      },
+      "body": "Bottle",
+      "volume_mm3": 88979.403,
+      "bbox_min": [
+        -35,
+        -35,
+        -276.139
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    },
+    {
+      "case": {
+        "c_f": "0.2 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 2448.651,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {
+        "c_f": "0.2 mm"
+      },
+      "body": "Contents",
+      "volume_mm3": 500000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -189.886
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {
+        "c_f": "0.2 mm"
+      },
+      "body": "Bottle",
+      "volume_mm3": 62288.292,
+      "bbox_min": [
+        -35,
+        -35,
+        -191.886
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    },
+    {
+      "case": {
+        "c_f": "0.4 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 2423.517,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {
+        "c_f": "0.4 mm"
+      },
+      "body": "Contents",
+      "volume_mm3": 500000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -189.886
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {
+        "c_f": "0.4 mm"
+      },
+      "body": "Bottle",
+      "volume_mm3": 62288.292,
+      "bbox_min": [
+        -35,
+        -35,
+        -191.886
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    },
+    {
+      "case": {
+        "cap_ml": "250",
+        "c_f": "0.4 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 2423.517,
+      "bbox_min": [
+        -15.305,
+        -15.305,
+        -9.91
+      ],
+      "bbox_max": [
+        15.305,
+        15.305,
+        1.39
+      ],
+      "note": "Hand: Pappus on the cap's half-section (top disc and skirt annulus), plus the tooth's part inside the cap bore, 2*pi*integral(r*w(r))dr over 0.6 turn"
+    },
+    {
+      "case": {
+        "cap_ml": "250",
+        "c_f": "0.4 mm"
+      },
+      "body": "Contents",
+      "volume_mm3": 250000,
+      "bbox_min": [
+        -33.4,
+        -33.4,
+        -105.633
+      ],
+      "bbox_max": [
+        33.4,
+        33.4,
+        0
+      ],
+      "note": "Hand: cap_ml x 1000 mm^3, the capacity's own definition; its linear relation to the inside height uses k_body and v_top from the reviewed build. Box: the inside spline's widest point is its top (33.4 mm)"
+    },
+    {
+      "case": {
+        "cap_ml": "250",
+        "c_f": "0.4 mm"
+      },
+      "body": "Bottle",
+      "volume_mm3": 35597.18,
+      "bbox_min": [
+        -35,
+        -35,
+        -107.633
+      ],
+      "bbox_max": [
+        35,
+        35,
+        0
+      ],
+      "note": "Hand except one constant: the outer body as the volume of revolution of a natural cubic spline through 35, 31 and 34 mm (hand.py, Simpson), the neck cylinder and the thread by Pappus, less the Contents, plus the outer shoulder loft (55604.199 mm^3, the one value from the reviewed build at the defaults)"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "28-400 continuous-thread finish and cap: The Cary Company spec sheet for cap 67BH28 (https://www.thecarycompany.com/media/pdf/specs/67BH28.pdf): bottle T 1.078 in, E 0.984 in, I min 0.854 in, S 0.046 in, H 0.446 in; cap OD 1.205 in, height 0.445 in, T 1.095 in, E 1.010 in, H 0.390 in; 6 threads per inch",
+    "Assumed: one turn of bottle thread (the 400 series' usual; the sheet does not state turns); a symmetric 30 deg trapezoid tooth (the sheet's 10 and 45 deg buttress-like profile is not reproduced); the wall's nominal 1.6 mm (the shoulder's wall is the gap between two lofts and is not exactly constant)",
+    "Body profile, shoulder, cap and sizes not on the sheet were set for this entry and are original",
+    "Untested: sealing (there is no liner), the printed thread's strength and the shoulder's printability; capacity is the CAD inside volume to the finish top"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
