@@ -1330,6 +1330,65 @@
       ]
     },
     {
+      "id": "ergonomic-tool-handle",
+      "name": "Ergonomic tool handle",
+      "summary": "A screwdriver handle for 1/4 in hex bits: an elliptical grip swept along the axis and scaled by a spline rail (neck, belly, end), a seat for a copper ferrule cut from 1/2 in Type L tube, a hex bore and a 6 x 2 mm magnet that holds the bit.",
+      "teaches": "A grip with a varying section as one solid.sweep: an ellipse swept along a straight path with one spline rail, so the section scales with the rail's distance from the axis; every interface (ferrule seat, hex bore, magnet pocket) measured from the front face, so changing the grip's length moves only the back end.",
+      "use_for": [
+        "freeform-product-shell",
+        "replacement-part"
+      ],
+      "take_from_it": "Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess.",
+      "related": [
+        "lofted-freeform-shell",
+        "knob-on-shaft",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "handle",
+        "grip",
+        "screwdriver",
+        "tool handle",
+        "sweep",
+        "spline",
+        "rail",
+        "ferrule",
+        "hex bit",
+        "magnet",
+        "ergonomic",
+        "fdm"
+      ],
+      "interfaces": [
+        "Ferrule on the seat: a 12 mm length of 1/2 in Type L copper tube (OD 15.875, ID 13.843 mm) on a 13.843 mm seat, line to line; its front flush with the seat's front at X = 0, its back against the grip's shoulder (neck 9 to 12 mm, over the tube's 7.94 mm)",
+        "Bit in the bore: 1/4 in hex (6.35 mm across flats), 25 mm long, in a 6.45 mm hex bore 15 mm deep; 10 mm of the bit stands out",
+        "Magnet: a 6 x 2 mm disc in a 6.1 x 2 mm pocket under the bore, holding the bit's end"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.spline.fit_point rail",
+        "sketch.ellipse section",
+        "solid.sweep with one rail",
+        "solid.extrude join and cut on YZ planes",
+        "solid.fillet on the swept body's back edge",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/ergonomic-tool-handle",
+      "parameters": [
+        "grip_l",
+        "r_neck",
+        "r_belly",
+        "r_end",
+        "belly_f",
+        "flat_k"
+      ]
+    },
+    {
       "id": "extrusion-corner-bracket",
       "name": "2020 extrusion corner bracket",
       "summary": "An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at a right angle, with side gussets and M3 clearance holes on each face's slot centreline.",

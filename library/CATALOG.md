@@ -190,6 +190,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
@@ -230,6 +231,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | --- | --- | --- |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -545,6 +547,20 @@ A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standof
 - **Related:** box-with-lift-off-lid, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [electronics-enclosure/](electronics-enclosure/)
+
+### Ergonomic tool handle
+
+Folder and id: `ergonomic-tool-handle`
+
+A screwdriver handle for 1/4 in hex bits: an elliptical grip swept along the axis and scaled by a spline rail (neck, belly, end), a seat for a copper ferrule cut from 1/2 in Type L tube, a hex bore and a 6 x 2 mm magnet that holds the bit.
+
+- **Teaches:** A grip with a varying section as one solid.sweep: an ellipse swept along a straight path with one spline rail, so the section scales with the rail's distance from the axis; every interface (ferrule seat, hex bore, magnet pocket) measured from the front face, so changing the grip's length moves only the back end.
+- **Use for:** freeform-product-shell, replacement-part
+- **Parameters:** `grip_l`, `r_neck`, `r_belly`, `r_end`, `belly_f`, `flat_k`
+- **SolidCraft features:** sketch.spline.fit_point rail, sketch.ellipse section, solid.sweep with one rail, solid.extrude join and cut on YZ planes, solid.fillet on the swept body's back edge, body.print_face, inspect.interference, inspect.clearance
+- **Related:** lofted-freeform-shell, knob-on-shaft, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [ergonomic-tool-handle/](ergonomic-tool-handle/)
 
 ### 2020 extrusion corner bracket
 

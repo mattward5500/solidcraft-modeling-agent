@@ -1,0 +1,544 @@
+{
+  "format": "solidcraft/95",
+  "name": "ferrule",
+  "units": "mm",
+  "params": [
+    {
+      "name": "grip_l",
+      "expr": "110 mm",
+      "unit": "mm",
+      "comment": "Grip length, the shoulder behind the ferrule to the back end. Range 90 to 130 mm.",
+      "model": false
+    },
+    {
+      "name": "r_neck",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Grip half-width at the neck, behind the ferrule. Range 9 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "r_belly",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Grip half-width at the belly, its widest point. Range 12 to 17 mm.",
+      "model": false
+    },
+    {
+      "name": "r_end",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Grip half-width at the back end. Range 10 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "belly_f",
+      "expr": "0.65",
+      "unit": "",
+      "comment": "Belly position as a share of the grip length from the neck. Range 0.5 to 0.75.",
+      "model": false
+    },
+    {
+      "name": "flat_k",
+      "expr": "0.85",
+      "unit": "",
+      "comment": "Section depth (Z) as a share of its width (Y): below 1 flattens the grip so it doesn't roll. Range 0.75 to 1.",
+      "model": false
+    },
+    {
+      "name": "fer_od",
+      "expr": "15.875 mm",
+      "unit": "mm",
+      "comment": "Fixed: ferrule outside diameter, 1/2 in Type L copper tube (0.625 in, CDA table 14.2b).",
+      "model": false
+    },
+    {
+      "name": "fer_id",
+      "expr": "13.843 mm",
+      "unit": "mm",
+      "comment": "Fixed: ferrule inside diameter, 1/2 in Type L copper tube (0.545 in, CDA table 14.2b); the seat's diameter.",
+      "model": false
+    },
+    {
+      "name": "fer_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed: ferrule length, cut from the tube; the seat's length.",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "6.35 mm",
+      "unit": "mm",
+      "comment": "Fixed: 1/4 in hex bit across flats (DIN ISO 1173, 6.3 drive).",
+      "model": false
+    },
+    {
+      "name": "hex_c",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Fixed: hex bore clearance across flats.",
+      "model": false
+    },
+    {
+      "name": "hex_depth",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Fixed: hex bore depth from the front.",
+      "model": false
+    },
+    {
+      "name": "bit_l",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Fixed: bit length (Wera 1/4 in bits, 25 mm overall).",
+      "model": false
+    },
+    {
+      "name": "mag_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: magnet diameter (6 x 2 mm disc, inventory).",
+      "model": false
+    },
+    {
+      "name": "mag_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: magnet thickness.",
+      "model": false
+    },
+    {
+      "name": "mag_c",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Fixed: magnet pocket clearance on the diameter.",
+      "model": false
+    },
+    {
+      "name": "r_round",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: round on the back end's edge.",
+      "model": false
+    },
+    {
+      "name": "x0",
+      "expr": "fer_l",
+      "unit": "mm",
+      "comment": "Derived: the shoulder, where the grip starts.",
+      "model": false
+    },
+    {
+      "name": "x1",
+      "expr": "fer_l + grip_l",
+      "unit": "mm",
+      "comment": "Derived: the back end.",
+      "model": false
+    },
+    {
+      "name": "xb",
+      "expr": "fer_l + grip_l * belly_f",
+      "unit": "mm",
+      "comment": "Derived: the belly.",
+      "model": false
+    },
+    {
+      "name": "hex_r",
+      "expr": "(hex_af + hex_c) / sqrt(3)",
+      "unit": "mm",
+      "comment": "Derived: hex bore's corner radius.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "2 * (fer_od / 2)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d3",
+      "expr": "2 * (fer_id / 2)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "2 * (mag_d / 2)",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Ferrule",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 7.9375,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 6.9215,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 15.875,
+            "param": "d2"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 1,
+            "value": 13.843,
+            "param": "d3"
+          },
+          {
+            "id": "k4",
+            "type": "coincident",
+            "p": 0,
+            "q": 2
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Ferrule",
+      "suppressed": false,
+      "body_names": [
+        "Ferrule"
+      ],
+      "requested_body_names": [
+        "Ferrule"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "curves",
+        "loops": [
+          [
+            "c1"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ]
+        ]
+      },
+      "extent": {
+        "distance": "fer_l",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Bit",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "hex_depth - bit_l"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.6661742093541236, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(0 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [1.8330871046770623, 3.175],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(60 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(60 deg)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-1.833087104677061, 3.1750000000000003],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(120 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(120 deg)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.6661742093541236, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(180 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(180 deg)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-1.8330871046770634, -3.1749999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(240 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(240 deg)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [1.8330871046770623, -3.175],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af / sqrt(3)) * cos(300 deg)",
+              "y": "(hex_af / sqrt(3)) * sin(300 deg)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Bit",
+      "suppressed": false,
+      "body_names": [
+        "Bit"
+      ],
+      "requested_body_names": [
+        "Bit"
+      ],
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bit_l",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "Magnet",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "hex_depth"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 6.0,
+            "param": "d8"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Magnet",
+      "suppressed": false,
+      "body_names": [
+        "Magnet"
+      ],
+      "requested_body_names": [
+        "Magnet"
+      ],
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "mag_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 7,
+  "next_component_color_index": 0,
+  "favorites": [
+    "belly_f",
+    "flat_k",
+    "grip_l",
+    "r_belly",
+    "r_end",
+    "r_neck"
+  ]
+}
