@@ -1,0 +1,533 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_t",
+    "expression": "1.6 mm",
+    "comment": "Board thickness. Proposed default; not given in Arduino's datasheet. Range 1.4 to 1.8 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_clear",
+    "expression": "0.5 mm",
+    "comment": "Gap all round the board inside the wall. Set it from fit-test-coupon. Range 0.3 to 1 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "conn_clear",
+    "expression": "1 mm",
+    "comment": "Gap round the USB-B and DC jack in the wall notches, and below them. Covers the 0.3 mm or so of scaling in their positions. Range 0.6 to 1.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2 mm",
+    "comment": "Wall thickness. Range 1.6 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "2 mm",
+    "comment": "Floor thickness. Range 2 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "standoff_h",
+    "expression": "4 mm",
+    "comment": "Standoff height above the floor, room for the through-hole leads under the board. Range 4 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip",
+    "expression": "1.5 mm",
+    "comment": "How far the wall rises above the board's top face. Range 0.5 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_l",
+    "expression": "68.6 mm",
+    "comment": "Derived: board length, Arduino store tech specs for UNO R3."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "board_w",
+    "expression": "53.4 mm",
+    "comment": "Derived: board width, Arduino store tech specs for UNO R3."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hx_tl",
+    "expression": "15.24 mm",
+    "comment": "Derived: hole by the USB, X. Datasheet 5.4: 600 mil from the USB edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy_tl",
+    "expression": "board_w - 2.54 mm",
+    "comment": "Derived: hole by the USB, Y. Datasheet 5.4: 100 mil from the top edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hx_bl",
+    "expression": "13.97 mm",
+    "comment": "Derived: hole by the DC jack, X. Not dimensioned on the drawing; scaled from its 1:1 view (14.0 mm), 550 mil."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy_bl",
+    "expression": "board_w - 50.8 mm",
+    "comment": "Derived: hole by the DC jack, Y. Datasheet 5.4: 2000 mil from the top edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hx_r",
+    "expression": "66.04 mm",
+    "comment": "Derived: the two far-end holes, X. Datasheet 5.4: 2600 mil from the USB edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy_r1",
+    "expression": "board_w - 17.78 mm",
+    "comment": "Derived: upper far-end hole, Y. Datasheet 5.4: 700 mil from the top edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy_r2",
+    "expression": "board_w - 45.72 mm",
+    "comment": "Derived: lower far-end hole, Y. Datasheet 5.4: 1800 mil from the top edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "usb_y0",
+    "expression": "board_w - 21.6 mm",
+    "comment": "Derived: USB-B body, near side. Scaled from datasheet 5.4 (21.6 mm from the top edge)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "usb_y1",
+    "expression": "board_w - 9.3 mm",
+    "comment": "Derived: USB-B body, far side. Scaled from datasheet 5.4 (9.3 mm from the top edge)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jack_y0",
+    "expression": "board_w - 51 mm",
+    "comment": "Derived: DC jack body, near side. Scaled from datasheet 5.4 (51.0 mm from the top edge)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jack_y1",
+    "expression": "board_w - 41.8 mm",
+    "comment": "Derived: DC jack body, far side. Scaled from datasheet 5.4 (41.8 mm from the top edge)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zs",
+    "expression": "floor_t + standoff_h",
+    "comment": "Derived: standoff tops, where the board's underside rests."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "zs + pcb_t",
+    "comment": "Derived: board top face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ht",
+    "expression": "zb + lip",
+    "comment": "Derived: wall top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "standoff_d",
+    "expression": "8 mm",
+    "comment": "Derived: standoff diameter, the 4.6 mm insert plus 1.6 mm wall each side (inventory)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_hole_d",
+    "expression": "4 mm",
+    "comment": "Derived: hole for the M3 x 5.7 heat-set insert (inventory m3x5.7-heat-set-insert)."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Outer Outline"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-board_clear - wall",
+      "-board_clear - wall"
+     ],
+     [
+      "board_l + board_clear + wall",
+      "-board_clear - wall"
+     ],
+     [
+      "board_l + board_clear + wall",
+      "board_w + board_clear + wall"
+     ],
+     [
+      "-board_clear - wall",
+      "board_w + board_clear + wall"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Outer Outline",
+    "distance": "ht",
+    "name": "Tray",
+    "body_name": "Bumper"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pocket Outline",
+    "offset": "floor_t"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-board_clear",
+      "-board_clear"
+     ],
+     [
+      "board_l + board_clear",
+      "-board_clear"
+     ],
+     [
+      "board_l + board_clear",
+      "board_w + board_clear"
+     ],
+     [
+      "-board_clear",
+      "board_w + board_clear"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Pocket Outline",
+    "distance": "ht",
+    "operation": "cut",
+    "targets": [
+     "Bumper"
+    ],
+    "name": "Pocket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Standoff Outlines",
+    "offset": "floor_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hx_tl",
+     "hy_tl"
+    ],
+    "diameter": "standoff_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hx_bl",
+     "hy_bl"
+    ],
+    "diameter": "standoff_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hx_r",
+     "hy_r1"
+    ],
+    "diameter": "standoff_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "hx_r",
+     "hy_r2"
+    ],
+    "diameter": "standoff_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Standoff Outlines",
+    "distance": "standoff_h",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Bumper"
+    ],
+    "name": "Standoffs"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hx_tl",
+     "hy_tl",
+     "zs"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "zs",
+    "type": "simple",
+    "name": "Insert Hole USB",
+    "targets": [
+     "Bumper"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hx_r",
+     "hy_r1",
+     "zs"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "zs",
+    "type": "simple",
+    "name": "Insert Hole Far 1",
+    "targets": [
+     "Bumper"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hx_r",
+     "hy_r2",
+     "zs"
+    ],
+    "diameter": "insert_hole_d",
+    "depth": "zs",
+    "type": "simple",
+    "name": "Insert Hole Far 2",
+    "targets": [
+     "Bumper"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Connector Notches",
+    "offset": "-board_clear - wall - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "usb_y0 - conn_clear",
+      "zb - conn_clear"
+     ],
+     [
+      "usb_y1 + conn_clear",
+      "zb - conn_clear"
+     ],
+     [
+      "usb_y1 + conn_clear",
+      "ht + 1 mm"
+     ],
+     [
+      "usb_y0 - conn_clear",
+      "ht + 1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "jack_y0 - conn_clear",
+      "zb - conn_clear"
+     ],
+     [
+      "jack_y1 + conn_clear",
+      "zb - conn_clear"
+     ],
+     [
+      "jack_y1 + conn_clear",
+      "ht + 1 mm"
+     ],
+     [
+      "jack_y0 - conn_clear",
+      "ht + 1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Connector Notches",
+    "distance": "wall + 2 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Bumper"
+    ],
+    "name": "Connector Notches"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "at": [
+     [
+      17.24,
+      50.86,
+      6
+     ],
+     [
+      68.04,
+      35.62,
+      6
+     ],
+     [
+      68.04,
+      7.68,
+      6
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Bumper",
+    "point": [
+     34,
+     26,
+     0
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
