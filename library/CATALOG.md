@@ -120,6 +120,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
 | [Flip-up desk display](flip-up-desk-display/) | Put the hinge axis on the flat cable, split the hinge into two with the cable between them, drop the cable straight down at the axis into a connector placed under it, keep the moving part's end wall bend_r + 1.5 mm from the axis, and check the cable as a body at several angles from closed to the stop. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
+| [Hand-operated iris](hand-operated-iris/) | Derive every moving part's pose from one named parameter (here the aperture) with acos and atan2 expressions, so the poses can be set and checked by changing one number; build one blade in its own frame and turn, copy and pattern it, so all six are the same part; put the travel stops in the housing as the ends of the lever's window, set from the open and minimum apertures; check centring with two discs, one just inside and one just outside the hexagon's inscribed circle. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
@@ -624,6 +625,20 @@ A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height un
 - **Related:** box-with-lift-off-lid, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [gridfinity-bin-and-baseplate/](gridfinity-bin-and-baseplate/)
+
+### Hand-operated iris
+
+Folder and id: `hand-operated-iris`
+
+A hand-operated iris: six identical printed blades in two layers pivot on M3 socket screws standing up through the housing's base, and their pegs run in radial slots in a control ring; turning the ring's lever between two stops in the housing wall closes a centred hexagonal aperture from the 30 mm bore to 8 mm across flats. Checked at three poses only: full open, midpoint and minimum opening.
+
+- **Teaches:** One control moving several identical parts together while keeping the result centred: every blade is the same part at 60 deg steps, turned about its own pivot by the angle that puts its edge at the pose's aperture, and the ring turns by the angle that keeps the pegs in its slots, both derived from the same aperture parameter. Alternate blades sit in two layers so no blade meets another in its own layer, and an arc slot in each blade clears the next blade's pivot screw.
+- **Use for:** multi-part-printed-assembly
+- **Parameters:** `ap_max`, `ap_min`, `pose`
+- **SolidCraft features:** parameter expressions with acos and atan2 (blade and ring angles from the aperture), sketch.arc.center_point annular sectors (arc slot, lever, stop window), solid.extrude join and cut on XY planes, solid.hole simple and counterbore, solid.move rotate, translate and copy, solid.pattern.circular of bodies with body names, sketch.pattern.circular, body.print_face, inspect.interference, file.save of each subassembly and of each checked pose
+- **Related:** screw-and-insert-bosses, fit-test-coupon, knob-on-shaft, bayonet-twist-lock-mount
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [hand-operated-iris/](hand-operated-iris/)
 
 ### Handheld drawing toy
 

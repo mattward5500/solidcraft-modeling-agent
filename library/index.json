@@ -1747,6 +1747,70 @@
       ]
     },
     {
+      "id": "hand-operated-iris",
+      "name": "Hand-operated iris",
+      "summary": "A hand-operated iris: six identical printed blades in two layers pivot on M3 socket screws standing up through the housing's base, and their pegs run in radial slots in a control ring; turning the ring's lever between two stops in the housing wall closes a centred hexagonal aperture from the 30 mm bore to 8 mm across flats. Checked at three poses only: full open, midpoint and minimum opening.",
+      "teaches": "One control moving several identical parts together while keeping the result centred: every blade is the same part at 60 deg steps, turned about its own pivot by the angle that puts its edge at the pose's aperture, and the ring turns by the angle that keeps the pegs in its slots, both derived from the same aperture parameter. Alternate blades sit in two layers so no blade meets another in its own layer, and an arc slot in each blade clears the next blade's pivot screw.",
+      "use_for": [
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Derive every moving part's pose from one named parameter (here the aperture) with acos and atan2 expressions, so the poses can be set and checked by changing one number; build one blade in its own frame and turn, copy and pattern it, so all six are the same part; put the travel stops in the housing as the ends of the lever's window, set from the open and minimum apertures; check centring with two discs, one just inside and one just outside the hexagon's inscribed circle.",
+      "related": [
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "knob-on-shaft",
+        "bayonet-twist-lock-mount"
+      ],
+      "tags": [
+        "iris",
+        "diaphragm",
+        "aperture",
+        "blades",
+        "pivot",
+        "linkage",
+        "control ring",
+        "lever",
+        "travel stop",
+        "mechanism",
+        "pattern",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Blades on pivots: each blade's 3.4 mm hole on the 3 mm shank of an M3 socket screw, which stands up through a counterbore and a heat-set insert in the base: M3 x 8 for the lower three blades (tip flush with the blade's top), M3 x 10 for the upper three (tip 0.8 mm over the blade, 0.2 mm under the ring)",
+        "Blade layers: Blades 1, 3 and 5 on the base, Blades 2, 4 and 6 on top of them; each blade has an arc slot, 4 mm wide on the pivot circle's radius, that the next blade's pivot screw runs in",
+        "Blades to ring: a 3 mm printed peg on each blade in a radial slot in the ring (0.2 mm each side), at 37.3 to 37.7 mm radius over the travel",
+        "Ring: its rim on the wall's ledge, held down by the cover with 1.7 mm to spare; its lever runs in a window in the wall whose ends are the stops at full open and at the minimum opening",
+        "Cover on the housing: three M3 x 8 into heat-set inserts in the wall's top"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with acos and atan2 (blade and ring angles from the aperture)",
+        "sketch.arc.center_point annular sectors (arc slot, lever, stop window)",
+        "solid.extrude join and cut on XY planes",
+        "solid.hole simple and counterbore",
+        "solid.move rotate, translate and copy",
+        "solid.pattern.circular of bodies with body names",
+        "sketch.pattern.circular",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly and of each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/hand-operated-iris",
+      "parameters": [
+        "ap_max",
+        "ap_min",
+        "pose"
+      ]
+    },
+    {
       "id": "handheld-drawing-toy",
       "name": "Handheld drawing toy",
       "summary": "A two-knob drawing toy held in landscape: a 2.4 in TFT FeatherWing behind a window in the face, a rotary encoder under a knob at each lower corner, a pushbutton and a toggle at the top, and a LiPo battery in the bottom shell. The two shells close with two cantilever snap latches; the knobs are knob-on-shaft knobs.",
