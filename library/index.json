@@ -353,6 +353,81 @@
       ]
     },
     {
+      "id": "desktop-air-quality-monitor",
+      "name": "Desktop air-quality monitor",
+      "summary": "A desktop air-quality monitor in three printed parts: a vented front shell, a removable sensor-and-controller tray that slides in from the back on rails, and a rear cover with a USB cable notch, built round a particulate-sensor module envelope (PMS5003 defaults), a controller-board envelope and a right-angle USB-C plug.",
+      "teaches": "Splitting a product so one module can be swapped without touching the exterior: the module's size drives only the tray's cradle, the tray sits at a fixed depth set by the largest module, the air path is a centreline plus keep-out boxes between the module's ports and the vents, and the tray slides out the back for service while the cable stays plugged in.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "sensor-product"
+      ],
+      "take_from_it": "Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off.",
+      "related": [
+        "smart-sensor-node",
+        "electronics-enclosure",
+        "raspberry-pi-4-case-with-fan",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "snap-fit-latch"
+      ],
+      "tags": [
+        "air quality",
+        "particulate sensor",
+        "pms5003",
+        "airgradient",
+        "tray",
+        "sensor swap",
+        "vents",
+        "airflow",
+        "usb cable",
+        "service",
+        "assembly",
+        "exploded",
+        "subassemblies"
+      ],
+      "interfaces": [
+        "Tray to shell: four tongues on the tray slide along four rail-rib pairs on the side walls from the back (location), stopped at the front by four stop blocks; the cover holds the tray forward (retention)",
+        "Sensor module to tray: rails on both sides (location), lips over its front face and rests under it (retention); inserted from the top, its two port ends open to the vents",
+        "Controller board to tray: four M2.5 x 6 screws into four M2.5 x 4.0 heat-set inserts in standoffs on the tray's back",
+        "Rear cover to shell: lip in the opening (location), two M3 x 8 into M3 x 5.7 inserts in side pads (retention)",
+        "USB cable: right-angle USB-C plug on the board's lower edge, cable out the back through a notch open to the cover's bottom edge",
+        "Air path: bottom-wall slots, sensor inlet port, outlet port, top-wall slots"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore",
+        "parts.insert (at, and point with direction)",
+        "solid.move (assembly paths)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-air-quality-monitor",
+      "parameters": [
+        "in_w",
+        "in_h",
+        "in_d",
+        "wall",
+        "sm_l",
+        "sm_w",
+        "sm_h",
+        "sm_clear",
+        "carrier_clear",
+        "cover_clear",
+        "usb_clear",
+        "vent_w",
+        "vent_pitch"
+      ]
+    },
+    {
       "id": "desktop-bluetooth-speaker",
       "name": "Desktop Bluetooth speaker",
       "summary": "An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in four PETG parts on one axis: a base with the Dayton KABM-30M amp board, the volume pot and a USB-C port; a grille frame with a band for fabric mesh; a connector ring; and a top whose face carries a Dayton DMA70-4 driver facing up.",

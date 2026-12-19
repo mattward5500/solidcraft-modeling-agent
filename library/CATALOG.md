@@ -65,6 +65,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
@@ -87,6 +88,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
@@ -160,6 +162,14 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Sensor or monitoring product
+
+Air-quality, environment and data-logging devices with a swappable sensor module, an airflow path, a controller board and a service route.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 
 ### Freeform product shell
 
@@ -256,6 +266,20 @@ A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top 
 - **Related:** screw-and-insert-bosses, desk-cable-grommet, wall-hook-keyhole
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
+
+### Desktop air-quality monitor
+
+Folder and id: `desktop-air-quality-monitor`
+
+A desktop air-quality monitor in three printed parts: a vented front shell, a removable sensor-and-controller tray that slides in from the back on rails, and a rear cover with a USB cable notch, built round a particulate-sensor module envelope (PMS5003 defaults), a controller-board envelope and a right-angle USB-C plug.
+
+- **Teaches:** Splitting a product so one module can be swapped without touching the exterior: the module's size drives only the tray's cradle, the tray sits at a fixed depth set by the largest module, the air path is a centreline plus keep-out boxes between the module's ports and the vents, and the tray slides out the back for service while the cable stays plugged in.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly, sensor-product
+- **Parameters:** `in_w`, `in_h`, `in_d`, `wall`, `sm_l`, `sm_w`, `sm_h`, `sm_clear`, `carrier_clear`, `cover_clear`, `usb_clear`, `vent_w`, `vent_pitch`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and counterbore, parts.insert (at, and point with direction), solid.move (assembly paths), body.print_face, inspect.interference
+- **Related:** smart-sensor-node, electronics-enclosure, raspberry-pi-4-case-with-fan, screw-and-insert-bosses, fit-test-coupon, snap-fit-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desktop-air-quality-monitor/](desktop-air-quality-monitor/)
 
 ### Desktop Bluetooth speaker
 
