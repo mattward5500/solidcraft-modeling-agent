@@ -81,6 +81,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
+| [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
@@ -156,6 +157,14 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | --- | --- | --- |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Motorized product
+
+Fans, turntables and other products built around a purchased motor: shaft hub, housing, guard and tilting or fixed base.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 
 ## All models
 
@@ -242,6 +251,20 @@ A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top 
 - **Related:** screw-and-insert-bosses, desk-cable-grommet, wall-hook-keyhole
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
+
+### Desk fan
+
+Folder and id: `desk-fan`
+
+A tilting desk fan in six printed parts: a motor housing, a bladed hub on the motor shaft, a rear and a front grille that clamp a shroud ring, and a base with a yoke, a tilt pivot, a switch pocket and a cable channel.
+
+- **Teaches:** Building a motor-driven multi-part assembly around a purchased motor: shaft hub with a set screw, a housing screwed to its grille through a spigot, a lap-jointed shroud that closes with four screws, a pivot that tilts the whole fan by one angle parameter, and a base whose height is derived from the tilt it must clear.
+- **Use for:** multi-part-printed-assembly, motorized-product
+- **Parameters:** `blade_r`, `tip_gap`, `blade_n`, `blade_chord`, `blade_t`, `blade_pitch`, `ring_wall`, `hub_gap`, `front_gap`, `tilt_angle`, `tilt_max`, `motor_d`, `motor_len`, `boss_d`, `boss_h`, `shaft_d`, `shaft_len`, `motor_clear`, `boss_clear`, `shaft_fit`, `spig_clear`, `lap_fit`, `pivot_gap`, `hwall`, `housing_side`, `pcd_h`, `motor_end_gap`, `spig`, `plate_t`, `collar_l`, `set_len`, `shaft_end_gap`, `spoke_n`, `spoke_t`, `grille_rw`, `front_plate_t`, `front_len`, `lap_l`, `cap_r`, `lug_out`, `pad_r`, `pad_h`, `x_pivot`, `insert_hole_d`, `insert_len`, `insert_d`, `boss_wall`, `base_t`, `base_l`, `base_margin`, `base_r`, `base_gap`, `arm_t`, `arm_w`, `sw_w`, `sw_h`, `sw_depth`, `cable_d`
+- **SolidCraft features:** solid.cylinder and solid.box primitives with expression sizes, sketch.rectangle.rounded base outline at 0 dof, solid.extrude, solid.hole simple and counterbore with ISO 4762 head, solid.combine join and cut, solid.pattern.circular of features (spokes, blades), solid.move rotation about the pivot with an expression angle, parts.insert on bore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** screw-and-insert-bosses, fit-test-coupon, speaker-driver-mount, snap-fit-latch, lofted-freeform-shell
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-fan/](desk-fan/)
 
 ### Device stand
 
