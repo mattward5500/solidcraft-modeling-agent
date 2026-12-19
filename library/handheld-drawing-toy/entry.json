@@ -1,0 +1,837 @@
+{
+  "id": "handheld-drawing-toy",
+  "name": "Handheld drawing toy",
+  "summary": "A two-knob drawing toy held in landscape: a 2.4 in TFT FeatherWing behind a window in the face, a rotary encoder under a knob at each lower corner, a pushbutton and a toggle at the top, and a LiPo battery in the bottom shell. The two shells close with two cantilever snap latches; the knobs are knob-on-shaft knobs.",
+  "teaches": "Placing every control from the one part whose size may change: the encoders, button and toggle are placed from the display board's size, and each control's opening in the face is cut from the same placement, so a bigger or smaller display moves each control and its opening together. Also: snap-fit-latch arms rising from one shell into windows in the other, with the parting plane set from the latch so the arm always fits under the face.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell.",
+  "related": [
+    "snap-fit-latch",
+    "knob-on-shaft",
+    "raspberry-pi-4-case-with-fan",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "handheld",
+    "drawing toy",
+    "tft featherwing",
+    "rotary encoder",
+    "pec11r",
+    "pushbutton",
+    "toggle switch",
+    "lipo battery",
+    "snap fit",
+    "knob",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Top shell to bottom shell: two snap-fit-latch arms on the bottom shell's end walls, hooks through windows in the top shell's end walls",
+    "TFT FeatherWing on four pins from posts under the face, trapped by four posts from the bottom shell",
+    "Two PEC11R encoders, the 16 mm pushbutton and the 6 mm toggle panel mounted through the face with their own nuts",
+    "knob-on-shaft knobs on the encoders' 6 mm D-shafts",
+    "LiPo battery in a ribbed cradle on the bottom shell's floor"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded",
+    "sketch.line closed (latch arm and hook, knob key)",
+    "solid.extrude join and cut on XY, XZ and YZ planes",
+    "solid.extrude symmetric",
+    "solid.pattern.circular about an offset axis",
+    "solid.hole simple",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "wing_l",
+      "default": 64.77,
+      "min": 58.0,
+      "max": 75.0,
+      "unit": "mm",
+      "purpose": "Display board length, landscape: 2.55 in on the TFT FeatherWing V2 fab print. The module and active area keep their margins from it.",
+      "source": "TFT FeatherWing V2 fab print (2.55 in); the display-size test runs it 58 to 75"
+    },
+    {
+      "name": "wing_w",
+      "default": 52.58,
+      "min": 46.0,
+      "max": 60.0,
+      "unit": "mm",
+      "purpose": "Display board width, landscape: 2.07 in on the fab print.",
+      "source": "TFT FeatherWing V2 fab print (2.07 in); the display-size test runs it 46 to 60"
+    },
+    {
+      "name": "wall",
+      "default": 2.0,
+      "min": 1.8,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Shell wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_t",
+      "default": 2.5,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Bottom shell floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "face_t",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Face thickness: the encoder's 5 mm bushing takes the face and its 2 mm nut.",
+      "source": "The encoder's 5 mm bushing takes the face and its 2 mm nut (PEC11R)"
+    },
+    {
+      "name": "corner_r",
+      "default": 8.0,
+      "min": 5.0,
+      "max": 12.0,
+      "unit": "mm",
+      "purpose": "Outside corner radius in plan.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "side_gap",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Gap from the display board to each knob.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "edge",
+      "default": 5.0,
+      "min": 4.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Face margin outside the knobs.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "end_gap",
+      "default": 2.5,
+      "min": 1.5,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Gap from the display board's long edges to the inside walls.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "win_margin",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Display window margin round the active area.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ctrl_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Radial gap round each control's bushing in its hole.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "batt_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap round the battery in its cradle.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "batt_gap",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Gap from the battery's top to the Feather above it.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "post_od",
+      "default": 4.5,
+      "min": 4.0,
+      "max": 4.75,
+      "unit": "mm",
+      "purpose": "Display post diameter, kept off the display module.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each display pin.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pin_proud",
+      "default": 1.0,
+      "min": 0.8,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "How far each pin passes the display board.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "clamp_gap",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap from each bottom post to the display board.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "latch_w",
+      "default": 8.0,
+      "min": 6.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Latch arm width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "beam_len",
+      "default": 10.0,
+      "min": 8.0,
+      "max": 12.0,
+      "unit": "mm",
+      "purpose": "Free arm length, parting plane to the hook's retention face.",
+      "source": "snap-fit-latch; check insert_strain_pct"
+    },
+    {
+      "name": "beam_t",
+      "default": 1.8,
+      "min": 1.5,
+      "max": 2.2,
+      "unit": "mm",
+      "purpose": "Arm thickness.",
+      "source": "snap-fit-latch; check insert_strain_pct"
+    },
+    {
+      "name": "hook_depth",
+      "default": 0.8,
+      "min": 0.6,
+      "max": 1.2,
+      "unit": "mm",
+      "purpose": "Hook undercut, outward through the window.",
+      "source": "snap-fit-latch"
+    },
+    {
+      "name": "lead_in_angle",
+      "default": 30.0,
+      "min": 20.0,
+      "max": 40.0,
+      "unit": "deg",
+      "purpose": "Hook lead-in face from the arm axis.",
+      "source": "snap-fit-latch"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap between each arm and the top shell's wall and window.",
+      "source": "Set from fit-test-coupon (as snap-fit-latch)"
+    },
+    {
+      "name": "snap_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Vertical play between the hook and the window's lower edge.",
+      "source": "snap-fit-latch"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Bottom Shell",
+      "volume_mm3": 28686.949,
+      "bbox_min": [
+        -65.385,
+        -30.79,
+        0
+      ],
+      "bbox_max": [
+        65.385,
+        30.79,
+        23.6
+      ],
+      "note": "Defaults. Bottom Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {},
+      "body": "Top Shell",
+      "volume_mm3": 21336.514,
+      "bbox_min": [
+        -65.385,
+        -30.79,
+        11.614
+      ],
+      "bbox_max": [
+        65.385,
+        30.79,
+        26.9
+      ],
+      "note": "Defaults. Top Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {},
+      "body": "Knob Left",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -60.385,
+        -26.29,
+        29.4
+      ],
+      "bbox_max": [
+        -36.385,
+        -2.29,
+        45.4
+      ],
+      "note": "Defaults. Knob Left: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {},
+      "body": "Knob Right",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        36.385,
+        -26.29,
+        29.4
+      ],
+      "bbox_max": [
+        60.385,
+        -2.29,
+        45.4
+      ],
+      "note": "Defaults. Knob Right: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "face_t": "2.5 mm",
+        "corner_r": "12 mm",
+        "side_gap": "8 mm",
+        "edge": "8 mm",
+        "end_gap": "4 mm",
+        "win_margin": "2 mm",
+        "ctrl_clear": "0.4 mm",
+        "batt_clear": "1 mm",
+        "batt_gap": "2 mm",
+        "post_od": "4.75 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "latch_w": "10 mm",
+        "beam_len": "12 mm",
+        "beam_t": "2.2 mm",
+        "hook_depth": "1.2 mm",
+        "lead_in_angle": "40 deg",
+        "slot_clear": "0.4 mm",
+        "snap_gap": "0.4 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 46959.661,
+      "bbox_min": [
+        -77.5,
+        -37.0,
+        0
+      ],
+      "bbox_max": [
+        77.5,
+        37.0,
+        25.1
+      ],
+      "note": "Every parameter at its maximum. Bottom Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "face_t": "2.5 mm",
+        "corner_r": "12 mm",
+        "side_gap": "8 mm",
+        "edge": "8 mm",
+        "end_gap": "4 mm",
+        "win_margin": "2 mm",
+        "ctrl_clear": "0.4 mm",
+        "batt_clear": "1 mm",
+        "batt_gap": "2 mm",
+        "post_od": "4.75 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "latch_w": "10 mm",
+        "beam_len": "12 mm",
+        "beam_t": "2.2 mm",
+        "hook_depth": "1.2 mm",
+        "lead_in_angle": "40 deg",
+        "slot_clear": "0.4 mm",
+        "snap_gap": "0.4 mm"
+      },
+      "body": "Top Shell",
+      "volume_mm3": 39758.284,
+      "bbox_min": [
+        -77.5,
+        -37.0,
+        11.07
+      ],
+      "bbox_max": [
+        77.5,
+        37.0,
+        28.9
+      ],
+      "note": "Every parameter at its maximum. Top Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "face_t": "2.5 mm",
+        "corner_r": "12 mm",
+        "side_gap": "8 mm",
+        "edge": "8 mm",
+        "end_gap": "4 mm",
+        "win_margin": "2 mm",
+        "ctrl_clear": "0.4 mm",
+        "batt_clear": "1 mm",
+        "batt_gap": "2 mm",
+        "post_od": "4.75 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "latch_w": "10 mm",
+        "beam_len": "12 mm",
+        "beam_t": "2.2 mm",
+        "hook_depth": "1.2 mm",
+        "lead_in_angle": "40 deg",
+        "slot_clear": "0.4 mm",
+        "snap_gap": "0.4 mm"
+      },
+      "body": "Knob Left",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -69.5,
+        -30.0,
+        30.9
+      ],
+      "bbox_max": [
+        -45.5,
+        -6.0,
+        46.9
+      ],
+      "note": "Every parameter at its maximum. Knob Left: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "face_t": "2.5 mm",
+        "corner_r": "12 mm",
+        "side_gap": "8 mm",
+        "edge": "8 mm",
+        "end_gap": "4 mm",
+        "win_margin": "2 mm",
+        "ctrl_clear": "0.4 mm",
+        "batt_clear": "1 mm",
+        "batt_gap": "2 mm",
+        "post_od": "4.75 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "latch_w": "10 mm",
+        "beam_len": "12 mm",
+        "beam_t": "2.2 mm",
+        "hook_depth": "1.2 mm",
+        "lead_in_angle": "40 deg",
+        "slot_clear": "0.4 mm",
+        "snap_gap": "0.4 mm"
+      },
+      "body": "Knob Right",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        45.5,
+        -30.0,
+        30.9
+      ],
+      "bbox_max": [
+        69.5,
+        -6.0,
+        46.9
+      ],
+      "note": "Every parameter at its maximum. Knob Right: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm",
+        "wall": "1.8 mm",
+        "floor_t": "2 mm",
+        "face_t": "1.6 mm",
+        "corner_r": "5 mm",
+        "side_gap": "3 mm",
+        "edge": "4 mm",
+        "end_gap": "1.5 mm",
+        "win_margin": "0.5 mm",
+        "ctrl_clear": "0.1 mm",
+        "batt_clear": "0.3 mm",
+        "batt_gap": "0.5 mm",
+        "post_od": "4 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "latch_w": "6 mm",
+        "beam_len": "8 mm",
+        "beam_t": "1.5 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.2 mm",
+        "snap_gap": "0.1 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 20354.903,
+      "bbox_min": [
+        -60.0,
+        -26.3,
+        0
+      ],
+      "bbox_max": [
+        60.0,
+        26.3,
+        22.6
+      ],
+      "note": "Every parameter at its minimum. Bottom Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm",
+        "wall": "1.8 mm",
+        "floor_t": "2 mm",
+        "face_t": "1.6 mm",
+        "corner_r": "5 mm",
+        "side_gap": "3 mm",
+        "edge": "4 mm",
+        "end_gap": "1.5 mm",
+        "win_margin": "0.5 mm",
+        "ctrl_clear": "0.1 mm",
+        "batt_clear": "0.3 mm",
+        "batt_gap": "0.5 mm",
+        "post_od": "4 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "latch_w": "6 mm",
+        "beam_len": "8 mm",
+        "beam_t": "1.5 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.2 mm",
+        "snap_gap": "0.1 mm"
+      },
+      "body": "Top Shell",
+      "volume_mm3": 14504.498,
+      "bbox_min": [
+        -60.0,
+        -26.3,
+        12.352
+      ],
+      "bbox_max": [
+        60.0,
+        26.3,
+        25.5
+      ],
+      "note": "Every parameter at its minimum. Top Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm",
+        "wall": "1.8 mm",
+        "floor_t": "2 mm",
+        "face_t": "1.6 mm",
+        "corner_r": "5 mm",
+        "side_gap": "3 mm",
+        "edge": "4 mm",
+        "end_gap": "1.5 mm",
+        "win_margin": "0.5 mm",
+        "ctrl_clear": "0.1 mm",
+        "batt_clear": "0.3 mm",
+        "batt_gap": "0.5 mm",
+        "post_od": "4 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "latch_w": "6 mm",
+        "beam_len": "8 mm",
+        "beam_t": "1.5 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.2 mm",
+        "snap_gap": "0.1 mm"
+      },
+      "body": "Knob Left",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -56.0,
+        -23.0,
+        28.4
+      ],
+      "bbox_max": [
+        -32.0,
+        1.0,
+        44.4
+      ],
+      "note": "Every parameter at its minimum. Knob Left: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm",
+        "wall": "1.8 mm",
+        "floor_t": "2 mm",
+        "face_t": "1.6 mm",
+        "corner_r": "5 mm",
+        "side_gap": "3 mm",
+        "edge": "4 mm",
+        "end_gap": "1.5 mm",
+        "win_margin": "0.5 mm",
+        "ctrl_clear": "0.1 mm",
+        "batt_clear": "0.3 mm",
+        "batt_gap": "0.5 mm",
+        "post_od": "4 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "latch_w": "6 mm",
+        "beam_len": "8 mm",
+        "beam_t": "1.5 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.2 mm",
+        "snap_gap": "0.1 mm"
+      },
+      "body": "Knob Right",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        32.0,
+        -23.0,
+        28.4
+      ],
+      "bbox_max": [
+        56.0,
+        1.0,
+        44.4
+      ],
+      "note": "Every parameter at its minimum. Knob Right: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 25112.167,
+      "bbox_min": [
+        -62.0,
+        -27.5,
+        0
+      ],
+      "bbox_max": [
+        62.0,
+        27.5,
+        23.6
+      ],
+      "note": "Display-size test, small display: every control and its opening move together; each bushing measured 0.2 mm (ctrl_clear) round in its hole. Bottom Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm"
+      },
+      "body": "Top Shell",
+      "volume_mm3": 19267.237,
+      "bbox_min": [
+        -62.0,
+        -27.5,
+        11.614
+      ],
+      "bbox_max": [
+        62.0,
+        27.5,
+        26.9
+      ],
+      "note": "Display-size test, small display: every control and its opening move together; each bushing measured 0.2 mm (ctrl_clear) round in its hole. Top Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm"
+      },
+      "body": "Knob Left",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -57.0,
+        -23.0,
+        29.4
+      ],
+      "bbox_max": [
+        -33.0,
+        1.0,
+        45.4
+      ],
+      "note": "Display-size test, small display: every control and its opening move together; each bushing measured 0.2 mm (ctrl_clear) round in its hole. Knob Left: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "58 mm",
+        "wing_w": "46 mm"
+      },
+      "body": "Knob Right",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        33.0,
+        -23.0,
+        29.4
+      ],
+      "bbox_max": [
+        57.0,
+        1.0,
+        45.4
+      ],
+      "note": "Display-size test, small display: every control and its opening move together; each bushing measured 0.2 mm (ctrl_clear) round in its hole. Knob Right: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 33520.881,
+      "bbox_min": [
+        -70.5,
+        -34.5,
+        0
+      ],
+      "bbox_max": [
+        70.5,
+        34.5,
+        23.6
+      ],
+      "note": "Display-size test, large display: the same, each bushing 0.2 mm round in its hole. Bottom Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm"
+      },
+      "body": "Top Shell",
+      "volume_mm3": 23926.576,
+      "bbox_min": [
+        -70.5,
+        -34.5,
+        11.614
+      ],
+      "bbox_max": [
+        70.5,
+        34.5,
+        26.9
+      ],
+      "note": "Display-size test, large display: the same, each bushing 0.2 mm round in its hole. Top Shell: box worked by hand (hand.py); volume frozen from the build (latches, windows and cradle through rounded walls)."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm"
+      },
+      "body": "Knob Left",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        -65.5,
+        -30.0,
+        29.4
+      ],
+      "bbox_max": [
+        -41.5,
+        -6.0,
+        45.4
+      ],
+      "note": "Display-size test, large display: the same, each bushing 0.2 mm round in its hole. Knob Left: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    },
+    {
+      "case": {
+        "wing_l": "75 mm",
+        "wing_w": "60 mm"
+      },
+      "body": "Knob Right",
+      "volume_mm3": 5910.395,
+      "bbox_min": [
+        41.5,
+        -30.0,
+        29.4
+      ],
+      "bbox_max": [
+        65.5,
+        -6.0,
+        45.4
+      ],
+      "note": "Display-size test, large display: the same, each bushing 0.2 mm round in its hole. Knob Right: box worked by hand (hand.py); volume is knob-on-shaft's hand-worked default knob, the same parameters."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Adafruit 2.4 in TFT FeatherWing V2 fab print (https://learn.adafruit.com/assets/125518): board 2.07 x 2.55 in, holes at 1.88 x 2.36 in",
+    "YX240QV29-T module spec (https://cdn-learn.adafruit.com/assets/assets/000/046/879/original/SPEC-YX240QV29-T_Rev.A__1_.pdf): module 42.72 x 60.26 x 3.5 mm, active area 36.72 x 48.96 mm",
+    "Bourns PEC11R datasheet (https://www.farnell.com/datasheets/3449647.pdf): M7 bushing, 6 mm shaft, 15 mm shaft version; body 12.5 and 13.4 mm on the drawing",
+    "Adafruit 1503 16 mm pushbutton (https://www.adafruit.com/product/1503): 16 mm panel mount, body 15.56 x 18.7 mm, 18 mm max",
+    "Adafruit 3221 mini toggle (https://www.adafruit.com/product/3221): fits a 6 mm hole, 13.1 x 12.0 mm",
+    "Adafruit 258 LiPo 1200 mAh (https://www.adafruit.com/product/258): 34 x 62 x 5 mm",
+    "Knob: library/knob-on-shaft at its defaults; latch: library/snap-fit-latch",
+    "Adafruit Sketch Drawing Toy guide (https://learn.adafruit.com/sketch-drawing-toy): used only for which parts such a toy has and how they go together; no geometry or files taken from it",
+    "Assumed: display module and active area centred on the board, display board 1.6 mm and holes 2.5 mm, module 4.5 mm over the board, Feather stack 10 mm, encoder body depth 6.5 mm, toggle body depth 15 mm, which of the PEC11R's body sizes runs which way"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
