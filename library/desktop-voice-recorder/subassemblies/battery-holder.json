@@ -1,0 +1,2573 @@
+{
+  "format": "solidcraft/95",
+  "name": "battery-holder",
+  "units": "mm",
+  "params": [
+    {
+      "name": "W",
+      "expr": "90 mm",
+      "unit": "mm",
+      "comment": "Outside width of the recorder (X). Range 90 to 110 mm.",
+      "model": false
+    },
+    {
+      "name": "L",
+      "expr": "140 mm",
+      "unit": "mm",
+      "comment": "Outside length of the recorder (Y). Range 140 to 170 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Skirt wall thickness. Range 2 to 3.2 mm.",
+      "model": false
+    },
+    {
+      "name": "face_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Faceplate thickness. Range 2.4 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "spk_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Speaker diameter (short axis). The default is the oval speaker's 20 mm width; raise it to fit a round speaker. Range 18 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "spk_l",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Speaker long axis. The slot is spk_d + 1 mm at least, so a round speaker is spk_l = spk_d. Range 30 to 45 mm.",
+      "model": false
+    },
+    {
+      "name": "spk_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side round the speaker in its ring. Take it from the fit-test-coupon. Range 0.15 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "car_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side between the carrier and the skirt. Take it from the fit-test-coupon. Range 0.15 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "hold_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side between the battery holder and the skirt. Take it from the fit-test-coupon. Range 0.15 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "board_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side round the mic board in its ring. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "peg_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Peg diameter is the board hole less this. Take it from the fit-test-coupon. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "clamp_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap between each clamp or hold-down post and the part it holds; must stay smaller than peg_proud. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "bat_clear",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Clearance round the 18650 cell in its saddles and end walls. Range 0.4 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "wire_w",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Width of the mic wiring slot through the carrier. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "spk_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 3923 Mini Oval Speaker 30 x 20 x 5 mm. Which of the three is the depth is not stated; 5 mm is the smallest.",
+      "model": false
+    },
+    {
+      "name": "feather_l",
+      "expr": "50.8 mm",
+      "unit": "mm",
+      "comment": "Assumed: Feather outline 2.0 in (Adafruit Feather specification); UNCONFIRMED against the RP2350 fab print.",
+      "model": false
+    },
+    {
+      "name": "feather_w",
+      "expr": "22.86 mm",
+      "unit": "mm",
+      "comment": "Assumed: Feather outline 0.9 in; UNCONFIRMED against the RP2350 fab print.",
+      "model": false
+    },
+    {
+      "name": "feather_hx",
+      "expr": "45.72 mm",
+      "unit": "mm",
+      "comment": "Assumed: Feather mounting holes 1.8 in apart along the board; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "feather_hy",
+      "expr": "17.78 mm",
+      "unit": "mm",
+      "comment": "Assumed: Feather mounting holes 0.7 in apart across the board; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "feather_hd",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Assumed: Feather mounting hole diameter, for an M2.5; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Assumed: board thickness of the Feather, the amp and the mic board.",
+      "model": false
+    },
+    {
+      "name": "amp_l",
+      "expr": "19.4 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 3006 MAX98357A breakout 19.4 x 17.8 x 3.0 mm.",
+      "model": false
+    },
+    {
+      "name": "amp_w",
+      "expr": "17.8 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 3006 breakout width.",
+      "model": false
+    },
+    {
+      "name": "amp_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 3006 breakout height including its parts. Only the bare board (pcb_t) is modelled; the parts stand off the holes, so the hold-down posts at the holes never touch them.",
+      "model": false
+    },
+    {
+      "name": "amp_hs",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Assumed: the amp's two mounting holes 14 mm apart along its length; UNCONFIRMED (the product page gives only '2 mounting holes').",
+      "model": false
+    },
+    {
+      "name": "mic_l",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Assumed: ICS-43434 breakout length; UNCONFIRMED (the product page gives no size).",
+      "model": false
+    },
+    {
+      "name": "mic_w",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "Assumed: ICS-43434 breakout width; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "bat_l",
+      "expr": "69 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 1781 18650 cell, 69 mm long.",
+      "model": false
+    },
+    {
+      "name": "bat_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Cited: Adafruit 1781 18650 cell, 18 mm diameter.",
+      "model": false
+    },
+    {
+      "name": "ctrl_depth",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Assumed: depth of the pots, fader and buttons behind the faceplate's inside face; UNCONFIRMED. The posts are this plus 2 mm.",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: ISO 4762 M3 head diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "insert_hole_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: hole for the M3 x 5.7 heat-set insert (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "insert_depth",
+      "expr": "6.2 mm",
+      "unit": "mm",
+      "comment": "Fixed: insert hole depth, the 5.7 mm insert plus 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed: M3 clearance hole.",
+      "model": false
+    },
+    {
+      "name": "cbore_d",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: counterbore for the M3 head, 5.5 mm plus 1 mm.",
+      "model": false
+    },
+    {
+      "name": "cbore_h",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: counterbore depth, the 3 mm head plus 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "pot_d",
+      "expr": "7.4 mm",
+      "unit": "mm",
+      "comment": "Assumed: panel hole for a 7 mm pot bushing with 0.4 mm clearance; UNCONFIRMED (pot not chosen).",
+      "model": false
+    },
+    {
+      "name": "btn_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Assumed: panel hole for a 6 mm tactile button's cap; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "fader_l",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Assumed: fader slot length; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "fader_w",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Assumed: fader slot width; UNCONFIRMED.",
+      "model": false
+    },
+    {
+      "name": "mic_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Assumed: mic opening in the faceplate; the board's port is about 1 mm, this leaves room to line up.",
+      "model": false
+    },
+    {
+      "name": "grille_w",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: grille slot width.",
+      "model": false
+    },
+    {
+      "name": "ring_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: wall of the speaker ring, the mic ring and the clamp ring.",
+      "model": false
+    },
+    {
+      "name": "post_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: corner post diameter, the 4 mm insert hole and 2 mm of wall.",
+      "model": false
+    },
+    {
+      "name": "post_in",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: post centre in from the skirt's inside faces.",
+      "model": false
+    },
+    {
+      "name": "car_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed: carrier plate thickness, the 3.5 mm counterbore plus 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "hp_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed: battery holder plate thickness, the 3.5 mm counterbore plus 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "stand_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: height of each board standoff on the carrier.",
+      "model": false
+    },
+    {
+      "name": "peg_proud",
+      "expr": "0.8 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far each peg stands above its board.",
+      "model": false
+    },
+    {
+      "name": "pad_s",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: carrier pad side, the 4.6 mm insert plus 1.6 mm wall each side, rounded up.",
+      "model": false
+    },
+    {
+      "name": "end_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: battery end wall thickness.",
+      "model": false
+    },
+    {
+      "name": "sad_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: battery saddle thickness along the cell.",
+      "model": false
+    },
+    {
+      "name": "tool_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: access hole through the holder over each carrier screw.",
+      "model": false
+    },
+    {
+      "name": "ctrl_y1",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed: knob and fader row, up from the bottom outer edge.",
+      "model": false
+    },
+    {
+      "name": "ctrl_y2",
+      "expr": "44 mm",
+      "unit": "mm",
+      "comment": "Fixed: button row, up from the bottom outer edge.",
+      "model": false
+    },
+    {
+      "name": "ctrl_dx",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Fixed: knob centres either side of the middle.",
+      "model": false
+    },
+    {
+      "name": "btn_dx",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed: button centres either side of the middle.",
+      "model": false
+    },
+    {
+      "name": "spk_top",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed: top edge of the speaker, down from the skirt's inside top; leaves room for the mic ring.",
+      "model": false
+    },
+    {
+      "name": "mic_x",
+      "expr": "-16 mm",
+      "unit": "mm",
+      "comment": "Fixed: mic centre X.",
+      "model": false
+    },
+    {
+      "name": "mic_top",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed: mic centre down from the skirt's inside top.",
+      "model": false
+    },
+    {
+      "name": "wire_x",
+      "expr": "-30 mm",
+      "unit": "mm",
+      "comment": "Fixed: mic wiring slot centre X; clear of the largest speaker ring.",
+      "model": false
+    },
+    {
+      "name": "y_f",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed: Feather centre Y.",
+      "model": false
+    },
+    {
+      "name": "y_a",
+      "expr": "48 mm",
+      "unit": "mm",
+      "comment": "Fixed: amp centre Y.",
+      "model": false
+    },
+    {
+      "name": "ix",
+      "expr": "W/2 - wall",
+      "unit": "mm",
+      "comment": "Derived: half the inside width.",
+      "model": false
+    },
+    {
+      "name": "iy",
+      "expr": "L/2 - wall",
+      "unit": "mm",
+      "comment": "Derived: half the inside length.",
+      "model": false
+    },
+    {
+      "name": "post_h",
+      "expr": "ctrl_depth + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: post height above the faceplate's inside face, so the carrier clears the controls.",
+      "model": false
+    },
+    {
+      "name": "z_car",
+      "expr": "face_t + post_h",
+      "unit": "mm",
+      "comment": "Derived: Z of the carrier's front face, on the posts.",
+      "model": false
+    },
+    {
+      "name": "z_cb",
+      "expr": "z_car + car_t",
+      "unit": "mm",
+      "comment": "Derived: Z of the carrier's back face.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "bat_d + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: pad height; room for the cell and its clearances between the carrier and the holder.",
+      "model": false
+    },
+    {
+      "name": "z_h",
+      "expr": "z_cb + pad_h",
+      "unit": "mm",
+      "comment": "Derived: Z of the holder's front face, on the pads.",
+      "model": false
+    },
+    {
+      "name": "depth",
+      "expr": "z_h + hp_t",
+      "unit": "mm",
+      "comment": "Derived: overall depth; the holder's back is flush with the skirt.",
+      "model": false
+    },
+    {
+      "name": "spk_len",
+      "expr": "max(spk_l, spk_d + 1 mm)",
+      "unit": "mm",
+      "comment": "Derived: speaker long axis.",
+      "model": false
+    },
+    {
+      "name": "spk_y",
+      "expr": "iy - spk_top - spk_d/2",
+      "unit": "mm",
+      "comment": "Derived: speaker centre Y.",
+      "model": false
+    },
+    {
+      "name": "spk_ring_h",
+      "expr": "spk_t + spk_gap",
+      "unit": "mm",
+      "comment": "Derived: speaker ring height.",
+      "model": false
+    },
+    {
+      "name": "clamp_len",
+      "expr": "z_car - (face_t + spk_t + clamp_gap)",
+      "unit": "mm",
+      "comment": "Derived: length of the carrier's clamp ring and pillar.",
+      "model": false
+    },
+    {
+      "name": "mic_y",
+      "expr": "iy - mic_top",
+      "unit": "mm",
+      "comment": "Derived: mic centre Y.",
+      "model": false
+    },
+    {
+      "name": "mic_ring_h",
+      "expr": "pcb_t + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: mic ring height.",
+      "model": false
+    },
+    {
+      "name": "pad_x",
+      "expr": "ix - 5 mm",
+      "unit": "mm",
+      "comment": "Derived: pad and holder screw X.",
+      "model": false
+    },
+    {
+      "name": "bat_y",
+      "expr": "-L/2 + 40 mm",
+      "unit": "mm",
+      "comment": "Derived: cell centre Y, over the control zone.",
+      "model": false
+    },
+    {
+      "name": "bat_z",
+      "expr": "z_h - bat_d/2 - 0.3 mm",
+      "unit": "mm",
+      "comment": "Derived: Z of the cell's axis, against the holder plate.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "feather_hd - peg_clear",
+      "unit": "mm",
+      "comment": "Derived: peg diameter.",
+      "model": false
+    },
+    {
+      "name": "wire_y0",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Derived: wiring slot start Y.",
+      "model": false
+    },
+    {
+      "name": "wire_y1",
+      "expr": "mic_y - 1 mm",
+      "unit": "mm",
+      "comment": "Derived: wiring slot end Y, just short of the mic centre line and clear of the corner post.",
+      "model": false
+    },
+    {
+      "name": "d12",
+      "expr": "tool_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "tool_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "tool_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "tool_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d18",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d19",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d20",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d21",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d24",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d25",
+      "expr": "feather_hd + 2.5 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d43",
+      "expr": "bat_d + 2*bat_clear",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Holder Outline",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-42.300000000000004, -67.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ix - hold_clear)",
+              "y": "-(iy - hold_clear)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [42.300000000000004, -67.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [42.300000000000004, 67.3],
+            "fixed": true,
+            "exprs": {
+              "x": "ix - hold_clear",
+              "y": "iy - hold_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-42.300000000000004, 67.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Holder Plate",
+      "suppressed": false,
+      "body_names": [
+        "Battery Holder"
+      ],
+      "requested_body_names": [
+        "Battery Holder"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hp_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Holder Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [-37.6, 0.0, 47.0],
+      "at": [
+        "-pad_x",
+        "0 mm",
+        "z_h + hp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "hp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Holder Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [37.6, 0.0, 47.0],
+      "at": [
+        "pad_x",
+        "0 mm",
+        "z_h + hp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "hp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Tool Access Holes",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-36.6, -61.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ix - post_in)",
+              "y": "-(iy - post_in)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-36.6, 61.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ix - post_in)",
+              "y": "(iy - post_in)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [36.6, -61.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "(ix - post_in)",
+              "y": "-(iy - post_in)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [36.6, 61.599999999999994],
+            "fixed": true,
+            "exprs": {
+              "x": "(ix - post_in)",
+              "y": "(iy - post_in)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d12"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d13"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 8.0,
+            "param": "d14"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 8.0,
+            "param": "d15"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Tool Access Holes",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hp_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Feather Hold Posts",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-22.86, 11.11],
+            "fixed": true,
+            "exprs": {
+              "x": "-feather_hx/2",
+              "y": "y_f - feather_hy/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-22.86, 28.89],
+            "fixed": true,
+            "exprs": {
+              "x": "-feather_hx/2",
+              "y": "y_f + feather_hy/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [22.86, 11.11],
+            "fixed": true,
+            "exprs": {
+              "x": "feather_hx/2",
+              "y": "y_f - feather_hy/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [22.86, 28.89],
+            "fixed": true,
+            "exprs": {
+              "x": "feather_hx/2",
+              "y": "y_f + feather_hy/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 2.5,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 2.5,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d18"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 5.0,
+            "param": "d19"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 5.0,
+            "param": "d20"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 5.0,
+            "param": "d21"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Feather Hold Posts",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_h - (z_cb + stand_h + pcb_t + clamp_gap)",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Amp Hold Posts",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-7.0, 48.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-amp_hs/2",
+              "y": "y_a"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.0, 48.0],
+            "fixed": true,
+            "exprs": {
+              "x": "amp_hs/2",
+              "y": "y_a"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d24"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 5.0,
+            "param": "d25"
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 2,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Amp Hold Posts",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_h - (z_cb + stand_h + pcb_t + clamp_gap)",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Peg Cup 1",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28"
+      ],
+      "face_names": [
+        "F8:bottom#[F8:side:c1]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [-22.86, 11.11, 26.900000000000002],
+      "at": [
+        "-feather_hx/2",
+        "y_f - feather_hy/2",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Peg Cup 2",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "face_names": [
+        "F8:bottom#[F8:side:c2]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [-22.86, 28.89, 26.900000000000002],
+      "at": [
+        "-feather_hx/2",
+        "y_f + feather_hy/2",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Peg Cup 3",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32"
+      ],
+      "face_names": [
+        "F8:bottom#[F8:side:c3]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [22.86, 11.11, 26.900000000000002],
+      "at": [
+        "feather_hx/2",
+        "y_f - feather_hy/2",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Peg Cup 4",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34"
+      ],
+      "face_names": [
+        "F8:bottom#[F8:side:c4]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [22.86, 28.89, 26.900000000000002],
+      "at": [
+        "feather_hx/2",
+        "y_f + feather_hy/2",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Peg Cup 5",
+      "suppressed": false,
+      "param_names": [
+        "d35",
+        "d36"
+      ],
+      "face_names": [
+        "F10:bottom#[F10:side:c1]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [-7.0, 48.0, 26.900000000000002],
+      "at": [
+        "-amp_hs/2",
+        "y_a",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Peg Cup 6",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38"
+      ],
+      "face_names": [
+        "F10:bottom#[F10:side:c2]"
+      ],
+      "participants": [
+        "Battery Holder"
+      ],
+      "type": "hole",
+      "position": [7.0, 48.0, 26.900000000000002],
+      "at": [
+        "amp_hs/2",
+        "y_a",
+        "z_cb + stand_h + pcb_t + clamp_gap"
+      ],
+      "direction": [-0.0, -0.0, 1.0],
+      "diameter": "peg_d + 0.6 mm",
+      "depth": "peg_proud + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Battery End Walls",
+      "suppressed": false,
+      "param_names": [
+        "d39"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-37.1, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(bat_l/2 + bat_clear + end_t)",
+              "y": "bat_y - bat_d/2 - 2 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-35.1, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-35.1, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(bat_l/2 + bat_clear)",
+              "y": "bat_y + bat_d/2 + 2 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-37.1, -19.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [35.1, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(bat_l/2 + bat_clear)",
+              "y": "bat_y - bat_d/2 - 2 mm"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [37.1, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [37.1, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(bat_l/2 + bat_clear + end_t)",
+              "y": "bat_y + bat_d/2 + 2 mm"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [35.1, -19.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Battery End Walls",
+      "suppressed": false,
+      "param_names": [
+        "d40"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pad_h - 0.5 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Battery Saddles",
+      "suppressed": false,
+      "param_names": [
+        "d41"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-14.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-12 mm - sad_t/2",
+              "y": "bat_y - bat_d/2 - 2 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-10.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-10.0, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-12 mm + sad_t/2",
+              "y": "bat_y + bat_d/2 + 2 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-14.0, -19.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [10.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "12 mm - sad_t/2",
+              "y": "bat_y - bat_d/2 - 2 mm"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [14.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [14.0, -19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "12 mm + sad_t/2",
+              "y": "bat_y + bat_d/2 + 2 mm"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [10.0, -19.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Battery Saddles",
+      "suppressed": false,
+      "param_names": [
+        "d42"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_h - bat_z",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Battery Notch",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, 32.7],
+            "fixed": true,
+            "exprs": {
+              "x": "bat_y",
+              "y": "bat_z"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 9.6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 19.2,
+            "param": "d43"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "Battery Notch",
+      "suppressed": false,
+      "param_names": [
+        "d44"
+      ],
+      "type": "extrude",
+      "sketch": 21,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bat_l + 2*bat_clear + 2*end_t",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "cut",
+      "targets": [
+        "Battery Holder"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Sketch1",
+      "suppressed": false,
+      "component": 23,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [1.19, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [1.5, 5.69],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [1.5, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [2.75, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [2.75, -2.7],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [2.4500000000000073, -2.7000000000000117],
+            "fixed": false
+          },
+          {
+            "id": "a1.start",
+            "pos": [2.45, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 7,
+            "a": 8,
+            "b": 6,
+            "construction": false,
+            "reversed": true,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k2",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k3",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k4",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k5",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k6",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k7",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k8",
+            "type": "fix",
+            "p": 8
+          },
+          {
+            "id": "k9",
+            "type": "fix",
+            "p": 9
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 9,
+          "l": 7
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Revolve1",
+      "suppressed": false,
+      "body_names": [
+        "Body1"
+      ],
+      "param_names": [
+        "d45"
+      ],
+      "component": 23,
+      "type": "revolve",
+      "sketch": 25,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "sketch_axis",
+        "axis": "y"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 27,
+      "name": "Sketch2",
+      "suppressed": false,
+      "param_names": [
+        "d46"
+      ],
+      "component": 23,
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "3 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.7216878364870318, 1.25],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.4433756729740643, 1.7676253978748447e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.7216878364870328, -1.2499999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.7216878364870312, -1.2500000000000004],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [1.4433756729740643, -3.5352507957496894e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [0.7216878364870317, 1.2500000000000002],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 1.25,
+            "construction": true,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 1.4433756729740643,
+            "construction": true,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          },
+          {
+            "id": "k16",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k17",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k18",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k19",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k20",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k21",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k22",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k23",
+            "type": "fix",
+            "p": 8
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 23,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Extrude1",
+      "suppressed": false,
+      "param_names": [
+        "d47"
+      ],
+      "component": 23,
+      "type": "extrude",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.3 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut"
+    },
+    {
+      "id": 29,
+      "name": "Thread1",
+      "suppressed": false,
+      "component": 23,
+      "face_names": [
+        "F26:side:l3"
+      ],
+      "type": "thread",
+      "face": [1.5, 0.0, -3.0],
+      "designation": "M3",
+      "continuous_flanks": true,
+      "cone_tip": true
+    }
+  ],
+  "next_id": 33,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 23,
+      "identification_color_index": 0,
+      "name": "Holder Screws",
+      "parent": 0,
+      "metadata": {
+        "description": "Socket head cap screw M3x6",
+        "part_number": "ISO 4762 M3x6"
+      }
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 24,
+      "component": 23,
+      "parent": 0,
+      "name": "Holder Screws:1",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [-37.6, 0.0, 43.5, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 30,
+      "component": 23,
+      "parent": 0,
+      "name": "Holder Screws:2",
+      "transform": [
+        [1.0, -1.2246467991473626e-16, -4.4334206278537714e-15, 0.0],
+        [1.2246467991473532e-16, 1.0, -2.1253565327029306e-16, 0.0],
+        [4.4334206278537714e-15, 2.1253565327029252e-16, 1.0, 0.0],
+        [37.6, 0.0, 43.5, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 31,
+        "name": "Holder Screws seat",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "point",
+            "point": [-37.6, 0.0, 43.5],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "b": {
+          "occurrence": 24,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      },
+      {
+        "id": 32,
+        "name": "Holder Screws seat 2",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "point",
+            "point": [37.6, 0.0, 43.5],
+            "z": [4.4334206278537714e-15, 2.1253565327029252e-16, 1.0]
+          }
+        },
+        "b": {
+          "occurrence": 30,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      }
+    ]
+  },
+  "parts": {
+    "23": {
+      "family": "socket_head_cap_screw",
+      "size": "M3",
+      "length": 6.0
+    }
+  },
+  "favorites": [
+    "L",
+    "W",
+    "car_clear",
+    "hold_clear",
+    "spk_d",
+    "spk_gap",
+    "spk_l",
+    "wall"
+  ],
+  "materials": {
+    "Body1": "Steel"
+  },
+  "print_faces": {
+    "Battery Holder": {
+      "body": "Battery Holder",
+      "origin_feature": 2,
+      "name": "F2:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 47.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
