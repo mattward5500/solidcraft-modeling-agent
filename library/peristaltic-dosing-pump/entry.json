@@ -1,0 +1,992 @@
+{
+  "id": "peristaltic-dosing-pump",
+  "name": "Peristaltic dosing pump",
+  "summary": "A small peristaltic pump: a NEMA 17 under a printed mount, a three-roller rotor on its shaft (each roller two 623 bearings on an M3 x 16 axle between a disc and a cap), a removable tubing cassette located on the mount by two pegs and held by two screws, and a separate box for an UNO-format controller with a stepper shield.",
+  "teaches": "Keeping a purchased-part interface fixed while a consumable changes size: the motor mount, the rotor and the cassette's pegs and screws are driven by the motor and the rotor alone, and only the cassette's track radius and band follow the tube, so a new tube size is a new cassette. Also: a cassette that lifts straight off because every rotor part stays inside its lips' radius.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size.",
+  "related": [
+    "motorized-camera-slider",
+    "bearing-pillow-block",
+    "arduino-uno-bumper",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "peristaltic pump",
+    "dosing pump",
+    "pump",
+    "tubing",
+    "silicone tube",
+    "cassette",
+    "removable",
+    "rotor",
+    "rollers",
+    "623 bearing",
+    "nema 17",
+    "stepper",
+    "arduino uno",
+    "controller box",
+    "motor mount",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "NEMA 17 under the mount plate: pilot boss in a 22.4 mm hole, four M3 x 6 in counterbores into the motor's 31 mm square",
+    "Rotor on the 5 mm shaft: bored hub, one M3 x 8 into a radial insert against the shaft",
+    "Rollers: two 623 bearings stacked on each of three M3 x 16 axles, from counterbores in the cap into inserts in the disc, between spacers touching only the inner rings",
+    "Cassette on the mount: two pegs in two holes locate it, two M3 x 10 in deep counterbores into inserts in the plate hold it; it lifts straight off",
+    "Tube: lies in the cassette's band against the track at r_t, between two lips, and leaves through the open end of the U towards -X",
+    "UNO-format board in the controller box: three M3 x 6 into inserts in standoffs, a plain support by the DC jack (as arduino-uno-bumper); USB-B and DC jack out through notches; the motor cable through a hole in the far wall; the lid on four M3 x 8 into inserts in four ears"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY and YZ planes",
+    "solid.hole simple and counterbore, and a radial hole into a bore",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "tube_od",
+      "default": 4.7,
+      "min": 4.0,
+      "max": 4.7,
+      "unit": "mm",
+      "purpose": "Tube outside diameter: 4.7 for Adafruit 3659 (2.5 x 4.7), 4.0 for RS PRO 667-8432 (0.8 x 4.0).",
+      "source": "Adafruit 3659 (4.7) and RS PRO 667-8432 (4.0)"
+    },
+    {
+      "name": "tube_wall",
+      "default": 1.1,
+      "min": 1.1,
+      "max": 1.6,
+      "unit": "mm",
+      "purpose": "Tube wall: 1.1 for Adafruit 3659, 1.6 for RS PRO 667-8432.",
+      "source": "From the same listings' ID and OD: (4.7 - 2.5)/2 and (4.0 - 0.8)/2"
+    },
+    {
+      "name": "squeeze_k",
+      "default": 0.8,
+      "min": 0.7,
+      "max": 0.9,
+      "unit": "",
+      "purpose": "Gap between a roller and the track as a share of the tube's two walls: 1 just touches, lower squeezes harder. Untested.",
+      "source": "Proposed: no squeeze is published for these tubes; flow and wear are untested"
+    },
+    {
+      "name": "roll_r",
+      "default": 14.0,
+      "min": 12.0,
+      "max": 18.0,
+      "unit": "mm",
+      "purpose": "Roller axle radius on the rotor.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arm_l",
+      "default": 15.0,
+      "min": 12.0,
+      "max": 20.0,
+      "unit": "mm",
+      "purpose": "How far the cassette's arms reach past the shaft axis towards -X, where the tube leaves.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_d",
+      "default": 1.2,
+      "min": 1.0,
+      "max": 1.4,
+      "unit": "mm",
+      "purpose": "Radial depth of the lips above and below the tube's band.",
+      "source": "Proposed: kept below the smallest gap, 1.54 mm, so the lips clear the rollers and the cassette lifts off"
+    },
+    {
+      "name": "band_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "The tube's band extends this far above and below the rollers.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_top",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Cassette top lip thickness above the band.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plate_t",
+      "default": 6.0,
+      "min": 6.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Motor mount plate thickness: holds the motor screws' 3.3 mm counterbores and the cassette's inserts.",
+      "source": "M3 ISO 4762 counterbore 3.3 mm and 2.7 mm under it; holds the 5.7 mm inserts"
+    },
+    {
+      "name": "foot_t",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Mount foot wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rotor_gap",
+      "default": 1.0,
+      "min": 0.8,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Gap between the rotor's hub and the mount plate.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hub_h",
+      "default": 7.0,
+      "min": 7.0,
+      "max": 9.0,
+      "unit": "mm",
+      "purpose": "Rotor hub height: holds the radial insert for the shaft screw.",
+      "source": "Holds the 4 mm insert hole with 1.5 mm round it"
+    },
+    {
+      "name": "disc_t",
+      "default": 7.0,
+      "min": 7.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Rotor disc thickness: holds the three axle inserts.",
+      "source": "Holds the M3 x 5.7 axle inserts"
+    },
+    {
+      "name": "top_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 5.0,
+      "unit": "mm",
+      "purpose": "Rotor cap thickness: holds the axle screws' counterbores.",
+      "source": "M3 counterbore 3.3 mm and 0.7 mm under it"
+    },
+    {
+      "name": "bearing_gap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Axial gap at each end of a roller's bearing pair.",
+      "source": "As motorized-camera-slider: spacers touch only the inner ring"
+    },
+    {
+      "name": "shaft_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap round the motor shaft in the rotor's bore.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "box_clear",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Gap round the controller board inside the box walls.",
+      "source": "Keeps the 8 mm standoffs inside the walls (the UNO's holes are 2.6 mm from its edge)"
+    },
+    {
+      "name": "box_wall",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Controller box wall and floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "standoff_h",
+      "default": 6.5,
+      "min": 6.5,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Controller standoff height: holds an M3 x 5.7 insert hole.",
+      "source": "M3 x 5.7 insert hole 6.2 mm deep plus 0.3 mm"
+    },
+    {
+      "name": "stack_h",
+      "default": 20.0,
+      "min": 15.0,
+      "max": 30.0,
+      "unit": "mm",
+      "purpose": "Room above the board for a stepper shield and its headers. Measure yours.",
+      "source": "Proposed: measure the shield and headers you use"
+    },
+    {
+      "name": "box_top_clear",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Gap between the stack and the box lid.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "conn_clear",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Gap round the USB-B and DC jack in their notches.",
+      "source": "As arduino-uno-bumper"
+    },
+    {
+      "name": "cable_d",
+      "default": 7.0,
+      "min": 5.0,
+      "max": 9.0,
+      "unit": "mm",
+      "purpose": "Motor cable hole in the box's far wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "end_room",
+      "default": 10.0,
+      "min": 6.0,
+      "max": 16.0,
+      "unit": "mm",
+      "purpose": "Room past the board's far end for the motor cable.",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Motor Mount",
+      "volume_mm3": 35774.457,
+      "bbox_min": [
+        -30,
+        -30,
+        -36
+      ],
+      "bbox_max": [
+        30,
+        30,
+        6
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Rotor Base",
+      "volume_mm3": 8444.825,
+      "bbox_min": [
+        -17.9,
+        -17.9,
+        7
+      ],
+      "bbox_max": [
+        17.9,
+        17.9,
+        21.3
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Rotor Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Rotor Cap",
+      "volume_mm3": 3611.046,
+      "bbox_min": [
+        -17.9,
+        -17.9,
+        29.3
+      ],
+      "bbox_max": [
+        17.9,
+        17.9,
+        33.6
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Rotor Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Cassette",
+      "volume_mm3": 29055.056,
+      "bbox_min": [
+        -15,
+        -28,
+        3
+      ],
+      "bbox_max": [
+        28,
+        28,
+        31.6
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Cassette: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driver Box",
+      "volume_mm3": 34522.153,
+      "bbox_min": [
+        55,
+        -38.3,
+        -36
+      ],
+      "bbox_max": [
+        141.6,
+        38.3,
+        -4.9
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Driver Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Driver Lid",
+      "volume_mm3": 19791.73,
+      "bbox_min": [
+        55,
+        -38.3,
+        -4.9
+      ],
+      "bbox_max": [
+        141.6,
+        38.3,
+        -1.9
+      ],
+      "note": "Defaults (tube A: Adafruit 3659, 2.5 x 4.7). Driver Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 62351.395,
+      "bbox_min": [
+        -34,
+        -34,
+        -36
+      ],
+      "bbox_max": [
+        34,
+        34,
+        8
+      ],
+      "note": "Every parameter at its maximum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Rotor Base",
+      "volume_mm3": 13907.183,
+      "bbox_min": [
+        -21.9,
+        -21.9,
+        10
+      ],
+      "bbox_max": [
+        21.9,
+        21.9,
+        27.5
+      ],
+      "note": "Every parameter at its maximum. Rotor Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Rotor Cap",
+      "volume_mm3": 7066.934,
+      "bbox_min": [
+        -21.9,
+        -21.9,
+        35.5
+      ],
+      "bbox_max": [
+        21.9,
+        21.9,
+        41.0
+      ],
+      "note": "Every parameter at its maximum. Rotor Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Cassette",
+      "volume_mm3": 40697.265,
+      "bbox_min": [
+        -20,
+        -32,
+        5
+      ],
+      "bbox_max": [
+        32,
+        32,
+        39.1
+      ],
+      "note": "Every parameter at its maximum. Cassette: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Driver Box",
+      "volume_mm3": 67942.453,
+      "bbox_min": [
+        59,
+        -40.3,
+        -36
+      ],
+      "bbox_max": [
+        155.6,
+        40.3,
+        9.6
+      ],
+      "note": "Every parameter at its maximum. Driver Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4.7 mm",
+        "tube_wall": "1.6 mm",
+        "squeeze_k": "0.9",
+        "roll_r": "18 mm",
+        "arm_l": "20 mm",
+        "lip_d": "1.4 mm",
+        "band_clear": "0.6 mm",
+        "lip_top": "3 mm",
+        "plate_t": "8 mm",
+        "foot_t": "6 mm",
+        "rotor_gap": "2 mm",
+        "hub_h": "9 mm",
+        "disc_t": "8 mm",
+        "top_t": "5 mm",
+        "bearing_gap": "0.5 mm",
+        "shaft_clear": "0.15 mm",
+        "box_clear": "3 mm",
+        "box_wall": "3 mm",
+        "standoff_h": "8 mm",
+        "stack_h": "30 mm",
+        "box_top_clear": "3 mm",
+        "conn_clear": "1.5 mm",
+        "cable_d": "9 mm",
+        "end_room": "16 mm"
+      },
+      "body": "Driver Lid",
+      "volume_mm3": 23248.93,
+      "bbox_min": [
+        59,
+        -40.3,
+        9.6
+      ],
+      "bbox_max": [
+        155.6,
+        40.3,
+        12.6
+      ],
+      "note": "Every parameter at its maximum. Driver Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 27806.457,
+      "bbox_min": [
+        -28,
+        -28,
+        -36
+      ],
+      "bbox_max": [
+        28,
+        28,
+        6
+      ],
+      "note": "Every parameter at its minimum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Rotor Base",
+      "volume_mm3": 6967.632,
+      "bbox_min": [
+        -15.9,
+        -15.9,
+        6.8
+      ],
+      "bbox_max": [
+        15.9,
+        15.9,
+        21.0
+      ],
+      "note": "Every parameter at its minimum. Rotor Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Rotor Cap",
+      "volume_mm3": 2759.511,
+      "bbox_min": [
+        -15.9,
+        -15.9,
+        29.0
+      ],
+      "bbox_max": [
+        15.9,
+        15.9,
+        33.2
+      ],
+      "note": "Every parameter at its minimum. Rotor Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Cassette",
+      "volume_mm3": 25135.172,
+      "bbox_min": [
+        -12,
+        -26,
+        3
+      ],
+      "bbox_max": [
+        26,
+        26,
+        31.2
+      ],
+      "note": "Every parameter at its minimum. Cassette: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Driver Box",
+      "volume_mm3": 29537.872,
+      "bbox_min": [
+        53,
+        -38.3,
+        -36
+      ],
+      "bbox_max": [
+        135.6,
+        38.3,
+        -10.4
+      ],
+      "note": "Every parameter at its minimum. Driver Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.1 mm",
+        "squeeze_k": "0.7",
+        "roll_r": "12 mm",
+        "arm_l": "12 mm",
+        "lip_d": "1 mm",
+        "band_clear": "0.2 mm",
+        "lip_top": "2 mm",
+        "plate_t": "6 mm",
+        "foot_t": "3 mm",
+        "rotor_gap": "0.8 mm",
+        "hub_h": "7 mm",
+        "disc_t": "7 mm",
+        "top_t": "4 mm",
+        "bearing_gap": "0.2 mm",
+        "shaft_clear": "0 mm",
+        "box_clear": "2 mm",
+        "box_wall": "2 mm",
+        "standoff_h": "6.5 mm",
+        "stack_h": "15 mm",
+        "box_top_clear": "0.5 mm",
+        "conn_clear": "0.6 mm",
+        "cable_d": "5 mm",
+        "end_room": "6 mm"
+      },
+      "body": "Driver Lid",
+      "volume_mm3": 18872.53,
+      "bbox_min": [
+        53,
+        -38.3,
+        -10.4
+      ],
+      "bbox_max": [
+        135.6,
+        38.3,
+        -7.4
+      ],
+      "note": "Every parameter at its minimum. Driver Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.6 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 35774.457,
+      "bbox_min": [
+        -30,
+        -30,
+        -36
+      ],
+      "bbox_max": [
+        30,
+        30,
+        6
+      ],
+      "note": "Tube test, after: tube B (RS PRO 667-8432, 0.8 x 4.0). Motor Mount, Rotor Base and Rotor Cap are the same volume and box as at defaults; only the cassette's track and band change. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.6 mm"
+      },
+      "body": "Rotor Base",
+      "volume_mm3": 8444.825,
+      "bbox_min": [
+        -17.9,
+        -17.9,
+        7
+      ],
+      "bbox_max": [
+        17.9,
+        17.9,
+        21.3
+      ],
+      "note": "Tube test, after: tube B (RS PRO 667-8432, 0.8 x 4.0). Motor Mount, Rotor Base and Rotor Cap are the same volume and box as at defaults; only the cassette's track and band change. Rotor Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.6 mm"
+      },
+      "body": "Rotor Cap",
+      "volume_mm3": 3611.046,
+      "bbox_min": [
+        -17.9,
+        -17.9,
+        29.3
+      ],
+      "bbox_max": [
+        17.9,
+        17.9,
+        33.6
+      ],
+      "note": "Tube test, after: tube B (RS PRO 667-8432, 0.8 x 4.0). Motor Mount, Rotor Base and Rotor Cap are the same volume and box as at defaults; only the cassette's track and band change. Rotor Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "tube_od": "4 mm",
+        "tube_wall": "1.6 mm"
+      },
+      "body": "Cassette",
+      "volume_mm3": 27130.497,
+      "bbox_min": [
+        -15,
+        -28,
+        3
+      ],
+      "bbox_max": [
+        28,
+        28,
+        31.6
+      ],
+      "note": "Tube test, after: tube B (RS PRO 667-8432, 0.8 x 4.0). Motor Mount, Rotor Base and Rotor Cap are the same volume and box as at defaults; only the cassette's track and band change. Cassette: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "623-ball-bearing",
+      "quantity": 6,
+      "role": "Rollers: two per axle"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 3,
+      "role": "Roller axles"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 13,
+      "role": "Three axles in the disc, one in the hub, two in the mount plate, three in the controller standoffs, four in the box ears"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 7,
+      "role": "Four motor screws, three controller board screws"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 5,
+      "role": "One shaft screw in the hub, four box lid screws"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Cassette to mount"
+    }
+  ],
+  "sources": [
+    "Adafruit 324 NEMA 17 (https://www.adafruit.com/product/324): 42 mm square, M3 holes on a 31 mm square, 5 mm x 24 mm shaft (as motorized-camera-slider)",
+    "SNR 623ZZ, RS Components 146-089 (https://uk.rs-online.com/web/p/ball-bearings/0146089): 3 x 10 x 4 mm",
+    "Adafruit 3659 silicone tubing for peristaltic pumps, as listed by Core Electronics (https://core-electronics.com.au/silicone-tubing-for-peristaltic-liquid-pump-1-meter.html): 2.5 mm ID, 4.7 mm OD",
+    "RS PRO silicone tube 0.8 mm ID, 4 mm OD, RS 667-8432 (https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/6678432)",
+    "Zoro G5339582 M3 x 16 socket head cap screw, DIN 912 (https://www.zoro.com/zoro-select-m3-050-socket-head-cap-screw-socket-plain-18-8-stainless-steel-16-mm-length-50-pk-m510500300016/i/G5339582/): head 5.5 x 3 mm",
+    "Arduino UNO R3 A000066 datasheet section 5.4 and Arduino store tech specs, as arduino-uno-bumper: 68.6 x 53.4 board, four 3.2 mm holes; USB-B and DC jack positions scaled from the 1:1 view",
+    "MLAB PERISTALTIC01 (https://www.mlab.cz/module/PERISTALTIC01): used only for which parts such a pump has (stepper, roller rotor, tube bed, separate driver). No geometry or files were taken from it",
+    "M3 x 5.7 insert and M3 ISO 4762 screws from hardware/INVENTORY.md; clearances from library/fit-test-coupon",
+    "Assumed: motor body 34 mm long with a 22 mm pilot boss (as motorized-camera-slider); spacers 4.5 mm stay on the 623's inner ring (its shoulder is not published); UNO board 1.6 mm thick; a squeeze factor of 0.8; the tube flattens to about pi x OD / 2 wide (7.4 mm for 4.7 mm tube), inside the 8 mm rollers"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

@@ -1,0 +1,2253 @@
+{
+  "format": "solidcraft/95",
+  "name": "driver-box",
+  "units": "mm",
+  "params": [
+    {
+      "name": "tube_od",
+      "expr": "4.7 mm",
+      "unit": "mm",
+      "comment": "Tube outside diameter: 4.7 for Adafruit 3659 (2.5 x 4.7), 4.0 for RS PRO 667-8432 (0.8 x 4.0). Range 4 to 4.7 mm.",
+      "model": false
+    },
+    {
+      "name": "tube_wall",
+      "expr": "1.1 mm",
+      "unit": "mm",
+      "comment": "Tube wall: 1.1 for Adafruit 3659, 1.6 for RS PRO 667-8432. Range 1.1 to 1.6 mm.",
+      "model": false
+    },
+    {
+      "name": "squeeze_k",
+      "expr": "0.8",
+      "unit": "",
+      "comment": "Gap between a roller and the track as a share of the tube's two walls: 1 just touches, lower squeezes harder. Untested. Range 0.7 to 0.9.",
+      "model": false
+    },
+    {
+      "name": "roll_r",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Roller axle radius on the rotor. Range 12 to 18 mm.",
+      "model": false
+    },
+    {
+      "name": "arm_l",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "How far the cassette's arms reach past the shaft axis towards -X, where the tube leaves. Range 12 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_d",
+      "expr": "1.2 mm",
+      "unit": "mm",
+      "comment": "Radial depth of the lips above and below the tube's band. Range 1 to 1.4 mm.",
+      "model": false
+    },
+    {
+      "name": "band_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "The tube's band extends this far above and below the rollers. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_top",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Cassette top lip thickness above the band. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Motor mount plate thickness: holds the motor screws' 3.3 mm counterbores and the cassette's inserts. Range 6 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Mount foot wall thickness. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "rotor_gap",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the rotor's hub and the mount plate. Range 0.8 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "hub_h",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Rotor hub height: holds the radial insert for the shaft screw. Range 7 to 9 mm.",
+      "model": false
+    },
+    {
+      "name": "disc_t",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Rotor disc thickness: holds the three axle inserts. Range 7 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "top_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Rotor cap thickness: holds the axle screws' counterbores. Range 4 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "bearing_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial gap at each end of a roller's bearing pair. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the motor shaft in the rotor's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "box_clear",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Gap round the controller board inside the box walls. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "box_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Controller box wall and floor thickness. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "standoff_h",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Controller standoff height: holds an M3 x 5.7 insert hole. Range 6.5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "stack_h",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Room above the board for a stepper shield and its headers. Measure yours. Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "box_top_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the stack and the box lid. Range 0.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "conn_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap round the USB-B and DC jack in their notches. Range 0.6 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "cable_d",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Motor cable hole in the box's far wall. Range 5 to 9 mm.",
+      "model": false
+    },
+    {
+      "name": "end_room",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Room past the board's far end for the motor cable. Range 6 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor M3 hole square (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor pilot boss diameter (NEMA 17, assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft, 5 mm x 24 mm (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length from the front face (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 outer diameter (SNR 623ZZ, RS 146-089).",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 width.",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 bore.",
+      "model": false
+    },
+    {
+      "name": "spacer_d",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Spacer bosses touching only the 623's inner ring (assumed: the inner ring's shoulder is not published).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 counterbore: head 5.5 mm plus 0.3 mm each side.",
+      "model": false
+    },
+    {
+      "name": "cb_k",
+      "expr": "3.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 counterbore depth: head 3 mm plus 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "hub_hw",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rotor hub half width: the radial M3 x 5.7 insert stops 0.25 mm short of the bore.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cassette locating peg diameter.",
+      "model": false
+    },
+    {
+      "name": "peg_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cassette locating peg length.",
+      "model": false
+    },
+    {
+      "name": "board_l",
+      "expr": "68.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO R3 board length (Arduino store tech specs, as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "board_w",
+      "expr": "53.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO R3 board width (Arduino store tech specs).",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board thickness (proposed, as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "hx_tl",
+      "expr": "15.24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the USB, X (A000066 datasheet 5.4: 600 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_tl",
+      "expr": "50.86 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the USB, Y (datasheet: 100 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hx_bl",
+      "expr": "13.97 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the DC jack, X (scaled from datasheet 5.4, 550 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_bl",
+      "expr": "2.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the DC jack, Y (datasheet: 2000 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hx_r",
+      "expr": "66.04 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO far-end holes, X (datasheet: 2600 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_r1",
+      "expr": "35.62 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO upper far-end hole, Y (datasheet: 700 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hy_r2",
+      "expr": "7.68 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO lower far-end hole, Y (datasheet: 1800 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "usb_y0",
+      "expr": "31.8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: USB-B body, near side (scaled from datasheet 5.4: 21.6 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "usb_y1",
+      "expr": "44.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: USB-B body, far side (scaled: 9.3 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "jack_y0",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: DC jack body, near side (scaled: 51.0 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "jack_y1",
+      "expr": "11.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: DC jack body, far side (scaled: 41.8 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "so_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Controller standoff diameter: the 4.6 mm insert plus 1.6 mm wall each side (as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "ear_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lid ear length along the box.",
+      "model": false
+    },
+    {
+      "name": "ear_d",
+      "expr": "7.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lid ear depth out from the wall: the insert hole with 1.6 mm to the outside.",
+      "model": false
+    },
+    {
+      "name": "lid_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Controller box lid thickness.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "2*tube_wall*squeeze_k",
+      "unit": "mm",
+      "comment": "Derived: Roller to track gap: the tube's two walls, squeezed.",
+      "model": false
+    },
+    {
+      "name": "r_t",
+      "expr": "roll_r + brg_od/2 + gap",
+      "unit": "mm",
+      "comment": "Derived: Track radius: the tube's outside presses here.",
+      "model": false
+    },
+    {
+      "name": "r_l",
+      "expr": "r_t - lip_d",
+      "unit": "mm",
+      "comment": "Derived: Lip radius: above and below the band. Stays outside every rotor part, so the cassette lifts off.",
+      "model": false
+    },
+    {
+      "name": "r_p",
+      "expr": "roll_r + 3.9 mm",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc and cap radius: 1.6 mm of wall round the axle inserts, 1.1 mm inside the rollers.",
+      "model": false
+    },
+    {
+      "name": "cas_hw",
+      "expr": "roll_r + 14 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette half width (and its +X end): fixed by the rotor, not the tube.",
+      "model": false
+    },
+    {
+      "name": "mount_hw",
+      "expr": "roll_r + 16 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate half size.",
+      "model": false
+    },
+    {
+      "name": "x_s",
+      "expr": "roll_r + 9 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette screws, at (x_s, +/-x_s): fixed by the rotor, not the tube.",
+      "model": false
+    },
+    {
+      "name": "x_pg",
+      "expr": "-arm_l + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette pegs X.",
+      "model": false
+    },
+    {
+      "name": "y_pg",
+      "expr": "roll_r + 11 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette pegs Y (either side).",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "-motor_len - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Mount's feet: 2 mm under the motor.",
+      "model": false
+    },
+    {
+      "name": "z_h0",
+      "expr": "plate_t + rotor_gap",
+      "unit": "mm",
+      "comment": "Derived: Rotor hub underside.",
+      "model": false
+    },
+    {
+      "name": "z_d0",
+      "expr": "z_h0 + hub_h",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc underside.",
+      "model": false
+    },
+    {
+      "name": "z_d1",
+      "expr": "z_d0 + disc_t",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc top.",
+      "model": false
+    },
+    {
+      "name": "z_r0",
+      "expr": "z_d1 + bearing_gap",
+      "unit": "mm",
+      "comment": "Derived: Rollers' underside.",
+      "model": false
+    },
+    {
+      "name": "z_r1",
+      "expr": "z_r0 + 2*brg_w",
+      "unit": "mm",
+      "comment": "Derived: Rollers' top: two 623 per roller.",
+      "model": false
+    },
+    {
+      "name": "z_t0",
+      "expr": "z_r1 + bearing_gap",
+      "unit": "mm",
+      "comment": "Derived: Rotor cap underside.",
+      "model": false
+    },
+    {
+      "name": "z_t1",
+      "expr": "z_t0 + top_t",
+      "unit": "mm",
+      "comment": "Derived: Rotor cap top.",
+      "model": false
+    },
+    {
+      "name": "z_b0",
+      "expr": "z_r0 - band_clear",
+      "unit": "mm",
+      "comment": "Derived: Tube band bottom.",
+      "model": false
+    },
+    {
+      "name": "z_b1",
+      "expr": "z_r1 + band_clear",
+      "unit": "mm",
+      "comment": "Derived: Tube band top.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "z_b1 + lip_top",
+      "unit": "mm",
+      "comment": "Derived: Cassette top.",
+      "model": false
+    },
+    {
+      "name": "z_hm",
+      "expr": "(z_h0 + z_d0)/2",
+      "unit": "mm",
+      "comment": "Derived: Shaft screw height in the hub.",
+      "model": false
+    },
+    {
+      "name": "bx0",
+      "expr": "mount_hw + 25 mm + box_clear + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Controller board's USB end X.",
+      "model": false
+    },
+    {
+      "name": "by0",
+      "expr": "-board_w/2",
+      "unit": "mm",
+      "comment": "Derived: Controller board's header edge Y.",
+      "model": false
+    },
+    {
+      "name": "bxw",
+      "expr": "box_clear + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Board edge to box outside.",
+      "model": false
+    },
+    {
+      "name": "zbf",
+      "expr": "z_foot + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Box floor top.",
+      "model": false
+    },
+    {
+      "name": "zbb",
+      "expr": "zbf + standoff_h",
+      "unit": "mm",
+      "comment": "Derived: Board underside.",
+      "model": false
+    },
+    {
+      "name": "zbt",
+      "expr": "zbb + pcb_t",
+      "unit": "mm",
+      "comment": "Derived: Board top.",
+      "model": false
+    },
+    {
+      "name": "zbx",
+      "expr": "zbt + stack_h + box_top_clear",
+      "unit": "mm",
+      "comment": "Derived: Box top (lid underside).",
+      "model": false
+    },
+    {
+      "name": "bx1",
+      "expr": "bx0 + board_l + box_clear + end_room",
+      "unit": "mm",
+      "comment": "Derived: Box far wall's inside face.",
+      "model": false
+    },
+    {
+      "name": "ex1",
+      "expr": "bx0 + 10 mm",
+      "unit": "mm",
+      "comment": "Derived: Lid ears near the USB end.",
+      "model": false
+    },
+    {
+      "name": "ex2",
+      "expr": "bx0 + board_l - 10 mm",
+      "unit": "mm",
+      "comment": "Derived: Lid ears near the far end.",
+      "model": false
+    },
+    {
+      "name": "d6",
+      "expr": "so_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "so_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "so_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d9",
+      "expr": "so_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d32",
+      "expr": "cable_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Box Shell",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_foot"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [55.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - bxw",
+              "y": "by0 - bxw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [141.6, -30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [141.6, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "bx1 + box_wall",
+              "y": "by0 + board_w + bxw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [55.0, 30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Box Shell",
+      "suppressed": false,
+      "body_names": [
+        "Driver Box"
+      ],
+      "requested_body_names": [
+        "Driver Box"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zbx - z_foot",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Box Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zbf"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [57.0, -28.7],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - box_clear",
+              "y": "by0 - box_clear"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [139.6, -28.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [139.6, 28.7],
+            "fixed": true,
+            "exprs": {
+              "x": "bx1",
+              "y": "by0 + board_w + box_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [57.0, 28.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Box Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zbx - zbf",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Board Standoffs",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zbf"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [74.24, 24.16],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 + hx_tl",
+              "y": "by0 + hy_tl"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [72.97, -24.099999999999998],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 + hx_bl",
+              "y": "by0 + hy_bl"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [125.04, 8.919999999999998],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 + hx_r",
+              "y": "by0 + hy_r1"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [125.04, -19.02],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 + hx_r",
+              "y": "by0 + hy_r2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d6"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d7"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 8.0,
+            "param": "d8"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 8.0,
+            "param": "d9"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Board Standoffs",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "standoff_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Board Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "face_names": [
+        "F6:top#[F6:side:c1]"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [74.24, 24.16, -27.5],
+      "at": [
+        "bx0 + hx_tl",
+        "by0 + hy_tl",
+        "zbb"
+      ],
+      "direction": [-0.0, 2.8547135612432266e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Board Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F6:top#[F6:side:c3]"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [125.04, 8.919999999999998, -27.5],
+      "at": [
+        "bx0 + hx_r",
+        "by0 + hy_r1",
+        "zbb"
+      ],
+      "direction": [-1.4273567806216116e-16, 2.8547135612432217e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Board Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F6:top#[F6:side:c4]"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [125.04, -19.02, -27.5],
+      "at": [
+        "bx0 + hx_r",
+        "by0 + hy_r2",
+        "zbb"
+      ],
+      "direction": [1.4273567806216116e-16, 2.8547135612432217e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Lid Ears",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_foot"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [65.0, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "ex1 - ear_w/2",
+              "y": "by0 + board_w + bxw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [73.0, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [73.0, 38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "ex1 + ear_w/2",
+              "y": "by0 + board_w + bxw + ear_d"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [65.0, 38.3],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [65.0, -38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "ex1 - ear_w/2",
+              "y": "by0 - bxw - ear_d"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [73.0, -38.3],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [73.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "ex1 + ear_w/2",
+              "y": "by0 - bxw"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [65.0, -30.7],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [113.6, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "ex2 - ear_w/2",
+              "y": "by0 + board_w + bxw"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [121.6, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [121.6, 38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "ex2 + ear_w/2",
+              "y": "by0 + board_w + bxw + ear_d"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [113.6, 38.3],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [113.6, -38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "ex2 - ear_w/2",
+              "y": "by0 - bxw - ear_d"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [121.6, -38.3],
+            "fixed": false
+          },
+          {
+            "id": "p15",
+            "pos": [121.6, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "ex2 + ear_w/2",
+              "y": "by0 - bxw"
+            }
+          },
+          {
+            "id": "p16",
+            "pos": [113.6, -30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 13,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          },
+          {
+            "id": "k9",
+            "type": "horizontal",
+            "l": 8
+          },
+          {
+            "id": "k10",
+            "type": "horizontal",
+            "l": 10
+          },
+          {
+            "id": "k11",
+            "type": "vertical",
+            "l": 9
+          },
+          {
+            "id": "k12",
+            "type": "vertical",
+            "l": 11
+          },
+          {
+            "id": "k13",
+            "type": "horizontal",
+            "l": 12
+          },
+          {
+            "id": "k14",
+            "type": "horizontal",
+            "l": 14
+          },
+          {
+            "id": "k15",
+            "type": "vertical",
+            "l": 13
+          },
+          {
+            "id": "k16",
+            "type": "vertical",
+            "l": 15
+          }
+        ],
+        "counters": {
+          "k": 16,
+          "l": 16,
+          "p": 16
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Lid Ears",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zbx - z_foot",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Lid Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [69.0, 34.5, -4.899999999999999],
+      "at": [
+        "ex1",
+        "by0 + board_w + bxw + ear_d/2",
+        "zbx"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Lid Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [69.0, -34.5, -4.899999999999999],
+      "at": [
+        "ex1",
+        "by0 - bxw - ear_d/2",
+        "zbx"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Lid Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [117.6, 34.5, -4.899999999999999],
+      "at": [
+        "ex2",
+        "by0 + board_w + bxw + ear_d/2",
+        "zbx"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Lid Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Driver Box"
+      ],
+      "type": "hole",
+      "position": [117.6, -34.5, -4.899999999999999],
+      "at": [
+        "ex2",
+        "by0 - bxw - ear_d/2",
+        "zbx"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 16,
+      "name": "USB-B Notch",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zbt - conn_clear"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [54.0, 4.100000000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - bxw - 1 mm",
+              "y": "by0 + usb_y0 - conn_clear"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [57.0, 4.100000000000001],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [57.0, 18.400000000000002],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - box_clear",
+              "y": "by0 + usb_y1 + conn_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [54.0, 18.400000000000002],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "USB-B Notch",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zbx - zbt + conn_clear",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "DC Jack Notch",
+      "suppressed": false,
+      "param_names": [
+        "d29"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zbt - conn_clear"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [54.0, -25.3],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - bxw - 1 mm",
+              "y": "by0 + jack_y0 - conn_clear"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [57.0, -25.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [57.0, -14.1],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - box_clear",
+              "y": "by0 + jack_y1 + conn_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [54.0, -14.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "DC Jack Notch",
+      "suppressed": false,
+      "param_names": [
+        "d30"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zbx - zbt + conn_clear",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Motor Cable Hole",
+      "suppressed": false,
+      "param_names": [
+        "d31"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "bx1 - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -15.899999999999999],
+            "fixed": true,
+            "exprs": {
+              "y": "zbt + stack_h/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 7.0,
+            "param": "d32"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Motor Cable Hole",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "box_wall + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Driver Box"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Box Lid",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zbx"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [55.0, -38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0 - bxw",
+              "y": "by0 - bxw - ear_d"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [141.6, -38.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [141.6, 38.3],
+            "fixed": true,
+            "exprs": {
+              "x": "bx1 + box_wall",
+              "y": "by0 + board_w + bxw + ear_d"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [55.0, 38.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Box Lid",
+      "suppressed": false,
+      "body_names": [
+        "Driver Lid"
+      ],
+      "requested_body_names": [
+        "Driver Lid"
+      ],
+      "param_names": [
+        "d35"
+      ],
+      "type": "extrude",
+      "sketch": 22,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lid_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 24,
+      "name": "Lid Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "face_names": [
+        "F23:top"
+      ],
+      "participants": [
+        "Driver Lid"
+      ],
+      "type": "hole",
+      "position": [69.0, 34.5, -1.8999999999999986],
+      "at": [
+        "ex1",
+        "by0 + board_w + bxw + ear_d/2",
+        "zbx + lid_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "lid_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Lid Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39"
+      ],
+      "face_names": [
+        "F23:top"
+      ],
+      "participants": [
+        "Driver Lid"
+      ],
+      "type": "hole",
+      "position": [69.0, -34.5, -1.8999999999999986],
+      "at": [
+        "ex1",
+        "by0 - bxw - ear_d/2",
+        "zbx + lid_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "lid_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Lid Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41"
+      ],
+      "face_names": [
+        "F23:top"
+      ],
+      "participants": [
+        "Driver Lid"
+      ],
+      "type": "hole",
+      "position": [117.6, 34.5, -1.8999999999999986],
+      "at": [
+        "ex2",
+        "by0 + board_w + bxw + ear_d/2",
+        "zbx + lid_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "lid_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Lid Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43"
+      ],
+      "face_names": [
+        "F23:top"
+      ],
+      "participants": [
+        "Driver Lid"
+      ],
+      "type": "hole",
+      "position": [117.6, -34.5, -1.8999999999999986],
+      "at": [
+        "ex2",
+        "by0 - bxw - ear_d/2",
+        "zbx + lid_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "lid_t",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 28,
+  "next_component_color_index": 0,
+  "favorites": [
+    "roll_r",
+    "squeeze_k",
+    "stack_h",
+    "tube_od",
+    "tube_wall"
+  ]
+}

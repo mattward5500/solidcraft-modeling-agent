@@ -1,0 +1,2308 @@
+{
+  "format": "solidcraft/95",
+  "name": "pump-head",
+  "units": "mm",
+  "params": [
+    {
+      "name": "tube_od",
+      "expr": "4.7 mm",
+      "unit": "mm",
+      "comment": "Tube outside diameter: 4.7 for Adafruit 3659 (2.5 x 4.7), 4.0 for RS PRO 667-8432 (0.8 x 4.0). Range 4 to 4.7 mm.",
+      "model": false
+    },
+    {
+      "name": "tube_wall",
+      "expr": "1.1 mm",
+      "unit": "mm",
+      "comment": "Tube wall: 1.1 for Adafruit 3659, 1.6 for RS PRO 667-8432. Range 1.1 to 1.6 mm.",
+      "model": false
+    },
+    {
+      "name": "squeeze_k",
+      "expr": "0.8",
+      "unit": "",
+      "comment": "Gap between a roller and the track as a share of the tube's two walls: 1 just touches, lower squeezes harder. Untested. Range 0.7 to 0.9.",
+      "model": false
+    },
+    {
+      "name": "roll_r",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Roller axle radius on the rotor. Range 12 to 18 mm.",
+      "model": false
+    },
+    {
+      "name": "arm_l",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "How far the cassette's arms reach past the shaft axis towards -X, where the tube leaves. Range 12 to 20 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_d",
+      "expr": "1.2 mm",
+      "unit": "mm",
+      "comment": "Radial depth of the lips above and below the tube's band. Range 1 to 1.4 mm.",
+      "model": false
+    },
+    {
+      "name": "band_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "The tube's band extends this far above and below the rollers. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_top",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Cassette top lip thickness above the band. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Motor mount plate thickness: holds the motor screws' 3.3 mm counterbores and the cassette's inserts. Range 6 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Mount foot wall thickness. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "rotor_gap",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the rotor's hub and the mount plate. Range 0.8 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "hub_h",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Rotor hub height: holds the radial insert for the shaft screw. Range 7 to 9 mm.",
+      "model": false
+    },
+    {
+      "name": "disc_t",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Rotor disc thickness: holds the three axle inserts. Range 7 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "top_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Rotor cap thickness: holds the axle screws' counterbores. Range 4 to 5 mm.",
+      "model": false
+    },
+    {
+      "name": "bearing_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial gap at each end of a roller's bearing pair. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the motor shaft in the rotor's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "box_clear",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Gap round the controller board inside the box walls. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "box_wall",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Controller box wall and floor thickness. Range 2 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "standoff_h",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Controller standoff height: holds an M3 x 5.7 insert hole. Range 6.5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "stack_h",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Room above the board for a stepper shield and its headers. Measure yours. Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "box_top_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap between the stack and the box lid. Range 0.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "conn_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Gap round the USB-B and DC jack in their notches. Range 0.6 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "cable_d",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Motor cable hole in the box's far wall. Range 5 to 9 mm.",
+      "model": false
+    },
+    {
+      "name": "end_room",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Room past the board's far end for the motor cable. Range 6 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor M3 hole square (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor pilot boss diameter (NEMA 17, assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft, 5 mm x 24 mm (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length from the front face (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 outer diameter (SNR 623ZZ, RS 146-089).",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 width.",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 bore.",
+      "model": false
+    },
+    {
+      "name": "spacer_d",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Spacer bosses touching only the 623's inner ring (assumed: the inner ring's shoulder is not published).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 counterbore: head 5.5 mm plus 0.3 mm each side.",
+      "model": false
+    },
+    {
+      "name": "cb_k",
+      "expr": "3.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 counterbore depth: head 3 mm plus 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "hub_hw",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rotor hub half width: the radial M3 x 5.7 insert stops 0.25 mm short of the bore.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cassette locating peg diameter.",
+      "model": false
+    },
+    {
+      "name": "peg_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cassette locating peg length.",
+      "model": false
+    },
+    {
+      "name": "board_l",
+      "expr": "68.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO R3 board length (Arduino store tech specs, as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "board_w",
+      "expr": "53.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO R3 board width (Arduino store tech specs).",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board thickness (proposed, as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "hx_tl",
+      "expr": "15.24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the USB, X (A000066 datasheet 5.4: 600 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_tl",
+      "expr": "50.86 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the USB, Y (datasheet: 100 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hx_bl",
+      "expr": "13.97 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the DC jack, X (scaled from datasheet 5.4, 550 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_bl",
+      "expr": "2.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO hole by the DC jack, Y (datasheet: 2000 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hx_r",
+      "expr": "66.04 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO far-end holes, X (datasheet: 2600 mil).",
+      "model": false
+    },
+    {
+      "name": "hy_r1",
+      "expr": "35.62 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO upper far-end hole, Y (datasheet: 700 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "hy_r2",
+      "expr": "7.68 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: UNO lower far-end hole, Y (datasheet: 1800 mil from the header edge).",
+      "model": false
+    },
+    {
+      "name": "usb_y0",
+      "expr": "31.8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: USB-B body, near side (scaled from datasheet 5.4: 21.6 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "usb_y1",
+      "expr": "44.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: USB-B body, far side (scaled: 9.3 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "jack_y0",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: DC jack body, near side (scaled: 51.0 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "jack_y1",
+      "expr": "11.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: DC jack body, far side (scaled: 41.8 mm from the header edge).",
+      "model": false
+    },
+    {
+      "name": "so_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Controller standoff diameter: the 4.6 mm insert plus 1.6 mm wall each side (as arduino-uno-bumper).",
+      "model": false
+    },
+    {
+      "name": "ear_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lid ear length along the box.",
+      "model": false
+    },
+    {
+      "name": "ear_d",
+      "expr": "7.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lid ear depth out from the wall: the insert hole with 1.6 mm to the outside.",
+      "model": false
+    },
+    {
+      "name": "lid_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Controller box lid thickness.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "2*tube_wall*squeeze_k",
+      "unit": "mm",
+      "comment": "Derived: Roller to track gap: the tube's two walls, squeezed.",
+      "model": false
+    },
+    {
+      "name": "r_t",
+      "expr": "roll_r + brg_od/2 + gap",
+      "unit": "mm",
+      "comment": "Derived: Track radius: the tube's outside presses here.",
+      "model": false
+    },
+    {
+      "name": "r_l",
+      "expr": "r_t - lip_d",
+      "unit": "mm",
+      "comment": "Derived: Lip radius: above and below the band. Stays outside every rotor part, so the cassette lifts off.",
+      "model": false
+    },
+    {
+      "name": "r_p",
+      "expr": "roll_r + 3.9 mm",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc and cap radius: 1.6 mm of wall round the axle inserts, 1.1 mm inside the rollers.",
+      "model": false
+    },
+    {
+      "name": "cas_hw",
+      "expr": "roll_r + 14 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette half width (and its +X end): fixed by the rotor, not the tube.",
+      "model": false
+    },
+    {
+      "name": "mount_hw",
+      "expr": "roll_r + 16 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount plate half size.",
+      "model": false
+    },
+    {
+      "name": "x_s",
+      "expr": "roll_r + 9 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette screws, at (x_s, +/-x_s): fixed by the rotor, not the tube.",
+      "model": false
+    },
+    {
+      "name": "x_pg",
+      "expr": "-arm_l + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette pegs X.",
+      "model": false
+    },
+    {
+      "name": "y_pg",
+      "expr": "roll_r + 11 mm",
+      "unit": "mm",
+      "comment": "Derived: Cassette pegs Y (either side).",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "-motor_len - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Mount's feet: 2 mm under the motor.",
+      "model": false
+    },
+    {
+      "name": "z_h0",
+      "expr": "plate_t + rotor_gap",
+      "unit": "mm",
+      "comment": "Derived: Rotor hub underside.",
+      "model": false
+    },
+    {
+      "name": "z_d0",
+      "expr": "z_h0 + hub_h",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc underside.",
+      "model": false
+    },
+    {
+      "name": "z_d1",
+      "expr": "z_d0 + disc_t",
+      "unit": "mm",
+      "comment": "Derived: Rotor disc top.",
+      "model": false
+    },
+    {
+      "name": "z_r0",
+      "expr": "z_d1 + bearing_gap",
+      "unit": "mm",
+      "comment": "Derived: Rollers' underside.",
+      "model": false
+    },
+    {
+      "name": "z_r1",
+      "expr": "z_r0 + 2*brg_w",
+      "unit": "mm",
+      "comment": "Derived: Rollers' top: two 623 per roller.",
+      "model": false
+    },
+    {
+      "name": "z_t0",
+      "expr": "z_r1 + bearing_gap",
+      "unit": "mm",
+      "comment": "Derived: Rotor cap underside.",
+      "model": false
+    },
+    {
+      "name": "z_t1",
+      "expr": "z_t0 + top_t",
+      "unit": "mm",
+      "comment": "Derived: Rotor cap top.",
+      "model": false
+    },
+    {
+      "name": "z_b0",
+      "expr": "z_r0 - band_clear",
+      "unit": "mm",
+      "comment": "Derived: Tube band bottom.",
+      "model": false
+    },
+    {
+      "name": "z_b1",
+      "expr": "z_r1 + band_clear",
+      "unit": "mm",
+      "comment": "Derived: Tube band top.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "z_b1 + lip_top",
+      "unit": "mm",
+      "comment": "Derived: Cassette top.",
+      "model": false
+    },
+    {
+      "name": "z_hm",
+      "expr": "(z_h0 + z_d0)/2",
+      "unit": "mm",
+      "comment": "Derived: Shaft screw height in the hub.",
+      "model": false
+    },
+    {
+      "name": "bx0",
+      "expr": "mount_hw + 25 mm + box_clear + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Controller board's USB end X.",
+      "model": false
+    },
+    {
+      "name": "by0",
+      "expr": "-board_w/2",
+      "unit": "mm",
+      "comment": "Derived: Controller board's header edge Y.",
+      "model": false
+    },
+    {
+      "name": "bxw",
+      "expr": "box_clear + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Board edge to box outside.",
+      "model": false
+    },
+    {
+      "name": "zbf",
+      "expr": "z_foot + box_wall",
+      "unit": "mm",
+      "comment": "Derived: Box floor top.",
+      "model": false
+    },
+    {
+      "name": "zbb",
+      "expr": "zbf + standoff_h",
+      "unit": "mm",
+      "comment": "Derived: Board underside.",
+      "model": false
+    },
+    {
+      "name": "zbt",
+      "expr": "zbb + pcb_t",
+      "unit": "mm",
+      "comment": "Derived: Board top.",
+      "model": false
+    },
+    {
+      "name": "zbx",
+      "expr": "zbt + stack_h + box_top_clear",
+      "unit": "mm",
+      "comment": "Derived: Box top (lid underside).",
+      "model": false
+    },
+    {
+      "name": "bx1",
+      "expr": "bx0 + board_l + box_clear + end_room",
+      "unit": "mm",
+      "comment": "Derived: Box far wall's inside face.",
+      "model": false
+    },
+    {
+      "name": "ex1",
+      "expr": "bx0 + 10 mm",
+      "unit": "mm",
+      "comment": "Derived: Lid ears near the USB end.",
+      "model": false
+    },
+    {
+      "name": "ex2",
+      "expr": "bx0 + board_l - 10 mm",
+      "unit": "mm",
+      "comment": "Derived: Lid ears near the far end.",
+      "model": false
+    },
+    {
+      "name": "d6",
+      "expr": "boss_d + 0.4 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d35",
+      "expr": "2*r_p",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d38",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d39",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d40",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d43",
+      "expr": "shaft_d + 2*shaft_clear",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d54",
+      "expr": "2*r_p",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d57",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d58",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d59",
+      "expr": "spacer_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d62",
+      "expr": "shaft_d + 1 mm",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Mount Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-mount_hw",
+              "y": "-mount_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [30.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [30.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "mount_hw",
+              "y": "mount_hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Mount Plate",
+      "suppressed": false,
+      "body_names": [
+        "Motor Mount"
+      ],
+      "requested_body_names": [
+        "Motor Mount"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "plate_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Mount Feet",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_foot"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-mount_hw",
+              "y": "-mount_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-26.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-26.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-mount_hw + foot_t",
+              "y": "mount_hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.0, 30.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [26.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "mount_hw - foot_t",
+              "y": "-mount_hw"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [30.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [30.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "mount_hw",
+              "y": "mount_hw"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [26.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Mount Feet",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "-z_foot",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Motor Mount"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Motor Boss Hole",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 11.2,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 22.4,
+            "param": "d6"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Motor Boss Hole",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "plate_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Motor Mount"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Motor Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [-15.5, -15.5, 6.0],
+      "at": [
+        "-motor_hole_p/2",
+        "-motor_hole_p/2",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Motor Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d12",
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [-15.5, 15.5, 6.0],
+      "at": [
+        "-motor_hole_p/2",
+        "motor_hole_p/2",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Motor Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17",
+        "d18",
+        "d19"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [15.5, -15.5, 6.0],
+      "at": [
+        "motor_hole_p/2",
+        "-motor_hole_p/2",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Motor Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [15.5, 15.5, 6.0],
+      "at": [
+        "motor_hole_p/2",
+        "motor_hole_p/2",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Cassette Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d24",
+        "d25"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [23.0, 23.0, 6.0],
+      "at": [
+        "x_s",
+        "x_s",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Cassette Peg Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [-11.0, 25.0, 6.0],
+      "at": [
+        "x_pg",
+        "y_pg",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "peg_d + 0.4 mm",
+      "depth": "peg_h + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Cassette Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [23.0, -23.0, 6.0],
+      "at": [
+        "x_s",
+        "-x_s",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Cassette Peg Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d30",
+        "d31"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Motor Mount"
+      ],
+      "type": "hole",
+      "position": [-11.0, -25.0, 6.0],
+      "at": [
+        "x_pg",
+        "-y_pg",
+        "plate_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "peg_d + 0.4 mm",
+      "depth": "peg_h + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Rotor Hub",
+      "suppressed": false,
+      "param_names": [
+        "d32"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-8.5, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-hub_hw",
+              "y": "-hub_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [8.5, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [8.5, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "hub_hw",
+              "y": "hub_hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.5, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Rotor Hub",
+      "suppressed": false,
+      "body_names": [
+        "Rotor Base"
+      ],
+      "requested_body_names": [
+        "Rotor Base"
+      ],
+      "param_names": [
+        "d33"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hub_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 17,
+      "name": "Rotor Disc",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_d0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 17.9,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 35.8,
+            "param": "d35"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Rotor Disc",
+      "suppressed": false,
+      "param_names": [
+        "d36"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "disc_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Rotor Base"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Lower Spacers",
+      "suppressed": false,
+      "param_names": [
+        "d37"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_d1"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "y": "roll_r"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-12.124355652982143, -7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-roll_r*cos(30 deg)",
+              "y": "-roll_r/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [12.124355652982143, -7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "roll_r*cos(30 deg)",
+              "y": "-roll_r/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.25,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 2.25,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 2.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 4.5,
+            "param": "d38"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 4.5,
+            "param": "d39"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 4.5,
+            "param": "d40"
+          }
+        ],
+        "counters": {
+          "c": 3,
+          "k": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Lower Spacers",
+      "suppressed": false,
+      "param_names": [
+        "d41"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bearing_gap",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Rotor Base"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Shaft Bore",
+      "suppressed": false,
+      "param_names": [
+        "d42"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_h0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.55,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.1,
+            "param": "d43"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "Shaft Bore",
+      "suppressed": false,
+      "param_names": [
+        "d44"
+      ],
+      "type": "extrude",
+      "sketch": 21,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hub_h + disc_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Rotor Base"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Shaft Screw Insert Hole",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "face_names": [
+        "F16:side:l2"
+      ],
+      "participants": [
+        "Rotor Base"
+      ],
+      "type": "hole",
+      "position": [8.5, 0.0, 10.5],
+      "at": [
+        "hub_hw",
+        "0 mm",
+        "z_hm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "hub_hw",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Axle Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "face_names": [
+        "F20:top#[F20:side:c1]"
+      ],
+      "participants": [
+        "Rotor Base"
+      ],
+      "type": "hole",
+      "position": [0.0, 14.0, 21.3],
+      "at": [
+        "0 mm",
+        "roll_r",
+        "z_d1 + bearing_gap"
+      ],
+      "direction": [-0.0, 1.5859519784684592e-17, -1.0],
+      "diameter": "ins_hole",
+      "depth": "disc_t + bearing_gap",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Axle Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50"
+      ],
+      "face_names": [
+        "F20:top#[F20:side:c2]"
+      ],
+      "participants": [
+        "Rotor Base"
+      ],
+      "type": "hole",
+      "position": [-12.124355652982143, -7.0, 21.3],
+      "at": [
+        "-roll_r*cos(30 deg)",
+        "-roll_r/2",
+        "z_d1 + bearing_gap"
+      ],
+      "direction": [-1.5859519784684595e-17, 1.5859519784684595e-17, -1.0],
+      "diameter": "ins_hole",
+      "depth": "disc_t + bearing_gap",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Axle Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d51",
+        "d52"
+      ],
+      "face_names": [
+        "F20:top#[F20:side:c3]"
+      ],
+      "participants": [
+        "Rotor Base"
+      ],
+      "type": "hole",
+      "position": [12.124355652982143, -7.0, 21.3],
+      "at": [
+        "roll_r*cos(30 deg)",
+        "-roll_r/2",
+        "z_d1 + bearing_gap"
+      ],
+      "direction": [-1.5859519784684595e-17, 1.5859519784684595e-17, -1.0],
+      "diameter": "ins_hole",
+      "depth": "disc_t + bearing_gap",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Rotor Cap",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 17.9,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 35.8,
+            "param": "d54"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Rotor Cap",
+      "suppressed": false,
+      "body_names": [
+        "Rotor Cap"
+      ],
+      "requested_body_names": [
+        "Rotor Cap"
+      ],
+      "param_names": [
+        "d55"
+      ],
+      "type": "extrude",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "top_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 29,
+      "name": "Upper Spacers",
+      "suppressed": false,
+      "param_names": [
+        "d56"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "y": "roll_r"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-12.124355652982143, -7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-roll_r*cos(30 deg)",
+              "y": "-roll_r/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [12.124355652982143, -7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "roll_r*cos(30 deg)",
+              "y": "-roll_r/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.25,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 2.25,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 2.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 4.5,
+            "param": "d57"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 4.5,
+            "param": "d58"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 4.5,
+            "param": "d59"
+          }
+        ],
+        "counters": {
+          "c": 3,
+          "k": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "Upper Spacers",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "type": "extrude",
+      "sketch": 29,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "-bearing_gap",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Rotor Cap"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Cap Shaft Hole",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 6.0,
+            "param": "d62"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 32,
+      "name": "Cap Shaft Hole",
+      "suppressed": false,
+      "param_names": [
+        "d63"
+      ],
+      "type": "extrude",
+      "sketch": 31,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "top_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Rotor Cap"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Axle Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d64",
+        "d65",
+        "d66",
+        "d67"
+      ],
+      "face_names": [
+        "F28:top"
+      ],
+      "participants": [
+        "Rotor Cap"
+      ],
+      "type": "hole",
+      "position": [0.0, 14.0, 33.6],
+      "at": [
+        "0 mm",
+        "roll_r",
+        "z_t1"
+      ],
+      "direction": [2.392218068080916e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "top_t + bearing_gap",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 34,
+      "name": "Axle Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d68",
+        "d69",
+        "d70",
+        "d71"
+      ],
+      "face_names": [
+        "F28:top"
+      ],
+      "participants": [
+        "Rotor Cap"
+      ],
+      "type": "hole",
+      "position": [-12.124355652982143, -7.0, 33.6],
+      "at": [
+        "-roll_r*cos(30 deg)",
+        "-roll_r/2",
+        "z_t1"
+      ],
+      "direction": [2.392218068080916e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "top_t + bearing_gap",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    },
+    {
+      "id": 35,
+      "name": "Axle Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d72",
+        "d73",
+        "d74",
+        "d75"
+      ],
+      "face_names": [
+        "F28:top"
+      ],
+      "participants": [
+        "Rotor Cap"
+      ],
+      "type": "hole",
+      "position": [12.124355652982143, -7.0, 33.6],
+      "at": [
+        "roll_r*cos(30 deg)",
+        "-roll_r/2",
+        "z_t1"
+      ],
+      "direction": [2.392218068080916e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "top_t + bearing_gap",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_k"
+      }
+    }
+  ],
+  "next_id": 36,
+  "next_component_color_index": 0,
+  "favorites": [
+    "roll_r",
+    "squeeze_k",
+    "stack_h",
+    "tube_od",
+    "tube_wall"
+  ]
+}
