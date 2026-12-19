@@ -1,0 +1,906 @@
+{
+  "id": "parametric-planter-with-reservoir",
+  "name": "Parametric planter with reservoir",
+  "summary": "A self-watering planter: a tapered outer pot that holds the water, an inner planting pot that nests in it, a wick sleeve through the inner floor, and a fill tower with a float whose flag shows the water level in a window above the rim.",
+  "teaches": "Building a nested multi-part assembly from revolved half-sections that share one taper, so a single clearance separates the parts; building off-axis parts on the axis and moving them out with an expression; a sealed ring-cavity float whose buoyancy is checked from a derived volume; and the interference sweep that finds which parameter pairs must be kept apart.",
+  "use_for": [
+    "planter",
+    "multi-part-printed-assembly",
+    "freeform-product-shell"
+  ],
+  "take_from_it": "Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number.",
+  "related": [
+    "fit-test-coupon",
+    "screw-top-jar",
+    "box-with-lift-off-lid"
+  ],
+  "tags": [
+    "planter",
+    "self-watering",
+    "reservoir",
+    "wick",
+    "float",
+    "level gauge",
+    "nested pots",
+    "taper",
+    "revolve",
+    "half-section",
+    "fill tube",
+    "overflow",
+    "watertight",
+    "petg",
+    "fdm"
+  ],
+  "interfaces": [
+    "inner pot flange resting on the outer pot rim",
+    "nested tapered pots separated by nest_gap",
+    "wick sleeve collar in a recess in the inner pot floor",
+    "fill tower collar on a guide ring on the inner pot floor",
+    "float in the tower bore resting on a foot plate",
+    "wick in the sleeve bore"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed half-section with expression points",
+    "solid.revolve",
+    "solid.revolve cut for a sealed cavity",
+    "solid.extrude join and cut with plane offsets",
+    "solid.move with an expression translate",
+    "min() in a derived parameter",
+    "derived check parameters",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "pot_d",
+      "default": 150,
+      "min": 140,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Outer pot outside diameter at the rim; sets every nested radius",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pot_h",
+      "default": 120,
+      "min": 100,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Outer pot height; the fill tower and float lengthen with it",
+      "source": "Proposed default"
+    },
+    {
+      "name": "taper",
+      "default": 4,
+      "min": 0,
+      "max": 8,
+      "unit": "deg",
+      "purpose": "Wall draft shared by outer and inner pot",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Outer pot wall thickness",
+      "source": "Proposed default: six 0.4 mm perimeters"
+    },
+    {
+      "name": "floor_t",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Outer pot floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "res_h",
+      "default": 45,
+      "min": 35,
+      "max": 80,
+      "unit": "mm",
+      "purpose": "Reservoir depth: inner pot floor height above the outer floor",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ip_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Inner pot wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ip_floor",
+      "default": 3.2,
+      "min": 2.8,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Inner pot floor thickness; must exceed collar_t + 1.2",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flange_t",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Inner pot flange thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rim_lip",
+      "default": 6,
+      "min": 4,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Flange reach past the outer pot outside",
+      "source": "Proposed default"
+    },
+    {
+      "name": "nest_gap",
+      "default": 0.4,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Radial gap between the nested pots",
+      "source": "Set from fit-test-coupon sliding fit"
+    },
+    {
+      "name": "plug_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Radial clearance of sleeve and tower in the floor holes",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "wick_d",
+      "default": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Wick cord diameter",
+      "source": "ASSUMPTION: measure the cord that is bought"
+    },
+    {
+      "name": "wick_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Radial clearance of the wick in the sleeve bore",
+      "source": "Proposed default"
+    },
+    {
+      "name": "sleeve_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Wick sleeve wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "sleeve_foot",
+      "default": 3,
+      "min": 2,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Gap from outer floor to the sleeve bottom",
+      "source": "Proposed default"
+    },
+    {
+      "name": "sleeve_rise",
+      "default": 8,
+      "min": 4,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Sleeve height above the inner pot floor",
+      "source": "Proposed default"
+    },
+    {
+      "name": "collar_w",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Width of the sleeve seating collar",
+      "source": "Proposed default"
+    },
+    {
+      "name": "collar_t",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Depth of the collar recess in the inner pot floor",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wick_rise",
+      "default": 25,
+      "min": 10,
+      "max": 50,
+      "unit": "mm",
+      "purpose": "Wick height above the inner pot floor, buried in soil",
+      "source": "Proposed default"
+    },
+    {
+      "name": "float_r",
+      "default": 16,
+      "min": 14,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Float disc radius; sets the fill tower bore",
+      "source": "Proposed default"
+    },
+    {
+      "name": "float_clear",
+      "default": 0.6,
+      "min": 0.4,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Radial clearance of the float in the tower bore",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "float_h",
+      "default": 24,
+      "min": 18,
+      "max": 32,
+      "unit": "mm",
+      "purpose": "Float disc height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "shell_t",
+      "default": 1.2,
+      "min": 0.8,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Wall of the float's sealed cavity",
+      "source": "Proposed default: three 0.4 mm perimeters"
+    },
+    {
+      "name": "core_r",
+      "default": 6.8,
+      "min": 5,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Solid core radius inside the cavity ring (limits the roof bridge)",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stem_d",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Float stem diameter",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flag_r",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Flag radius",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flag_h",
+      "default": 12,
+      "min": 10,
+      "max": 16,
+      "unit": "mm",
+      "purpose": "Flag height (45 degree cone plus cylinder)",
+      "source": "Proposed default"
+    },
+    {
+      "name": "petg_rho",
+      "default": 1.27,
+      "min": 1.2,
+      "max": 1.35,
+      "unit": "",
+      "purpose": "PETG density in g/cm3 for the buoyancy estimate",
+      "source": "ASSUMPTION: typical PETG datasheet value, not measured"
+    },
+    {
+      "name": "tube_wall",
+      "default": 2,
+      "min": 1.6,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Fill tower wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_t",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Tower foot stop plate thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "stop_w",
+      "default": 6,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Reach of the foot plate under the float edge",
+      "source": "Proposed default"
+    },
+    {
+      "name": "foot_gap",
+      "default": 5,
+      "min": 3,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Gap from outer floor to tower foot",
+      "source": "Proposed default"
+    },
+    {
+      "name": "full_gap",
+      "default": 8,
+      "min": 6,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Full water line below the inner pot floor; must exceed overflow_d + 3",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tower_gap",
+      "default": 1.5,
+      "min": 1,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Clearance from tower collar to the inner pot wall",
+      "source": "Proposed default"
+    },
+    {
+      "name": "guide_h",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Guide ring height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "guide_w",
+      "default": 3,
+      "min": 2.4,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Guide ring and collar width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "win_w",
+      "default": 10,
+      "min": 6,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Float window width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "win_rim",
+      "default": 6,
+      "min": 4,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Window bottom edge above the flange top",
+      "source": "Proposed default"
+    },
+    {
+      "name": "top_margin",
+      "default": 5,
+      "min": 3,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Tower wall above the window",
+      "source": "Proposed default"
+    },
+    {
+      "name": "overflow_d",
+      "default": 5,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Overflow hole diameter",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Outer Pot",
+      "volume_mm3": 157072.258,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        0
+      ],
+      "bbox_max": [
+        75.0,
+        75.0,
+        120
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the half-section polygon (0,0), (r_base,0), (r_top,pot_h), (r_in_top,pot_h), (r_in_floor,floor_t), (0,floor_t) with r_base = pot_d/2 - pot_h*tan(taper), r_in_floor = r_top - wall - (pot_h - floor_t)*tan(taper), V = pi/3 * |sum (x1+x2)(x1*y2 - x2*y1)|, less the overflow hole: the cylinder of overflow_d through the sloping wall integrated over its disc (sum of the wall depth sqrt(Ro^2-x^2) - sqrt(Ri^2-x^2), about 47 mm3 at defaults). Bbox: r_top and pot_h"
+    },
+    {
+      "case": {},
+      "body": "Inner Pot",
+      "volume_mm3": 127726.585,
+      "bbox_min": [
+        -81.0,
+        -81.0,
+        47.4
+      ],
+      "bbox_max": [
+        81.0,
+        81.0,
+        123
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the section polygon (nested radius r_in_top - (pot_h - z)*tan(taper) - nest_gap, flange to pot_d/2 + rim_lip), plus the guide ring pi*guide_ro^2*guide_h, less the tower hole pi*(tube_ro + plug_clear)^2*(ip_floor + guide_h), the sleeve hole pi*(sl_ro + plug_clear)^2*ip_floor and the collar recess pi*((collar_r + plug_clear)^2 - (sl_ro + plug_clear)^2)*collar_t. Bbox: flange radius, floor underside to flange top"
+    },
+    {
+      "case": {},
+      "body": "Wick Sleeve",
+      "volume_mm3": 3502.666,
+      "bbox_min": [
+        -9.5,
+        -9.5,
+        5.4
+      ],
+      "bbox_max": [
+        9.5,
+        9.5,
+        58.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the sleeve half-section: bore sl_bi = wick_d/2 + wick_clear, wall sleeve_wall, seat collar of collar_w with a 0.8 mm edge and a 45 degree cone, top at floor top + sleeve_rise"
+    },
+    {
+      "case": {},
+      "body": "Fill Tower",
+      "volume_mm3": 35357.461,
+      "bbox_min": [
+        20.886,
+        -21.9,
+        7.4
+      ],
+      "bbox_max": [
+        64.686,
+        21.9,
+        159.009
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the tower half-section (foot plate to float_r - stop_w, tube bore float_r + float_clear, wall tube_wall, collar to guide_ro with its cone, top at win_z1 + top_margin) less the window: 2*(F(ro,w/2) - F(ri,w/2)) times the window height, F(r,y) = (y*sqrt(r^2-y^2) + r^2*asin(y/r))/2, the tube wall between |y| = win_w/2. Bbox: collar radius about fill_x"
+    },
+    {
+      "case": {},
+      "body": "Float",
+      "volume_mm3": 10506.491,
+      "bbox_min": [
+        26.786,
+        -16,
+        9.8
+      ],
+      "bbox_max": [
+        58.786,
+        16,
+        141.0
+      ],
+      "rel_tol": 1e-06,
+      "note": "Closed form: disc pi*float_r^2*float_h less the sealed ring cavity pi*((float_r - shell_t)^2 - core_r^2)*(float_h - 2*shell_t), plus stem pi*(stem_d/2)^2*stem_len, flag cone frustum pi*c/3*(rs^2 + rs*flag_r + flag_r^2) with c = flag_r - stem_d/2, plus flag cylinder. Equals the derived parameter float_vol. Bbox: float_r about fill_x, float_len tall"
+    },
+    {
+      "case": {},
+      "body": "Wick",
+      "volume_mm3": 2041.407,
+      "bbox_min": [
+        -3.0,
+        -3.0,
+        3.4
+      ],
+      "bbox_max": [
+        3.0,
+        3.0,
+        75.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Cylinder pi*(wick_d/2)^2 from 1 mm above the outer floor to wick_rise above the inner pot floor top"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Outer Pot",
+      "volume_mm3": 272063.247,
+      "bbox_min": [
+        -90.0,
+        -90.0,
+        0
+      ],
+      "bbox_max": [
+        90.0,
+        90.0,
+        160
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the half-section polygon (0,0), (r_base,0), (r_top,pot_h), (r_in_top,pot_h), (r_in_floor,floor_t), (0,floor_t) with r_base = pot_d/2 - pot_h*tan(taper), r_in_floor = r_top - wall - (pot_h - floor_t)*tan(taper), V = pi/3 * |sum (x1+x2)(x1*y2 - x2*y1)|, less the overflow hole: the cylinder of overflow_d through the sloping wall integrated over its disc (sum of the wall depth sqrt(Ro^2-x^2) - sqrt(Ri^2-x^2), about 47 mm3 at defaults). Bbox: r_top and pot_h. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Inner Pot",
+      "volume_mm3": 197513.589,
+      "bbox_min": [
+        -96.0,
+        -96.0,
+        62.4
+      ],
+      "bbox_max": [
+        96.0,
+        96.0,
+        163
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the section polygon (nested radius r_in_top - (pot_h - z)*tan(taper) - nest_gap, flange to pot_d/2 + rim_lip), plus the guide ring pi*guide_ro^2*guide_h, less the tower hole pi*(tube_ro + plug_clear)^2*(ip_floor + guide_h), the sleeve hole pi*(sl_ro + plug_clear)^2*ip_floor and the collar recess pi*((collar_r + plug_clear)^2 - (sl_ro + plug_clear)^2)*collar_t. Bbox: flange radius, floor underside to flange top. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Wick Sleeve",
+      "volume_mm3": 4350.896,
+      "bbox_min": [
+        -9.5,
+        -9.5,
+        5.4
+      ],
+      "bbox_max": [
+        9.5,
+        9.5,
+        73.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the sleeve half-section: bore sl_bi = wick_d/2 + wick_clear, wall sleeve_wall, seat collar of collar_w with a 0.8 mm edge and a 45 degree cone, top at floor top + sleeve_rise. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Fill Tower",
+      "volume_mm3": 47058.049,
+      "bbox_min": [
+        39.9,
+        -21.9,
+        7.4
+      ],
+      "bbox_max": [
+        83.7,
+        21.9,
+        213.215
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the tower half-section (foot plate to float_r - stop_w, tube bore float_r + float_clear, wall tube_wall, collar to guide_ro with its cone, top at win_z1 + top_margin) less the window: 2*(F(ro,w/2) - F(ri,w/2)) times the window height, F(r,y) = (y*sqrt(r^2-y^2) + r^2*asin(y/r))/2, the tube wall between |y| = win_w/2. Bbox: collar radius about fill_x. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Float",
+      "volume_mm3": 11009.146,
+      "bbox_min": [
+        45.8,
+        -16,
+        9.8
+      ],
+      "bbox_max": [
+        77.8,
+        16,
+        181.0
+      ],
+      "rel_tol": 1e-06,
+      "note": "Closed form: disc pi*float_r^2*float_h less the sealed ring cavity pi*((float_r - shell_t)^2 - core_r^2)*(float_h - 2*shell_t), plus stem pi*(stem_d/2)^2*stem_len, flag cone frustum pi*c/3*(rs^2 + rs*flag_r + flag_r^2) with c = flag_r - stem_d/2, plus flag cylinder. Equals the derived parameter float_vol. Bbox: float_r about fill_x, float_len tall. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "0 deg",
+        "pot_d": "180 mm",
+        "pot_h": "160 mm",
+        "res_h": "60 mm"
+      },
+      "body": "Wick",
+      "volume_mm3": 2465.522,
+      "bbox_min": [
+        -3.0,
+        -3.0,
+        3.4
+      ],
+      "bbox_max": [
+        3.0,
+        3.0,
+        90.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Cylinder pi*(wick_d/2)^2 from 1 mm above the outer floor to wick_rise above the inner pot floor top. Case values: {'taper': 0, 'pot_d': 180, 'pot_h': 160, 'res_h': 60}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Outer Pot",
+      "volume_mm3": 260343.809,
+      "bbox_min": [
+        -95.0,
+        -95.0,
+        0
+      ],
+      "bbox_max": [
+        95.0,
+        95.0,
+        140
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the half-section polygon (0,0), (r_base,0), (r_top,pot_h), (r_in_top,pot_h), (r_in_floor,floor_t), (0,floor_t) with r_base = pot_d/2 - pot_h*tan(taper), r_in_floor = r_top - wall - (pot_h - floor_t)*tan(taper), V = pi/3 * |sum (x1+x2)(x1*y2 - x2*y1)|, less the overflow hole: the cylinder of overflow_d through the sloping wall integrated over its disc (sum of the wall depth sqrt(Ro^2-x^2) - sqrt(Ri^2-x^2), about 47 mm3 at defaults). Bbox: r_top and pot_h. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Inner Pot",
+      "volume_mm3": 188005.961,
+      "bbox_min": [
+        -101.0,
+        -101.0,
+        57.4
+      ],
+      "bbox_max": [
+        101.0,
+        101.0,
+        143
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the section polygon (nested radius r_in_top - (pot_h - z)*tan(taper) - nest_gap, flange to pot_d/2 + rim_lip), plus the guide ring pi*guide_ro^2*guide_h, less the tower hole pi*(tube_ro + plug_clear)^2*(ip_floor + guide_h), the sleeve hole pi*(sl_ro + plug_clear)^2*ip_floor and the collar recess pi*((collar_r + plug_clear)^2 - (sl_ro + plug_clear)^2)*collar_t. Bbox: flange radius, floor underside to flange top. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Wick Sleeve",
+      "volume_mm3": 4932.719,
+      "bbox_min": [
+        -10.5,
+        -10.5,
+        5.4
+      ],
+      "bbox_max": [
+        10.5,
+        10.5,
+        68.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the sleeve half-section: bore sl_bi = wick_d/2 + wick_clear, wall sleeve_wall, seat collar of collar_w with a 0.8 mm edge and a 45 degree cone, top at floor top + sleeve_rise. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Fill Tower",
+      "volume_mm3": 52235.437,
+      "bbox_min": [
+        22.662,
+        -25.9,
+        7.4
+      ],
+      "bbox_max": [
+        74.462,
+        25.9,
+        191.844
+      ],
+      "rel_tol": 1e-06,
+      "note": "Pappus on the tower half-section (foot plate to float_r - stop_w, tube bore float_r + float_clear, wall tube_wall, collar to guide_ro with its cone, top at win_z1 + top_margin) less the window: 2*(F(ro,w/2) - F(ri,w/2)) times the window height, F(r,y) = (y*sqrt(r^2-y^2) + r^2*asin(y/r))/2, the tube wall between |y| = win_w/2. Bbox: collar radius about fill_x. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Float",
+      "volume_mm3": 13610.887,
+      "bbox_min": [
+        28.562,
+        -20,
+        9.8
+      ],
+      "bbox_max": [
+        68.562,
+        20,
+        161.0
+      ],
+      "rel_tol": 1e-06,
+      "note": "Closed form: disc pi*float_r^2*float_h less the sealed ring cavity pi*((float_r - shell_t)^2 - core_r^2)*(float_h - 2*shell_t), plus stem pi*(stem_d/2)^2*stem_len, flag cone frustum pi*c/3*(rs^2 + rs*flag_r + flag_r^2) with c = flag_r - stem_d/2, plus flag cylinder. Equals the derived parameter float_vol. Bbox: float_r about fill_x, float_len tall. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    },
+    {
+      "case": {
+        "taper": "8 deg",
+        "pot_d": "190 mm",
+        "pot_h": "140 mm",
+        "res_h": "55 mm",
+        "wall": "3 mm",
+        "float_r": "20 mm",
+        "float_h": "28 mm",
+        "wick_d": "8 mm"
+      },
+      "body": "Wick",
+      "volume_mm3": 4131.823,
+      "bbox_min": [
+        -4.0,
+        -4.0,
+        3.4
+      ],
+      "bbox_max": [
+        4.0,
+        4.0,
+        85.6
+      ],
+      "rel_tol": 1e-06,
+      "note": "Cylinder pi*(wick_d/2)^2 from 1 mm above the outer floor to wick_rise above the inner pot floor top. Case values: {'taper': 8, 'pot_d': 190, 'pot_h': 140, 'res_h': 55, 'wall': 3, 'float_r': 20, 'float_h': 28, 'wick_d': 8}"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "No purchased hardware from hardware/INVENTORY.md: the pots, sleeve, tower and float are printed and nothing is screwed. Retention is by gravity and the soil load.",
+    "Wick: a cotton cord is assumed. wick_d (6 mm) is NOT CONFIRMED: no supplier datasheet was used, so measure the cord you buy. It is modelled as a 6 mm cylinder for clearance checks only and is not in the hardware inventory.",
+    "PETG density 1.27 g/cm3 (petg_rho) is an ASSUMPTION taken as a typical value, not from a specific filament datasheet; the float draft and the gauge's rise depend on it and on the cavity being sealed.",
+    "Clearances (nest_gap 0.4, plug_clear 0.3, float_clear 0.6, wick_clear 0.5) are proposed values to be replaced from library/fit-test-coupon on the printer used. Wall thicknesses of 2.4 mm are proposed values for three or six 0.4 mm perimeters.",
+    "No component datasheet applies: this model uses no electronics and no manufactured part with published dimensions. Nothing here is a measured or tested water-tightness, buoyancy or print result."
+  ],
+  "assembly": {
+    "parts": [
+      {
+        "body": "Outer Pot",
+        "process": "printed",
+        "role": "Reservoir: tapered cup with an overflow hole in the -Y wall just above the full line"
+      },
+      {
+        "body": "Inner Pot",
+        "process": "printed",
+        "role": "Planting pot: nests in the outer pot, flange on the rim, floor with a sleeve hole, a tower hole and a guide ring"
+      },
+      {
+        "body": "Wick Sleeve",
+        "process": "printed",
+        "role": "Wicking channel: tube through the inner floor into the water, with a seating collar"
+      },
+      {
+        "body": "Fill Tower",
+        "process": "printed",
+        "role": "Filler tube through the inner floor with a foot plate that stops the float and a window above the rim"
+      },
+      {
+        "body": "Float",
+        "process": "printed",
+        "role": "Sealed disc on a long stem; the flag at the stem top shows the level in the window"
+      },
+      {
+        "body": "Wick",
+        "process": "bought, envelope only",
+        "role": "Cotton cord through the sleeve into the soil. ASSUMED 6 mm"
+      }
+    ],
+    "alignment": [
+      "Inner pot to outer pot: the shared taper and nest_gap, so the two cones stay coaxial; the flange sits on the rim.",
+      "Sleeve to inner pot: sleeve hole (plug_clear) and a collar recess in the floor.",
+      "Tower to inner pot: tower hole (plug_clear) through the floor and a guide ring of guide_h; the collar rests on the ring top.",
+      "Float to tower: the bore, float_clear per side; the foot plate sets the lowest position.",
+      "Wick to sleeve: the bore, wick_clear per side."
+    ],
+    "retention": [
+      "Inner pot: its own weight and the soil on the outer rim (flange).",
+      "Sleeve and tower: gravity on their collars plus the soil load. They lift out with the pot only if lifted by hand. Nothing clips or screws, so a knocked planter can shed them.",
+      "Float: captive between the foot plate and the fill opening, free to move.",
+      "Wick: held by the soil. No fasteners anywhere."
+    ],
+    "shared_parameters": [
+      "taper, wall, nest_gap: set both pots, so changing one reshapes both and keeps the gap.",
+      "pot_h, flange_t, win_rim: set the window height, the float length and the tower length together.",
+      "float_r, float_clear, tube_wall: set the float disc, the tower bore, the tower collar and fill_x together.",
+      "res_h, floor_t, ip_floor: set the inner floor, the full water line, the overflow hole, the sleeve and the tower foot.",
+      "wick_d, wick_clear, sleeve_wall, collar_w: set the sleeve, its collar, the floor hole and the recess."
+    ],
+    "print_orientation": [
+      "Outer Pot: base down. The overflow hole is a small horizontal hole in a vertical wall and prints without support.",
+      "Inner Pot: floor underside down (flat). The flange is the only overhang, about rim_lip + nest_gap + wall wide: use support under it or a brim and expect a rough underside.",
+      "Wick Sleeve: top end down, so the collar's 45 degree cone is the overhang and its flat seat prints last.",
+      "Fill Tower: top (filler) end down, collar cone overhanging at 45 degrees; the foot plate prints last and bridges the bore. About 160 mm tall at defaults.",
+      "Float: disc down, stem up. The cavity ring roof bridges only float_r - shell_t - core_r (about 9 mm); the flag's underside is 45 degrees."
+    ],
+    "split_lines": [
+      "Outer pot / inner pot at the rim; the sleeve and the tower are split from the inner pot so the pot prints floor-down flat and the tower and float print upright."
+    ],
+    "assembly_sequence": [
+      "Push the wick through the sleeve so about wick_rise of it stands above the sleeve top and the rest hangs below.",
+      "Drop the sleeve into the inner pot's floor hole until the collar seats in its recess.",
+      "Drop the tower through the floor hole until its collar rests on the guide ring.",
+      "Lower the float into the tower bore from the top until it rests on the foot plate.",
+      "Lower the inner pot with sleeve, wick, tower and float into the outer pot until the flange rests on the rim.",
+      "Add soil around the sleeve and tower, then fill water through the tower until it runs from the overflow hole."
+    ],
+    "interference_check": "inspect.interference over all six bodies: 0 at defaults, at the 3 frozen cases and at both ends of every parameter changed alone. Intended contacts are face contact only (flange on rim, collars on their seats, float on the foot plate); there are no intended overlaps. Keep tower_room = fill_x - guide_ro - collar_r above 2 mm: pot_d 140 with float_r 20 breaks it.",
+    "exploded_preview": "exploded-preview.png, from exploded-build.json"
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": null
+}
