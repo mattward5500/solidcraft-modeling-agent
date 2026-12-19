@@ -109,6 +109,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -174,6 +175,7 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -213,6 +215,14 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+
+### Wearable or body-fit product
+
+Headphones, headsets and other products sized from human body dimensions: adjustable bands, swivelling cups, replaceable pads.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 
 ### Flexible material feed path
 
@@ -573,6 +583,20 @@ A stackable three-drawer unit for FDM printing: a frame with a slide rail on eac
 - **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, gridfinity-bin-and-baseplate, filament-spool-holder
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [modular-drawer-unit/](modular-drawer-unit/)
+
+### Over-ear headphones
+
+Folder and id: `over-ear-headphones`
+
+Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.
+
+- **Teaches:** Fitting a product to a human body: head breadth, ear length and ear breadth are named parameters, so the headband arc, slider reach and cup position follow the head while the cups, pads and driver mounts keep their shape. Also a cup swivel pose, a driver pocket with a screwed retainer, and a pad that clips into a rim groove.
+- **Use for:** wearable-product, audio-product, multi-part-printed-assembly
+- **Parameters:** `head_w`, `head_h`, `ear_len`, `ear_br`, `ear_clear`, `top_clear`, `drv_d`, `drv_h`, `drv_clear`, `drv_lip`, `cup_wall`, `cav_d`, `back_t`, `pad_t`, `tong_w`, `pad_lip`, `pad_fit`, `vent_d`, `cable_d`, `ret_t`, `swivel_angle`, `swivel_max`, `band_t`, `slider_off`, `slide_out`, `sl_w`, `sl_t`, `sl_len`, `sl_fit`, `blk_h`, `blk_wall`, `yoke_gap`, `cross_t`, `arm_t`, `arm_w`, `pad_h`, `pivot_gap`, `insert_hole_d`, `insert_len`, `insert_d`, `boss_wall`, `set_len`
+- **SolidCraft features:** solid.cylinder and solid.box primitives with expression sizes, stadium prisms from a box and two cylinders, solid.combine join and cut, solid.hole simple and counterbore with ISO 4762 head, solid.move rotation with an expression angle (cup swivel), parts.insert on counterbore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** speaker-driver-mount, desk-edge-headphone-hanger, fit-test-coupon, screw-and-insert-bosses, desk-fan
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [over-ear-headphones/](over-ear-headphones/)
 
 ### Parametric planter with reservoir
 
