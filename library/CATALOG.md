@@ -104,6 +104,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
@@ -133,6 +134,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
+| [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Removable AA battery cartridge](removable-aa-battery-cartridge/) | Put the datum at the mouth: rails, latch, lip and window, and the component's pocket from X = 0, the depth only at the back; key the module with rails of different widths at different heights, and check each wrong orientation part way in; cut the latch tongue from a solid block with a void under it and slots beside it, and run it out of the mouth as the release pad; check the latch by pulling 0.3 mm (held) and with the hook pressed flush (slides out). | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -189,9 +191,11 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
+| [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
+| [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -228,6 +232,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | --- | --- | --- |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -246,6 +251,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 | [Peristaltic dosing pump](peristaltic-dosing-pump/) | Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size. | validated_cad |
@@ -361,6 +367,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Cam and follower mechanism
+
+Folder and id: `cam-follower-mechanism`
+
+A hand-cranked cam and follower mechanism: one printed shaft on two 608 bearings turns an eccentric cam and a tangent cam half a turn apart, each lifting a flat-faced follower that slides in a D-shaped guide and is pushed back onto its cam by a cited compression spring.
+
+- **Teaches:** Placing a follower from its cam's support function, the height of the cam's highest point at the shaft angle (Ra - e cos(ang) for an eccentric disc, max(Rb, rn + d cos(ang)) for a tangent cam), so one angle parameter poses the whole mechanism with the follower's face touching its cam at every angle and lift; a tangent cam drawn as two circles and their straight flanks from expressions; D-flats that key the cams to the shaft and stop the followers turning.
+- **Use for:** multi-part-printed-assembly, motorized-product
+- **Parameters:** `lift`, `ang`, `cam_t`
+- **SolidCraft features:** parameter expressions with max, cos and acos (follower heights from the cams' support functions), sketch.arc.center_point and sketch.line from expressions (tangent cam, D-profiles, rounded follower faces), solid.extrude join and cut on YZ and XY planes, solid.hole counterbore (bearing seats, bridge screws) and simple (insert holes), solid.move rotate about the shaft axis, body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly and each checked pose
+- **Related:** bearing-pillow-block, knob-on-shaft, fit-test-coupon, screw-and-insert-bosses, hand-operated-iris
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [cam-follower-mechanism/](cam-follower-mechanism/)
 
 ### Compact bench scale
 
@@ -529,6 +549,20 @@ A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standof
 - **Related:** box-with-lift-off-lid, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [electronics-enclosure/](electronics-enclosure/)
+
+### Ergonomic tool handle
+
+Folder and id: `ergonomic-tool-handle`
+
+A screwdriver handle for 1/4 in hex bits: an elliptical grip swept along the axis and scaled by a spline rail (neck, belly, end), a seat for a copper ferrule cut from 1/2 in Type L tube, a hex bore and a 6 x 2 mm magnet that holds the bit.
+
+- **Teaches:** A grip with a varying section as one solid.sweep: an ellipse swept along a straight path with one spline rail, so the section scales with the rail's distance from the axis; every interface (ferrule seat, hex bore, magnet pocket) measured from the front face, so changing the grip's length moves only the back end.
+- **Use for:** freeform-product-shell, replacement-part
+- **Parameters:** `grip_l`, `r_neck`, `r_belly`, `r_end`, `belly_f`, `flat_k`
+- **SolidCraft features:** sketch.spline.fit_point rail, sketch.ellipse section, solid.sweep with one rail, solid.extrude join and cut on YZ planes, solid.fillet on the swept body's back edge, body.print_face, inspect.interference, inspect.clearance
+- **Related:** lofted-freeform-shell, knob-on-shaft, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [ergonomic-tool-handle/](ergonomic-tool-handle/)
 
 ### 2020 extrusion corner bracket
 
@@ -851,6 +885,20 @@ A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics
 - **Related:** electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [raspberry-pi-4-case-with-fan/](raspberry-pi-4-case-with-fan/)
+
+### Ratchet cable winch
+
+Folder and id: `ratchet-cable-winch`
+
+A hand-cranked cable winch: a printed spool with an integral ratchet wheel on a printed shaft in two 608 bearings, held by a pawl on an M3 pivot that a cited compression spring keeps in the teeth; pressing the pawl's lever swings it clear to let the drum unwind.
+
+- **Teaches:** A ratchet wheel cut as one tooth gap patterned N times (solid.pattern.circular of the cut, count from a parameter) and a pawl derived from the same tooth so it seats on the locking face at every tooth count; the pivot placed above the top of the locking face so the face's push turns the pawl further in (self-engaging); a release lever that swings the pawl clear of the tip circle.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `N`, `tooth_h`, `rel`, `wheel_ang`
+- **SolidCraft features:** sketch.line and sketch.arc.center_point from expressions (tooth gap, pawl, D-profiles), solid.pattern.circular of a cut feature with count from a parameter, solid.extrude join and cut on YZ and XY planes, solid.hole counterbore (bearing seats) and simple (pivot hole, insert hole), solid.move rotate about the shaft axis and about the pawl's pivot, body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly and both poses
+- **Related:** cam-follower-mechanism, bearing-pillow-block, fit-test-coupon, screw-and-insert-bosses, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [ratchet-cable-winch/](ratchet-cable-winch/)
 
 ### Removable AA battery cartridge
 

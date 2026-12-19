@@ -376,6 +376,73 @@
       ]
     },
     {
+      "id": "cam-follower-mechanism",
+      "name": "Cam and follower mechanism",
+      "summary": "A hand-cranked cam and follower mechanism: one printed shaft on two 608 bearings turns an eccentric cam and a tangent cam half a turn apart, each lifting a flat-faced follower that slides in a D-shaped guide and is pushed back onto its cam by a cited compression spring.",
+      "teaches": "Placing a follower from its cam's support function, the height of the cam's highest point at the shaft angle (Ra - e cos(ang) for an eccentric disc, max(Rb, rn + d cos(ang)) for a tangent cam), so one angle parameter poses the whole mechanism with the follower's face touching its cam at every angle and lift; a tangent cam drawn as two circles and their straight flanks from expressions; D-flats that key the cams to the shaft and stop the followers turning.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "motorized-product"
+      ],
+      "take_from_it": "Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions.",
+      "related": [
+        "bearing-pillow-block",
+        "knob-on-shaft",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "hand-operated-iris"
+      ],
+      "tags": [
+        "cam",
+        "follower",
+        "eccentric cam",
+        "tangent cam",
+        "flat-faced follower",
+        "compression spring",
+        "camshaft",
+        "d-shaft",
+        "608 bearing",
+        "crank",
+        "mechanism",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Shaft in two 608 bearings (8 mm bore), each pressed flush into a counterbored seat (22.1 x 7 mm, 15 mm shoulder) in a cheek's inner face; end play 0.5 mm each side between the shaft's collar, the crank and the cheeks",
+        "Cams on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); each cam's hub meets the other at the middle and a printed spacer fills the gap from its outer face to its bearing's inner ring (hub 11 mm across, inside the inner ring's 11.2 mm)",
+        "Followers in the bridge: a D-stem (r 1.75, flat 1.25) in a D-guide 0.1 mm larger all round, 8 mm long; the flat stops the follower turning",
+        "Follower faces on the cams: flat faces 10 x 34 mm resting on the cams, placed from each cam's support function; the widest contact offset (Cam B's flank) is 15.5 mm at 10 mm lift, inside the 17 mm half-face",
+        "Springs: Lee Spring LC 026BC 09S round each stem between the foot and the bridge's underside, 23.4 mm long on the base circle (2 mm preload) and 13.4 mm at 10 mm lift, over the 10.57 mm solid height",
+        "Bridge on the cheeks: two M3 x 10 through counterbores into heat-set inserts in the cheek tops",
+        "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with max, cos and acos (follower heights from the cams' support functions)",
+        "sketch.arc.center_point and sketch.line from expressions (tangent cam, D-profiles, rounded follower faces)",
+        "solid.extrude join and cut on YZ and XY planes",
+        "solid.hole counterbore (bearing seats, bridge screws) and simple (insert holes)",
+        "solid.move rotate about the shaft axis",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly and each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/cam-follower-mechanism",
+      "parameters": [
+        "lift",
+        "ang",
+        "cam_t"
+      ]
+    },
+    {
       "id": "compact-bench-scale",
       "name": "Compact bench scale",
       "summary": "A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.",
@@ -1260,6 +1327,65 @@
         "vent_w",
         "vent_pitch",
         "vent_len"
+      ]
+    },
+    {
+      "id": "ergonomic-tool-handle",
+      "name": "Ergonomic tool handle",
+      "summary": "A screwdriver handle for 1/4 in hex bits: an elliptical grip swept along the axis and scaled by a spline rail (neck, belly, end), a seat for a copper ferrule cut from 1/2 in Type L tube, a hex bore and a 6 x 2 mm magnet that holds the bit.",
+      "teaches": "A grip with a varying section as one solid.sweep: an ellipse swept along a straight path with one spline rail, so the section scales with the rail's distance from the axis; every interface (ferrule seat, hex bore, magnet pocket) measured from the front face, so changing the grip's length moves only the back end.",
+      "use_for": [
+        "freeform-product-shell",
+        "replacement-part"
+      ],
+      "take_from_it": "Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess.",
+      "related": [
+        "lofted-freeform-shell",
+        "knob-on-shaft",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "handle",
+        "grip",
+        "screwdriver",
+        "tool handle",
+        "sweep",
+        "spline",
+        "rail",
+        "ferrule",
+        "hex bit",
+        "magnet",
+        "ergonomic",
+        "fdm"
+      ],
+      "interfaces": [
+        "Ferrule on the seat: a 12 mm length of 1/2 in Type L copper tube (OD 15.875, ID 13.843 mm) on a 13.843 mm seat, line to line; its front flush with the seat's front at X = 0, its back against the grip's shoulder (neck 9 to 12 mm, over the tube's 7.94 mm)",
+        "Bit in the bore: 1/4 in hex (6.35 mm across flats), 25 mm long, in a 6.45 mm hex bore 15 mm deep; 10 mm of the bit stands out",
+        "Magnet: a 6 x 2 mm disc in a 6.1 x 2 mm pocket under the bore, holding the bit's end"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.spline.fit_point rail",
+        "sketch.ellipse section",
+        "solid.sweep with one rail",
+        "solid.extrude join and cut on YZ planes",
+        "solid.fillet on the swept body's back edge",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/ergonomic-tool-handle",
+      "parameters": [
+        "grip_l",
+        "r_neck",
+        "r_belly",
+        "r_end",
+        "belly_f",
+        "flat_k"
       ]
     },
     {
@@ -3042,6 +3168,75 @@
         "pipe_d",
         "pipe_clear",
         "pipe_gap"
+      ]
+    },
+    {
+      "id": "ratchet-cable-winch",
+      "name": "Ratchet cable winch",
+      "summary": "A hand-cranked cable winch: a printed spool with an integral ratchet wheel on a printed shaft in two 608 bearings, held by a pawl on an M3 pivot that a cited compression spring keeps in the teeth; pressing the pawl's lever swings it clear to let the drum unwind.",
+      "teaches": "A ratchet wheel cut as one tooth gap patterned N times (solid.pattern.circular of the cut, count from a parameter) and a pawl derived from the same tooth so it seats on the locking face at every tooth count; the pivot placed above the top of the locking face so the face's push turns the pawl further in (self-engaging); a release lever that swings the pawl clear of the tip circle.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length.",
+      "related": [
+        "cam-follower-mechanism",
+        "bearing-pillow-block",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "knob-on-shaft"
+      ],
+      "tags": [
+        "winch",
+        "ratchet",
+        "pawl",
+        "ratchet wheel",
+        "release lever",
+        "spool",
+        "drum",
+        "cable",
+        "compression spring",
+        "608 bearing",
+        "d-shaft",
+        "crank",
+        "mechanism",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Shaft in two 608 bearings flush in counterbored seats (22.1 x 7 mm, 15 mm shoulder) in the cheeks; the shaft's collar and the crank keep 0.5 mm end play each side",
+        "Spool on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); 1 mm printed washers between the spool and the bearings' inner rings",
+        "Pawl in the ratchet: its end on the locking face from 0.3 mm above the root to the tip, its underside 0.3 mm over the back flank of the tooth before; the pivot sits 0.95 mm (N 12) to 3.45 mm (N 24) above the face's tip, so a load on the face turns the pawl further in",
+        "Pawl on its pivot: 3.4 mm hole on the 3 mm shank of an M3 x 16 socket screw, through the pawl and a 1 mm boss into a heat-set insert in the right cheek",
+        "Spring: Lee Spring LC 026BC 09S between a 3.5 mm pin under the pawl's lever and a ledge on the right cheek, 23.4 mm held (2 mm preload) and about 19.5 mm with the lever pressed",
+        "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line and sketch.arc.center_point from expressions (tooth gap, pawl, D-profiles)",
+        "solid.pattern.circular of a cut feature with count from a parameter",
+        "solid.extrude join and cut on YZ and XY planes",
+        "solid.hole counterbore (bearing seats) and simple (pivot hole, insert hole)",
+        "solid.move rotate about the shaft axis and about the pawl's pivot",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly and both poses"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/ratchet-cable-winch",
+      "parameters": [
+        "N",
+        "tooth_h",
+        "rel",
+        "wheel_ang"
       ]
     },
     {
