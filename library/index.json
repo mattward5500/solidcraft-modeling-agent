@@ -474,6 +474,169 @@
       ]
     },
     {
+      "id": "desk-lamp-with-hinged-arm",
+      "name": "Desk lamp with hinged arm",
+      "summary": "A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 friction hinges, and a lamp head that holds a 20 mm LED star board, with cable channels in the base and both links.",
+      "teaches": "Building a posed multi-part assembly whose joints are friction hinges: three lap joints each clamped by one M3 screw into a heat-set insert, with the pose, link lengths and head tilt all driven by parameters, plus the interference sweep that finds where the pose parameters collide.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "freeform-product-shell",
+        "cable-management",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs.",
+      "related": [
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "lofted-freeform-shell",
+        "speaker-driver-mount",
+        "hinged-box-with-latch"
+      ],
+      "tags": [
+        "lamp",
+        "desk lamp",
+        "friction hinge",
+        "hinged arm",
+        "weighted base",
+        "LED",
+        "cable channel",
+        "heat-set insert",
+        "exploded",
+        "assembly",
+        "pose"
+      ],
+      "interfaces": [
+        "M3 screw clamping a lap hinge into a heat-set insert",
+        "cover plate screwed to a weighted base",
+        "LED star board screwed to inserts in the head",
+        "cable channel along each link"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore with ISO 4762 head",
+        "solid.move rotation about a pivot with an expression angle",
+        "parts.insert on bore picks",
+        "inspect.interference with declared exclude_pairs",
+        "body.print_face"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desk-lamp-with-hinged-arm",
+      "parameters": [
+        "base_d",
+        "base_h",
+        "pocket_d",
+        "weight_h",
+        "cover_t",
+        "cover_clear",
+        "arm_w",
+        "arm_t",
+        "hinge_gap",
+        "pivot_h",
+        "link1_len",
+        "link2_len",
+        "a1",
+        "a2",
+        "a3",
+        "head_d",
+        "head_len",
+        "head_wall",
+        "head_back",
+        "head_off",
+        "vent_d",
+        "cable_w",
+        "cable_d",
+        "vent_r",
+        "cable_x",
+        "cable_hole_d",
+        "led_d",
+        "led_t",
+        "led_pitch",
+        "led_hole_d",
+        "led_pocket_clear",
+        "insert_hole_d",
+        "insert_len",
+        "boss_wall"
+      ]
+    },
+    {
+      "id": "desktop-bluetooth-speaker",
+      "name": "Desktop Bluetooth speaker",
+      "summary": "An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in four PETG parts on one axis: a base with the Dayton KABM-30M amp board, the volume pot and a USB-C port; a grille frame with a band for fabric mesh; a connector ring; and a top whose face carries a Dayton DMA70-4 driver facing up.",
+      "teaches": "Stacking a round product from revolved parts: each part is one half-section revolved about the axis, every joint is a spigot ring (location) with three radial M3 screws into inserts (retention), and the driver mount from speaker-driver-mount sits in the top face. The unconfirmed driver dimensions stay parameters.",
+      "use_for": [
+        "audio-product",
+        "freeform-product-shell",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source.",
+      "related": [
+        "speaker-driver-mount",
+        "lofted-freeform-shell",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "knob-on-shaft"
+      ],
+      "tags": [
+        "speaker",
+        "bluetooth speaker",
+        "dma70-4",
+        "kabm-30m",
+        "petg",
+        "revolved",
+        "spigot",
+        "radial screws",
+        "fabric grille",
+        "assembly",
+        "exploded"
+      ],
+      "interfaces": [
+        "Base to grille frame, grille frame to ring, ring to top: spigot ring inside the part above (joint_clear), three radial M3 x 8 into inserts",
+        "Dayton DMA70-4 in a flush square recess in the top face, four M3 into inserts on its bolt circle",
+        "Dayton KABM-30M on four insert standoffs on the base floor",
+        "Volume pot bushing through the base's front wall; a panel USB-C port in its back wall",
+        "Fabric mesh wrapped into the grille frame's band"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed half-section",
+        "solid.revolve about Z",
+        "solid.extrude cut from a tangent plane",
+        "solid.pattern.circular of cut features",
+        "solid.hole simple",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-bluetooth-speaker",
+      "parameters": [
+        "D",
+        "H",
+        "d_foot",
+        "d_top",
+        "base_h",
+        "top_h",
+        "ring_h",
+        "wall",
+        "joint_clear",
+        "fabric_t",
+        "drv_bolt_circle",
+        "drv_flange_t",
+        "pocket_gap",
+        "baffle_t"
+      ]
+    },
+    {
       "id": "device-stand",
       "name": "Device stand",
       "summary": "A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.",
@@ -590,6 +753,72 @@
         "lip_t",
         "latch_w",
         "slot_w"
+      ]
+    },
+    {
+      "id": "electronics-enclosure",
+      "name": "Electronics enclosure",
+      "summary": "A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standoffs on the board's mounting pattern, cutouts for every edge connector sized from the official drawing, floor and lid vents, and a lid held by four M3 screws into heat-set inserts in corner bosses.",
+      "teaches": "Driving a whole enclosure from a block of fixed board constants: the cavity, bosses, standoffs and port cutouts are all derived from the drawing's positions, so another board needs only a new constants block.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable.",
+      "related": [
+        "box-with-lift-off-lid",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "raspberry pi",
+        "enclosure",
+        "standoffs",
+        "connector cutouts",
+        "vents",
+        "heat-set insert",
+        "M2.5",
+        "M3",
+        "lid",
+        "fdm"
+      ],
+      "interfaces": [
+        "board on M2.5 insert standoffs",
+        "lid on rim, four M3 screws into corner boss inserts",
+        "edge connector cutouts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude join and cut",
+        "solid.hole",
+        "solid.pattern.rectangular",
+        "parts.insert (ISO 4762 screws)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/electronics-enclosure",
+      "parameters": [
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "standoff_wall",
+        "tip_gap",
+        "vent_count",
+        "vent_w",
+        "vent_pitch",
+        "vent_len"
       ]
     },
     {
@@ -897,6 +1126,90 @@
       ]
     },
     {
+      "id": "hinged-tool-case-with-inserts",
+      "name": "Hinged tool case with inserts",
+      "summary": "A printed tool case: a bottom shell and a deep lid joined by a five-knuckle printed pin hinge, closed by two snap latches, located by a lip on the lid, with three removable organizer trays on a grid. Inside size and grid are parameters.",
+      "teaches": "Assembling a case from library pieces: the hinge and catch of hinged-box-with-latch and the arm of snap-fit-latch on two shells, alignment (the lid lip) kept apart from retention (the latches), the hinge axis set on the parting plane so a deep lid swings clear, and trays laid out on a grid that one pair of counts drives.",
+      "use_for": [
+        "hinged-box",
+        "organizer-system",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius.",
+      "related": [
+        "hinged-box-with-latch",
+        "snap-fit-latch",
+        "fit-test-coupon",
+        "gridfinity-bin-and-baseplate",
+        "box-with-lift-off-lid"
+      ],
+      "tags": [
+        "tool case",
+        "toolbox",
+        "hinged case",
+        "pin hinge",
+        "snap latch",
+        "organizer",
+        "inserts",
+        "trays",
+        "grid",
+        "assembly",
+        "exploded"
+      ],
+      "interfaces": [
+        "Lid to bottom shell: five-knuckle hinge on a printed pin",
+        "Lid lip inside the bottom shell rim, lip_clear per side (alignment)",
+        "Two cantilever snap latches over catch ridges on the front wall (retention)",
+        "Organizer trays on a cols x rows grid, insert_clear apart, lifting out"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "solid.extrude cut to a floor",
+        "sketch.line closed polyline",
+        "solid.extrude symmetric on offset YZ planes",
+        "solid.extrude cut through_all",
+        "sketch.circle.center",
+        "solid.move rotation (swing check)",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/hinged-tool-case-with-inserts",
+      "parameters": [
+        "inner_l",
+        "inner_w",
+        "inner_h",
+        "lid_h",
+        "wall",
+        "corner_r",
+        "lip_h",
+        "lip_clear",
+        "knuckle_od",
+        "pin_d",
+        "pin_clear",
+        "pin_hold",
+        "knuckle_gap",
+        "hinge_gap",
+        "latch_w",
+        "beam_len",
+        "beam_t",
+        "hook_depth",
+        "lead_in_angle",
+        "slot_clear",
+        "snap_gap",
+        "cols",
+        "rows",
+        "insert_clear",
+        "insert_wall"
+      ]
+    },
+    {
       "id": "knob-on-shaft",
       "name": "Knob on shaft",
       "summary": "A fluted replacement knob that pushes onto a D-shaft, with a recess that clears the panel nut, a pointer groove over the flat, and a row for knurled shafts.",
@@ -1075,6 +1388,94 @@
       ]
     },
     {
+      "id": "raspberry-pi-4-case-with-fan",
+      "name": "Raspberry Pi 4 case with fan",
+      "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",
+      "teaches": "Keeping location and retention apart in an electronics case: pins on the standoffs locate the board through its own holes, posts under the lid trap it, a pocket locates the fan and a guard traps it, and a flange traps the light pipe, so the board itself needs no screws.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid.",
+      "related": [
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "box-with-lift-off-lid"
+      ],
+      "tags": [
+        "raspberry pi",
+        "pi 4",
+        "enclosure",
+        "fan",
+        "30 mm fan",
+        "fan guard",
+        "light pipe",
+        "locating pins",
+        "heat-set insert",
+        "M3",
+        "assembly",
+        "exploded",
+        "fdm"
+      ],
+      "interfaces": [
+        "Board on four locating pins through its 2.7 mm holes, on post_od standoffs",
+        "Lid on the base rim, four M3 x 10 into corner boss inserts; four lid posts trap the board clamp_gap above it",
+        "Adafruit 3368 30 x 30 x 8 fan in a lid pocket over the SoC; fan guard over it, four M3 x 8 into lid inserts",
+        "Light pipe through a lid bore over the LEDs, trapped by its flange under the lid",
+        "Edge connector cutouts as electronics-enclosure"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.hole simple and ISO 4762 clearance",
+        "solid.pattern.rectangular",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/raspberry-pi-4-case-with-fan",
+      "parameters": [
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "tip_gap",
+        "vent_count",
+        "vent_w",
+        "vent_pitch",
+        "vent_len",
+        "post_od",
+        "pin_clear",
+        "pin_proud",
+        "clamp_gap",
+        "fan_clear",
+        "pocket_d",
+        "fan_open_d",
+        "fan_clamp",
+        "guard_wall",
+        "guard_flange_t",
+        "guard_top_t",
+        "slot_w",
+        "pipe_d",
+        "pipe_clear",
+        "pipe_gap"
+      ]
+    },
+    {
       "id": "screw-and-insert-bosses",
       "name": "Screw and insert bosses",
       "summary": "A base with two printed bosses clamped to a lid by M3 socket head screws: one boss takes a brass heat-set insert, the other a screw threaded straight into a pilot hole. The lid has ISO 273 clearance holes with ISO 4762 counterbores.",
@@ -1201,6 +1602,86 @@
         "thread_margin",
         "shoulder_gap",
         "lid_t"
+      ]
+    },
+    {
+      "id": "smart-sensor-node",
+      "name": "Smart sensor node",
+      "summary": "A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.",
+      "teaches": "Building an electronics enclosure around bought parts that have no mounting holes: the board is located by its own header bodies and pins (slots open at one end, rails with lips, a stop), the holder by a frame, and each joint separates location (tongue and pocket, rails, lip) from retention (one screw, the door, two screws), with the assembly paths checked as well as the final positions.",
+      "use_for": [
+        "electronics-enclosure",
+        "wall-mount",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled.",
+      "related": [
+        "wall-hook-keyhole",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "arduino-uno-bumper",
+        "din-rail-mount-clip"
+      ],
+      "tags": [
+        "sensor node",
+        "esp32",
+        "devkitc",
+        "iot",
+        "enclosure",
+        "battery door",
+        "2xaa",
+        "keyhole",
+        "wall mount",
+        "vents",
+        "assembly",
+        "exploded"
+      ],
+      "interfaces": [
+        "Wall: two M3 screws in wall plugs through keyholes in the wall plate",
+        "Enclosure on the wall plate's tongue (location), one M3x8 from below into an insert in the tongue (retention)",
+        "Board carrier in two rail pairs on the enclosure's side walls, held up by the door",
+        "ESP32-DevKitC V4 on the carrier: header bodies on the plate, pins in two slots, rails with lips, a stop",
+        "Battery door lip in the enclosure opening (location), two M3x8 into inserts in side-wall pads (retention)",
+        "Adafruit 4194 2 x AA holder in a frame on the door"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.line closed polyline",
+        "sketch.slot.center_to_center",
+        "sketch.circle.center",
+        "solid.extrude join and cut",
+        "solid.extrude symmetric through two walls",
+        "solid.hole simple and counterbore",
+        "parts.insert in counterbores",
+        "solid.move translate (assembly paths and exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/smart-sensor-node",
+      "parameters": [
+        "in_w",
+        "in_d",
+        "in_h",
+        "en_wall",
+        "mount_clear",
+        "tongue_w",
+        "tongue_h",
+        "carrier_clear",
+        "board_clear",
+        "door_clear",
+        "holder_clear",
+        "win_w",
+        "win_h",
+        "vent_w",
+        "vent_l",
+        "head_clear",
+        "shank_clear"
       ]
     },
     {
