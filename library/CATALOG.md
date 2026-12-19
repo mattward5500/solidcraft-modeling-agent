@@ -144,6 +144,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 | [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 
 ### Cable management
@@ -200,6 +201,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 
 ### Speaker or audio product
 
@@ -1027,6 +1029,20 @@ A printed bottle with a 28-400 neck finish and a printed screw cap: a body revol
 - **Related:** screw-top-jar, lofted-freeform-shell, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [spline-profile-bottle-with-cap/](spline-profile-bottle-with-cap/)
+
+### Spring-loaded push button
+
+Folder and id: `spring-loaded-push-button`
+
+A square panel push button: a printed plunger in a flanged housing, pushed up by a Lee Spring LC 022B 05 S compression spring and held by two snap hooks in windows in the housing walls; half way down two flexing bumps click over ridges, and the cap landing on the flange is the travel stop, placed so the spring is never pressed closer than 1.6 mm to its solid height.
+
+- **Teaches:** Sizing a spring pocket from a purchased spring's datasheet so the travel stop protects it: the installed length is the free length less a preload, the housing depth follows the travel, and the spring's length on the stop (installed length less travel) is checked against its solid height plus a margin over the whole travel range; retention, stop and detent are three separate features, each placed from the same travel parameter.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `travel`, `cap_hw`, `press`
+- **SolidCraft features:** sketch.rectangle.two_point and sketch.circle.center, sketch.line closed profiles on the XZ and YZ planes (hooks, bumps, ridges), solid.extrude join and cut, solid.move translate (press poses), body.print_face, inspect.interference, file.save of each subassembly and of each checked pose
+- **Related:** snap-fit-latch, screw-and-insert-bosses, fit-test-coupon, bayonet-twist-lock-mount, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [spring-loaded-push-button/](spring-loaded-push-button/)
 
 ### USB foot pedal (Hall effect)
 
