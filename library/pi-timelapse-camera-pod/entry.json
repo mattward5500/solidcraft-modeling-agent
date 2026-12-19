@@ -1,0 +1,1097 @@
+{
+  "id": "pi-timelapse-camera-pod",
+  "name": "Pi timelapse camera pod",
+  "summary": "A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.",
+  "teaches": "Building an assembly on one datum part so a master dimension survives changes elsewhere: the tripod plate carries the camera carrier and the enclosure separately, so the lens centreline depends only on lens_z and the carrier, and moving the Pi (standoff_h) changes only the enclosure and the ribbon's path. Each board is located on pins through its own holes and trapped by posts on the part that closes over it.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends.",
+  "related": [
+    "raspberry-pi-4-case-with-fan",
+    "electronics-enclosure",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "device-stand"
+  ],
+  "tags": [
+    "raspberry pi",
+    "pi zero 2 w",
+    "camera module 3",
+    "timelapse",
+    "tripod",
+    "1/4-20",
+    "captive nut",
+    "ribbon cable",
+    "locating pins",
+    "heat-set insert",
+    "M3",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Tripod: 1/4-20 nut captive in a hex pocket under the enclosure, 6.6 mm hole for the tripod screw",
+    "Enclosure to plate: two M3 x 8 down through the floor into plate inserts, under the Pi",
+    "Camera carrier to plate: two M3 x 8 through the foot into plate inserts",
+    "Pi Zero 2 W on four locating pins, trapped by lid posts; lid on four M3 x 10 into corner boss inserts",
+    "Camera Module 3 on four pins behind a lens window, trapped by two posts on the back cover; back cover on two M3 x 8 into side wall inserts",
+    "Ribbon from the camera's bottom edge, down and back through a slot in the enclosure's +X wall to the Pi's camera connector"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded",
+    "sketch.line closed (hex nut pocket)",
+    "solid.extrude join and cut on XY, XZ and YZ planes",
+    "solid.hole simple and ISO 4762 clearance",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "lens_z",
+      "default": 40.0,
+      "min": 38.0,
+      "max": 50.0,
+      "unit": "mm",
+      "purpose": "Lens axis above the tripod face: the carrier's master dimension.",
+      "source": "Proposed: puts the camera's bottom edge 5.5 mm above the Pi's camera connector at the highest standoff_h, room for the ribbon's bend"
+    },
+    {
+      "name": "tp",
+      "default": 8.0,
+      "min": 7.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Tripod plate thickness.",
+      "source": "Proposed: holds the 5.6 mm nut and leaves 2.1 mm under it"
+    },
+    {
+      "name": "wall",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Enclosure wall thickness.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "floor_t",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Enclosure floor thickness.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "board_gap",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Least gap from the Pi's long edges to the inside walls.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "standoff_h",
+      "default": 5.0,
+      "min": 4.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "How high the Pi sits above the floor (board depth in the case).",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "top_clear",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Space over the tallest connector.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "port_clear",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Least gap from a connector's front to the inside wall.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "plug_margin",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Room per side round each connector in its cutout.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "lid_t",
+      "default": 5.0,
+      "min": 4.5,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Lid thickness: holds the counterbores.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 2.5,
+      "unit": "mm",
+      "purpose": "Wall round each M3 insert.",
+      "source": "Insert maker's minimum 1.6 mm (hardware/INVENTORY.md)"
+    },
+    {
+      "name": "boss_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Least gap from a corner boss to the Pi's corner.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "tip_gap",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Space below each screw tip.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "post_od",
+      "default": 5.5,
+      "min": 5.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Pi standoff and clamp post diameter.",
+      "source": "Inside the pad round each Pi hole"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each locating pin, Pi and camera.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "pin_proud",
+      "default": 1.0,
+      "min": 0.8,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "How far each pin stands past its board.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "clamp_gap",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap from each clamp post to its board.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "cam_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Gap round the camera board's edges in the carrier.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "block_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap from the sensor block to the window plate.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "front_t",
+      "default": 2.5,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Window plate thickness.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "lens_hole_d",
+      "default": 8.0,
+      "min": 6.5,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Lens window diameter.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "side_t",
+      "default": 7.0,
+      "min": 7.0,
+      "max": 9.0,
+      "unit": "mm",
+      "purpose": "Carrier side wall thickness: holds an insert.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "cam_post_od",
+      "default": 4.5,
+      "min": 4.0,
+      "max": 4.75,
+      "unit": "mm",
+      "purpose": "Camera standoff and clamp post diameter, inside the 4.75 mm pad.",
+      "source": "Inside the 4.75 mm pad round each camera hole (product brief)"
+    },
+    {
+      "name": "back_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Gap from the camera's ribbon connector to the back cover.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "back_t",
+      "default": 3.0,
+      "min": 2.5,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Camera back cover thickness.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "ribbon_gap",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Gap between the enclosure and the camera back, where the ribbon turns.",
+      "source": "Proposed: the ribbon turns here"
+    },
+    {
+      "name": "foot_l",
+      "default": 10.0,
+      "min": 8.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "Carrier foot length ahead of the window plate.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "foot_t",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 5.0,
+      "unit": "mm",
+      "purpose": "Carrier foot thickness.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    },
+    {
+      "name": "nut_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap per flat round the 1/4-20 nut.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "nut_x",
+      "default": 0.0,
+      "min": -5.0,
+      "max": 5.0,
+      "unit": "mm",
+      "purpose": "Tripod nut position along X, to move the tripod point towards the camera.",
+      "source": "Proposed default (as raspberry-pi-4-case-with-fan where it has the same parameter)"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Tripod Plate",
+      "volume_mm3": 33618.172,
+      "bbox_min": [
+        -40.571,
+        -19.8,
+        0
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        8
+      ],
+      "note": "Defaults. Tripod Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 12058.84,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        8
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        21.9
+      ],
+      "note": "Defaults. Base: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 14967.908,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        16.6
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        26.9
+      ],
+      "note": "Defaults. Lid: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {},
+      "body": "Camera Front",
+      "volume_mm3": 11395.664,
+      "bbox_min": [
+        47.571,
+        -19.8,
+        8
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        51.862
+      ],
+      "note": "Defaults. Camera Front: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Camera Back",
+      "volume_mm3": 3172.415,
+      "bbox_min": [
+        44.571,
+        -19.8,
+        25.5
+      ],
+      "bbox_max": [
+        50.871,
+        19.8,
+        51.862
+      ],
+      "note": "Defaults. Camera Back: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "50 mm",
+        "tp": "10 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "4 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "6 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "cam_clear": "0.6 mm",
+        "block_clear": "1 mm",
+        "front_t": "3 mm",
+        "lens_hole_d": "10 mm",
+        "side_t": "9 mm",
+        "cam_post_od": "4.75 mm",
+        "back_clear": "0.6 mm",
+        "back_t": "4 mm",
+        "ribbon_gap": "8 mm",
+        "foot_l": "14 mm",
+        "foot_t": "5 mm",
+        "nut_clear": "0.3 mm",
+        "nut_x": "5 mm"
+      },
+      "body": "Tripod Plate",
+      "volume_mm3": 53299.2,
+      "bbox_min": [
+        -42.292,
+        -22.1,
+        0
+      ],
+      "bbox_max": [
+        81.087,
+        22.1,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Tripod Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "50 mm",
+        "tp": "10 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "4 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "6 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "cam_clear": "0.6 mm",
+        "block_clear": "1 mm",
+        "front_t": "3 mm",
+        "lens_hole_d": "10 mm",
+        "side_t": "9 mm",
+        "cam_post_od": "4.75 mm",
+        "back_clear": "0.6 mm",
+        "back_t": "4 mm",
+        "ribbon_gap": "8 mm",
+        "foot_l": "14 mm",
+        "foot_t": "5 mm",
+        "nut_clear": "0.3 mm",
+        "nut_x": "5 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 22312.506,
+      "bbox_min": [
+        -42.292,
+        -20.0,
+        10.0
+      ],
+      "bbox_max": [
+        42.292,
+        20.0,
+        29.9
+      ],
+      "note": "Every parameter at its maximum. Base: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "lens_z": "50 mm",
+        "tp": "10 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "4 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "6 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "cam_clear": "0.6 mm",
+        "block_clear": "1 mm",
+        "front_t": "3 mm",
+        "lens_hole_d": "10 mm",
+        "side_t": "9 mm",
+        "cam_post_od": "4.75 mm",
+        "back_clear": "0.6 mm",
+        "back_t": "4 mm",
+        "ribbon_gap": "8 mm",
+        "foot_l": "14 mm",
+        "foot_t": "5 mm",
+        "nut_clear": "0.3 mm",
+        "nut_x": "5 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 20467.876,
+      "bbox_min": [
+        -42.292,
+        -20.0,
+        22.9
+      ],
+      "bbox_max": [
+        42.292,
+        20.0,
+        35.9
+      ],
+      "note": "Every parameter at its maximum. Lid: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "lens_z": "50 mm",
+        "tp": "10 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "4 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "6 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "cam_clear": "0.6 mm",
+        "block_clear": "1 mm",
+        "front_t": "3 mm",
+        "lens_hole_d": "10 mm",
+        "side_t": "9 mm",
+        "cam_post_od": "4.75 mm",
+        "back_clear": "0.6 mm",
+        "back_t": "4 mm",
+        "ribbon_gap": "8 mm",
+        "foot_l": "14 mm",
+        "foot_t": "5 mm",
+        "nut_clear": "0.3 mm",
+        "nut_x": "5 mm"
+      },
+      "body": "Camera Front",
+      "volume_mm3": 19153.533,
+      "bbox_min": [
+        54.292,
+        -22.1,
+        10.0
+      ],
+      "bbox_max": [
+        81.087,
+        22.1,
+        62.362
+      ],
+      "note": "Every parameter at its maximum. Camera Front: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "50 mm",
+        "tp": "10 mm",
+        "wall": "3 mm",
+        "floor_t": "3 mm",
+        "board_gap": "2 mm",
+        "standoff_h": "8 mm",
+        "top_clear": "4 mm",
+        "port_clear": "1 mm",
+        "plug_margin": "3 mm",
+        "lid_t": "6 mm",
+        "boss_wall": "2.5 mm",
+        "boss_clear": "1.5 mm",
+        "tip_gap": "1.5 mm",
+        "post_od": "6 mm",
+        "pin_clear": "0.3 mm",
+        "pin_proud": "1.5 mm",
+        "clamp_gap": "0.5 mm",
+        "cam_clear": "0.6 mm",
+        "block_clear": "1 mm",
+        "front_t": "3 mm",
+        "lens_hole_d": "10 mm",
+        "side_t": "9 mm",
+        "cam_post_od": "4.75 mm",
+        "back_clear": "0.6 mm",
+        "back_t": "4 mm",
+        "ribbon_gap": "8 mm",
+        "foot_l": "14 mm",
+        "foot_t": "5 mm",
+        "nut_clear": "0.3 mm",
+        "nut_x": "5 mm"
+      },
+      "body": "Camera Back",
+      "volume_mm3": 4782.12,
+      "bbox_min": [
+        50.292,
+        -22.1,
+        35.5
+      ],
+      "bbox_max": [
+        57.592,
+        22.1,
+        62.362
+      ],
+      "note": "Every parameter at its maximum. Camera Back: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "38 mm",
+        "tp": "7 mm",
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "cam_clear": "0.2 mm",
+        "block_clear": "0.3 mm",
+        "front_t": "2 mm",
+        "lens_hole_d": "6.5 mm",
+        "side_t": "7 mm",
+        "cam_post_od": "4 mm",
+        "back_clear": "0.2 mm",
+        "back_t": "2.5 mm",
+        "ribbon_gap": "3 mm",
+        "foot_l": "8 mm",
+        "foot_t": "3 mm",
+        "nut_clear": "0.1 mm",
+        "nut_x": "-5 mm"
+      },
+      "body": "Tripod Plate",
+      "volume_mm3": 27471.901,
+      "bbox_min": [
+        -39.64,
+        -19.7,
+        0
+      ],
+      "bbox_max": [
+        63.835,
+        19.7,
+        7.0
+      ],
+      "note": "Every parameter at its minimum. Tripod Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "38 mm",
+        "tp": "7 mm",
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "cam_clear": "0.2 mm",
+        "block_clear": "0.3 mm",
+        "front_t": "2 mm",
+        "lens_hole_d": "6.5 mm",
+        "side_t": "7 mm",
+        "cam_post_od": "4 mm",
+        "back_clear": "0.2 mm",
+        "back_t": "2.5 mm",
+        "ribbon_gap": "3 mm",
+        "foot_l": "8 mm",
+        "foot_t": "3 mm",
+        "nut_clear": "0.1 mm",
+        "nut_x": "-5 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 8584.455,
+      "bbox_min": [
+        -39.64,
+        -17.8,
+        7.0
+      ],
+      "bbox_max": [
+        39.64,
+        17.8,
+        18.5
+      ],
+      "note": "Every parameter at its minimum. Base: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "lens_z": "38 mm",
+        "tp": "7 mm",
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "cam_clear": "0.2 mm",
+        "block_clear": "0.3 mm",
+        "front_t": "2 mm",
+        "lens_hole_d": "6.5 mm",
+        "side_t": "7 mm",
+        "cam_post_od": "4 mm",
+        "back_clear": "0.2 mm",
+        "back_t": "2.5 mm",
+        "ribbon_gap": "3 mm",
+        "foot_l": "8 mm",
+        "foot_t": "3 mm",
+        "nut_clear": "0.1 mm",
+        "nut_x": "-5 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 12543.752,
+      "bbox_min": [
+        -39.64,
+        -17.8,
+        14.0
+      ],
+      "bbox_max": [
+        39.64,
+        17.8,
+        23.0
+      ],
+      "note": "Every parameter at its minimum. Lid: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "lens_z": "38 mm",
+        "tp": "7 mm",
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "cam_clear": "0.2 mm",
+        "block_clear": "0.3 mm",
+        "front_t": "2 mm",
+        "lens_hole_d": "6.5 mm",
+        "side_t": "7 mm",
+        "cam_post_od": "4 mm",
+        "back_clear": "0.2 mm",
+        "back_t": "2.5 mm",
+        "ribbon_gap": "3 mm",
+        "foot_l": "8 mm",
+        "foot_t": "3 mm",
+        "nut_clear": "0.1 mm",
+        "nut_x": "-5 mm"
+      },
+      "body": "Camera Front",
+      "volume_mm3": 9397.773,
+      "bbox_min": [
+        45.14,
+        -19.7,
+        7.0
+      ],
+      "bbox_max": [
+        63.835,
+        19.7,
+        49.362
+      ],
+      "note": "Every parameter at its minimum. Camera Front: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "lens_z": "38 mm",
+        "tp": "7 mm",
+        "wall": "1.6 mm",
+        "floor_t": "1.6 mm",
+        "board_gap": "0.5 mm",
+        "standoff_h": "4 mm",
+        "top_clear": "1 mm",
+        "port_clear": "0.2 mm",
+        "plug_margin": "0.5 mm",
+        "lid_t": "4.5 mm",
+        "boss_wall": "1.6 mm",
+        "boss_clear": "0.3 mm",
+        "tip_gap": "0.3 mm",
+        "post_od": "5 mm",
+        "pin_clear": "0.1 mm",
+        "pin_proud": "0.8 mm",
+        "clamp_gap": "0 mm",
+        "cam_clear": "0.2 mm",
+        "block_clear": "0.3 mm",
+        "front_t": "2 mm",
+        "lens_hole_d": "6.5 mm",
+        "side_t": "7 mm",
+        "cam_post_od": "4 mm",
+        "back_clear": "0.2 mm",
+        "back_t": "2.5 mm",
+        "ribbon_gap": "3 mm",
+        "foot_l": "8 mm",
+        "foot_t": "3 mm",
+        "nut_clear": "0.1 mm",
+        "nut_x": "-5 mm"
+      },
+      "body": "Camera Back",
+      "volume_mm3": 2577.579,
+      "bbox_min": [
+        42.64,
+        -19.7,
+        23.5
+      ],
+      "bbox_max": [
+        48.54,
+        19.7,
+        49.362
+      ],
+      "note": "Every parameter at its minimum. Camera Back: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "4 mm"
+      },
+      "body": "Tripod Plate",
+      "volume_mm3": 33618.172,
+      "bbox_min": [
+        -40.571,
+        -19.8,
+        0
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        8
+      ],
+      "note": "Parameter test, before: the Pi at its lowest. Tripod Plate and Camera Front are the same as at defaults, so the lens centreline stays at Y 0, Z 40. Tripod Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "4 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 11393.484,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        8
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        20.9
+      ],
+      "note": "Parameter test, before: the Pi at its lowest. Tripod Plate and Camera Front are the same as at defaults, so the lens centreline stays at Y 0, Z 40. Base: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "standoff_h": "4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 14967.908,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        15.6
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        25.9
+      ],
+      "note": "Parameter test, before: the Pi at its lowest. Tripod Plate and Camera Front are the same as at defaults, so the lens centreline stays at Y 0, Z 40. Lid: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "standoff_h": "4 mm"
+      },
+      "body": "Camera Front",
+      "volume_mm3": 11395.664,
+      "bbox_min": [
+        47.571,
+        -19.8,
+        8
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        51.862
+      ],
+      "note": "Parameter test, before: the Pi at its lowest. Tripod Plate and Camera Front are the same as at defaults, so the lens centreline stays at Y 0, Z 40. Camera Front: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "4 mm"
+      },
+      "body": "Camera Back",
+      "volume_mm3": 3172.415,
+      "bbox_min": [
+        44.571,
+        -19.8,
+        25.5
+      ],
+      "bbox_max": [
+        50.871,
+        19.8,
+        51.862
+      ],
+      "note": "Parameter test, before: the Pi at its lowest. Tripod Plate and Camera Front are the same as at defaults, so the lens centreline stays at Y 0, Z 40. Camera Back: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Tripod Plate",
+      "volume_mm3": 33618.172,
+      "bbox_min": [
+        -40.571,
+        -19.8,
+        0
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        8
+      ],
+      "note": "Parameter test, after: the Pi at its highest. Tripod Plate and Camera Front are still the same as at defaults; only the Base and Lid grow. Tripod Plate: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 14054.907,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        8
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        24.9
+      ],
+      "note": "Parameter test, after: the Pi at its highest. Tripod Plate and Camera Front are still the same as at defaults; only the Base and Lid grow. Base: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 14967.908,
+      "bbox_min": [
+        -40.571,
+        -18.5,
+        19.6
+      ],
+      "bbox_max": [
+        40.571,
+        18.5,
+        29.9
+      ],
+      "note": "Parameter test, after: the Pi at its highest. Tripod Plate and Camera Front are still the same as at defaults; only the Base and Lid grow. Lid: box worked by hand; volume frozen from the build (cutouts through rounded corner bosses, ISO 4762 counterbores)."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Camera Front",
+      "volume_mm3": 11395.664,
+      "bbox_min": [
+        47.571,
+        -19.8,
+        8
+      ],
+      "bbox_max": [
+        69.066,
+        19.8,
+        51.862
+      ],
+      "note": "Parameter test, after: the Pi at its highest. Tripod Plate and Camera Front are still the same as at defaults; only the Base and Lid grow. Camera Front: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "standoff_h": "8 mm"
+      },
+      "body": "Camera Back",
+      "volume_mm3": 3172.415,
+      "bbox_min": [
+        44.571,
+        -19.8,
+        25.5
+      ],
+      "bbox_max": [
+        50.871,
+        19.8,
+        51.862
+      ],
+      "note": "Parameter test, after: the Pi at its highest. Tripod Plate and Camera Front are still the same as at defaults; only the Base and Lid grow. Camera Back: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 10,
+      "role": "Four in the enclosure's corner bosses, four in the tripod plate, two in the carrier's side walls"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Lid to base"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 6,
+      "role": "Two base to plate, two carrier foot to plate, two back cover to side walls"
+    },
+    {
+      "part": "1-4-20-hex-nut",
+      "quantity": 1,
+      "role": "Captive tripod nut in the plate"
+    }
+  ],
+  "sources": [
+    "Raspberry Pi Zero 2 W mechanical drawing RP-008358-DS-1 (https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008358-DS-1-raspberry-pi-zero-2-w-mechanical-drawing.pdf): 65 x 30, holes 3.5 in at 58 x 23, mini HDMI at 12.4, micro USB at 41.4 and 54 from the left edge",
+    "Raspberry Pi Camera Module 3 product brief, physical specification (https://cdn.sparkfun.com/assets/c/b/3/a/1/Camera_Module_3_Product_Brief.pdf): board 25 x 23.862 x 1.12, holes 2.2 mm with 4.75 mm pads, lens 5.75 mm, lens front 6.98 ahead of the board, 10.8 mm sensor block, 11.3 overall depth",
+    "1/4-20 hex nut, Lawson Products 91105: 7/16 in across flats, 7/32 in thick, ANSI B18.2.2 (hardware/INVENTORY.md)",
+    "M3 x 5.7 inserts and M3 ISO 4762 screws from hardware/INVENTORY.md; clearances from library/fit-test-coupon",
+    "Adafruit Pi Timelapse Case guide: used only as a reference for which parts such a pod has and how they go together; no geometry or files taken from it",
+    "Scaled from the drawings: the Zero's connector widths and overhangs, the micro SD and camera connector positions; the camera's hole pattern (21 x 12.5, 2 mm in) and lens height (14.5 mm up)",
+    "Assumed: Zero board thickness 1.4 mm, hole diameter 2.75 mm, corner radius 3 mm and connector heights; the camera's ribbon connector at its bottom edge, 17 mm wide"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

@@ -1,0 +1,1258 @@
+{
+  "format": "solidcraft/95",
+  "name": "carriage",
+  "units": "mm",
+  "params": [
+    {
+      "name": "travel",
+      "expr": "400 mm",
+      "unit": "mm",
+      "comment": "Carriage travel. The extrusion and rail are travel + 2*x0 long. Range 200 to 800 mm.",
+      "model": false
+    },
+    {
+      "name": "carriage_pos",
+      "expr": "0.5",
+      "unit": "",
+      "comment": "Where the carriage sits along its travel, 0 at the motor end to 1 at the idler end. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "carr_l",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Carriage length along the rail. Range 50 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "carr_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Carriage plate thickness: holds the 1/4-20 nut. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "carr_hw",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Carriage half-width; its +Y edge carries the belt clamp. Range 20 to 26 mm.",
+      "model": false
+    },
+    {
+      "name": "clamp_l",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Belt clamp length along X. Range 20 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "belt_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap round the belt in the clamp's channel. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Mount plate thickness under the motor and idler. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "leg_l",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Length of each mount under the extrusion. Range 25 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Foot wall thickness. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "motor_gap",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Gap from the motor body to the extrusion's end. Range 2 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "idler_gap",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Gap from the idler pedestal to the extrusion's end. Range 2 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "cap_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Idler cap thickness. Range 3 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "bearing_gap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial gap each side of the 608 between its flanges. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the printed axle and the 608's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "nut_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap per flat round the 1/4-20 nut. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "cb_depth",
+      "expr": "3.3 mm",
+      "unit": "mm",
+      "comment": "Counterbore depth for the M3 heads in the carriage: an M3 x 8 then reaches 3.3 mm into the block's 3.5 mm thread. Range 3.3 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "ext_s",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 2020 extrusion size (MISUMI 5 series, as extrusion-corner-bracket).",
+      "model": false
+    },
+    {
+      "name": "rail_w",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: MGN12 rail width WR (HIWIN MGN12H listing).",
+      "model": false
+    },
+    {
+      "name": "rail_h",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: MGN12 rail height HR.",
+      "model": false
+    },
+    {
+      "name": "blk_h",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Assembly height H, rail bottom to block top (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "blk_h1",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block bottom above the rail bottom, H1 (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "blk_w",
+      "expr": "27 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block width W (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "blk_l",
+      "expr": "47.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block length L (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "blk_b",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block hole spacing across, B (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "blk_c",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block hole spacing along, C (MGN12H).",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor hole square, M3 (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed: not on the listing).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor pilot boss diameter (NEMA 17, assumed).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft, 5 mm x 24 mm (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "pulley_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 20 tooth pulley outer edge (Adafruit 1251).",
+      "model": false
+    },
+    {
+      "name": "pulley_l",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 pulley length (Adafruit 1251).",
+      "model": false
+    },
+    {
+      "name": "pulley_pd",
+      "expr": "12.732 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 20 tooth pitch diameter: 20 x 2 mm / pi.",
+      "model": false
+    },
+    {
+      "name": "teeth_up",
+      "expr": "11.25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pulley's tooth band centre above its lower end (assumed: hub below, teeth and flanges above).",
+      "model": false
+    },
+    {
+      "name": "belt_w",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 belt width (6 mm belt, Adafruit 1251).",
+      "model": false
+    },
+    {
+      "name": "belt_t",
+      "expr": "1.38 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: GT2 belt thickness (assumed).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_d1",
+      "expr": "11.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md): spacers stay inside it.",
+      "model": false
+    },
+    {
+      "name": "nut_af",
+      "expr": "11.1125 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 1/4-20 nut across flats (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "nut_t",
+      "expr": "5.556 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 1/4-20 nut thickness.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 head diameter.",
+      "model": false
+    },
+    {
+      "name": "x0",
+      "expr": "blk_l/2 + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Carriage centre at the motor end of its travel: the block stays 2 mm inside the rail.",
+      "model": false
+    },
+    {
+      "name": "ext_l",
+      "expr": "travel + 2*x0",
+      "unit": "mm",
+      "comment": "Derived: Extrusion and rail length.",
+      "model": false
+    },
+    {
+      "name": "cx",
+      "expr": "x0 + carriage_pos*travel",
+      "unit": "mm",
+      "comment": "Derived: Carriage centre X.",
+      "model": false
+    },
+    {
+      "name": "z_b",
+      "expr": "-ext_s/2",
+      "unit": "mm",
+      "comment": "Derived: Belt plane: the middle of the extrusion's side.",
+      "model": false
+    },
+    {
+      "name": "ys",
+      "expr": "ext_s/2 + 6 mm",
+      "unit": "mm",
+      "comment": "Derived: Belt's inner strand, the one the carriage clamps.",
+      "model": false
+    },
+    {
+      "name": "y_p",
+      "expr": "ys + pulley_pd/2",
+      "unit": "mm",
+      "comment": "Derived: Pulley axis Y.",
+      "model": false
+    },
+    {
+      "name": "x_m",
+      "expr": "-(motor_s/2 + motor_gap)",
+      "unit": "mm",
+      "comment": "Derived: Pulley and motor axis X.",
+      "model": false
+    },
+    {
+      "name": "z_mf",
+      "expr": "z_b - teeth_up - 0.5 mm - plate_t",
+      "unit": "mm",
+      "comment": "Derived: Motor's front face (the mount plate's underside).",
+      "model": false
+    },
+    {
+      "name": "z_pl",
+      "expr": "z_mf + plate_t",
+      "unit": "mm",
+      "comment": "Derived: Mount plate top.",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "z_mf - motor_len - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Feet: 2 mm under the motor.",
+      "model": false
+    },
+    {
+      "name": "y_i",
+      "expr": "ys + brg_od/2",
+      "unit": "mm",
+      "comment": "Derived: Idler axis Y: the 608's near side on the inner strand.",
+      "model": false
+    },
+    {
+      "name": "x_i",
+      "expr": "ext_l + idler_gap + brg_od/2 + 3 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler axis X.",
+      "model": false
+    },
+    {
+      "name": "ped_d",
+      "expr": "brg_od + 6 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler flange diameter: 3 mm of flange round the bearing.",
+      "model": false
+    },
+    {
+      "name": "z_bb",
+      "expr": "z_b - brg_w/2",
+      "unit": "mm",
+      "comment": "Derived: 608 bottom.",
+      "model": false
+    },
+    {
+      "name": "z_bt",
+      "expr": "z_b + brg_w/2",
+      "unit": "mm",
+      "comment": "Derived: 608 top.",
+      "model": false
+    },
+    {
+      "name": "z_cap",
+      "expr": "z_bt + bearing_gap",
+      "unit": "mm",
+      "comment": "Derived: Idler cap underside.",
+      "model": false
+    },
+    {
+      "name": "pil_x",
+      "expr": "x_i + ped_d/2 + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler cap pillars X, beyond the bearing.",
+      "model": false
+    },
+    {
+      "name": "pil_dy",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler cap pillars either side of the idler axis.",
+      "model": false
+    },
+    {
+      "name": "pil_d",
+      "expr": "ins_hole + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler cap pillar diameter.",
+      "model": false
+    },
+    {
+      "name": "mm_xn",
+      "expr": "x_m - motor_s/2 - 1 mm - foot_t",
+      "unit": "mm",
+      "comment": "Derived: Motor mount -X end.",
+      "model": false
+    },
+    {
+      "name": "mm_yn",
+      "expr": "-ext_s/2 - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Mount -Y edge.",
+      "model": false
+    },
+    {
+      "name": "mm_yp",
+      "expr": "y_p + motor_s/2 + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor mount +Y edge.",
+      "model": false
+    },
+    {
+      "name": "im_xp",
+      "expr": "pil_x + pil_d/2 + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler mount +X end.",
+      "model": false
+    },
+    {
+      "name": "im_yp",
+      "expr": "y_i + ped_d/2 + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Idler mount +Y edge.",
+      "model": false
+    },
+    {
+      "name": "leg_s1",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Derived: First slot screw from the extrusion's end.",
+      "model": false
+    },
+    {
+      "name": "leg_s2",
+      "expr": "leg_l - 8 mm",
+      "unit": "mm",
+      "comment": "Derived: Second slot screw from the extrusion's end.",
+      "model": false
+    },
+    {
+      "name": "clamp_y0",
+      "expr": "ext_s/2 + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Belt clamp's inner face: clear of the extrusion and the MGN12H block (13.5 mm).",
+      "model": false
+    },
+    {
+      "name": "clamp_y1",
+      "expr": "carr_hw",
+      "unit": "mm",
+      "comment": "Derived: Belt clamp's outer face.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Carriage Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "blk_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [195.8, -20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx - carr_l/2",
+              "y": "-carr_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [255.8, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [255.8, 20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx + carr_l/2",
+              "y": "carr_hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [195.8, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Carriage Plate",
+      "suppressed": false,
+      "body_names": [
+        "Carriage"
+      ],
+      "requested_body_names": [
+        "Carriage"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "carr_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Belt Clamp",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "blk_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [210.8, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx - clamp_l/2",
+              "y": "clamp_y0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [240.8, 14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [240.8, 20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx + clamp_l/2",
+              "y": "clamp_y1"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [210.8, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Belt Clamp",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "blk_h - (z_b - belt_w/2 - 2 mm)",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Carriage"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Belt Channel",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "cx - clamp_l/2 - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [15.11, -13.2],
+            "fixed": true,
+            "exprs": {
+              "x": "(ys) - (belt_t + 2*belt_clear)/2",
+              "y": "(z_b) - (belt_w + 2*belt_clear)/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.89, -13.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [16.89, -6.8],
+            "fixed": true,
+            "exprs": {
+              "x": "(ys) + (belt_t + 2*belt_clear)/2",
+              "y": "(z_b) + (belt_w + 2*belt_clear)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [15.11, -6.8],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Belt Channel",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "clamp_l + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Carriage"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Block Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [215.8, -10.0, 21.0],
+      "at": [
+        "cx - blk_c/2",
+        "-blk_b/2",
+        "blk_h + carr_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "carr_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.6 mm",
+        "cb_depth": "cb_depth"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Block Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12",
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [215.8, 10.0, 21.0],
+      "at": [
+        "cx - blk_c/2",
+        "blk_b/2",
+        "blk_h + carr_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "carr_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.6 mm",
+        "cb_depth": "cb_depth"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Block Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [235.8, -10.0, 21.0],
+      "at": [
+        "cx + blk_c/2",
+        "-blk_b/2",
+        "blk_h + carr_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "carr_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.6 mm",
+        "cb_depth": "cb_depth"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Block Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [235.8, 10.0, 21.0],
+      "at": [
+        "cx + blk_c/2",
+        "blk_b/2",
+        "blk_h + carr_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "carr_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.6 mm",
+        "cb_depth": "cb_depth"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "blk_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [232.38900994712662, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx + 2*(nut_af/2 + nut_clear)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [229.09450497356332, 5.706250000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "cx + (nut_af/2 + nut_clear)/sqrt(3)",
+              "y": "(nut_af/2 + nut_clear)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [222.5054950264367, 5.706250000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "cx - (nut_af/2 + nut_clear)/sqrt(3)",
+              "y": "(nut_af/2 + nut_clear)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [219.2109900528734, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "cx - 2*(nut_af/2 + nut_clear)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [222.5054950264367, -5.706250000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "cx - (nut_af/2 + nut_clear)/sqrt(3)",
+              "y": "-(nut_af/2 + nut_clear)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [229.09450497356332, -5.706250000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "cx + (nut_af/2 + nut_clear)/sqrt(3)",
+              "y": "-(nut_af/2 + nut_clear)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_t + 0.3 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Carriage"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Camera Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [225.8, 0.0, 21.0],
+      "at": [
+        "cx",
+        "0 mm",
+        "blk_h + carr_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "6.6 mm",
+      "depth": "carr_t",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 14,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bearing_gap",
+    "belt_clear",
+    "carr_l",
+    "carriage_pos",
+    "plate_t",
+    "travel"
+  ]
+}

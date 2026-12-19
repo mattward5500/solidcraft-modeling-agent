@@ -712,6 +712,80 @@
       ]
     },
     {
+      "id": "desktop-label-dispenser",
+      "name": "Desktop label dispenser",
+      "summary": "A manual peel-off dispenser for a roll of backed labels in seven printed parts: a base with cheeks, a roll cradle (spindle) with a screwed-on flange cap, a feed guide, a peel plate with a radiused nose, and a sensor bracket and clamp that hold an Omron EE-SX670 slot sensor over the web's edge.",
+      "teaches": "Designing a path for flexible material: the web's height and centre line are fixed by the roll and the peel nose, and the roll cradle, guide rails and sensor all hang from those, so changing the label width moves only X positions and the feed path and the sensor's optical axis stay where they were.",
+      "use_for": [
+        "flexible-material-feed",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention).",
+      "related": [
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "smart-sensor-node",
+        "desktop-bluetooth-speaker",
+        "modular-drawer-unit"
+      ],
+      "tags": [
+        "label dispenser",
+        "peel",
+        "label roll",
+        "slot sensor",
+        "gap sensor",
+        "feed path",
+        "spindle",
+        "guide",
+        "web",
+        "flexible material",
+        "assembly",
+        "exploded",
+        "subassemblies"
+      ],
+      "interfaces": [
+        "Roll cradle journals in open-top U slots in the base cheeks (location); the roll's weight holds them down",
+        "Flange cap on the spindle's right end by its bore (location), one M3 x 10 into an insert in the spindle's end (retention)",
+        "Sensor in a pocket (location), held by the clamp with two M3 x 8 into inserts in the bracket; a hook stops it sliding out toward the web",
+        "Sensor bracket on the base, two M3 x 8 into inserts through its foot",
+        "Feed guide on the base, two M3 x 8 into inserts through its feet; rails set guide_clear from the web",
+        "Peel plate on the base, two M3 x 8 into inserts through deep counterbores"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.line closed polyline",
+        "sketch.slot.center_to_center",
+        "sketch.circle.center",
+        "solid.extrude new body, join and cut",
+        "solid.extrude direction negative and symmetric",
+        "solid.hole simple and counterbore",
+        "parts.insert with at, and with point and direction",
+        "solid.move (exploded build and assembly-path test)",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-label-dispenser",
+      "parameters": [
+        "lab_w",
+        "liner_m",
+        "roll_od",
+        "core_fit",
+        "side_clear",
+        "guide_clear",
+        "edge_gap",
+        "peel_r",
+        "peel_gap",
+        "mount_clear",
+        "wall"
+      ]
+    },
+    {
       "id": "desktop-voice-recorder",
       "name": "Desktop voice recorder",
       "summary": "A desk voice recorder in three printed parts: a faceplate with a speaker grille, a mic opening, two knobs, a fader and two buttons; an electronics carrier for an Adafruit Feather and an I2S amp that clamps the speaker and mic board and passes the mic wiring through a slot; and a back cover that holds an 18650 cell and presses the boards onto their pegs.",
@@ -1758,6 +1832,189 @@
       ]
     },
     {
+      "id": "motorized-camera-slider",
+      "name": "Motorized camera slider",
+      "summary": "A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusion's top slot, a printed carriage on its MGN12H block with a belt clamp and a captive 1/4-20 nut, a NEMA 17 with a GT2 20 tooth pulley under a motor mount at one end, and a 608 bearing idler under a cap at the other. Both mounts clamp the extrusion's bottom slot with M3 screws into slot nuts and stand on their own feet.",
+      "teaches": "Choosing a datum so a length parameter leaves an interface alone: the motor end is X = 0, so changing travel lengthens the extrusion, rail and belt and moves only the idler end, while the motor mount stays identical. Also: a belt clamp on the carriage that sits outside the rail block's width, a static flanged idler built from a 608, and the extrusion-corner-bracket slot-nut interface reused for end mounts.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "device-stand"
+      ],
+      "take_from_it": "Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring.",
+      "related": [
+        "extrusion-corner-bracket",
+        "bearing-pillow-block",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "camera slider",
+        "linear motion",
+        "mgn12",
+        "linear rail",
+        "2020 extrusion",
+        "gt2 belt",
+        "nema 17",
+        "stepper",
+        "608 bearing",
+        "idler",
+        "belt clamp",
+        "1/4-20",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "MGN12 rail on the extrusion's top slot: M3 x 8 through its counterbores into slot nuts, every 25 mm",
+        "Carriage on the MGN12H block: four M3 x 8 in counterbores into the block's 20 x 20 mm M3 holes",
+        "Belt ends in the carriage's clamp channel on the inner strand",
+        "NEMA 17 under the motor plate: pilot boss in a 22.4 mm hole, four M3 x 8 into the motor's 31 mm square",
+        "Motor and idler mounts on the extrusion's bottom slot: two M3 x 10 each into slot nuts (as extrusion-corner-bracket)",
+        "608 on a printed axle, between a pedestal flange and the idler cap; the cap on two M3 x 8 into pillar inserts",
+        "Camera: 1/4-20 nut captive in the carriage, under the block"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut on XY and YZ planes",
+        "sketch.line closed (hex nut pocket)",
+        "solid.hole simple and counterbore",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/motorized-camera-slider",
+      "parameters": [
+        "travel",
+        "carriage_pos",
+        "carr_l",
+        "carr_t",
+        "carr_hw",
+        "clamp_l",
+        "belt_clear",
+        "plate_t",
+        "leg_l",
+        "foot_t",
+        "motor_gap",
+        "idler_gap",
+        "cap_t",
+        "bearing_gap",
+        "axle_clear",
+        "nut_clear",
+        "cb_depth"
+      ]
+    },
+    {
+      "id": "over-ear-headphones",
+      "name": "Over-ear headphones",
+      "summary": "Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.",
+      "teaches": "Fitting a product to a human body: head breadth, ear length and ear breadth are named parameters, so the headband arc, slider reach and cup position follow the head while the cups, pads and driver mounts keep their shape. Also a cup swivel pose, a driver pocket with a screwed retainer, and a pad that clips into a rim groove.",
+      "use_for": [
+        "wearable-product",
+        "audio-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove.",
+      "related": [
+        "speaker-driver-mount",
+        "desk-edge-headphone-hanger",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "desk-fan"
+      ],
+      "tags": [
+        "headphones",
+        "over-ear",
+        "headband",
+        "slider",
+        "yoke",
+        "swivel",
+        "ear cup",
+        "pad",
+        "driver",
+        "40 mm",
+        "anthropometry",
+        "head width",
+        "ear size",
+        "heat-set insert",
+        "exploded",
+        "assembly",
+        "TPU"
+      ],
+      "interfaces": [
+        "slider in headband end-block channel, clamped by an M3 x 8 into an insert",
+        "yoke arms on cup pivot bosses, two M3 x 8 into inserts",
+        "40 mm driver in a pocket, held by a retainer ring and two M3 x 6 into inserts",
+        "TPU pad tongue in a cup rim groove"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.cylinder and solid.box primitives with expression sizes",
+        "stadium prisms from a box and two cylinders",
+        "solid.combine join and cut",
+        "solid.hole simple and counterbore with ISO 4762 head",
+        "solid.move rotation with an expression angle (cup swivel)",
+        "parts.insert on counterbore picks",
+        "inspect.interference with declared exclude_pairs",
+        "body.print_face"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/over-ear-headphones",
+      "parameters": [
+        "head_w",
+        "head_h",
+        "ear_len",
+        "ear_br",
+        "ear_clear",
+        "top_clear",
+        "drv_d",
+        "drv_h",
+        "drv_clear",
+        "drv_lip",
+        "cup_wall",
+        "cav_d",
+        "back_t",
+        "pad_t",
+        "tong_w",
+        "pad_lip",
+        "pad_fit",
+        "vent_d",
+        "cable_d",
+        "ret_t",
+        "swivel_angle",
+        "swivel_max",
+        "band_t",
+        "slider_off",
+        "slide_out",
+        "sl_w",
+        "sl_t",
+        "sl_len",
+        "sl_fit",
+        "blk_h",
+        "blk_wall",
+        "yoke_gap",
+        "cross_t",
+        "arm_t",
+        "arm_w",
+        "pad_h",
+        "pivot_gap",
+        "insert_hole_d",
+        "insert_len",
+        "insert_d",
+        "boss_wall",
+        "set_len"
+      ]
+    },
+    {
       "id": "parametric-planter-with-reservoir",
       "name": "Parametric planter with reservoir",
       "summary": "A self-watering planter: a tapered outer pot that holds the water, an inner planting pot that nests in it, a wick sleeve through the inner floor, and a fill tower with a float whose flag shows the water level in a window above the rim.",
@@ -1915,6 +2172,98 @@
         "plate_edge",
         "hook_drop",
         "back_clear"
+      ]
+    },
+    {
+      "id": "pi-timelapse-camera-pod",
+      "name": "Pi timelapse camera pod",
+      "summary": "A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.",
+      "teaches": "Building an assembly on one datum part so a master dimension survives changes elsewhere: the tripod plate carries the camera carrier and the enclosure separately, so the lens centreline depends only on lens_z and the carrier, and moving the Pi (standoff_h) changes only the enclosure and the ribbon's path. Each board is located on pins through its own holes and trapped by posts on the part that closes over it.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends.",
+      "related": [
+        "raspberry-pi-4-case-with-fan",
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "device-stand"
+      ],
+      "tags": [
+        "raspberry pi",
+        "pi zero 2 w",
+        "camera module 3",
+        "timelapse",
+        "tripod",
+        "1/4-20",
+        "captive nut",
+        "ribbon cable",
+        "locating pins",
+        "heat-set insert",
+        "M3",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Tripod: 1/4-20 nut captive in a hex pocket under the enclosure, 6.6 mm hole for the tripod screw",
+        "Enclosure to plate: two M3 x 8 down through the floor into plate inserts, under the Pi",
+        "Camera carrier to plate: two M3 x 8 through the foot into plate inserts",
+        "Pi Zero 2 W on four locating pins, trapped by lid posts; lid on four M3 x 10 into corner boss inserts",
+        "Camera Module 3 on four pins behind a lens window, trapped by two posts on the back cover; back cover on two M3 x 8 into side wall inserts",
+        "Ribbon from the camera's bottom edge, down and back through a slot in the enclosure's +X wall to the Pi's camera connector"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "sketch.line closed (hex nut pocket)",
+        "solid.extrude join and cut on XY, XZ and YZ planes",
+        "solid.hole simple and ISO 4762 clearance",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/pi-timelapse-camera-pod",
+      "parameters": [
+        "lens_z",
+        "tp",
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "tip_gap",
+        "post_od",
+        "pin_clear",
+        "pin_proud",
+        "clamp_gap",
+        "cam_clear",
+        "block_clear",
+        "front_t",
+        "lens_hole_d",
+        "side_t",
+        "cam_post_od",
+        "back_clear",
+        "back_t",
+        "ribbon_gap",
+        "foot_l",
+        "foot_t",
+        "nut_clear",
+        "nut_x"
       ]
     },
     {

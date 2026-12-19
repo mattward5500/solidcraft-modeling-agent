@@ -70,6 +70,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
@@ -78,6 +79,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
@@ -98,6 +100,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
@@ -109,7 +112,10 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
+| [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
+| [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -149,6 +155,7 @@ Phone, tablet, headphone, controller and tool stands.
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Replacement part or knob
@@ -174,6 +181,7 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -213,6 +221,22 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+
+### Wearable or body-fit product
+
+Headphones, headsets and other products sized from human body dimensions: adjustable bands, swivelling cups, replaceable pads.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
+
+### Flexible material feed path
+
+Dispensers, spoolers and feeders for labels, tape, film and filament: roll cradle, guides, peel or cut edge and a sensor on a fixed web line.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 
 ## All models
 
@@ -355,6 +379,20 @@ An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in
 - **Related:** speaker-driver-mount, lofted-freeform-shell, screw-and-insert-bosses, fit-test-coupon, knob-on-shaft
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desktop-bluetooth-speaker/](desktop-bluetooth-speaker/)
+
+### Desktop label dispenser
+
+Folder and id: `desktop-label-dispenser`
+
+A manual peel-off dispenser for a roll of backed labels in seven printed parts: a base with cheeks, a roll cradle (spindle) with a screwed-on flange cap, a feed guide, a peel plate with a radiused nose, and a sensor bracket and clamp that hold an Omron EE-SX670 slot sensor over the web's edge.
+
+- **Teaches:** Designing a path for flexible material: the web's height and centre line are fixed by the roll and the peel nose, and the roll cradle, guide rails and sensor all hang from those, so changing the label width moves only X positions and the feed path and the sensor's optical axis stay where they were.
+- **Use for:** flexible-material-feed, multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `lab_w`, `liner_m`, `roll_od`, `core_fit`, `side_clear`, `guide_clear`, `edge_gap`, `peel_r`, `peel_gap`, `mount_clear`, `wall`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.line closed polyline, sketch.slot.center_to_center, sketch.circle.center, solid.extrude new body, join and cut, solid.extrude direction negative and symmetric, solid.hole simple and counterbore, parts.insert with at, and with point and direction, solid.move (exploded build and assembly-path test), inspect.interference, inspect.clearance
+- **Related:** screw-and-insert-bosses, fit-test-coupon, smart-sensor-node, desktop-bluetooth-speaker, modular-drawer-unit
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desktop-label-dispenser/](desktop-label-dispenser/)
 
 ### Desktop voice recorder
 
@@ -566,6 +604,34 @@ A stackable three-drawer unit for FDM printing: a frame with a slide rail on eac
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [modular-drawer-unit/](modular-drawer-unit/)
 
+### Motorized camera slider
+
+Folder and id: `motorized-camera-slider`
+
+A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusion's top slot, a printed carriage on its MGN12H block with a belt clamp and a captive 1/4-20 nut, a NEMA 17 with a GT2 20 tooth pulley under a motor mount at one end, and a 608 bearing idler under a cap at the other. Both mounts clamp the extrusion's bottom slot with M3 screws into slot nuts and stand on their own feet.
+
+- **Teaches:** Choosing a datum so a length parameter leaves an interface alone: the motor end is X = 0, so changing travel lengthens the extrusion, rail and belt and moves only the idler end, while the motor mount stays identical. Also: a belt clamp on the carriage that sits outside the rail block's width, a static flanged idler built from a 608, and the extrusion-corner-bracket slot-nut interface reused for end mounts.
+- **Use for:** multi-part-printed-assembly, device-stand
+- **Parameters:** `travel`, `carriage_pos`, `carr_l`, `carr_t`, `carr_hw`, `clamp_l`, `belt_clear`, `plate_t`, `leg_l`, `foot_t`, `motor_gap`, `idler_gap`, `cap_t`, `bearing_gap`, `axle_clear`, `nut_clear`, `cb_depth`
+- **SolidCraft features:** solid.extrude join and cut on XY and YZ planes, sketch.line closed (hex nut pocket), solid.hole simple and counterbore, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** extrusion-corner-bracket, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [motorized-camera-slider/](motorized-camera-slider/)
+
+### Over-ear headphones
+
+Folder and id: `over-ear-headphones`
+
+Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.
+
+- **Teaches:** Fitting a product to a human body: head breadth, ear length and ear breadth are named parameters, so the headband arc, slider reach and cup position follow the head while the cups, pads and driver mounts keep their shape. Also a cup swivel pose, a driver pocket with a screwed retainer, and a pad that clips into a rim groove.
+- **Use for:** wearable-product, audio-product, multi-part-printed-assembly
+- **Parameters:** `head_w`, `head_h`, `ear_len`, `ear_br`, `ear_clear`, `top_clear`, `drv_d`, `drv_h`, `drv_clear`, `drv_lip`, `cup_wall`, `cav_d`, `back_t`, `pad_t`, `tong_w`, `pad_lip`, `pad_fit`, `vent_d`, `cable_d`, `ret_t`, `swivel_angle`, `swivel_max`, `band_t`, `slider_off`, `slide_out`, `sl_w`, `sl_t`, `sl_len`, `sl_fit`, `blk_h`, `blk_wall`, `yoke_gap`, `cross_t`, `arm_t`, `arm_w`, `pad_h`, `pivot_gap`, `insert_hole_d`, `insert_len`, `insert_d`, `boss_wall`, `set_len`
+- **SolidCraft features:** solid.cylinder and solid.box primitives with expression sizes, stadium prisms from a box and two cylinders, solid.combine join and cut, solid.hole simple and counterbore with ISO 4762 head, solid.move rotation with an expression angle (cup swivel), parts.insert on counterbore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** speaker-driver-mount, desk-edge-headphone-hanger, fit-test-coupon, screw-and-insert-bosses, desk-fan
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [over-ear-headphones/](over-ear-headphones/)
+
 ### Parametric planter with reservoir
 
 Folder and id: `parametric-planter-with-reservoir`
@@ -593,6 +659,20 @@ A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top
 - **Related:** fit-test-coupon, wall-hook-keyhole, gridfinity-bin-and-baseplate
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [pegboard-hook/](pegboard-hook/)
+
+### Pi timelapse camera pod
+
+Folder and id: `pi-timelapse-camera-pod`
+
+A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.
+
+- **Teaches:** Building an assembly on one datum part so a master dimension survives changes elsewhere: the tripod plate carries the camera carrier and the enclosure separately, so the lens centreline depends only on lens_z and the carrier, and moving the Pi (standoff_h) changes only the enclosure and the ribbon's path. Each board is located on pins through its own holes and trapped by posts on the part that closes over it.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `lens_z`, `tp`, `wall`, `floor_t`, `board_gap`, `standoff_h`, `top_clear`, `port_clear`, `plug_margin`, `lid_t`, `boss_wall`, `boss_clear`, `tip_gap`, `post_od`, `pin_clear`, `pin_proud`, `clamp_gap`, `cam_clear`, `block_clear`, `front_t`, `lens_hole_d`, `side_t`, `cam_post_od`, `back_clear`, `back_t`, `ribbon_gap`, `foot_l`, `foot_t`, `nut_clear`, `nut_x`
+- **SolidCraft features:** sketch.rectangle.rounded, sketch.line closed (hex nut pocket), solid.extrude join and cut on XY, XZ and YZ planes, solid.hole simple and ISO 4762 clearance, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** raspberry-pi-4-case-with-fan, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, device-stand
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [pi-timelapse-camera-pod/](pi-timelapse-camera-pod/)
 
 ### Raspberry Pi 4 case with fan
 
