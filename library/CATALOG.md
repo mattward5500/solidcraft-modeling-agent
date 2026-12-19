@@ -61,6 +61,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
@@ -161,6 +162,20 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ## All models
+
+### Arduino UNO R3 bumper
+
+Folder and id: `arduino-uno-bumper`
+
+A printed bumper tray for an Arduino UNO R3: a floor, a wall round the board and four standoffs at its mounting holes, three with M3 heat-set inserts. Open-topped notches in the end wall let the USB-B and DC jack run out past the edge.
+
+- **Teaches:** Placing a board from its maker's drawing: hole positions taken from the drawing's own dimensions, connector openings sized from the drawing plus a clearance that covers what the drawing doesn't dimension, and a screw left out where its head would land on a part.
+- **Use for:** electronics-enclosure
+- **Parameters:** `pcb_t`, `board_clear`, `conn_clear`, `wall`, `floor_t`, `standoff_h`, `lip`
+- **SolidCraft features:** sketch.line closed polyline, solid.extrude cut to a floor, sketch.circle.center, solid.extrude join with profiles all, solid.hole, solid.extrude cut on YZ, parts.insert, body.print_face, inspect.interference
+- **Related:** screw-and-insert-bosses, fit-test-coupon, din-rail-mount-clip
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [arduino-uno-bumper/](arduino-uno-bumper/)
 
 ### Bearing pillow block
 
