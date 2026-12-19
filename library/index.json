@@ -3512,6 +3512,76 @@
       ]
     },
     {
+      "id": "servo-parallel-jaw-gripper",
+      "name": "Servo parallel-jaw gripper",
+      "summary": "A servo parallel-jaw gripper: a Hitec HS-311 standard servo hangs under a printed palm and turns a module 1 gear whose arm is one link of a parallelogram four-bar; an equal idler gear turns the other side's parallelogram the other way, so two jaws pinned to the links' far ends close from 50 mm to 4 mm with their faces parallel. Printed posts on the palm stop the links at both ends of the travel.",
+      "teaches": "Keeping a jaw parallel by mounting it on a parallelogram four-bar (two equal links on two pivots a fixed distance apart, the jaw pinned across their far ends), and driving two mirrored parallelograms from one servo through a pair of equal gears; every pose comes from one gap parameter through an asin expression, and the motion limits are printed posts placed from the same expressions, so each limit is a touch, not a guess.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Derive the link angle from the jaw gap with asin and turn every link about its own pivot by it, moving the jaws by the same angle's offset without turning them; build the left side as the right side mirrored with the left gear turned half a tooth so the pair meshes; put each stop post tangent to its link's side at its limit angle, and check it touches at the limit and overlaps 0.5 deg past it; check parallelism with two plates between the faces, one 0.1 mm narrower than the gap and one 0.2 mm wider; hang the servo in a pocket from below so the palm prints flat on its underside.",
+      "related": [
+        "self-centering-bench-gripper",
+        "motorized-display-turntable",
+        "hand-operated-iris",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "gripper",
+        "parallel jaw",
+        "end effector",
+        "robot arm",
+        "four-bar",
+        "parallelogram linkage",
+        "servo",
+        "HS-311",
+        "spur gears",
+        "gear pair",
+        "motion limits",
+        "travel stop",
+        "mechanism",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Servo in the palm: the HS-311 case in a pocket from below (0.25 mm each side, its top 0.5 mm under the pocket's ceiling), its tabs against the palm's underside and held by four M3 x 8 up through the tab holes into heat-set inserts; the output boss and spline rise through a 14.6 mm hole",
+        "Driver Gear on the servo: a 6.1 mm socket over the 24 tooth, 6 mm spline, 2.5 mm deep, held by the servo's horn screw through a counterbored hole on the axis; the spline's teeth are not modelled (see Known limits)",
+        "Gear mesh: module 1, 24 teeth each, 20 degree involute, 0.1 mm backlash, centres 24 mm apart; the Idler Gear turns on an M3 x 10 pivot screw in a palm insert",
+        "Links on pivots: the Right and Left Links turn on M3 x 10 socket screws standing in palm inserts (the 3.4 mm hole on the 3 mm shank); the gears' arms and the links are the parallelograms' long sides, 30 mm, pivots 20 mm apart",
+        "Jaws to links: each jaw plate on two M3 x 8 screws into M3 x 3.4 short heat-set inserts in the links' far ends, the plate turning on the shanks",
+        "Stops: printed posts on the palm, 4 mm across: the outer links meet the open stops at gap_open, the gears' arms meet the closed stops at gap_closed",
+        "Wrist: two M3 clearance holes through the palm at X = +/-44, Y = -8 for the arm's wrist plate"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with asin, sin and cos (link angle from the jaw gap, stop positions from the limit angles)",
+        "sketch.line closed polygon (involute gear outlines from gear.py)",
+        "sketch.rectangle.two_point and sketch.circle.center",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore, up and down",
+        "solid.move rotate about each pivot and translate (poses)",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly and of each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/servo-parallel-jaw-gripper",
+      "parameters": [
+        "gap_open",
+        "gap_closed",
+        "fl",
+        "pose"
+      ]
+    },
+    {
       "id": "smart-sensor-node",
       "name": "Smart sensor node",
       "summary": "A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.",
