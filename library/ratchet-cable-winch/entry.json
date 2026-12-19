@@ -1,0 +1,1628 @@
+{
+  "id": "ratchet-cable-winch",
+  "name": "Ratchet cable winch",
+  "summary": "A hand-cranked cable winch: a printed spool with an integral ratchet wheel on a printed shaft in two 608 bearings, held by a pawl on an M3 pivot that a cited compression spring keeps in the teeth; pressing the pawl's lever swings it clear to let the drum unwind.",
+  "teaches": "A ratchet wheel cut as one tooth gap patterned N times (solid.pattern.circular of the cut, count from a parameter) and a pawl derived from the same tooth so it seats on the locking face at every tooth count; the pivot placed above the top of the locking face so the face's push turns the pawl further in (self-engaging); a release lever that swings the pawl clear of the tip circle.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "replacement-part"
+  ],
+  "take_from_it": "Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length.",
+  "related": [
+    "cam-follower-mechanism",
+    "bearing-pillow-block",
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "knob-on-shaft"
+  ],
+  "tags": [
+    "winch",
+    "ratchet",
+    "pawl",
+    "ratchet wheel",
+    "release lever",
+    "spool",
+    "drum",
+    "cable",
+    "compression spring",
+    "608 bearing",
+    "d-shaft",
+    "crank",
+    "mechanism",
+    "poses",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Shaft in two 608 bearings flush in counterbored seats (22.1 x 7 mm, 15 mm shoulder) in the cheeks; the shaft's collar and the crank keep 0.5 mm end play each side",
+    "Spool on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); 1 mm printed washers between the spool and the bearings' inner rings",
+    "Pawl in the ratchet: its end on the locking face from 0.3 mm above the root to the tip, its underside 0.3 mm over the back flank of the tooth before; the pivot sits 0.95 mm (N 12) to 3.45 mm (N 24) above the face's tip, so a load on the face turns the pawl further in",
+    "Pawl on its pivot: 3.4 mm hole on the 3 mm shank of an M3 x 16 socket screw, through the pawl and a 1 mm boss into a heat-set insert in the right cheek",
+    "Spring: Lee Spring LC 026BC 09S between a 3.5 mm pin under the pawl's lever and a ledge on the right cheek, 23.4 mm held (2 mm preload) and about 19.5 mm with the lever pressed",
+    "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line and sketch.arc.center_point from expressions (tooth gap, pawl, D-profiles)",
+    "solid.pattern.circular of a cut feature with count from a parameter",
+    "solid.extrude join and cut on YZ and XY planes",
+    "solid.hole counterbore (bearing seats) and simple (pivot hole, insert hole)",
+    "solid.move rotate about the shaft axis and about the pawl's pivot",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly and both poses"
+  ],
+  "parameters": [
+    {
+      "name": "N",
+      "default": 18,
+      "min": 12,
+      "max": 24,
+      "unit": "",
+      "purpose": "Ratchet tooth count; the pawl and its pivot follow",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tooth_h",
+      "default": 4,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Tooth height, tip circle to root circle",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rel",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "purpose": "Release pose: 0 held, 1 lever pressed and the pawl swung 20 deg clear",
+      "source": "Pose parameter"
+    },
+    {
+      "name": "wheel_ang",
+      "default": 0,
+      "min": -5,
+      "max": 5,
+      "unit": "deg",
+      "purpose": "Spool and shaft turned from the held position, positive winds",
+      "source": "Pose parameter"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Frame",
+      "volume_mm3": 103199.822,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        72.792
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {},
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {},
+      "body": "Spool",
+      "volume_mm3": 24982.231,
+      "bbox_min": [
+        -19,
+        -24.62,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        24.62,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {},
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {},
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {},
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {},
+      "body": "Pawl",
+      "volume_mm3": 2217.562,
+      "bbox_min": [
+        13,
+        0.0,
+        51.792
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        64.792
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {},
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {},
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Frame",
+      "volume_mm3": 100768.804,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        70.951
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Spool",
+      "volume_mm3": 24735.96,
+      "bbox_min": [
+        -19,
+        -25.0,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        25.0,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2178.029,
+      "bbox_min": [
+        13,
+        0.0,
+        49.951
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        62.951
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Frame",
+      "volume_mm3": 104065.518,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        73.448
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Spool",
+      "volume_mm3": 25069.32,
+      "bbox_min": [
+        -19,
+        -25.0,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        25.0,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2214.74,
+      "bbox_min": [
+        13,
+        0.0,
+        52.448
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        65.448
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "24"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 100768.804,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        70.951
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Spool",
+      "volume_mm3": 25185.96,
+      "bbox_min": [
+        -19,
+        -25.0,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        25.0,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2140.529,
+      "bbox_min": [
+        13,
+        0.0,
+        49.951
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        62.951
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12",
+        "tooth_h": "3 mm"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 104065.518,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        73.448
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Spool",
+      "volume_mm3": 24603.446,
+      "bbox_min": [
+        -19,
+        -25.0,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        25.0,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2234.152,
+      "bbox_min": [
+        13,
+        0.0,
+        52.448
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        65.448
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "24",
+        "tooth_h": "5 mm"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Frame",
+      "volume_mm3": 103199.822,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        72.792
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Spool",
+      "volume_mm3": 24982.231,
+      "bbox_min": [
+        -19,
+        -24.62,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        24.62,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2217.562,
+      "bbox_min": [
+        13,
+        -1.014,
+        47.632
+      ],
+      "bbox_max": [
+        19,
+        44.86,
+        71.391
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "rel": "1"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 100768.804,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        70.951
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Spool",
+      "volume_mm3": 24285.96,
+      "bbox_min": [
+        -19,
+        -25.0,
+        8.0
+      ],
+      "bbox_max": [
+        19,
+        25.0,
+        58.0
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.0
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2215.529,
+      "bbox_min": [
+        13,
+        -0.726,
+        45.791
+      ],
+      "bbox_max": [
+        19,
+        44.86,
+        69.55
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "12",
+        "rel": "1",
+        "tooth_h": "5 mm"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 103199.822,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        72.792
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Spool",
+      "volume_mm3": 24982.231,
+      "bbox_min": [
+        -19,
+        -24.863,
+        8.061
+      ],
+      "bbox_max": [
+        19,
+        24.863,
+        57.939
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -8,
+        5.049
+      ],
+      "bbox_max": [
+        56.5,
+        9.395,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2217.562,
+      "bbox_min": [
+        13,
+        0.0,
+        51.792
+      ],
+      "bbox_max": [
+        19,
+        45.0,
+        64.792
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "wheel_ang": "4 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Frame",
+      "volume_mm3": 102677.99,
+      "bbox_min": [
+        -30,
+        -28,
+        0
+      ],
+      "bbox_max": [
+        30,
+        38,
+        72.397
+      ],
+      "note": "Hand (hand.py): Base and cheek boxes, less two counterbored bearing seats and the pivot insert hole (4 x 10 mm), plus the 1 mm pivot boss and the spring ledge"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4073.64,
+      "bbox_min": [
+        -33.5,
+        -9,
+        24
+      ],
+      "bbox_max": [
+        36.5,
+        9,
+        42
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the spool's 38 mm and the crank's 6 mm"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Spool",
+      "volume_mm3": 24929.582,
+      "bbox_min": [
+        -19,
+        -24.905,
+        8.095
+      ],
+      "bbox_max": [
+        19,
+        24.905,
+        57.905
+      ],
+      "note": "Hand (hand.py): Two flanges and the drum as cylinders, plus the ratchet: N triangles (centre, tip, next root) of area Rt*Rr*sin(360/N)/2 each, times its thickness, less the D-bore; box from the flange circle and the tooth points turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Washer Left",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        -20,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        -19,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Washer Right",
+      "volume_mm3": 40.927,
+      "bbox_min": [
+        19,
+        -5.5,
+        27.5
+      ],
+      "bbox_max": [
+        20,
+        5.5,
+        38.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm, 1 mm thick"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Crank",
+      "volume_mm3": 3815.044,
+      "bbox_min": [
+        30.5,
+        -9.743,
+        5.076
+      ],
+      "bbox_max": [
+        56.5,
+        8,
+        41
+      ],
+      "note": "Hand (hand.py): Stadium less the D-bore times its thickness, plus the handle cylinder; box from its two end circles turned by wheel_ang"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Pawl",
+      "volume_mm3": 2213.817,
+      "bbox_min": [
+        13,
+        -0.879,
+        47.237
+      ],
+      "bbox_max": [
+        19,
+        44.86,
+        70.996
+      ],
+      "note": "Hand (hand.py): Shoelace area of its five corners less the pivot hole, times its thickness, plus the spring pin; box from the corners and pin turned about the pivot by -rel_a*rel"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -27,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        -20,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "N": "16",
+        "wheel_ang": "-5 deg",
+        "rel": "1"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        20,
+        -11.0,
+        22.0
+      ],
+      "bbox_max": [
+        27,
+        11.0,
+        44.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 2,
+      "role": "Shaft bearings, flush in the cheeks' seats"
+    },
+    {
+      "part": "compression-spring-5.33x25.4",
+      "quantity": 1,
+      "role": "Holds the pawl in the teeth, under the lever"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 1,
+      "role": "Pawl pivot"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 1,
+      "role": "Pivot screw's insert in the right cheek"
+    }
+  ],
+  "sources": [
+    "Lee Spring LC 026BC 09S compression spring (hardware/INVENTORY.md, from https://www.leespring.com/product/compression-spring-lc026bc09s-stainless-steel): OD 5.33, ID 4.01, free 25.4, solid 10.57 mm, 1.173 N/mm",
+    "608 bearing and its seat from hardware/INVENTORY.md and library/bearing-pillow-block; M3 x 16 screw and M3 x 5.7 insert from hardware/INVENTORY.md; clearances from library/fit-test-coupon",
+    "Ratchet and pawl are a textbook form (radial locking faces, straight back flanks, a pawl on a pivot above the locking face); the sizes, pawl outline and release were set for this entry and are original",
+    "Assumed: the crank and spool stay on the printed D-flats by their fit; cord up to 4 mm wound on the 20 mm drum between the 44 mm flanges",
+    "Untested: the load the printed teeth and pawl can hold, the spring force at the lever, the pivot screw's wear. The held and released poses are checked at every tooth count 12 to 24 and tooth height 3, 4 and 5 mm, in CAD"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
