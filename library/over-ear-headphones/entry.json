@@ -1,0 +1,674 @@
+{
+  "id": "over-ear-headphones",
+  "name": "Over-ear headphones",
+  "summary": "Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.",
+  "teaches": "Fitting a product to a human body: head breadth, ear length and ear breadth are named parameters, so the headband arc, slider reach and cup position follow the head while the cups, pads and driver mounts keep their shape. Also a cup swivel pose, a driver pocket with a screwed retainer, and a pad that clips into a rim groove.",
+  "use_for": [
+    "wearable-product",
+    "audio-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove.",
+  "related": [
+    "speaker-driver-mount",
+    "desk-edge-headphone-hanger",
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "desk-fan"
+  ],
+  "tags": [
+    "headphones",
+    "over-ear",
+    "headband",
+    "slider",
+    "yoke",
+    "swivel",
+    "ear cup",
+    "pad",
+    "driver",
+    "40 mm",
+    "anthropometry",
+    "head width",
+    "ear size",
+    "heat-set insert",
+    "exploded",
+    "assembly",
+    "TPU"
+  ],
+  "interfaces": [
+    "slider in headband end-block channel, clamped by an M3 x 8 into an insert",
+    "yoke arms on cup pivot bosses, two M3 x 8 into inserts",
+    "40 mm driver in a pocket, held by a retainer ring and two M3 x 6 into inserts",
+    "TPU pad tongue in a cup rim groove"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.cylinder and solid.box primitives with expression sizes",
+    "stadium prisms from a box and two cylinders",
+    "solid.combine join and cut",
+    "solid.hole simple and counterbore with ISO 4762 head",
+    "solid.move rotation with an expression angle (cup swivel)",
+    "parts.insert on counterbore picks",
+    "inspect.interference with declared exclude_pairs",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "head_w",
+      "default": 152,
+      "unit": "mm",
+      "min": 138,
+      "max": 165,
+      "purpose": "Head breadth at ear height. ANSUR II head breadth runs 140 (5th, women) to 163 (95th, men).",
+      "source": "ANSUR II percentile table (secondary summary: ergoassessment.cam ANSUR II data explorer; confirm against Gordon et al. 2015, NATICK/TR-15/007)"
+    },
+    {
+      "name": "head_h",
+      "default": 125,
+      "unit": "mm",
+      "min": 110,
+      "max": 140,
+      "purpose": "ASSUMPTION: height of the crown above the ear canal. No sourced value was read.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "ear_len",
+      "default": 72,
+      "unit": "mm",
+      "min": 60,
+      "max": 76,
+      "purpose": "Ear length the cup is sized for: ANSUR II men 95th percentile 72 mm.",
+      "source": "ANSUR II percentile table (secondary summary: ergoassessment.cam ANSUR II data explorer; confirm against Gordon et al. 2015, NATICK/TR-15/007)"
+    },
+    {
+      "name": "ear_br",
+      "default": 41,
+      "unit": "mm",
+      "min": 36,
+      "max": 45,
+      "purpose": "Ear breadth the cup is sized for: ANSUR II men 95th percentile 41 mm.",
+      "source": "ANSUR II percentile table (secondary summary: ergoassessment.cam ANSUR II data explorer; confirm against Gordon et al. 2015, NATICK/TR-15/007)"
+    },
+    {
+      "name": "ear_clear",
+      "default": 5,
+      "unit": "mm",
+      "min": 4,
+      "max": 8,
+      "purpose": "Clear space around the ear on every side. ASSUMPTION.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "top_clear",
+      "default": 8,
+      "unit": "mm",
+      "min": 5,
+      "max": 15,
+      "purpose": "Gap between the crown and the underside of the headband. ASSUMPTION.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "drv_d",
+      "default": 40,
+      "unit": "mm",
+      "min": 38,
+      "max": 42,
+      "purpose": "Driver diameter. Ole Wolff OWR-4009T-38E, 40.00 mm.",
+      "source": "Ole Wolff OWR-4009T-38E, Digi-Key listing: 40.00 mm diameter, 9.10 mm seated height (max)"
+    },
+    {
+      "name": "drv_h",
+      "default": 9.1,
+      "unit": "mm",
+      "min": 8,
+      "max": 11,
+      "purpose": "Driver seated height, maximum. Ole Wolff OWR-4009T-38E, 9.10 mm.",
+      "source": "Ole Wolff OWR-4009T-38E, Digi-Key listing: 40.00 mm diameter, 9.10 mm seated height (max)"
+    },
+    {
+      "name": "drv_clear",
+      "default": 0.3,
+      "unit": "mm",
+      "min": 0.2,
+      "max": 0.5,
+      "purpose": "Diametral clearance of the driver in its pocket.",
+      "source": "Proposed default; take from the fit-test-coupon"
+    },
+    {
+      "name": "drv_lip",
+      "default": 2,
+      "unit": "mm",
+      "min": 1.5,
+      "max": 3,
+      "purpose": "How far the retainer ring covers the driver rim.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "cup_wall",
+      "default": 4.5,
+      "unit": "mm",
+      "min": 4,
+      "max": 6,
+      "purpose": "Cup wall; must hold the pad groove.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "cav_d",
+      "default": 10,
+      "unit": "mm",
+      "min": 8,
+      "max": 16,
+      "purpose": "Depth of the ear cavity in the cup, behind the pad. ASSUMPTION.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "back_t",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.4,
+      "max": 5,
+      "purpose": "Cup back wall behind the driver.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "pad_t",
+      "default": 14,
+      "unit": "mm",
+      "min": 10,
+      "max": 22,
+      "purpose": "Pad thickness, head to cup rim.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "tong_w",
+      "default": 1.6,
+      "unit": "mm",
+      "min": 1.2,
+      "max": 2.4,
+      "purpose": "Width of the pad tongue ring.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "pad_lip",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.5,
+      "max": 4,
+      "purpose": "Length of the pad tongue in the cup groove.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "pad_fit",
+      "default": 0.1,
+      "unit": "mm",
+      "min": -0.1,
+      "max": 0.3,
+      "purpose": "Radial clearance of the pad tongue in the cup groove (use 0 or a little negative for TPU).",
+      "source": "Proposed default; take from the fit-test-coupon"
+    },
+    {
+      "name": "vent_d",
+      "default": 6,
+      "unit": "mm",
+      "min": 3,
+      "max": 8,
+      "purpose": "Vent hole in the cup back.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "cable_d",
+      "default": 3.5,
+      "unit": "mm",
+      "min": 3,
+      "max": 5,
+      "purpose": "Driver wire passage through the cup top.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "ret_t",
+      "default": 5,
+      "unit": "mm",
+      "min": 4.5,
+      "max": 7,
+      "purpose": "Retainer ring thickness (holds a counterbored M3 screw).",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "swivel_angle",
+      "default": 0,
+      "unit": "deg",
+      "min": -12,
+      "max": 12,
+      "purpose": "Pose: cup swivel about the pivot axis (Y).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "swivel_max",
+      "default": 12,
+      "unit": "deg",
+      "min": 8,
+      "max": 15,
+      "purpose": "Swivel the yoke leaves room for.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "band_t",
+      "default": 4,
+      "unit": "mm",
+      "min": 3,
+      "max": 6,
+      "purpose": "Headband thickness.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "slider_off",
+      "default": 10,
+      "unit": "mm",
+      "min": 8,
+      "max": 16,
+      "purpose": "How far the slider axis sits outside the head.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "slide_out",
+      "default": 8,
+      "unit": "mm",
+      "min": 4,
+      "max": 14,
+      "purpose": "Pose: slider length showing between the yoke and the headband block.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "sl_w",
+      "default": 12,
+      "unit": "mm",
+      "min": 10,
+      "max": 16,
+      "purpose": "Slider width (Y).",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "sl_t",
+      "default": 4,
+      "unit": "mm",
+      "min": 3.5,
+      "max": 5,
+      "purpose": "Slider thickness (X).",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "sl_len",
+      "default": 36,
+      "unit": "mm",
+      "min": 30,
+      "max": 36,
+      "purpose": "Slider length above the yoke crossbar.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "sl_fit",
+      "default": 0.4,
+      "unit": "mm",
+      "min": 0.2,
+      "max": 0.6,
+      "purpose": "Diametral clearance of the slider in the headband channel.",
+      "source": "Proposed default; take from the fit-test-coupon"
+    },
+    {
+      "name": "blk_h",
+      "default": 36,
+      "unit": "mm",
+      "min": 36,
+      "max": 45,
+      "purpose": "Headband end block height.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "blk_wall",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.4,
+      "max": 5,
+      "purpose": "Block wall beside the channel (X).",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "yoke_gap",
+      "default": 6,
+      "unit": "mm",
+      "min": 5,
+      "max": 8,
+      "purpose": "Gap between the cup top and the crossbar; at swivel_max the pad corner rises 4.3 mm, so keep it above 5 mm.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "cross_t",
+      "default": 5,
+      "unit": "mm",
+      "min": 4.5,
+      "max": 8,
+      "purpose": "Crossbar thickness.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "arm_t",
+      "default": 5,
+      "unit": "mm",
+      "min": 4.5,
+      "max": 8,
+      "purpose": "Yoke arm thickness.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "arm_w",
+      "default": 24,
+      "unit": "mm",
+      "min": 20,
+      "max": 32,
+      "purpose": "Yoke arm width.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "pad_h",
+      "default": 7,
+      "unit": "mm",
+      "min": 7,
+      "max": 10,
+      "purpose": "How far each pivot boss stands off the cup side.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "pivot_gap",
+      "default": 0.5,
+      "unit": "mm",
+      "min": 0.3,
+      "max": 1,
+      "purpose": "Gap between a pivot boss and its yoke arm.",
+      "source": "ASSUMPTION: proposed default, not from a source"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4,
+      "unit": "mm",
+      "min": 3.8,
+      "max": 4.4,
+      "purpose": "Hole for the M3 x 5.7 heat-set insert, D3.",
+      "source": "CNC Kitchen M3 Standard insert table"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "unit": "mm",
+      "min": 5.5,
+      "max": 6,
+      "purpose": "Insert length.",
+      "source": "CNC Kitchen M3 Standard insert table"
+    },
+    {
+      "name": "insert_d",
+      "default": 4.6,
+      "unit": "mm",
+      "purpose": "Insert outside diameter, D1.",
+      "source": "CNC Kitchen M3 Standard insert table"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2,
+      "unit": "mm",
+      "min": 1.6,
+      "max": 3,
+      "purpose": "Wall around an insert hole; maker's minimum 1.6 mm.",
+      "source": "CNC Kitchen M3 Standard insert table"
+    },
+    {
+      "name": "set_len",
+      "default": 8,
+      "unit": "mm",
+      "purpose": "Clamp screw length (M3 x 8). Keep at 8 mm.",
+      "source": "M3 x 8 socket head cap screw (inventory m3x8-socket-head-screw)"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Driver R",
+      "volume_mm3": 11435.4,
+      "bbox_min": [
+        100,
+        -20,
+        -20
+      ],
+      "bbox_max": [
+        109.1,
+        20,
+        20
+      ],
+      "note": "By hand: pi/4 x 40^2 x 9.1 = 11435.4. Front face at x_baf = 76 + 14 + 10 = 100"
+    },
+    {
+      "case": {},
+      "body": "Cup R",
+      "volume_mm3": 55206.7,
+      "bbox_min": [
+        90,
+        -37,
+        -45.5
+      ],
+      "bbox_max": [
+        112.3,
+        37,
+        45.5
+      ],
+      "note": "Volume measured. Bounding box by hand: rim x = 76 + 14 = 90, back = 90 + 10 + 9.3 + 3 = 112.3, y = +-(60/2 + 7) with cup width 41 + 10 + 9, z = +-(82/2 + 4.5)"
+    },
+    {
+      "case": {},
+      "body": "Retainer R",
+      "volume_mm3": 2125.3,
+      "bbox_min": [
+        95,
+        -21.15,
+        -27.75
+      ],
+      "bbox_max": [
+        100,
+        21.15,
+        27.75
+      ],
+      "note": "Volume measured. Bounding box by hand: x 100 - 5 to 100, disc radius 20.15 + 1, lugs at 23.75 + 4 = 27.75"
+    },
+    {
+      "case": {},
+      "body": "Pad R",
+      "volume_mm3": 16025.1,
+      "bbox_min": [
+        76,
+        -30,
+        -45.5
+      ],
+      "bbox_max": [
+        93,
+        30,
+        45.5
+      ],
+      "note": "Volume measured. Bounding box by hand: x 76 to 76 + 14 + 3 tongue, y +-30, z +-45.5"
+    },
+    {
+      "case": {},
+      "body": "Headband",
+      "volume_mm3": 39777.8,
+      "bbox_min": [
+        -91.2,
+        -14.2,
+        64.5
+      ],
+      "bbox_max": [
+        91.2,
+        14.2,
+        137
+      ],
+      "note": "Volume measured. By hand: crown at 125 + 8 + 2 + 2 = 137, width 12.4 + 16 = 28.4, block underside at 56.5 + 8 = 64.5, block x +-(86 + 2.2 + 3)"
+    },
+    {
+      "case": {},
+      "body": "Yoke R",
+      "volume_mm3": 29754.2,
+      "bbox_min": [
+        81,
+        -42.5,
+        -12
+      ],
+      "bbox_max": [
+        113.15,
+        42.5,
+        92.5
+      ],
+      "note": "Volume measured. By hand: crossbar from x 86 - 2 - 3 = 81 to 101.15 + 12 = 113.15, arms to y 42.5 = 30 + 7 + 0.5 + 5, slider top 56.5 + 36 = 92.5, arm ends reach z = -12"
+    },
+    {
+      "case": {
+        "head_w": "138 mm"
+      },
+      "body": "Cup R",
+      "volume_mm3": 55206.7,
+      "bbox_min": [
+        83,
+        -37,
+        -45.5
+      ],
+      "bbox_max": [
+        105.3,
+        37,
+        45.5
+      ],
+      "note": "Head width test: volume unchanged, the cup only moves by half the width change (-7 mm)"
+    },
+    {
+      "case": {
+        "head_w": "138 mm"
+      },
+      "body": "Driver R",
+      "volume_mm3": 11435.4,
+      "bbox_min": [
+        93,
+        -20,
+        -20
+      ],
+      "bbox_max": [
+        102.1,
+        20,
+        20
+      ],
+      "note": "Head width test: the driver mount is unchanged and keeps its place in the cup (-7 mm shift)"
+    },
+    {
+      "case": {
+        "head_w": "138 mm"
+      },
+      "body": "Pad R",
+      "volume_mm3": 16025.1,
+      "bbox_min": [
+        69,
+        -30,
+        -45.5
+      ],
+      "bbox_max": [
+        86,
+        30,
+        45.5
+      ],
+      "note": "Head width test: same pad, shifted -7 mm"
+    },
+    {
+      "case": {
+        "head_w": "165 mm"
+      },
+      "body": "Cup R",
+      "volume_mm3": 55206.7,
+      "bbox_min": [
+        96.5,
+        -37,
+        -45.5
+      ],
+      "bbox_max": [
+        118.8,
+        37,
+        45.5
+      ],
+      "note": "Head width test: volume unchanged, the cup only moves by half the width change (6.5 mm)"
+    },
+    {
+      "case": {
+        "head_w": "165 mm"
+      },
+      "body": "Driver R",
+      "volume_mm3": 11435.4,
+      "bbox_min": [
+        106.5,
+        -20,
+        -20
+      ],
+      "bbox_max": [
+        115.6,
+        20,
+        20
+      ],
+      "note": "Head width test: the driver mount is unchanged and keeps its place in the cup (6.5 mm shift)"
+    },
+    {
+      "case": {
+        "head_w": "165 mm"
+      },
+      "body": "Pad R",
+      "volume_mm3": 16025.1,
+      "bbox_min": [
+        82.5,
+        -30,
+        -45.5
+      ],
+      "bbox_max": [
+        99.5,
+        30,
+        45.5
+      ],
+      "note": "Head width test: same pad, shifted 6.5 mm"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "owr-4009t-38e-40mm-driver",
+      "quantity": 2,
+      "role": "One driver per cup, front face flush with the baffle"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Two per cup hold the retainer ring on the driver"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 6,
+      "role": "Four are the cup pivots through the yoke arms; two clamp the sliders in the headband"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 10,
+      "role": "Four in the pivot bosses, four in the cup baffles, two in the headband blocks"
+    }
+  ],
+  "sources": [
+    "Driver: Ole Wolff OWR-4009T-38E, 40.00 mm diameter, 9.10 mm seated height max, 38 ohm, via the Digi-Key listing https://www.digikey.com/en/products/detail/ole-wolff-electronics-inc/OWR-4009T-38E/16343855 . The listing gives no frame, flange or magnet outline: the pocket is an envelope, so download the supplier CAD and confirm before printing. Peerless HPD-40N16PET00-32 (1.5 in, 40 mm class) datasheet was read for the 40 mm class only; it prints no outline either",
+    "Head and ear sizes: ANSUR II (Gordon et al. 2015, Methods and Summary Statistics, NATICK/TR-15/007, https://apps.dtic.mil/sti/pdfs/ADA611869.pdf, not readable from the build environment). Values used come from a secondary percentile table, https://ergoassessment.cam/ansur-2-data-explorer/ : head breadth 5th/50th/95th women 140/147/156, men 146/154/163 mm; ear length women 53/60/66, men 57/64/72 mm; ear breadth women 29/33/38, men 31/36/41 mm. Cross-checked against head breadth means 146.6 (women) and 155.1 (men) mm in https://humanshape.org/head/HUH_Paper.pdf . Confirm against the report tables before a production run",
+    "ASSUMED, not sourced: crown height above the ear canal (head_h 125), ear clearance, cavity depth, pad thickness and all wall, slider and yoke sizes",
+    "CNC Kitchen M3 Standard insert table (hole 4.0, length 5.7): https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard",
+    "ISO 273 normal clearance and ISO 4762 head from SolidCraft's solid.hole tables",
+    "Clearances come from library/fit-test-coupon; insert and screw seats follow library/screw-and-insert-bosses; driver mounting follows library/speaker-driver-mount"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
