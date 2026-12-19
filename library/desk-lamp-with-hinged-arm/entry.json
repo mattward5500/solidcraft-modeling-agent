@@ -1,0 +1,520 @@
+{
+  "id": "desk-lamp-with-hinged-arm",
+  "name": "Desk lamp with hinged arm",
+  "summary": "A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 friction hinges, and a lamp head that holds a 20 mm LED star board, with cable channels in the base and both links.",
+  "teaches": "Building a posed multi-part assembly whose joints are friction hinges: three lap joints each clamped by one M3 screw into a heat-set insert, with the pose, link lengths and head tilt all driven by parameters, plus the interference sweep that finds where the pose parameters collide.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "freeform-product-shell",
+    "cable-management",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs.",
+  "related": [
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "lofted-freeform-shell",
+    "speaker-driver-mount",
+    "hinged-box-with-latch"
+  ],
+  "tags": [
+    "lamp",
+    "desk lamp",
+    "friction hinge",
+    "hinged arm",
+    "weighted base",
+    "LED",
+    "cable channel",
+    "heat-set insert",
+    "exploded",
+    "assembly",
+    "pose"
+  ],
+  "interfaces": [
+    "M3 screw clamping a lap hinge into a heat-set insert",
+    "cover plate screwed to a weighted base",
+    "LED star board screwed to inserts in the head",
+    "cable channel along each link"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.slot.center_to_center",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore with ISO 4762 head",
+    "solid.move rotation about a pivot with an expression angle",
+    "parts.insert on bore picks",
+    "inspect.interference with declared exclude_pairs",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "base_d",
+      "default": 110.0,
+      "min": 106.0,
+      "max": 140.0,
+      "unit": "mm",
+      "purpose": "Weighted base diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_h",
+      "default": 16.0,
+      "min": 14.0,
+      "max": 22.0,
+      "unit": "mm",
+      "purpose": "Base height.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pocket_d",
+      "default": 80.0,
+      "min": 60.0,
+      "max": 80.0,
+      "unit": "mm",
+      "purpose": "Weight pocket diameter, open at the underside.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "weight_h",
+      "default": 12.0,
+      "min": 8.0,
+      "max": 12.0,
+      "unit": "mm",
+      "purpose": "Pocket ceiling height above the underside.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cover_t",
+      "default": 5.0,
+      "min": 4.5,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Base cover plate thickness; holds the screw counterbores.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cover_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance per side between the cover and its recess.",
+      "source": "library/fit-test-coupon: half the diametral clearance of the loosest slot that still holds; proposed default until printed"
+    },
+    {
+      "name": "arm_w",
+      "default": 14.0,
+      "min": 12.0,
+      "max": 20.0,
+      "unit": "mm",
+      "purpose": "Link width, equal to the hinge boss diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arm_t",
+      "default": 8.0,
+      "min": 7.5,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Thickness of each link, tab and head tab layer.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hinge_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Axial gap between neighbouring layers at each friction hinge; the screw preload closes it.",
+      "source": "library/fit-test-coupon axial gap; proposed default until printed"
+    },
+    {
+      "name": "pivot_h",
+      "default": 30.0,
+      "min": 20.0,
+      "max": 50.0,
+      "unit": "mm",
+      "purpose": "Height of the base pivot axis above the base top.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "link1_len",
+      "default": 120.0,
+      "min": 80.0,
+      "max": 200.0,
+      "unit": "mm",
+      "purpose": "Arm 1 length, pivot to pivot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "link2_len",
+      "default": 110.0,
+      "min": 80.0,
+      "max": 200.0,
+      "unit": "mm",
+      "purpose": "Arm 2 length, pivot to pivot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "a1",
+      "default": 20.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "deg",
+      "purpose": "Arm 1 angle from vertical, leaning toward +Y.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "a2",
+      "default": 60.0,
+      "min": 45.0,
+      "max": 100.0,
+      "unit": "deg",
+      "purpose": "Arm 2 angle from vertical (absolute), measured the same way. (keep a3 - a2 at or below 90 deg)",
+      "source": "Proposed default"
+    },
+    {
+      "name": "a3",
+      "default": 150.0,
+      "min": 120.0,
+      "max": 170.0,
+      "unit": "deg",
+      "purpose": "Head axis angle from vertical (absolute); 180 deg points straight down. (keep a3 - a2 at or below 90 deg)",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_d",
+      "default": 56.0,
+      "min": 44.0,
+      "max": 70.0,
+      "unit": "mm",
+      "purpose": "Lamp head outside diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_len",
+      "default": 40.0,
+      "min": 30.0,
+      "max": 55.0,
+      "unit": "mm",
+      "purpose": "Lamp head length along its axis.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_wall",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Head side wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_back",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Head back wall thickness; holds the LED insert holes.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_off",
+      "default": 14.0,
+      "min": 12.0,
+      "max": 20.0,
+      "unit": "mm",
+      "purpose": "Distance from the head pivot to the back face of the head.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_d",
+      "default": 5.0,
+      "min": 3.0,
+      "max": 7.0,
+      "unit": "mm",
+      "purpose": "Vent hole diameter in the head back wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cable_w",
+      "default": 5.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Cable channel width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cable_d",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 3.5,
+      "unit": "mm",
+      "purpose": "Cable channel depth into each link (links keep arm_t - cable_d).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_r",
+      "default": 20.0,
+      "min": 16.0,
+      "max": 24.0,
+      "unit": "mm",
+      "purpose": "Radius of the ring of six vent holes in the head back wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cable_x",
+      "default": 15.0,
+      "min": 12.0,
+      "max": 20.0,
+      "unit": "mm",
+      "purpose": "Offset of the cable hole from the head axis.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cable_hole_d",
+      "default": 5.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Cable hole through the head back wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "led_d",
+      "default": 20.0,
+      "min": 16.0,
+      "max": 22.0,
+      "unit": "mm",
+      "purpose": "ASSUMPTION, unconfirmed: LED star MCPCB diameter (generic 20 mm star).",
+      "source": "ASSUMPTION, unconfirmed: generic 20 mm star MCPCB; no datasheet could be read. Measure the module bought"
+    },
+    {
+      "name": "led_t",
+      "default": 1.6,
+      "min": 1.0,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "ASSUMPTION, unconfirmed: LED star board thickness.",
+      "source": "ASSUMPTION, unconfirmed: generic star board thickness. Measure the module bought"
+    },
+    {
+      "name": "led_pitch",
+      "default": 12.0,
+      "min": 10.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "ASSUMPTION, unconfirmed: distance between the two star mounting holes.",
+      "source": "ASSUMPTION, unconfirmed: generic star hole spacing. Measure the module bought"
+    },
+    {
+      "name": "led_hole_d",
+      "default": 3.4,
+      "min": 3.2,
+      "max": 3.6,
+      "unit": "mm",
+      "purpose": "ASSUMPTION, unconfirmed: star mounting hole diameter (M3 clearance).",
+      "source": "ASSUMPTION, unconfirmed: M3 clearance hole in the star. Measure the module bought"
+    },
+    {
+      "name": "led_pocket_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Radial clearance between the star and its pocket in the head floor.",
+      "source": "library/fit-test-coupon; proposed default until printed"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4.0,
+      "min": 3.8,
+      "max": 4.4,
+      "unit": "mm",
+      "purpose": "Hole for the M3 x 5.7 heat-set insert, D3 (CNC Kitchen table).",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table, D3 4.0 mm"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "min": 5.5,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Insert length (CNC Kitchen table).",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table, L 5.7 mm"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2.0,
+      "min": 1.6,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Wall around insert holes; maker's minimum 1.6 mm.",
+      "source": "CNC Kitchen table, minimum wall W 1.6 mm; 2 mm used"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Arm 1",
+      "volume_mm3": 12895.574,
+      "bbox_min": [
+        0.2,
+        -7,
+        39
+      ],
+      "bbox_max": [
+        8.2,
+        48.042,
+        165.763
+      ],
+      "note": "By hand: 8*(120*14+pi*49) - 3*(100*5+pi*2.5^2) - hinge 1 counterbore hole (pi*1.7^2*8 + pi*(3.05^2-1.7^2)*3.3 = 139.1) - hinge 2 insert hole (pi*2^2*6.2 = 77.9) = 12895.6. Bbox: x layer 1 from hinge_gap to hinge_gap+arm_t; z from p1z - arm_w/2 = 39 to p1z + 120*cos(20 deg) + 7 = 165.763; y from -7 to 41.042 + 7"
+    },
+    {
+      "case": {
+        "link1_len": "150 mm",
+        "a1": "30 deg"
+      },
+      "body": "Arm 1",
+      "volume_mm3": 15805.6,
+      "bbox_min": [
+        0.2,
+        -7,
+        39
+      ],
+      "bbox_max": [
+        8.2,
+        82.0,
+        182.9
+      ],
+      "note": "Same formula with link1_len = 150: 8*(150*14+pi*49) - 3*(130*5+pi*2.5^2) - 139.1 - 77.9. The angle does not change the volume; bbox y max = 150*sin(30)+7 = 82, z max = 46+150*cos(30)+7 = 182.904"
+    },
+    {
+      "case": {},
+      "body": "Arm 2",
+      "volume_mm3": 11864.372,
+      "bbox_min": [
+        8.4,
+        34.042,
+        151.763
+      ],
+      "bbox_max": [
+        16.4,
+        143.305,
+        220.763
+      ],
+      "note": "8*(110*14+pi*49) - 3*(90*5+pi*2.5^2) - two counterbored hinge holes (2*139.1) = 11864.4; layer 2 x from 2*hinge_gap+arm_t to 2*hinge_gap+2*arm_t"
+    },
+    {
+      "case": {},
+      "body": "Base Cover",
+      "volume_mm3": 38822.404,
+      "bbox_min": [
+        -54,
+        -50,
+        0
+      ],
+      "bbox_max": [
+        46,
+        50,
+        5
+      ],
+      "note": "pi*50^2*5 minus four counterbored M3 holes (pi*1.7^2*5 + pi*(3.05^2-1.7^2)*3.3 = 111.9 each) = 38822.3; disc of cover_d = 2*bolt_r + 10 = 100 centred on x = -arm_t/2"
+    },
+    {
+      "case": {},
+      "body": "LED Star",
+      "volume_mm3": 473.601,
+      "bbox_min": [
+        -5.8,
+        137.845,
+        189.711
+      ],
+      "bbox_max": [
+        14.2,
+        155.965,
+        201.096
+      ],
+      "note": "pi*10^2*1.6 - 2*pi*1.7^2*1.6 = 473.56; centred on the head axis, tilted by 180 - a3"
+    },
+    {
+      "case": {},
+      "body": "Hinge 2 Insert",
+      "volume_mm3": 54.438,
+      "bbox_min": [
+        2.5,
+        38.742,
+        156.463
+      ],
+      "bbox_max": [
+        8.2,
+        43.342,
+        161.063
+      ],
+      "note": "pi*(2.3^2-1.5^2)*5.7 = 54.44; ends flush with the +X face of arm 1 (x = 8.2)"
+    },
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 79991.165,
+      "bbox_min": [
+        -59,
+        -55,
+        0
+      ],
+      "bbox_max": [
+        51,
+        55,
+        53
+      ],
+      "note": "pi*55^2*16 + tab above the base (30*14 + pi*7^2/2)*8 - cover recess pi*50.3^2*5 - pocket pi*40^2*7 - 5 insert holes 5*pi*2^2*6.2 - cable channel 5*48*3 = 79990.4 by hand (the channel's edge curvature is not worked), SolidCraft 79991.2"
+    },
+    {
+      "case": {},
+      "body": "Lamp Head",
+      "volume_mm3": 32953.566,
+      "bbox_min": [
+        -23.8,
+        119.057,
+        152.998
+      ],
+      "bbox_max": [
+        32.2,
+        187.554,
+        220.763
+      ],
+      "note": "Frozen from the build (a regression check). Bbox by hand: x = xc +/- head_d/2 = 4.2 +/- 28; z max = p3z + arm_w/2 = 213.763 + 7"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 3,
+      "role": "One per friction hinge: head in the counterbore of the upper link, tip in a heat-set insert in the link below; preload sets the friction"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 6,
+      "role": "Four hold the base cover; two hold the LED star to the head"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 9,
+      "role": "Four in the base for the cover, three at the hinges, two in the head for the LED star"
+    }
+  ],
+  "sources": [
+    "CNC Kitchen M3 Standard insert table: https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard",
+    "ISO 273 normal clearance and ISO 4762 head from SolidCraft's solid.hole clearance/head tables",
+    "LED star board: NOT CONFIRMED. No datasheet could be read in this session, so led_d, led_t, led_pitch and led_hole_d are assumptions for a generic 20 mm star MCPCB. Replace them with the measured module or its datasheet.",
+    "Clearances come from library/fit-test-coupon; the screw and insert seats follow library/screw-and-insert-bosses; the head's hinge tab follows the lap-joint idea in library/hinged-box-with-latch."
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": null
+}

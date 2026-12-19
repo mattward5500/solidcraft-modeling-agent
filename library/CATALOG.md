@@ -65,6 +65,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
@@ -88,6 +89,8 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
+| [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
@@ -112,6 +115,7 @@ Cable clips, channels, winders and pass-throughs.
 | --- | --- | --- |
 | [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 
 ### Wall mount or hook
 
@@ -170,9 +174,18 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Motorized product
+
+Fans, turntables and other products built around a purchased motor: shaft hub, housing, guard and tilting or fixed base.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 
 ## All models
 
@@ -259,6 +272,34 @@ A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top 
 - **Related:** screw-and-insert-bosses, desk-cable-grommet, wall-hook-keyhole
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
+
+### Desk fan
+
+Folder and id: `desk-fan`
+
+A tilting desk fan in six printed parts: a motor housing, a bladed hub on the motor shaft, a rear and a front grille that clamp a shroud ring, and a base with a yoke, a tilt pivot, a switch pocket and a cable channel.
+
+- **Teaches:** Building a motor-driven multi-part assembly around a purchased motor: shaft hub with a set screw, a housing screwed to its grille through a spigot, a lap-jointed shroud that closes with four screws, a pivot that tilts the whole fan by one angle parameter, and a base whose height is derived from the tilt it must clear.
+- **Use for:** multi-part-printed-assembly, motorized-product
+- **Parameters:** `blade_r`, `tip_gap`, `blade_n`, `blade_chord`, `blade_t`, `blade_pitch`, `ring_wall`, `hub_gap`, `front_gap`, `tilt_angle`, `tilt_max`, `motor_d`, `motor_len`, `boss_d`, `boss_h`, `shaft_d`, `shaft_len`, `motor_clear`, `boss_clear`, `shaft_fit`, `spig_clear`, `lap_fit`, `pivot_gap`, `hwall`, `housing_side`, `pcd_h`, `motor_end_gap`, `spig`, `plate_t`, `collar_l`, `set_len`, `shaft_end_gap`, `spoke_n`, `spoke_t`, `grille_rw`, `front_plate_t`, `front_len`, `lap_l`, `cap_r`, `lug_out`, `pad_r`, `pad_h`, `x_pivot`, `insert_hole_d`, `insert_len`, `insert_d`, `boss_wall`, `base_t`, `base_l`, `base_margin`, `base_r`, `base_gap`, `arm_t`, `arm_w`, `sw_w`, `sw_h`, `sw_depth`, `cable_d`
+- **SolidCraft features:** solid.cylinder and solid.box primitives with expression sizes, sketch.rectangle.rounded base outline at 0 dof, solid.extrude, solid.hole simple and counterbore with ISO 4762 head, solid.combine join and cut, solid.pattern.circular of features (spokes, blades), solid.move rotation about the pivot with an expression angle, parts.insert on bore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** screw-and-insert-bosses, fit-test-coupon, speaker-driver-mount, snap-fit-latch, lofted-freeform-shell
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-fan/](desk-fan/)
+
+### Desk lamp with hinged arm
+
+Folder and id: `desk-lamp-with-hinged-arm`
+
+A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 friction hinges, and a lamp head that holds a 20 mm LED star board, with cable channels in the base and both links.
+
+- **Teaches:** Building a posed multi-part assembly whose joints are friction hinges: three lap joints each clamped by one M3 screw into a heat-set insert, with the pose, link lengths and head tilt all driven by parameters, plus the interference sweep that finds where the pose parameters collide.
+- **Use for:** multi-part-printed-assembly, freeform-product-shell, cable-management, electronics-enclosure
+- **Parameters:** `base_d`, `base_h`, `pocket_d`, `weight_h`, `cover_t`, `cover_clear`, `arm_w`, `arm_t`, `hinge_gap`, `pivot_h`, `link1_len`, `link2_len`, `a1`, `a2`, `a3`, `head_d`, `head_len`, `head_wall`, `head_back`, `head_off`, `vent_d`, `cable_w`, `cable_d`, `vent_r`, `cable_x`, `cable_hole_d`, `led_d`, `led_t`, `led_pitch`, `led_hole_d`, `led_pocket_clear`, `insert_hole_d`, `insert_len`, `boss_wall`
+- **SolidCraft features:** sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and counterbore with ISO 4762 head, solid.move rotation about a pivot with an expression angle, parts.insert on bore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** screw-and-insert-bosses, fit-test-coupon, lofted-freeform-shell, speaker-driver-mount, hinged-box-with-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-lamp-with-hinged-arm/](desk-lamp-with-hinged-arm/)
 
 ### Desktop Bluetooth speaker
 
