@@ -1,0 +1,2169 @@
+{
+  "id": "cam-follower-mechanism",
+  "name": "Cam and follower mechanism",
+  "summary": "A hand-cranked cam and follower mechanism: one printed shaft on two 608 bearings turns an eccentric cam and a tangent cam half a turn apart, each lifting a flat-faced follower that slides in a D-shaped guide and is pushed back onto its cam by a cited compression spring.",
+  "teaches": "Placing a follower from its cam's support function, the height of the cam's highest point at the shaft angle (Ra - e cos(ang) for an eccentric disc, max(Rb, rn + d cos(ang)) for a tangent cam), so one angle parameter poses the whole mechanism with the follower's face touching its cam at every angle and lift; a tangent cam drawn as two circles and their straight flanks from expressions; D-flats that key the cams to the shaft and stop the followers turning.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "motorized-product"
+  ],
+  "take_from_it": "Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions.",
+  "related": [
+    "bearing-pillow-block",
+    "knob-on-shaft",
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "hand-operated-iris"
+  ],
+  "tags": [
+    "cam",
+    "follower",
+    "eccentric cam",
+    "tangent cam",
+    "flat-faced follower",
+    "compression spring",
+    "camshaft",
+    "d-shaft",
+    "608 bearing",
+    "crank",
+    "mechanism",
+    "poses",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Shaft in two 608 bearings (8 mm bore), each pressed flush into a counterbored seat (22.1 x 7 mm, 15 mm shoulder) in a cheek's inner face; end play 0.5 mm each side between the shaft's collar, the crank and the cheeks",
+    "Cams on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); each cam's hub meets the other at the middle and a printed spacer fills the gap from its outer face to its bearing's inner ring (hub 11 mm across, inside the inner ring's 11.2 mm)",
+    "Followers in the bridge: a D-stem (r 1.75, flat 1.25) in a D-guide 0.1 mm larger all round, 8 mm long; the flat stops the follower turning",
+    "Follower faces on the cams: flat faces 10 x 34 mm resting on the cams, placed from each cam's support function; the widest contact offset (Cam B's flank) is 15.5 mm at 10 mm lift, inside the 17 mm half-face",
+    "Springs: Lee Spring LC 026BC 09S round each stem between the foot and the bridge's underside, 23.4 mm long on the base circle (2 mm preload) and 13.4 mm at 10 mm lift, over the 10.57 mm solid height",
+    "Bridge on the cheeks: two M3 x 10 through counterbores into heat-set inserts in the cheek tops",
+    "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions with max, cos and acos (follower heights from the cams' support functions)",
+    "sketch.arc.center_point and sketch.line from expressions (tangent cam, D-profiles, rounded follower faces)",
+    "solid.extrude join and cut on YZ and XY planes",
+    "solid.hole counterbore (bearing seats, bridge screws) and simple (insert holes)",
+    "solid.move rotate about the shaft axis",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly and each checked pose"
+  ],
+  "parameters": [
+    {
+      "name": "lift",
+      "default": 8,
+      "min": 4,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Follower lift of both cams, base circle to the top",
+      "source": "Proposed default; the shaft height, the follower faces and the springs are sized for 10 mm"
+    },
+    {
+      "name": "ang",
+      "default": 0,
+      "min": 0,
+      "max": 360,
+      "unit": "deg",
+      "purpose": "Shaft angle; poses the camshaft, the followers and the springs. 0 puts Follower A lowest and Follower B highest",
+      "source": "Pose parameter"
+    },
+    {
+      "name": "cam_t",
+      "default": 6,
+      "min": 5,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Cam disc thickness; each follower face is 4 mm wider",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {},
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {},
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {},
+      "body": "Cam A",
+      "volume_mm3": 5185.016,
+      "bbox_min": [
+        -22.0,
+        -16.0,
+        10.0
+      ],
+      "bbox_max": [
+        0,
+        16.0,
+        42.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {},
+      "body": "Cam B",
+      "volume_mm3": 3652.16,
+      "bbox_min": [
+        0,
+        -12,
+        18
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        50.0
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {},
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {},
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {},
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        4.0
+      ],
+      "bbox_max": [
+        61.5,
+        8,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {},
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        42.0
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {},
+      "body": "Spring A",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {},
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        50.0
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        87.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {},
+      "body": "Spring B",
+      "volume_mm3": 149.118,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        52.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {},
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {},
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 5185.016,
+      "bbox_min": [
+        -22.0,
+        -13.172,
+        11.172
+      ],
+      "bbox_max": [
+        0,
+        18.828,
+        43.172
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3652.16,
+      "bbox_min": [
+        0,
+        -15.607,
+        18
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        45.607
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        9.272
+      ],
+      "bbox_max": [
+        61.5,
+        20.728,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        43.172
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        81.072
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 215.238,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        45.672
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        45.607
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        83.507
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 191.66,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        48.107
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "45 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 5185.016,
+      "bbox_min": [
+        -22.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        0,
+        20.0,
+        46.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3652.16,
+      "bbox_min": [
+        0,
+        -20.0,
+        18
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        42
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        22
+      ],
+      "bbox_max": [
+        61.5,
+        26.0,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        46.0
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        83.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 187.851,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        48.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        42
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "90 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 5185.016,
+      "bbox_min": [
+        -22.0,
+        -16.0,
+        18.0
+      ],
+      "bbox_max": [
+        0,
+        16.0,
+        50.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3652.16,
+      "bbox_min": [
+        0,
+        -12,
+        10.0
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        42
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        22
+      ],
+      "bbox_max": [
+        61.5,
+        8.0,
+        56.0
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        50.0
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        87.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 149.118,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        52.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        42
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "ang": "180 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 4054.042,
+      "bbox_min": [
+        -22.0,
+        -14.0,
+        14.0
+      ],
+      "bbox_max": [
+        0,
+        14.0,
+        42.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3310.315,
+      "bbox_min": [
+        0,
+        -12,
+        18
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        46.0
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        4.0
+      ],
+      "bbox_max": [
+        61.5,
+        8,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        42.0
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        46.0
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        83.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 187.851,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        48.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "4 mm",
+        "ang": "0 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 5807.051,
+      "bbox_min": [
+        -22.0,
+        -17.0,
+        18.0
+      ],
+      "bbox_max": [
+        0,
+        17.0,
+        52.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3835.508,
+      "bbox_min": [
+        0,
+        -12,
+        8.0
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        42
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        22
+      ],
+      "bbox_max": [
+        61.5,
+        8.0,
+        56.0
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        52.0
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        89.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 129.752,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        54.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        42
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "180 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 5807.051,
+      "bbox_min": [
+        -22.0,
+        -14.5,
+        8.67
+      ],
+      "bbox_max": [
+        0,
+        19.5,
+        42.67
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 3835.508,
+      "bbox_min": [
+        0,
+        -13.5,
+        18
+      ],
+      "bbox_max": [
+        22.0,
+        12,
+        49.722
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -22.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 122.781,
+      "bbox_min": [
+        22.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -8,
+        6.412
+      ],
+      "bbox_max": [
+        61.5,
+        17.0,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        -24.0,
+        -17,
+        42.67
+      ],
+      "bbox_max": [
+        -14.0,
+        17,
+        80.57
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 220.096,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        45.17
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1141.428,
+      "bbox_min": [
+        14.0,
+        -17,
+        49.722
+      ],
+      "bbox_max": [
+        24.0,
+        17,
+        87.622
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 151.806,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        52.222
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "lift": "10 mm",
+        "ang": "30 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 53690.568,
+      "bbox_min": [
+        -35,
+        -25.0,
+        0
+      ],
+      "bbox_max": [
+        35,
+        25.0,
+        67.9
+      ],
+      "note": "Hand (hand.py): Base box plus two cheek boxes, less two counterbored bearing seats (22.1 x 7 mm, 15 mm shoulder) and two 4 x 6 mm insert holes"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Bridge",
+      "volume_mm3": 6293.755,
+      "bbox_min": [
+        -35,
+        -6.0,
+        67.9
+      ],
+      "bbox_max": [
+        35,
+        6.0,
+        75.9
+      ],
+      "note": "Hand (hand.py): Box less two D-shaped guides (circle r 1.85 less the segment past a flat at 1.35 mm) and two M3 counterbored holes"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Shaft",
+      "volume_mm3": 4560.599,
+      "bbox_min": [
+        -38.5,
+        -9,
+        21
+      ],
+      "bbox_max": [
+        41.5,
+        9,
+        39
+      ],
+      "note": "Hand (hand.py): Collar and rod cylinders less the circular segment past the 3.5 mm flat over the cams' 50 mm and the crank's 6 mm; box from the collar, which turns about its own axis"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Cam A",
+      "volume_mm3": 6645.705,
+      "bbox_min": [
+        -23.0,
+        -20.0,
+        14.0
+      ],
+      "bbox_max": [
+        0,
+        12.0,
+        46.0
+      ],
+      "note": "Hand (hand.py): Disc pi*Ra^2*cam_t plus hub, less the D-bore (r 4.15, flat 3.65) through the cam; box from the disc centre turned by ang about the shaft axis"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Cam B",
+      "volume_mm3": 4601.897,
+      "bbox_min": [
+        0,
+        -12,
+        18
+      ],
+      "bbox_max": [
+        23.0,
+        20.0,
+        42
+      ],
+      "note": "Hand (hand.py): Hull of the base and nose circles, r1^2(pi - b) + r2^2 b + (r1 + r2) t with b = acos((r1 - r2)/d) and t the flank length, times cam_t, plus hub, less the D-bore; box from both circles turned by ang"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Spacer A",
+      "volume_mm3": 81.854,
+      "bbox_min": [
+        -25,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        -23.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Spacer B",
+      "volume_mm3": 81.854,
+      "bbox_min": [
+        23.0,
+        -5.5,
+        24.5
+      ],
+      "bbox_max": [
+        25.0,
+        5.5,
+        35.5
+      ],
+      "note": "Hand (hand.py): Annulus r_hub to 4.15 mm over the cam face to bearing gap"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Crank",
+      "volume_mm3": 3623.044,
+      "bbox_min": [
+        35.5,
+        -26.0,
+        22
+      ],
+      "bbox_max": [
+        61.5,
+        8,
+        38
+      ],
+      "note": "Hand (hand.py): Stadium (pi*cr_r^2 + 2*cr_r*cr_l) less the D-bore, times cr_t, plus the handle cylinder; box from the hub and handle-end circles turned by ang"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Follower A",
+      "volume_mm3": 1311.428,
+      "bbox_min": [
+        -25.0,
+        -17,
+        46.0
+      ],
+      "bbox_max": [
+        -13.0,
+        17,
+        83.9
+      ],
+      "note": "Hand (hand.py): Rounded face (w*l - (4 - pi)*r^2) times foot_t plus the D-stem (r 1.75 less the segment past 1.25) times st_l; bottom at Hs + hA, hA = Ra - ecc*cos(ang)"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Spring A",
+      "volume_mm3": 187.851,
+      "bbox_min": [
+        -21.665,
+        -2.665,
+        48.5
+      ],
+      "bbox_max": [
+        -16.335,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Follower B",
+      "volume_mm3": 1311.428,
+      "bbox_min": [
+        13.0,
+        -17,
+        42
+      ],
+      "bbox_max": [
+        25.0,
+        17,
+        79.9
+      ],
+      "note": "Hand (hand.py): Rounded face times foot_t plus the D-stem times st_l; bottom at Hs + hB, hB = max(Rb, rn + d_n*cos(ang))"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Spring B",
+      "volume_mm3": 226.583,
+      "bbox_min": [
+        16.335,
+        -2.665,
+        44.5
+      ],
+      "bbox_max": [
+        21.665,
+        2.665,
+        67.9
+      ],
+      "note": "Hand (hand.py): Tube pi*(2.665^2 - 2.005^2) times the gap from the follower's foot to the bridge"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Bearing Left",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        -32,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        -25,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    },
+    {
+      "case": {
+        "cam_t": "8 mm",
+        "ang": "270 deg"
+      },
+      "body": "Bearing Right",
+      "volume_mm3": 2309.071,
+      "bbox_min": [
+        25,
+        -11.0,
+        19.0
+      ],
+      "bbox_max": [
+        32,
+        11.0,
+        41.0
+      ],
+      "note": "Hand (hand.py): 608 envelope pi*(11^2 - 4^2)*7"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 2,
+      "role": "Shaft bearings, flush in the cheeks' seats"
+    },
+    {
+      "part": "compression-spring-5.33x25.4",
+      "quantity": 2,
+      "role": "Follower return springs round the stems"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Bridge to cheek tops"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "In the cheek tops, for the bridge screws"
+    }
+  ],
+  "sources": [
+    "Lee Spring LC 026BC 09S compression spring (https://www.leespring.com/product/compression-spring-lc026bc09s-stainless-steel): OD 5.33 mm, ID 4.01 mm, rod 3.81 mm, free 25.4 mm, solid 10.57 mm, 1.173 N/mm; added to hardware/inventory.json",
+    "608 bearing (8 x 22 x 7 mm) and its seat (22.1 mm, flush, shoulder between the inner ring's 11.2 mm and the 20 mm housing shoulder maximum) from hardware/INVENTORY.md and library/bearing-pillow-block",
+    "M3 socket head screws (ISO 4762) and M3 x 5.7 heat-set inserts from hardware/INVENTORY.md; stem and bore clearances from library/fit-test-coupon",
+    "Cam profiles (eccentric disc; tangent cam of a base circle, a nose circle and straight flanks) are textbook forms; the sizes, layout and follower faces were set for this entry and are original",
+    "Assumed: the crank and the cams stay on the printed D-flats by their fit; the printed 8 mm shaft runs in the 608 bores",
+    "Untested: spring force on the cams, wear of the printed cam and follower faces, and the shaft's stiffness. Motion is checked at 36 poses in CAD (30 deg steps at 4, 8 and 10 mm lift), not continuously"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
