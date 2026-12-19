@@ -196,6 +196,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
+| [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
 | [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -235,6 +236,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
@@ -789,6 +791,20 @@ A slow display turntable: a NEMA 17 hangs under a motor mount on two posts of th
 - **Related:** motorized-camera-slider, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [motorized-display-turntable/](motorized-display-turntable/)
+
+### Mug with swept handle
+
+Folder and id: `mug-with-swept-handle`
+
+A mug: a body revolved from a half-section with a rounded foot and a full-round lip, and an elliptical handle swept along a straight-spline-straight path, joined and blended into the body with a fillet that rebuilds at every diameter from 70 to 95 mm.
+
+- **Teaches:** A swept handle blended into a revolved body so the blend survives a diameter change: build with the handle's side of the wall at X = 0 (the body's axis at -R through a revolve axis given by expressions) so the handle and both blend edges never move, pick each blend edge at a point that lies on it at every diameter (the top of the joint on the mid-plane), then move the finished part +R; tangent straight runs at the path's ends so the section starts square to the wall.
+- **Use for:** freeform-product-shell, replacement-part
+- **Parameters:** `dia`, `r_blend`
+- **SolidCraft features:** sketch.arc.center_point and sketch.line from expressions (half-section with foot round and lip), solid.revolve about an axis whose origin is an expression, sketch.spline.fit_point path with sketch.constraint.tangent to straight runs, sketch.ellipse section, solid.sweep along a line-spline-line path, solid.combine join, solid.fillet on the two joint edges, solid.move to centre, timeline.suppress (in fit.py), body.print_face, inspect.interference
+- **Related:** ergonomic-tool-handle, spline-profile-bottle-with-cap, lofted-freeform-shell
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [mug-with-swept-handle/](mug-with-swept-handle/)
 
 ### Over-ear headphones
 

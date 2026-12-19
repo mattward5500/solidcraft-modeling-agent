@@ -1,0 +1,603 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dia",
+    "expression": "82 mm",
+    "comment": "Body outside diameter. Range 70 to 95 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_blend",
+    "expression": "3 mm",
+    "comment": "Blend radius where the handle meets the body. Range 2 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "95 mm",
+    "comment": "Fixed: height to the top of the wall; the lip's full round rises wall / 2 above it."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3.5 mm",
+    "comment": "Fixed: wall thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "6 mm",
+    "comment": "Fixed: base thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_foot",
+    "expression": "4 mm",
+    "comment": "Fixed: outside radius at the foot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_in",
+    "expression": "6 mm",
+    "comment": "Fixed: inside radius where the wall meets the base."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_up",
+    "expression": "77 mm",
+    "comment": "Fixed: height of the handle's upper joint (its path's centre)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lo",
+    "expression": "27 mm",
+    "comment": "Fixed: height of the handle's lower joint."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d_in",
+    "expression": "2 mm",
+    "comment": "Fixed: how far the handle's path reaches into the wall at each joint, so the join overlaps."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_a",
+    "expression": "6 mm",
+    "comment": "Fixed: straight run of the path out of the wall before the loop."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "reach",
+    "expression": "30 mm",
+    "comment": "Fixed: the loop's reach past the straight runs."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hw",
+    "expression": "6 mm",
+    "comment": "Fixed: handle section half-width, across the handle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hh",
+    "expression": "4.5 mm",
+    "comment": "Fixed: handle section half-height, in the plane of the loop."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "R",
+    "expression": "dia / 2",
+    "comment": "Derived: body outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ri",
+    "expression": "dia / 2 - wall",
+    "comment": "Derived: body inside radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Body Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (0 * R)",
+      "-(0 * R)"
+     ],
+     [
+      "-R + (R - r_foot)",
+      "-(0 * R)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-R + (R - r_foot)",
+     "-(r_foot)"
+    ],
+    "start": [
+     "-R + (R - r_foot)",
+     "-(0 * R)"
+    ],
+    "end": [
+     "-R + (R)",
+     "-(r_foot)"
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (R)",
+      "-(r_foot)"
+     ],
+     [
+      "-R + (R)",
+      "-(H)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-R + (R - wall / 2)",
+     "-(H)"
+    ],
+    "start": [
+     "-R + (R)",
+     "-(H)"
+    ],
+    "end": [
+     "-R + (Ri)",
+     "-(H)"
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (Ri)",
+      "-(H)"
+     ],
+     [
+      "-R + (Ri)",
+      "-(base_t + r_in)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-R + (Ri - r_in)",
+     "-(base_t + r_in)"
+    ],
+    "start": [
+     "-R + (Ri)",
+     "-(base_t + r_in)"
+    ],
+    "end": [
+     "-R + (Ri - r_in)",
+     "-(base_t)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (Ri - r_in)",
+      "-(base_t)"
+     ],
+     [
+      "-R + (0 * R)",
+      "-(base_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (0 * R)",
+      "-(base_t)"
+     ],
+     [
+      "-R + (0 * R)",
+      "-(0 * R)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Body Section",
+    "axis": {
+     "origin": [
+      "-R",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "angle": "360 deg",
+    "name": "Body",
+    "body_name": "Mug"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Handle Path"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-d_in",
+      "-z_up"
+     ],
+     [
+      "x_a",
+      "-z_up"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "x_a",
+      "-z_up"
+     ],
+     [
+      "x_a + reach * 0.7",
+      "-(z_up - 3 mm)"
+     ],
+     [
+      "x_a + reach",
+      "-(z_up + z_lo) / 2"
+     ],
+     [
+      "x_a + reach * 0.7",
+      "-(z_lo + 3 mm)"
+     ],
+     [
+      "x_a",
+      "-z_lo"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "x_a",
+      "-z_lo"
+     ],
+     [
+      "-d_in",
+      "-z_lo"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "l1",
+    "b": "s1"
+   }
+  },
+  {
+   "command": "sketch.constraint.tangent",
+   "params": {
+    "a": "s1",
+    "b": "l2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Handle Section",
+    "offset": "-d_in"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "0 * hw",
+     "z_up"
+    ],
+    "major": [
+     "hw",
+     "z_up"
+    ],
+    "minor_radius": "hh"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.sweep",
+   "params": {
+    "sketch": "Handle Section",
+    "path_sketch": "Handle Path",
+    "path": [
+     "l1",
+     "s1",
+     "l2"
+    ],
+    "name": "Handle",
+    "body_name": "Handle"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Mug",
+    "tools": [
+     "Handle"
+    ],
+    "operation": "join",
+    "name": "Join Handle"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      0,
+      81.5
+     ],
+     [
+      0,
+      0,
+      31.5
+     ]
+    ],
+    "radius": "r_blend",
+    "body": "Mug",
+    "name": "Blend"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Inside Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (0 * R)",
+      "-(base_t)"
+     ],
+     [
+      "-R + (Ri - r_in)",
+      "-(base_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     "-R + (Ri - r_in)",
+     "-(base_t + r_in)"
+    ],
+    "start": [
+     "-R + (Ri - r_in)",
+     "-(base_t)"
+    ],
+    "end": [
+     "-R + (Ri)",
+     "-(base_t + r_in)"
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (Ri)",
+      "-(base_t + r_in)"
+     ],
+     [
+      "-R + (Ri)",
+      "-(H)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (Ri)",
+      "-(H)"
+     ],
+     [
+      "-R + (0 * R)",
+      "-(H)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-R + (0 * R)",
+      "-(H)"
+     ],
+     [
+      "-R + (0 * R)",
+      "-(base_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Inside Section",
+    "axis": {
+     "origin": [
+      "-R",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "angle": "360 deg",
+    "name": "Inside",
+    "body_name": "Contents"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Mug",
+     "Contents"
+    ],
+    "translate": [
+     "R",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Centre"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "visible": false,
+    "items": [
+     "Contents"
+    ]
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "visible": false,
+    "folder": "sketches"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Mug",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

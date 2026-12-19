@@ -1,0 +1,995 @@
+{
+  "format": "solidcraft/95",
+  "name": "mug-with-swept-handle",
+  "units": "mm",
+  "params": [
+    {
+      "name": "dia",
+      "expr": "82 mm",
+      "unit": "mm",
+      "comment": "Body outside diameter. Range 70 to 95 mm.",
+      "model": false
+    },
+    {
+      "name": "r_blend",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Blend radius where the handle meets the body. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "H",
+      "expr": "95 mm",
+      "unit": "mm",
+      "comment": "Fixed: height to the top of the wall; the lip's full round rises wall / 2 above it.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: wall thickness.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: base thickness.",
+      "model": false
+    },
+    {
+      "name": "r_foot",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: outside radius at the foot.",
+      "model": false
+    },
+    {
+      "name": "r_in",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: inside radius where the wall meets the base.",
+      "model": false
+    },
+    {
+      "name": "z_up",
+      "expr": "77 mm",
+      "unit": "mm",
+      "comment": "Fixed: height of the handle's upper joint (its path's centre).",
+      "model": false
+    },
+    {
+      "name": "z_lo",
+      "expr": "27 mm",
+      "unit": "mm",
+      "comment": "Fixed: height of the handle's lower joint.",
+      "model": false
+    },
+    {
+      "name": "d_in",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far the handle's path reaches into the wall at each joint, so the join overlaps.",
+      "model": false
+    },
+    {
+      "name": "x_a",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: straight run of the path out of the wall before the loop.",
+      "model": false
+    },
+    {
+      "name": "reach",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed: the loop's reach past the straight runs.",
+      "model": false
+    },
+    {
+      "name": "hw",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed: handle section half-width, across the handle.",
+      "model": false
+    },
+    {
+      "name": "hh",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: handle section half-height, in the plane of the loop.",
+      "model": false
+    },
+    {
+      "name": "R",
+      "expr": "dia / 2",
+      "unit": "mm",
+      "comment": "Derived: body outside radius.",
+      "model": false
+    },
+    {
+      "name": "Ri",
+      "expr": "dia / 2 - wall",
+      "unit": "mm",
+      "comment": "Derived: body inside radius.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "hh",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Body Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(0 * R)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-4.0, -0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R - r_foot)",
+              "y": "-(0 * R)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-4.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R - r_foot)",
+              "y": "-(r_foot)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.0, -0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R - r_foot)",
+              "y": "-(0 * R)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R)",
+              "y": "-(r_foot)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [0.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R)",
+              "y": "-(r_foot)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-1.75, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R - wall / 2)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (R)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-3.5, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-3.5, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-3.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-9.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-3.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [-9.5, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p16",
+            "pos": [-9.5, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [-41.0, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [-41.0, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [-41.0, -0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(0 * R)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 3,
+            "a": 5,
+            "b": 4,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 10,
+            "b": 9,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 13,
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 16,
+            "b": 17,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 18,
+            "b": 19,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "a": 3,
+          "l": 5,
+          "p": 19
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Body",
+      "suppressed": false,
+      "body_names": [
+        "Mug"
+      ],
+      "requested_body_names": [
+        "Mug"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "line",
+        "origin": [
+          "-R",
+          "0 mm",
+          "0 mm"
+        ],
+        "dir": [0.0, 0.0, 1.0]
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Handle Path",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-2.0, -77.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-d_in",
+              "y": "-z_up"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -77.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a",
+              "y": "-z_up"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, -77.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a",
+              "y": "-z_up"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [27.0, -74.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a + reach * 0.7",
+              "y": "-(z_up - 3 mm)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [36.0, -52.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a + reach",
+              "y": "-(z_up + z_lo) / 2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [27.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a + reach * 0.7",
+              "y": "-(z_lo + 3 mm)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [6.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a",
+              "y": "-z_lo"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [6.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_a",
+              "y": "-z_lo"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-2.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-d_in",
+              "y": "-z_lo"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [3, 4, 5, 6, 7],
+            "degree": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "counters": {
+          "k": 2,
+          "l": 2,
+          "p": 9,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Handle Section",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-d_in"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 77.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * hw",
+              "y": "z_up"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 77.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hw",
+              "y": "z_up"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-6.0, 77.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 81.5],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 72.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 4.5,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 4.5,
+            "param": "d3"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Handle",
+      "suppressed": false,
+      "body_names": [
+        "Handle"
+      ],
+      "requested_body_names": [
+        "Handle"
+      ],
+      "type": "sweep",
+      "sketch": 4,
+      "profiles": {
+        "type": "all"
+      },
+      "path_sketch": 3,
+      "path": [
+        "l1",
+        "s1",
+        "l2"
+      ],
+      "operation": "new_body",
+      "whole_curves": true
+    },
+    {
+      "id": 6,
+      "name": "Join Handle",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Mug",
+      "tools": [
+        "Handle"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 7,
+      "name": "Blend",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-82.00000000000001, -41.00000000000001, 0.0],
+          "max": [40.50000009897125, 41.00000000000001, 96.75000000000001]
+        },
+        {
+          "dir": [0.0, 0.0, 1.0],
+          "min": [-82.00000000000001, -41.00000000000001, 0.0],
+          "max": [40.50000009897125, 41.00000000000001, 96.75000000000001]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l2|F5:side:e1#[F5:start]~1",
+        "F2:side:l2|F5:side:e1#[F5:end]~3"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, 0.0, 81.5],
+        [0.0, 0.0, 31.5]
+      ],
+      "radius": "r_blend",
+      "body": "Mug",
+      "turn": "auto",
+      "overflow": "keep_edges"
+    },
+    {
+      "id": 8,
+      "name": "Inside Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-9.5, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-9.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-9.5, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri - r_in)",
+              "y": "-(base_t)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-3.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-3.5, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(base_t + r_in)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-3.5, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-3.5, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (Ri)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-41.0, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-41.0, -95.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(H)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-41.0, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-R + (0 * R)",
+              "y": "-(base_t)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 3,
+            "a": 5,
+            "b": 4,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "a": 1,
+          "l": 4,
+          "p": 11
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Inside",
+      "suppressed": false,
+      "body_names": [
+        "Contents"
+      ],
+      "requested_body_names": [
+        "Contents"
+      ],
+      "param_names": [
+        "d5"
+      ],
+      "type": "revolve",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "line",
+        "origin": [
+          "-R",
+          "0 mm",
+          "0 mm"
+        ],
+        "dir": [0.0, 0.0, 1.0]
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 10,
+      "name": "Centre",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "type": "move",
+      "bodies": [
+        "Mug",
+        "Contents"
+      ],
+      "translate": [
+        "R",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 11,
+  "next_component_color_index": 0,
+  "favorites": [
+    "dia",
+    "r_blend"
+  ],
+  "print_faces": {
+    "Mug": {
+      "body": "Mug",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [57.558491988584976, -57.55849198858498, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  },
+  "visibility": {
+    "hidden_bodies": [
+      "Contents"
+    ],
+    "hidden_occurrences": [],
+    "hidden_origin": [],
+    "hidden_sketches": [1, 3, 4, 8],
+    "shown_sketches": []
+  }
+}
