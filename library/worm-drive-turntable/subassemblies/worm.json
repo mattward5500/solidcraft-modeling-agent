@@ -1,0 +1,2437 @@
+{
+  "format": "solidcraft/95",
+  "name": "worm",
+  "units": "mm",
+  "params": [
+    {
+      "name": "z_w",
+      "expr": "40",
+      "unit": "",
+      "comment": "Wheel teeth: sets the ratio z_w:1 and, with it, the centre distance. Range 30 to 50.",
+      "model": false
+    },
+    {
+      "name": "platter_d",
+      "expr": "200 mm",
+      "unit": "mm",
+      "comment": "Platter diameter: it must reach past the rollers. Range 170 to 260 mm.",
+      "model": false
+    },
+    {
+      "name": "bl",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Backlash: the worm's thread and the wheel's teeth are each thinned by this at the pitch line. Range 0.05 to 0.2 mm.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of every 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the worm's stubs and the stub axle and their 608s' bores. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round each shaft in the coupler's D bores (a press fit). Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "spig_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the wheel's spigot in the platter. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Module: the worm's axial module and the wheel's transverse module.",
+      "model": false
+    },
+    {
+      "name": "r1",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Worm pitch radius.",
+      "model": false
+    },
+    {
+      "name": "alpha",
+      "expr": "20 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Pressure angle.",
+      "model": false
+    },
+    {
+      "name": "b",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wheel face width.",
+      "model": false
+    },
+    {
+      "name": "revs",
+      "expr": "6",
+      "unit": "",
+      "comment": "Fixed constant: Worm thread turns.",
+      "model": false
+    },
+    {
+      "name": "z_m",
+      "expr": "27 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Worm axis and wheel mid-plane height: the motor body clears the floor by 2 mm.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Floor thickness.",
+      "model": false
+    },
+    {
+      "name": "z_pl",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Platter underside: over the motor and the worm's caps.",
+      "model": false
+    },
+    {
+      "name": "platter_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Platter thickness.",
+      "model": false
+    },
+    {
+      "name": "R_r",
+      "expr": "69.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rollers' radius from the axis, to their middle.",
+      "model": false
+    },
+    {
+      "name": "z_ro",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rollers' axis height: their tops meet the platter.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor screw square (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pilot boss (HT17-275 drawing).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "flat_d",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Across the motor shaft's flat (assumed).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_d1",
+      "expr": "11.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 inner ring shoulder.",
+      "model": false
+    },
+    {
+      "name": "shoulder_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hole through each worm block's shoulder, as bearing-pillow-block.",
+      "model": false
+    },
+    {
+      "name": "rol_od",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "rol_w",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 623 width.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "hub_d",
+      "expr": "36 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wheel hub riser diameter.",
+      "model": false
+    },
+    {
+      "name": "spig_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Spigot diameter.",
+      "model": false
+    },
+    {
+      "name": "col_d",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Centre column diameter.",
+      "model": false
+    },
+    {
+      "name": "coup_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Coupler diameter.",
+      "model": false
+    },
+    {
+      "name": "rboss_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Roller boss, under the 623's inner ring.",
+      "model": false
+    },
+    {
+      "name": "blk_hw",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Worm blocks' half width along X.",
+      "model": false
+    },
+    {
+      "name": "blk_t",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Worm blocks' thickness along Y: a 608 and a 2 mm shoulder.",
+      "model": false
+    },
+    {
+      "name": "cap_h",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Block caps' height over the worm's axis.",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "p_ax",
+      "expr": "pi*gm",
+      "unit": "mm",
+      "comment": "Derived: Worm axial pitch and lead (single start).",
+      "model": false
+    },
+    {
+      "name": "gamma",
+      "expr": "atan(gm/(2*r1))",
+      "unit": "deg",
+      "comment": "Derived: Worm lead angle.",
+      "model": false
+    },
+    {
+      "name": "rf1",
+      "expr": "r1 - 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Worm root radius.",
+      "model": false
+    },
+    {
+      "name": "ra1",
+      "expr": "r1 + gm",
+      "unit": "mm",
+      "comment": "Derived: Worm tip radius.",
+      "model": false
+    },
+    {
+      "name": "s0",
+      "expr": "(pi*gm/2 - bl)/2",
+      "unit": "mm",
+      "comment": "Derived: Half the thread's thickness at the pitch line.",
+      "model": false
+    },
+    {
+      "name": "tn",
+      "expr": "tan(alpha)",
+      "unit": "",
+      "comment": "Derived: Flank slope.",
+      "model": false
+    },
+    {
+      "name": "r2",
+      "expr": "gm*z_w/2",
+      "unit": "mm",
+      "comment": "Derived: Wheel pitch radius.",
+      "model": false
+    },
+    {
+      "name": "ra2",
+      "expr": "r2 + gm",
+      "unit": "mm",
+      "comment": "Derived: Wheel tip radius.",
+      "model": false
+    },
+    {
+      "name": "a",
+      "expr": "r1 + r2",
+      "unit": "mm",
+      "comment": "Derived: Centre distance: the worm's axis X.",
+      "model": false
+    },
+    {
+      "name": "tw",
+      "expr": "b*tan(gamma)/r2*1 rad",
+      "unit": "deg",
+      "comment": "Derived: Wheel teeth's twist over the face width: the worm's lead angle at the pitch circle.",
+      "model": false
+    },
+    {
+      "name": "invA",
+      "expr": "tan(alpha) - alpha/(1 rad)",
+      "unit": "",
+      "comment": "Derived: Involute function of the pressure angle.",
+      "model": false
+    },
+    {
+      "name": "z_g0",
+      "expr": "z_m - b/2",
+      "unit": "mm",
+      "comment": "Derived: Wheel underside.",
+      "model": false
+    },
+    {
+      "name": "z_g1",
+      "expr": "z_m + b/2",
+      "unit": "mm",
+      "comment": "Derived: Wheel top.",
+      "model": false
+    },
+    {
+      "name": "y_blk",
+      "expr": "sqrt(ra2^2 - (a - 18 mm)^2) + 1.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Worm blocks' inner faces: 1.5 mm clear of the wheel's tips.",
+      "model": false
+    },
+    {
+      "name": "y_c",
+      "expr": "y_blk + brg_w",
+      "unit": "mm",
+      "comment": "Derived: Worm's centre in its own frame (its -Y end at 0).",
+      "model": false
+    },
+    {
+      "name": "y_se",
+      "expr": "y_blk + 21 mm",
+      "unit": "mm",
+      "comment": "Derived: Worm's +Y stub end.",
+      "model": false
+    },
+    {
+      "name": "y_mf",
+      "expr": "y_se + 25 mm",
+      "unit": "mm",
+      "comment": "Derived: Motor face: the motor shaft's tip 1 mm short of the worm's stub.",
+      "model": false
+    },
+    {
+      "name": "ax",
+      "expr": "brg_id/2 - axle_clear",
+      "unit": "mm",
+      "comment": "Derived: Worm stub and stub axle radius.",
+      "model": false
+    },
+    {
+      "name": "x0",
+      "expr": "-(R_r + 15.5 mm)",
+      "unit": "mm",
+      "comment": "Derived: Floor's -X and -Y edge.",
+      "model": false
+    },
+    {
+      "name": "x1",
+      "expr": "max(R_r + 15.5 mm, a + 30 mm)",
+      "unit": "mm",
+      "comment": "Derived: Floor's +X edge.",
+      "model": false
+    },
+    {
+      "name": "y1",
+      "expr": "max(R_r + 15.5 mm, y_mf + motor_len + 5 mm)",
+      "unit": "mm",
+      "comment": "Derived: Floor's +Y edge.",
+      "model": false
+    },
+    {
+      "name": "cr",
+      "expr": "shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Coupler's motor bore radius.",
+      "model": false
+    },
+    {
+      "name": "cf",
+      "expr": "flat_d - shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Coupler motor bore's flat.",
+      "model": false
+    },
+    {
+      "name": "wr",
+      "expr": "brg_id/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Coupler's worm bore radius.",
+      "model": false
+    },
+    {
+      "name": "wf",
+      "expr": "3.5 mm + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Coupler worm bore's flat.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "2*ax",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "brg_d1 - 0.2 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "2*rf1",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d11",
+      "expr": "brg_d1 - 0.2 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "2*ax",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d51",
+      "expr": "coup_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d61",
+      "expr": "brg_od + brg_clear",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d64",
+      "expr": "shoulder_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d67",
+      "expr": "brg_od + brg_clear",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d70",
+      "expr": "shoulder_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Worm Stub 1",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.95,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 7.9,
+            "param": "d2"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Worm Stub 1",
+      "suppressed": false,
+      "body_names": [
+        "Worm"
+      ],
+      "requested_body_names": [
+        "Worm"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "brg_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Worm Spacer 1",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "brg_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.0,
+            "param": "d5"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Worm Spacer 1",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0.5 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Worm Core",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "brg_w + 0.5 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.125,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 16.25,
+            "param": "d8"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Worm Core",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*y_blk - 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Worm Spacer 2",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "2*y_blk + brg_w - 0.5 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.0,
+            "param": "d11"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Worm Spacer 2",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "0.5 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Worm Stub 2",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "2*y_blk + brg_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.95,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 7.9,
+            "param": "d14"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Worm Stub 2",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "y_se - y_blk",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Worm Flat",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "2*y_blk + 17 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.5, -4.95],
+            "fixed": true,
+            "exprs": {
+              "y": "-ax - 1 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.95, -4.95],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [4.95, 4.95],
+            "fixed": true,
+            "exprs": {
+              "x": "ax + 1 mm",
+              "y": "ax + 1 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.5, 4.95],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Worm Flat",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "y_se - y_blk - 10 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Thread Section",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-8.125, 15.096692259691624],
+            "fixed": true,
+            "exprs": {
+              "x": "-rf1",
+              "y": "(y_c - 3*p_ax) - (s0 - (rf1 - r1)*tn)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-11.5, 16.325091800340058],
+            "fixed": true,
+            "exprs": {
+              "x": "-ra1",
+              "y": "(y_c - 3*p_ax) - (s0 - (ra1 - r1)*tn)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-11.5, 17.489375587733793],
+            "fixed": true,
+            "exprs": {
+              "x": "-ra1",
+              "y": "(y_c - 3*p_ax) + (s0 - (ra1 - r1)*tn)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.125, 18.71777512838223],
+            "fixed": true,
+            "exprs": {
+              "x": "-rf1",
+              "y": "(y_c - 3*p_ax) + (s0 - (rf1 - r1)*tn)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Worm Thread",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "type": "coil",
+      "base": [
+        "0 mm",
+        "(y_c - 3*p_ax)",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "sketch": 13,
+      "pitch": "p_ax",
+      "turns": "revs",
+      "section": "circular",
+      "operation": "join",
+      "targets": [
+        "Worm"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Worm to its axis",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "move",
+      "bodies": [
+        "Worm"
+      ],
+      "translate": [
+        "a",
+        "-y_c",
+        "z_m"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Block Cap 1",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-18.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-blk_hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [18.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [18.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "blk_hw",
+              "y": "0 mm + blk_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-18.0, 9.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Block Cap 1",
+      "suppressed": false,
+      "body_names": [
+        "Block Cap 1"
+      ],
+      "requested_body_names": [
+        "Block Cap 1"
+      ],
+      "param_names": [
+        "d25"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cap_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 18,
+      "name": "Block Cap 1 Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27",
+        "d28",
+        "d29"
+      ],
+      "face_names": [
+        "F17:top"
+      ],
+      "participants": [
+        "Block Cap 1"
+      ],
+      "type": "hole",
+      "position": [-14.5, 4.5, 15.0],
+      "at": [
+        "-14.5 mm",
+        "0 mm + blk_t/2",
+        "cap_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cap_h",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "4 mm"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Block Cap 1 Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d30",
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "face_names": [
+        "F17:top"
+      ],
+      "participants": [
+        "Block Cap 1"
+      ],
+      "type": "hole",
+      "position": [14.5, 4.5, 15.0],
+      "at": [
+        "14.5 mm",
+        "0 mm + blk_t/2",
+        "cap_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cap_h",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "4 mm"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Block Cap 2",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-18.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-blk_hw",
+              "y": "-blk_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [18.0, -9.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [18.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "blk_hw",
+              "y": "-blk_t + blk_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-18.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Block Cap 2",
+      "suppressed": false,
+      "body_names": [
+        "Block Cap 2"
+      ],
+      "requested_body_names": [
+        "Block Cap 2"
+      ],
+      "param_names": [
+        "d35"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cap_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 22,
+      "name": "Block Cap 2 Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37",
+        "d38",
+        "d39"
+      ],
+      "face_names": [
+        "F21:top"
+      ],
+      "participants": [
+        "Block Cap 2"
+      ],
+      "type": "hole",
+      "position": [-14.5, -4.5, 15.0],
+      "at": [
+        "-14.5 mm",
+        "-blk_t + blk_t/2",
+        "cap_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cap_h",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "4 mm"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Block Cap 2 Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41",
+        "d42",
+        "d43"
+      ],
+      "face_names": [
+        "F21:top"
+      ],
+      "participants": [
+        "Block Cap 2"
+      ],
+      "type": "hole",
+      "position": [14.5, -4.5, 15.0],
+      "at": [
+        "14.5 mm",
+        "-blk_t + blk_t/2",
+        "cap_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cap_h",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "4 mm"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Cap 1 to its block",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45",
+        "d46"
+      ],
+      "type": "move",
+      "bodies": [
+        "Block Cap 1"
+      ],
+      "translate": [
+        "a",
+        "y_blk",
+        "z_m"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Cap 2 to its block",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48",
+        "d49"
+      ],
+      "type": "move",
+      "bodies": [
+        "Block Cap 2"
+      ],
+      "translate": [
+        "a",
+        "-y_blk",
+        "z_m"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Coupler Body",
+      "suppressed": false,
+      "param_names": [
+        "d50"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 16.0,
+            "param": "d51"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "Coupler Body",
+      "suppressed": false,
+      "body_names": [
+        "Coupler"
+      ],
+      "requested_body_names": [
+        "Coupler"
+      ],
+      "param_names": [
+        "d52"
+      ],
+      "type": "extrude",
+      "sketch": 26,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "33 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 28,
+      "name": "Coupler Worm Bore",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.55, 1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + wf",
+              "y": "0 mm + sqrt(wr^2 - wf^2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.55, -1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + wf",
+              "y": "0 mm - sqrt(wr^2 - wf^2)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-4.05, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - wr"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.55, -1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + wf",
+              "y": "0 mm - sqrt(wr^2 - wf^2)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [3.55, 1.949358868961793],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + wf",
+              "y": "0 mm + sqrt(wr^2 - wf^2)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 2,
+          "l": 1,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 29,
+      "name": "Coupler Worm Bore",
+      "suppressed": false,
+      "param_names": [
+        "d54"
+      ],
+      "type": "extrude",
+      "sketch": 28,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "11.5 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Coupler"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Coupler Motor Bore",
+      "suppressed": false,
+      "param_names": [
+        "d55"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "11.5 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [2.05, 1.51657508881031],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + cf",
+              "y": "0 mm + sqrt(cr^2 - cf^2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [2.05, -1.51657508881031],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + cf",
+              "y": "0 mm - sqrt(cr^2 - cf^2)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-2.55, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - cr"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [2.05, -1.51657508881031],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + cf",
+              "y": "0 mm - sqrt(cr^2 - cf^2)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [2.05, 1.51657508881031],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + cf",
+              "y": "0 mm + sqrt(cr^2 - cf^2)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 2,
+          "l": 1,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 31,
+      "name": "Coupler Motor Bore",
+      "suppressed": false,
+      "param_names": [
+        "d56"
+      ],
+      "type": "extrude",
+      "sketch": 30,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "21.5 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Coupler"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Coupler to the worm",
+      "suppressed": false,
+      "param_names": [
+        "d57",
+        "d58",
+        "d59"
+      ],
+      "type": "move",
+      "bodies": [
+        "Coupler"
+      ],
+      "translate": [
+        "a",
+        "y_blk + 10 mm",
+        "z_m"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Worm Seat 1 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "y_blk"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [40.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "a",
+              "y": "-z_m"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 11.05,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 22.1,
+            "param": "d61"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Worm Seat 1 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d62"
+      ],
+      "type": "extrude",
+      "sketch": 33,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "brg_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Block Cap 1"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Worm Shoulder 1 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d63"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "y_blk + brg_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [40.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "a",
+              "y": "-z_m"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 16.0,
+            "param": "d64"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Worm Shoulder 1 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d65"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Block Cap 1"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Worm Seat 2 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d66"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-y_blk - brg_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [40.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "a",
+              "y": "-z_m"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 11.05,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 22.1,
+            "param": "d67"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 38,
+      "name": "Worm Seat 2 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d68"
+      ],
+      "type": "extrude",
+      "sketch": 37,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "brg_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Block Cap 2"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Worm Shoulder 2 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d69"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-y_blk - 9 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [40.0, -27.0],
+            "fixed": true,
+            "exprs": {
+              "x": "a",
+              "y": "-z_m"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 16.0,
+            "param": "d70"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 40,
+      "name": "Worm Shoulder 2 Cap",
+      "suppressed": false,
+      "param_names": [
+        "d71"
+      ],
+      "type": "extrude",
+      "sketch": 39,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Block Cap 2"
+      ]
+    }
+  ],
+  "next_id": 41,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bl",
+    "brg_clear",
+    "platter_d",
+    "shaft_clear",
+    "z_w"
+  ],
+  "print_faces": {
+    "Block Cap 1": {
+      "body": "Block Cap 1",
+      "origin_feature": 17,
+      "name": "F17:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 15.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 16,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Block Cap 2": {
+      "body": "Block Cap 2",
+      "origin_feature": 21,
+      "name": "F21:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 15.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 20,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Coupler": {
+      "body": "Coupler",
+      "origin_feature": 27,
+      "name": "F27:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 26,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Worm": {
+      "body": "Worm",
+      "origin_feature": 2,
+      "name": "F2:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

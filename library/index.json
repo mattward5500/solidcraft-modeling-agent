@@ -4373,6 +4373,82 @@
         "travel",
         "key_margin"
       ]
+    },
+    {
+      "id": "worm-drive-turntable",
+      "name": "Worm drive turntable",
+      "summary": "A lazy-Susan turntable driven by a worm: the platter rides on three 623 rollers at its rim and carries a helical worm wheel on three screws, located radially by a 608 on a stub axle. A single-start worm with its own 8 mm stubs runs in two 608s held in split blocks, coupled to a NEMA 17 on the base's bracket. The wheel's tooth count sets the ratio, and the centre distance, the worm, its blocks and the motor follow it.",
+      "teaches": "Making a worm pair parametric: the worm thread is a trapezoid coiled round its core, the wheel's teeth an involute outline patterned in its sketch and swept up the axis with the worm's lead angle as twist, so the wheel's tooth count drives the centre distance and everything mounted on the worm's side follows, while the platter, the rollers and every height stay put. Also: a lazy Susan that takes the load on rim rollers and leaves the centre bearing to locate only; a worm carried in its own bearings in split blocks so the wheel can pass the motor; a lead angle small enough that the worm should hold the platter.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Coil a trapezoid section for a worm and sweep a patterned involute outline with the lead angle as twist for its wheel; set the centre distance from the two pitch radii and move the worm, its bearings and its motor with it; carry axial load on rollers at the rim and locate radially at the centre; give the worm its own bearings when the motor would foul the wheel; keep the lead angle under the friction angle for self-locking, and test it.",
+      "related": [
+        "motorized-display-turntable",
+        "nema17-planetary-gearbox",
+        "bearing-pillow-block",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "turntable",
+        "lazy susan",
+        "worm",
+        "worm wheel",
+        "worm gear",
+        "helical",
+        "self-locking",
+        "nema 17",
+        "stepper",
+        "608 bearing",
+        "623 bearing",
+        "rollers",
+        "coupler",
+        "split bearing block",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Worm pair: module 1.5, single start, worm pitch diameter 20 mm (lead angle 4.29 degrees), wheel z_w teeth (30 to 50), centre distance 10 mm + 0.75 mm x z_w, 0.1 mm backlash on each",
+        "Worm in two 608s on 7.9 mm stubs, each seat split between a lower block on the base and a cap held by two M3 x 16 into inserts",
+        "Coupler: 8 mm D bore on the worm's stub and 5 mm D bore on the motor's shaft, both press fits",
+        "NEMA 17 on the base's bracket: pilot boss in a 22.4 mm hole, four M3 x 8",
+        "Platter on three 623 rollers at 69.5 mm radius, each on an M3 x 16 into a radial insert in its post; wheel to platter by a 20 mm spigot and three M3 x 8 into inserts",
+        "608 in the wheel's hub on the base's stub axle, its inner ring 1 mm clear of the column: radial location only"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.coil with a sketch section (worm thread)",
+        "solid.sweep with twist along a straight path (helical wheel teeth)",
+        "sketch.pattern.circular with an expression count and a fixed centre (wheel outline)",
+        "parameter expressions with tan, atan, acos, cos, sqrt and max",
+        "sketches on XZ planes and on a plane given by origin and directions (radial roller bosses)",
+        "sketch.arc.three_point (D bores)",
+        "solid.extrude join and cut, one cut through two bodies (split seats)",
+        "solid.hole simple and counterbore, radial holes",
+        "solid.move translate and rotate (worm set, mesh check through a turn, exploded build)",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/worm-drive-turntable",
+      "parameters": [
+        "z_w",
+        "platter_d",
+        "bl",
+        "brg_clear",
+        "axle_clear",
+        "shaft_clear",
+        "spig_clear"
+      ]
     }
   ]
 }
