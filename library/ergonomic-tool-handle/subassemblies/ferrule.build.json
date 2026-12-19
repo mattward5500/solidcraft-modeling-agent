@@ -1,0 +1,305 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grip_l",
+    "expression": "110 mm",
+    "comment": "Grip length, the shoulder behind the ferrule to the back end. Range 90 to 130 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_neck",
+    "expression": "10 mm",
+    "comment": "Grip half-width at the neck, behind the ferrule. Range 9 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_belly",
+    "expression": "15 mm",
+    "comment": "Grip half-width at the belly, its widest point. Range 12 to 17 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_end",
+    "expression": "12 mm",
+    "comment": "Grip half-width at the back end. Range 10 to 14 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "belly_f",
+    "expression": "0.65",
+    "comment": "Belly position as a share of the grip length from the neck. Range 0.5 to 0.75.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flat_k",
+    "expression": "0.85",
+    "comment": "Section depth (Z) as a share of its width (Y): below 1 flattens the grip so it doesn't roll. Range 0.75 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fer_od",
+    "expression": "15.875 mm",
+    "comment": "Fixed: ferrule outside diameter, 1/2 in Type L copper tube (0.625 in, CDA table 14.2b)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fer_id",
+    "expression": "13.843 mm",
+    "comment": "Fixed: ferrule inside diameter, 1/2 in Type L copper tube (0.545 in, CDA table 14.2b); the seat's diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fer_l",
+    "expression": "12 mm",
+    "comment": "Fixed: ferrule length, cut from the tube; the seat's length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_af",
+    "expression": "6.35 mm",
+    "comment": "Fixed: 1/4 in hex bit across flats (DIN ISO 1173, 6.3 drive)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_c",
+    "expression": "0.1 mm",
+    "comment": "Fixed: hex bore clearance across flats."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_depth",
+    "expression": "15 mm",
+    "comment": "Fixed: hex bore depth from the front."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bit_l",
+    "expression": "25 mm",
+    "comment": "Fixed: bit length (Wera 1/4 in bits, 25 mm overall)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_d",
+    "expression": "6 mm",
+    "comment": "Fixed: magnet diameter (6 x 2 mm disc, inventory)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_t",
+    "expression": "2 mm",
+    "comment": "Fixed: magnet thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_c",
+    "expression": "0.1 mm",
+    "comment": "Fixed: magnet pocket clearance on the diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_round",
+    "expression": "4 mm",
+    "comment": "Fixed: round on the back end's edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x0",
+    "expression": "fer_l",
+    "comment": "Derived: the shoulder, where the grip starts."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x1",
+    "expression": "fer_l + grip_l",
+    "comment": "Derived: the back end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xb",
+    "expression": "fer_l + grip_l * belly_f",
+    "comment": "Derived: the belly."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_r",
+    "expression": "(hex_af + hex_c) / sqrt(3)",
+    "comment": "Derived: hex bore's corner radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Ferrule",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2 * (fer_od / 2)"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2 * (fer_id / 2)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Ferrule",
+    "distance": "fer_l",
+    "name": "Ferrule",
+    "body_name": "Ferrule"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Bit",
+    "offset": "hex_depth - bit_l"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "(hex_af / sqrt(3)) * cos(0 deg)",
+      "(hex_af / sqrt(3)) * sin(0 deg)"
+     ],
+     [
+      "(hex_af / sqrt(3)) * cos(60 deg)",
+      "(hex_af / sqrt(3)) * sin(60 deg)"
+     ],
+     [
+      "(hex_af / sqrt(3)) * cos(120 deg)",
+      "(hex_af / sqrt(3)) * sin(120 deg)"
+     ],
+     [
+      "(hex_af / sqrt(3)) * cos(180 deg)",
+      "(hex_af / sqrt(3)) * sin(180 deg)"
+     ],
+     [
+      "(hex_af / sqrt(3)) * cos(240 deg)",
+      "(hex_af / sqrt(3)) * sin(240 deg)"
+     ],
+     [
+      "(hex_af / sqrt(3)) * cos(300 deg)",
+      "(hex_af / sqrt(3)) * sin(300 deg)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Bit",
+    "distance": "bit_l",
+    "name": "Bit",
+    "body_name": "Bit"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Magnet",
+    "offset": "hex_depth"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2 * (mag_d / 2)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Magnet",
+    "distance": "mag_t",
+    "name": "Magnet",
+    "body_name": "Magnet"
+   }
+  }
+ ]
+}

@@ -1,0 +1,681 @@
+{
+  "id": "ergonomic-tool-handle",
+  "name": "Ergonomic tool handle",
+  "summary": "A screwdriver handle for 1/4 in hex bits: an elliptical grip swept along the axis and scaled by a spline rail (neck, belly, end), a seat for a copper ferrule cut from 1/2 in Type L tube, a hex bore and a 6 x 2 mm magnet that holds the bit.",
+  "teaches": "A grip with a varying section as one solid.sweep: an ellipse swept along a straight path with one spline rail, so the section scales with the rail's distance from the axis; every interface (ferrule seat, hex bore, magnet pocket) measured from the front face, so changing the grip's length moves only the back end.",
+  "use_for": [
+    "freeform-product-shell",
+    "replacement-part"
+  ],
+  "take_from_it": "Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess.",
+  "related": [
+    "lofted-freeform-shell",
+    "knob-on-shaft",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "handle",
+    "grip",
+    "screwdriver",
+    "tool handle",
+    "sweep",
+    "spline",
+    "rail",
+    "ferrule",
+    "hex bit",
+    "magnet",
+    "ergonomic",
+    "fdm"
+  ],
+  "interfaces": [
+    "Ferrule on the seat: a 12 mm length of 1/2 in Type L copper tube (OD 15.875, ID 13.843 mm) on a 13.843 mm seat, line to line; its front flush with the seat's front at X = 0, its back against the grip's shoulder (neck 9 to 12 mm, over the tube's 7.94 mm)",
+    "Bit in the bore: 1/4 in hex (6.35 mm across flats), 25 mm long, in a 6.45 mm hex bore 15 mm deep; 10 mm of the bit stands out",
+    "Magnet: a 6 x 2 mm disc in a 6.1 x 2 mm pocket under the bore, holding the bit's end"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.spline.fit_point rail",
+    "sketch.ellipse section",
+    "solid.sweep with one rail",
+    "solid.extrude join and cut on YZ planes",
+    "solid.fillet on the swept body's back edge",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "grip_l",
+      "default": 110,
+      "min": 90,
+      "max": 130,
+      "unit": "mm",
+      "purpose": "Grip length, shoulder to back end; the ferrule seat stays fixed",
+      "source": "Proposed default"
+    },
+    {
+      "name": "r_neck",
+      "default": 10,
+      "min": 9,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Grip half-width behind the ferrule",
+      "source": "Proposed default; over the ferrule's 7.94 mm radius"
+    },
+    {
+      "name": "r_belly",
+      "default": 15,
+      "min": 12,
+      "max": 17,
+      "unit": "mm",
+      "purpose": "Grip half-width at its widest",
+      "source": "Proposed default"
+    },
+    {
+      "name": "r_end",
+      "default": 12,
+      "min": 10,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Grip half-width at the back end",
+      "source": "Proposed default"
+    },
+    {
+      "name": "belly_f",
+      "default": 0.65,
+      "min": 0.5,
+      "max": 0.75,
+      "unit": "",
+      "purpose": "Belly position as a share of the grip length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "flat_k",
+      "default": 0.85,
+      "min": 0.75,
+      "max": 1,
+      "unit": "",
+      "purpose": "Section depth as a share of its width (1 is round)",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Handle",
+      "volume_mm3": 55090.722,
+      "bbox_min": [
+        0.0,
+        -15.085,
+        -12.822
+      ],
+      "bbox_max": [
+        122.0,
+        15.085,
+        12.822
+      ],
+      "note": "Reviewed build: a spline sweep. Cross-checked by xcheck.py (natural cubic spline through the rail's points, elliptical slices) within 0.07%; the round on the elliptical back edge is not worked exactly",
+      "rel_tol": 0.001
+    },
+    {
+      "case": {},
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {},
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {},
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "grip_l": "90 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 45268.229,
+      "bbox_min": [
+        0.0,
+        -15.085,
+        -12.822
+      ],
+      "bbox_max": [
+        102.0,
+        15.085,
+        12.822
+      ],
+      "note": "Reviewed build: a spline sweep. Cross-checked by xcheck.py (natural cubic spline through the rail's points, elliptical slices) within 0.07%; the round on the elliptical back edge is not worked exactly",
+      "rel_tol": 0.001
+    },
+    {
+      "case": {
+        "grip_l": "90 mm"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "grip_l": "90 mm"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "grip_l": "90 mm"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "grip_l": "130 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 64915.35,
+      "bbox_min": [
+        0.0,
+        -15.085,
+        -12.822
+      ],
+      "bbox_max": [
+        142.0,
+        15.085,
+        12.822
+      ],
+      "note": "Reviewed build: a spline sweep. Cross-checked by xcheck.py (natural cubic spline through the rail's points, elliptical slices) within 0.07%; the round on the elliptical back edge is not worked exactly",
+      "rel_tol": 0.001
+    },
+    {
+      "case": {
+        "grip_l": "130 mm"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "grip_l": "130 mm"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "grip_l": "130 mm"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "r_belly": "17 mm",
+        "r_end": "14 mm",
+        "belly_f": "0.5",
+        "flat_k": "1"
+      },
+      "body": "Handle",
+      "volume_mm3": 81313.386,
+      "bbox_min": [
+        0.0,
+        -17.135,
+        -17.135
+      ],
+      "bbox_max": [
+        122.0,
+        17.135,
+        17.135
+      ],
+      "note": "Reviewed build: a spline sweep. Cross-checked by xcheck.py (natural cubic spline through the rail's points, elliptical slices) within 0.07%; the round on the elliptical back edge is not worked exactly",
+      "rel_tol": 0.001
+    },
+    {
+      "case": {
+        "r_belly": "17 mm",
+        "r_end": "14 mm",
+        "belly_f": "0.5",
+        "flat_k": "1"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "r_belly": "17 mm",
+        "r_end": "14 mm",
+        "belly_f": "0.5",
+        "flat_k": "1"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "r_belly": "17 mm",
+        "r_end": "14 mm",
+        "belly_f": "0.5",
+        "flat_k": "1"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1"
+      },
+      "body": "Handle",
+      "volume_mm3": 50730.39,
+      "bbox_min": [
+        0,
+        -12,
+        -12
+      ],
+      "bbox_max": [
+        122,
+        12,
+        12
+      ],
+      "note": "Hand: a cylinder of the common radius over the grip length, less the back round by Pappus (corner area r^2(1 - pi/4) at r(10 - 3 pi)/(12 - 3 pi) from the corner), plus the ferrule seat, less the hex bore and the magnet pocket"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "90 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 41682.603,
+      "bbox_min": [
+        0,
+        -12,
+        -12
+      ],
+      "bbox_max": [
+        102,
+        12,
+        12
+      ],
+      "note": "Hand: a cylinder of the common radius over the grip length, less the back round by Pappus (corner area r^2(1 - pi/4) at r(10 - 3 pi)/(12 - 3 pi) from the corner), plus the ferrule seat, less the hex bore and the magnet pocket"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "90 mm"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "90 mm"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "90 mm"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "130 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 59778.177,
+      "bbox_min": [
+        0,
+        -12,
+        -12
+      ],
+      "bbox_max": [
+        142,
+        12,
+        12
+      ],
+      "note": "Hand: a cylinder of the common radius over the grip length, less the back round by Pappus (corner area r^2(1 - pi/4) at r(10 - 3 pi)/(12 - 3 pi) from the corner), plus the ferrule seat, less the hex bore and the magnet pocket"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "130 mm"
+      },
+      "body": "Ferrule",
+      "volume_mm3": 569.134,
+      "bbox_min": [
+        0,
+        -7.938,
+        -7.938
+      ],
+      "bbox_max": [
+        12,
+        7.938,
+        7.938
+      ],
+      "note": "Hand: Tube from CDA table 14.2b (1/2 in Type L: 15.875 / 13.843 mm) times its 12 mm length; front at X = 0 at every length"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "130 mm"
+      },
+      "body": "Bit",
+      "volume_mm3": 873.008,
+      "bbox_min": [
+        -10,
+        -3.666,
+        -3.175
+      ],
+      "bbox_max": [
+        15,
+        3.666,
+        3.175
+      ],
+      "note": "Hand: Hexagon (sqrt(3)/2 * 6.35^2) times 25 mm, seated on the bore's bottom at 15 mm"
+    },
+    {
+      "case": {
+        "r_neck": "12 mm",
+        "r_belly": "12 mm",
+        "r_end": "12 mm",
+        "flat_k": "1",
+        "grip_l": "130 mm"
+      },
+      "body": "Magnet",
+      "volume_mm3": 56.549,
+      "bbox_min": [
+        15,
+        -3.0,
+        -3.0
+      ],
+      "bbox_max": [
+        17,
+        3.0,
+        3.0
+      ],
+      "note": "Hand: Cylinder 6 x 2 mm in its pocket under the bit"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "6x2-disc-magnet",
+      "quantity": 1,
+      "role": "Holds the bit in the hex bore"
+    }
+  ],
+  "sources": [
+    "Ferrule: 1/2 in Type L copper tube, OD 0.625 in (15.875 mm), ID 0.545 in (13.843 mm), wall 0.040 in, Copper Development Association, Copper Tube Handbook table 14.2b (https://copper.org/applications/plumbing/cth/technical-data/tables/cth_table2b.php); cut to 12 mm, not an inventory part",
+    "Bit: 1/4 in hexagon, 25 mm overall, for holders to DIN ISO 1173 D 6.3, e.g. Wera 05056174001 (https://uk.rs-online.com/web/p/screwdriver-bits/2665963)",
+    "Magnet: 6 x 2 mm N52 disc from hardware/INVENTORY.md; hex bore and pocket clearances from library/fit-test-coupon",
+    "The grip outline, section and sizes were set for this entry and are original",
+    "Assumed: the ferrule is pressed on line to line (tune the seat with the fit test coupon); the magnet holds the bit. Untested: grip comfort, torque the printed hex bore takes"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
