@@ -30,6 +30,7 @@ Tool, card and gift boxes with hinges, stops and latches.
 | --- | --- | --- |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -52,6 +53,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 
@@ -86,6 +88,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -340,6 +343,20 @@ A shelled box and a flat lid joined by a five-knuckle pin hinge behind the back 
 - **Related:** box-with-lift-off-lid, snap-fit-latch, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [hinged-box-with-latch/](hinged-box-with-latch/)
+
+### Hinged tool case with inserts
+
+Folder and id: `hinged-tool-case-with-inserts`
+
+A printed tool case: a bottom shell and a deep lid joined by a five-knuckle printed pin hinge, closed by two snap latches, located by a lip on the lid, with three removable organizer trays on a grid. Inside size and grid are parameters.
+
+- **Teaches:** Assembling a case from library pieces: the hinge and catch of hinged-box-with-latch and the arm of snap-fit-latch on two shells, alignment (the lid lip) kept apart from retention (the latches), the hinge axis set on the parting plane so a deep lid swings clear, and trays laid out on a grid that one pair of counts drives.
+- **Use for:** hinged-box, organizer-system, multi-part-printed-assembly
+- **Parameters:** `inner_l`, `inner_w`, `inner_h`, `lid_h`, `wall`, `corner_r`, `lip_h`, `lip_clear`, `knuckle_od`, `pin_d`, `pin_clear`, `pin_hold`, `knuckle_gap`, `hinge_gap`, `latch_w`, `beam_len`, `beam_t`, `hook_depth`, `lead_in_angle`, `slot_clear`, `snap_gap`, `cols`, `rows`, `insert_clear`, `insert_wall`
+- **SolidCraft features:** sketch.rectangle.rounded, solid.extrude cut to a floor, sketch.line closed polyline, solid.extrude symmetric on offset YZ planes, solid.extrude cut through_all, sketch.circle.center, solid.move rotation (swing check), solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** hinged-box-with-latch, snap-fit-latch, fit-test-coupon, gridfinity-bin-and-baseplate, box-with-lift-off-lid
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [hinged-tool-case-with-inserts/](hinged-tool-case-with-inserts/)
 
 ### Knob on shaft
 
