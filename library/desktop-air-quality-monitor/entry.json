@@ -1,0 +1,559 @@
+{
+  "id": "desktop-air-quality-monitor",
+  "name": "Desktop air-quality monitor",
+  "summary": "A desktop air-quality monitor in three printed parts: a vented front shell, a removable sensor-and-controller tray that slides in from the back on rails, and a rear cover with a USB cable notch, built round a particulate-sensor module envelope (PMS5003 defaults), a controller-board envelope and a right-angle USB-C plug.",
+  "teaches": "Splitting a product so one module can be swapped without touching the exterior: the module's size drives only the tray's cradle, the tray sits at a fixed depth set by the largest module, the air path is a centreline plus keep-out boxes between the module's ports and the vents, and the tray slides out the back for service while the cable stays plugged in.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly",
+    "sensor-product"
+  ],
+  "take_from_it": "Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off.",
+  "related": [
+    "smart-sensor-node",
+    "electronics-enclosure",
+    "raspberry-pi-4-case-with-fan",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "snap-fit-latch"
+  ],
+  "tags": [
+    "air quality",
+    "particulate sensor",
+    "pms5003",
+    "airgradient",
+    "tray",
+    "sensor swap",
+    "vents",
+    "airflow",
+    "usb cable",
+    "service",
+    "assembly",
+    "exploded",
+    "subassemblies"
+  ],
+  "interfaces": [
+    "Tray to shell: four tongues on the tray slide along four rail-rib pairs on the side walls from the back (location), stopped at the front by four stop blocks; the cover holds the tray forward (retention)",
+    "Sensor module to tray: rails on both sides (location), lips over its front face and rests under it (retention); inserted from the top, its two port ends open to the vents",
+    "Controller board to tray: four M2.5 x 6 screws into four M2.5 x 4.0 heat-set inserts in standoffs on the tray's back",
+    "Rear cover to shell: lip in the opening (location), two M3 x 8 into M3 x 5.7 inserts in side pads (retention)",
+    "USB cable: right-angle USB-C plug on the board's lower edge, cable out the back through a notch open to the cover's bottom edge",
+    "Air path: bottom-wall slots, sensor inlet port, outlet port, top-wall slots"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.two_point",
+    "sketch.circle.center",
+    "sketch.slot.center_to_center",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore",
+    "parts.insert (at, and point with direction)",
+    "solid.move (assembly paths)",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "in_w",
+      "default": 80,
+      "min": 70,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Inside width of the shell",
+      "source": "Proposed default: the 52 mm assumed board plus the tray's rails and tongues"
+    },
+    {
+      "name": "in_h",
+      "default": 100,
+      "min": 90,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Inside height of the shell",
+      "source": "Proposed default: the largest sensor module (60 mm) with 15 mm of air path above and below at the minimum"
+    },
+    {
+      "name": "in_d",
+      "default": 52,
+      "min": 52,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Inside depth of the shell",
+      "source": "Proposed default: sensor, tray, standoffs, board and its tallest parts, with 6 mm to the cover's lip"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 2,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Shell wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "sm_l",
+      "default": 50,
+      "min": 40,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Sensor module length, port end to port end (swap parameter)",
+      "source": "Plantower PMS5003 manual: 50 x 38 x 21 mm physical size (DigiKey datasheet page); range bounds are proposed"
+    },
+    {
+      "name": "sm_w",
+      "default": 38,
+      "min": 30,
+      "max": 45,
+      "unit": "mm",
+      "purpose": "Sensor module width (swap parameter)",
+      "source": "Plantower PMS5003 manual: 38 mm; range bounds are proposed"
+    },
+    {
+      "name": "sm_h",
+      "default": 21,
+      "min": 15,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "Sensor module thickness (swap parameter)",
+      "source": "Plantower PMS5003 manual: 21 mm; range bounds are proposed"
+    },
+    {
+      "name": "sm_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Clearance per side, sensor module to cradle rails",
+      "source": "Proposed default"
+    },
+    {
+      "name": "carrier_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance, tray tongues to rail ribs",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "cover_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance per side, cover lip to shell opening",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "usb_clear",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Clearance per side round the USB cable in the cover notch",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_w",
+      "default": 2.4,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Vent slot width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_pitch",
+      "default": 7,
+      "min": 5,
+      "max": 9,
+      "unit": "mm",
+      "purpose": "Distance between vent slots",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Front Shell",
+      "volume_mm3": 67941.033,
+      "bbox_min": [
+        -42.4,
+        0.0,
+        -0.0
+      ],
+      "bbox_max": [
+        42.4,
+        54.4,
+        104.8
+      ],
+      "note": "Defaults. Hand-derived: Front Shell = block 84.8x104.8x54.4 - cavity 80x100x52 - 10 vent slots (stadium 20x2.4 + pi*1.2^2, times 2.4 wall) + 8 rail ribs (3x1.6x20) + 4 stops (3x6.8x1.6) + 2 pads (8x8x8) - 2 insert holes (pi*2^2*7). Sensor Tray = plate 73.4x99.4x2.4 + tongues + cradle rails, lips, rests + 4 standoffs (pi*3.9^2*5) - 4 insert holes (pi*2^2*4.4). Rear Cover = plate 84.8x104.8x5 + lip ring - pad notches - 2 counterbored holes - USB notch (6.5 wide, to Z 17.65)."
+    },
+    {
+      "case": {},
+      "body": "Sensor Tray",
+      "volume_mm3": 24202.608,
+      "bbox_min": [
+        -39.7,
+        6.8,
+        2.7
+      ],
+      "bbox_max": [
+        39.7,
+        39.4,
+        102.1
+      ],
+      "note": "Defaults. Hand-derived: Front Shell = block 84.8x104.8x54.4 - cavity 80x100x52 - 10 vent slots (stadium 20x2.4 + pi*1.2^2, times 2.4 wall) + 8 rail ribs (3x1.6x20) + 4 stops (3x6.8x1.6) + 2 pads (8x8x8) - 2 insert holes (pi*2^2*7). Sensor Tray = plate 73.4x99.4x2.4 + tongues + cradle rails, lips, rests + 4 standoffs (pi*3.9^2*5) - 4 insert holes (pi*2^2*4.4). Rear Cover = plate 84.8x104.8x5 + lip ring - pad notches - 2 counterbored holes - USB notch (6.5 wide, to Z 17.65)."
+    },
+    {
+      "case": {},
+      "body": "Rear Cover",
+      "volume_mm3": 45739.656,
+      "bbox_min": [
+        -42.4,
+        50.4,
+        0.0
+      ],
+      "bbox_max": [
+        42.4,
+        59.4,
+        104.8
+      ],
+      "note": "Defaults. Hand-derived: Front Shell = block 84.8x104.8x54.4 - cavity 80x100x52 - 10 vent slots (stadium 20x2.4 + pi*1.2^2, times 2.4 wall) + 8 rail ribs (3x1.6x20) + 4 stops (3x6.8x1.6) + 2 pads (8x8x8) - 2 insert holes (pi*2^2*7). Sensor Tray = plate 73.4x99.4x2.4 + tongues + cradle rails, lips, rests + 4 standoffs (pi*3.9^2*5) - 4 insert holes (pi*2^2*4.4). Rear Cover = plate 84.8x104.8x5 + lip ring - pad notches - 2 counterbored holes - USB notch (6.5 wide, to Z 17.65)."
+    },
+    {
+      "case": {
+        "in_w": "100 mm",
+        "in_h": "120 mm",
+        "in_d": "70 mm",
+        "wall": "3.2 mm",
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm",
+        "sm_clear": "1 mm",
+        "carrier_clear": "0.5 mm",
+        "cover_clear": "0.5 mm",
+        "usb_clear": "2 mm",
+        "vent_w": "3 mm",
+        "vent_pitch": "9 mm"
+      },
+      "body": "Front Shell",
+      "volume_mm3": 144763.188,
+      "bbox_min": [
+        -53.2,
+        0.0,
+        -0.0
+      ],
+      "bbox_max": [
+        53.2,
+        73.2,
+        126.4
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "100 mm",
+        "in_h": "120 mm",
+        "in_d": "70 mm",
+        "wall": "3.2 mm",
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm",
+        "sm_clear": "1 mm",
+        "carrier_clear": "0.5 mm",
+        "cover_clear": "0.5 mm",
+        "usb_clear": "2 mm",
+        "vent_w": "3 mm",
+        "vent_pitch": "9 mm"
+      },
+      "body": "Sensor Tray",
+      "volume_mm3": 35484.104,
+      "bbox_min": [
+        -49.5,
+        3.6,
+        3.7
+      ],
+      "bbox_max": [
+        49.5,
+        40.2,
+        122.7
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "100 mm",
+        "in_h": "120 mm",
+        "in_d": "70 mm",
+        "wall": "3.2 mm",
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm",
+        "sm_clear": "1 mm",
+        "carrier_clear": "0.5 mm",
+        "cover_clear": "0.5 mm",
+        "usb_clear": "2 mm",
+        "vent_w": "3 mm",
+        "vent_pitch": "9 mm"
+      },
+      "body": "Rear Cover",
+      "volume_mm3": 68792.896,
+      "bbox_min": [
+        -53.2,
+        69.2,
+        0.0
+      ],
+      "bbox_max": [
+        53.2,
+        78.2,
+        126.4
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "70 mm",
+        "in_h": "90 mm",
+        "in_d": "52 mm",
+        "wall": "2 mm",
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm",
+        "sm_clear": "0.3 mm",
+        "carrier_clear": "0.15 mm",
+        "cover_clear": "0.15 mm",
+        "usb_clear": "0.5 mm",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "5 mm"
+      },
+      "body": "Front Shell",
+      "volume_mm3": 49129.528,
+      "bbox_min": [
+        -37.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        37.0,
+        54.0,
+        94.0
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "in_w": "70 mm",
+        "in_h": "90 mm",
+        "in_d": "52 mm",
+        "wall": "2 mm",
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm",
+        "sm_clear": "0.3 mm",
+        "carrier_clear": "0.15 mm",
+        "cover_clear": "0.15 mm",
+        "usb_clear": "0.5 mm",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "5 mm"
+      },
+      "body": "Sensor Tray",
+      "volume_mm3": 18236.04,
+      "bbox_min": [
+        -34.85,
+        12.4,
+        2.15
+      ],
+      "bbox_max": [
+        34.85,
+        39.0,
+        91.85
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "in_w": "70 mm",
+        "in_h": "90 mm",
+        "in_d": "52 mm",
+        "wall": "2 mm",
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm",
+        "sm_clear": "0.3 mm",
+        "carrier_clear": "0.15 mm",
+        "cover_clear": "0.15 mm",
+        "usb_clear": "0.5 mm",
+        "vent_w": "1.5 mm",
+        "vent_pitch": "5 mm"
+      },
+      "body": "Rear Cover",
+      "volume_mm3": 35952.976,
+      "bbox_min": [
+        -37.0,
+        50.0,
+        0.0
+      ],
+      "bbox_max": [
+        37.0,
+        59.0,
+        94.0
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm"
+      },
+      "body": "Front Shell",
+      "volume_mm3": 67941.033,
+      "bbox_min": [
+        -42.4,
+        0.0,
+        -0.0
+      ],
+      "bbox_max": [
+        42.4,
+        54.4,
+        104.8
+      ],
+      "note": "Sensor module swap to the largest in the range: shell and cover are unchanged from the defaults (the exterior silhouette stays fixed); only the tray changes"
+    },
+    {
+      "case": {
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm"
+      },
+      "body": "Sensor Tray",
+      "volume_mm3": 26262.608,
+      "bbox_min": [
+        -39.7,
+        2.8,
+        2.7
+      ],
+      "bbox_max": [
+        39.7,
+        39.4,
+        102.1
+      ],
+      "note": "Sensor module swap to the largest in the range: shell and cover are unchanged from the defaults (the exterior silhouette stays fixed); only the tray changes"
+    },
+    {
+      "case": {
+        "sm_l": "60 mm",
+        "sm_w": "45 mm",
+        "sm_h": "25 mm"
+      },
+      "body": "Rear Cover",
+      "volume_mm3": 45739.656,
+      "bbox_min": [
+        -42.4,
+        50.4,
+        0.0
+      ],
+      "bbox_max": [
+        42.4,
+        59.4,
+        104.8
+      ],
+      "note": "Sensor module swap to the largest in the range: shell and cover are unchanged from the defaults (the exterior silhouette stays fixed); only the tray changes"
+    },
+    {
+      "case": {
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm"
+      },
+      "body": "Front Shell",
+      "volume_mm3": 67941.033,
+      "bbox_min": [
+        -42.4,
+        0.0,
+        -0.0
+      ],
+      "bbox_max": [
+        42.4,
+        54.4,
+        104.8
+      ],
+      "note": "Sensor module swap to the smallest in the range: shell and cover are unchanged from the defaults; only the tray changes"
+    },
+    {
+      "case": {
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm"
+      },
+      "body": "Sensor Tray",
+      "volume_mm3": 22076.608,
+      "bbox_min": [
+        -39.7,
+        12.8,
+        2.7
+      ],
+      "bbox_max": [
+        39.7,
+        39.4,
+        102.1
+      ],
+      "note": "Sensor module swap to the smallest in the range: shell and cover are unchanged from the defaults; only the tray changes"
+    },
+    {
+      "case": {
+        "sm_l": "40 mm",
+        "sm_w": "30 mm",
+        "sm_h": "15 mm"
+      },
+      "body": "Rear Cover",
+      "volume_mm3": 45739.656,
+      "bbox_min": [
+        -42.4,
+        50.4,
+        0.0
+      ],
+      "bbox_max": [
+        42.4,
+        59.4,
+        104.8
+      ],
+      "note": "Sensor module swap to the smallest in the range: shell and cover are unchanged from the defaults; only the tray changes"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Cover screws into the pads"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "One in each cover pad"
+    },
+    {
+      "part": "m2.5x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Controller board onto the standoffs"
+    },
+    {
+      "part": "m2.5x4-heat-set-insert",
+      "quantity": 4,
+      "role": "One in each standoff"
+    }
+  ],
+  "sources": [
+    "Plantower PMS5003 series manual (DigiKey-hosted copy), physical size 50 x 38 x 21 mm: https://www.digikey.jp/htmldatasheets/production/2903006/0/0/1/pms5003-series-manual.html",
+    "AirGradient, The AirGradient builds overview (which boards, sensor modules and enclosure files each build uses; nothing copied, no geometry taken): https://www.airgradient.com/documentation/kb/kb-diy-the-airgradient-builds-overview",
+    "Assumed (not given by a source; replace with your parts' drawings): sensor port opening width = module width - 10 mm, centred on both end faces; controller board 52 x 28 x 1.6 mm with holes 46 x 22 mm, 6 mm of tall parts; right-angle USB-C plug 12 x 7 x 14 mm and 4.5 mm cable",
+    "M3 head and insert sizes from hardware/INVENTORY.md; clearances from library/fit-test-coupon; enclosure size, vents and cradle are proposed defaults"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
