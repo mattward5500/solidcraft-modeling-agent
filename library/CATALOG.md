@@ -62,6 +62,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -80,6 +81,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
@@ -98,6 +100,7 @@ Cable clips, channels, winders and pass-throughs.
 | --- | --- | --- |
 | [Cable clip](cable-clip/) | Size a snap-over clip from the held part's diameter: bore = diameter + clearance, mouth = diameter - squeeze, and draw the whole part as one profile extruded along the held part so it prints on its side. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 
 ### Wall mount or hook
 
@@ -153,6 +156,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
@@ -227,6 +231,20 @@ A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top 
 - **Related:** screw-and-insert-bosses, desk-cable-grommet, wall-hook-keyhole
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desk-edge-headphone-hanger/](desk-edge-headphone-hanger/)
+
+### Desk lamp with hinged arm
+
+Folder and id: `desk-lamp-with-hinged-arm`
+
+A desk lamp: a weighted base with a screw-on cover, two printed arm links on M3 friction hinges, and a lamp head that holds a 20 mm LED star board, with cable channels in the base and both links.
+
+- **Teaches:** Building a posed multi-part assembly whose joints are friction hinges: three lap joints each clamped by one M3 screw into a heat-set insert, with the pose, link lengths and head tilt all driven by parameters, plus the interference sweep that finds where the pose parameters collide.
+- **Use for:** multi-part-printed-assembly, freeform-product-shell, cable-management, electronics-enclosure
+- **Parameters:** `base_d`, `base_h`, `pocket_d`, `weight_h`, `cover_t`, `cover_clear`, `arm_w`, `arm_t`, `hinge_gap`, `pivot_h`, `link1_len`, `link2_len`, `a1`, `a2`, `a3`, `head_d`, `head_len`, `head_wall`, `head_back`, `head_off`, `vent_d`, `cable_w`, `cable_d`, `vent_r`, `cable_x`, `cable_hole_d`, `led_d`, `led_t`, `led_pitch`, `led_hole_d`, `led_pocket_clear`, `insert_hole_d`, `insert_len`, `boss_wall`
+- **SolidCraft features:** sketch.slot.center_to_center, solid.extrude join and cut, solid.hole simple and counterbore with ISO 4762 head, solid.move rotation about a pivot with an expression angle, parts.insert on bore picks, inspect.interference with declared exclude_pairs, body.print_face
+- **Related:** screw-and-insert-bosses, fit-test-coupon, lofted-freeform-shell, speaker-driver-mount, hinged-box-with-latch
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desk-lamp-with-hinged-arm/](desk-lamp-with-hinged-arm/)
 
 ### Device stand
 
