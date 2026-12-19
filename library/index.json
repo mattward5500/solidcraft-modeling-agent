@@ -786,6 +786,85 @@
       ]
     },
     {
+      "id": "desktop-voice-recorder",
+      "name": "Desktop voice recorder",
+      "summary": "A desk voice recorder in three printed parts: a faceplate with a speaker grille, a mic opening, two knobs, a fader and two buttons; an electronics carrier for an Adafruit Feather and an I2S amp that clamps the speaker and mic board and passes the mic wiring through a slot; and a back cover that holds an 18650 cell and presses the boards onto their pegs.",
+      "teaches": "Building a product around a speaker that can change size: the controls hang from the bottom edge and the speaker from the top, so changing spk_d reshapes only the grille, the speaker ring and the clamp ring, and a reference body for the mic wiring proves the cable path stays clear. Each joint separates location (rings, pegs, outlines with clearance) from retention (clamp rings, hold-down posts, M3 screws into heat-set inserts).",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "audio-product"
+      ],
+      "take_from_it": "Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test.",
+      "related": [
+        "desktop-bluetooth-speaker",
+        "speaker-driver-mount",
+        "raspberry-pi-4-case-with-fan",
+        "smart-sensor-node",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "voice recorder",
+        "feather",
+        "rp2350",
+        "i2s amp",
+        "max98357a",
+        "mems microphone",
+        "oval speaker",
+        "18650",
+        "grille",
+        "controls",
+        "assembly",
+        "exploded",
+        "parameter test"
+      ],
+      "interfaces": [
+        "Speaker: stadium ring on the faceplate (location, spk_gap per side), clamp ring on the carrier stopping clamp_gap above its rim (retention)",
+        "Mic board: rectangular ring on the faceplate (location), pillar on the carrier (retention); 3 mm opening in the faceplate over the port",
+        "Carrier to faceplate: outline in the skirt, car_clear per side (location); four M3 x 6 into heat-set inserts in the corner posts (retention)",
+        "Feather and amp: pegs through their mounting holes on standoffs (location); hold-down posts with cups clamp_gap above the boards (retention)",
+        "18650 cell: two end walls and two saddles on the holder, bat_clear round it (location and retention against the carrier)",
+        "Holder to carrier: outline in the skirt, hold_clear per side (location); two M3 x 6 into heat-set inserts in carrier pads (retention); four access holes reach the carrier screws",
+        "Mic wiring: a slot through the carrier, wire_w wide, clear of the speaker ring, the Feather and the holder"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.slot.center_to_center",
+        "sketch.circle.center",
+        "solid.extrude join, cut and symmetric",
+        "solid.hole simple and counterbore",
+        "parts.insert socket_head_cap_screw",
+        "solid.move (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "inspect.holes"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-voice-recorder",
+      "parameters": [
+        "W",
+        "L",
+        "wall",
+        "face_t",
+        "spk_d",
+        "spk_l",
+        "spk_gap",
+        "car_clear",
+        "hold_clear",
+        "board_clear",
+        "peg_clear",
+        "clamp_gap",
+        "bat_clear",
+        "wire_w"
+      ]
+    },
+    {
       "id": "device-stand",
       "name": "Device stand",
       "summary": "A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.",
