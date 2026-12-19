@@ -2250,6 +2250,73 @@
       ]
     },
     {
+      "id": "living-hinge-flip-top-cap",
+      "name": "Living-hinge flip-top cap",
+      "summary": "A one-piece flip-top cap printed open: base upright, lid upside down beside it, joined by a thin hinge web whose length is pi x its thickness / 2, so it folds 180 deg with no inner radius and puts the lid's rim exactly on the base's seat; a bead on the lid's skirt rides over the crest of a bead on the base's collar and holds the lid shut, and a plug closes the orifice. Hinge fatigue is untested.",
+      "teaches": "Laying out a living hinge so the part prints flat and folds true: the mating faces of both halves sit in the hinge's plane, the lid's height equals the base's height to its seat so both stand on the bed, and the web's length is set from its thickness (pi t / 2 for a 180 deg fold with no inner radius), which keeps its volume when it folds into a half-disc; the closed pose is the lid turned 180 deg about the fold axis with the web swapped for its folded shape.",
+      "use_for": [
+        "hinged-box",
+        "screw-top-container",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Draw both halves in their closed positions and turn the lid 180 deg about the fold axis (half the web's length behind the back plane, at the seat's height) to lay it open for print; set the web's length from its thickness so the fold lands exactly; give each half a flat hinge pad at the back plane so the web joins flat faces; put the two snap beads' facing flanks on one line so the closed lid has no play; check retention by lifting the closed lid 0.1 mm and the snap's overlap with the crests level.",
+      "related": [
+        "hinged-box-with-latch",
+        "snap-fit-latch",
+        "screw-top-jar",
+        "spline-profile-bottle-with-cap",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "living hinge",
+        "flip-top",
+        "flip top cap",
+        "cap",
+        "lid",
+        "snap bead",
+        "over-centre snap",
+        "plug",
+        "orifice",
+        "one piece",
+        "print in place",
+        "fold",
+        "PP",
+        "PETG",
+        "poses",
+        "revolve",
+        "fdm"
+      ],
+      "interfaces": [
+        "Base on the bottle: a plain socket for the neck (neck_d), a press fit; match it to the neck, and see spline-profile-bottle-with-cap for a threaded neck",
+        "Hinge: a web hinge_t thick, 8 mm wide, pi x hinge_t / 2 long, joining flat 2 x 8 x 3 mm pads on the base and lid at the back plane (X = -cap_d / 2), at the seat's height",
+        "Lid on base: the lid's rim on the base's 2.5 mm seat ring; the skirt 0.5 mm round the collar, 0.1 mm round the collar bead's crest",
+        "Snap: a 0.4 mm bead on the lid's skirt passes the collar's 0.4 mm bead (0.3 mm overlap) and sits under it, its upper flank 0.025 mm from the collar bead's lower flank",
+        "Seal: a plug 0.05 mm smaller than the 4 mm orifice, 1.5 mm into it"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.revolve of a closed section on the YZ plane",
+        "sketch.arc.three_point and sketch.line on the XZ plane (the folded web)",
+        "solid.extrude join",
+        "solid.hole simple",
+        "solid.move rotate 180 deg about a Y-parallel axis (lid open)",
+        "body.print_face",
+        "inspect.interference",
+        "file.save of each subassembly and of each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/living-hinge-flip-top-cap",
+      "parameters": [
+        "hinge_t",
+        "seat_h",
+        "cap_d",
+        "neck_d"
+      ]
+    },
+    {
       "id": "lofted-freeform-shell",
       "name": "Lofted freeform shell",
       "summary": "A hollow product body lofted through four elliptical sections (foot, belly, shoulder, top) with a lean, shelled to an even wall with the top open and the foot closed.",

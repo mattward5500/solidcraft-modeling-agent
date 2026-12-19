@@ -1,0 +1,484 @@
+{
+  "id": "living-hinge-flip-top-cap",
+  "name": "Living-hinge flip-top cap",
+  "summary": "A one-piece flip-top cap printed open: base upright, lid upside down beside it, joined by a thin hinge web whose length is pi x its thickness / 2, so it folds 180 deg with no inner radius and puts the lid's rim exactly on the base's seat; a bead on the lid's skirt rides over the crest of a bead on the base's collar and holds the lid shut, and a plug closes the orifice. Hinge fatigue is untested.",
+  "teaches": "Laying out a living hinge so the part prints flat and folds true: the mating faces of both halves sit in the hinge's plane, the lid's height equals the base's height to its seat so both stand on the bed, and the web's length is set from its thickness (pi t / 2 for a 180 deg fold with no inner radius), which keeps its volume when it folds into a half-disc; the closed pose is the lid turned 180 deg about the fold axis with the web swapped for its folded shape.",
+  "use_for": [
+    "hinged-box",
+    "screw-top-container",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Draw both halves in their closed positions and turn the lid 180 deg about the fold axis (half the web's length behind the back plane, at the seat's height) to lay it open for print; set the web's length from its thickness so the fold lands exactly; give each half a flat hinge pad at the back plane so the web joins flat faces; put the two snap beads' facing flanks on one line so the closed lid has no play; check retention by lifting the closed lid 0.1 mm and the snap's overlap with the crests level.",
+  "related": [
+    "hinged-box-with-latch",
+    "snap-fit-latch",
+    "screw-top-jar",
+    "spline-profile-bottle-with-cap",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "living hinge",
+    "flip-top",
+    "flip top cap",
+    "cap",
+    "lid",
+    "snap bead",
+    "over-centre snap",
+    "plug",
+    "orifice",
+    "one piece",
+    "print in place",
+    "fold",
+    "PP",
+    "PETG",
+    "poses",
+    "revolve",
+    "fdm"
+  ],
+  "interfaces": [
+    "Base on the bottle: a plain socket for the neck (neck_d), a press fit; match it to the neck, and see spline-profile-bottle-with-cap for a threaded neck",
+    "Hinge: a web hinge_t thick, 8 mm wide, pi x hinge_t / 2 long, joining flat 2 x 8 x 3 mm pads on the base and lid at the back plane (X = -cap_d / 2), at the seat's height",
+    "Lid on base: the lid's rim on the base's 2.5 mm seat ring; the skirt 0.5 mm round the collar, 0.1 mm round the collar bead's crest",
+    "Snap: a 0.4 mm bead on the lid's skirt passes the collar's 0.4 mm bead (0.3 mm overlap) and sits under it, its upper flank 0.025 mm from the collar bead's lower flank",
+    "Seal: a plug 0.05 mm smaller than the 4 mm orifice, 1.5 mm into it"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.revolve of a closed section on the YZ plane",
+    "sketch.arc.three_point and sketch.line on the XZ plane (the folded web)",
+    "solid.extrude join",
+    "solid.hole simple",
+    "solid.move rotate 180 deg about a Y-parallel axis (lid open)",
+    "body.print_face",
+    "inspect.interference",
+    "file.save of each subassembly and of each checked pose"
+  ],
+  "parameters": [
+    {
+      "name": "hinge_t",
+      "default": 0.5,
+      "min": 0.4,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Hinge web thickness; its length follows (pi x hinge_t / 2).",
+      "source": "Proposed default for a printed PP or PETG hinge; the range is the test's, fatigue untested"
+    },
+    {
+      "name": "seat_h",
+      "default": 10.0,
+      "min": 8.0,
+      "max": 14.0,
+      "unit": "mm",
+      "purpose": "Base height to the seat, and the lid's height.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cap_d",
+      "default": 30.0,
+      "min": 30.0,
+      "max": 36.0,
+      "unit": "mm",
+      "purpose": "Cap outside diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "neck_d",
+      "default": 20.0,
+      "min": 16.0,
+      "max": 22.0,
+      "unit": "mm",
+      "purpose": "Socket for the bottle's neck.",
+      "source": "Proposed default; match it to the neck"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 5080.509,
+      "bbox_min": [
+        -15.0,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        15.0,
+        15.0,
+        13.0
+      ],
+      "note": "Defaults, open as printed. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 2659.789,
+      "bbox_min": [
+        -45.785,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -15.785,
+        15.0,
+        10.0
+      ],
+      "note": "Defaults, open as printed. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {},
+      "body": "Hinge",
+      "volume_mm3": 3.142,
+      "bbox_min": [
+        -15.785,
+        -4,
+        9.5
+      ],
+      "bbox_max": [
+        -15.0,
+        4,
+        10.0
+      ],
+      "note": "Defaults, open as printed. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 2659.789,
+      "bbox_min": [
+        -45.628,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -15.628,
+        15.0,
+        10.0
+      ],
+      "note": "hinge_t 0.4 mm. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.4 mm"
+      },
+      "body": "Hinge",
+      "volume_mm3": 2.011,
+      "bbox_min": [
+        -15.628,
+        -4,
+        9.6
+      ],
+      "bbox_max": [
+        -15.0,
+        4,
+        10.0
+      ],
+      "note": "hinge_t 0.4 mm. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.8 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 2659.789,
+      "bbox_min": [
+        -46.257,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -16.257,
+        15.0,
+        10.0
+      ],
+      "note": "hinge_t 0.8 mm. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.8 mm"
+      },
+      "body": "Hinge",
+      "volume_mm3": 8.042,
+      "bbox_min": [
+        -16.257,
+        -4,
+        9.2
+      ],
+      "bbox_max": [
+        -15.0,
+        4,
+        10.0
+      ],
+      "note": "hinge_t 0.8 mm. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "seat_h": "8 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 4295.111,
+      "bbox_min": [
+        -15.0,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        15.0,
+        15.0,
+        11
+      ],
+      "note": "seat_h 8 mm. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "seat_h": "8 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 2284.039,
+      "bbox_min": [
+        -45.785,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -15.785,
+        15.0,
+        8
+      ],
+      "note": "seat_h 8 mm. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "seat_h": "14 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 6651.306,
+      "bbox_min": [
+        -15.0,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        15.0,
+        15.0,
+        17
+      ],
+      "note": "seat_h 14 mm. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "seat_h": "14 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 3411.29,
+      "bbox_min": [
+        -45.785,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -15.785,
+        15.0,
+        14
+      ],
+      "note": "seat_h 14 mm. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "seat_h": "14 mm"
+      },
+      "body": "Hinge",
+      "volume_mm3": 3.142,
+      "bbox_min": [
+        -15.785,
+        -4,
+        13.5
+      ],
+      "bbox_max": [
+        -15.0,
+        4,
+        14
+      ],
+      "note": "seat_h 14 mm. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "cap_d": "36 mm",
+        "neck_d": "16 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 10229.477,
+      "bbox_min": [
+        -18.0,
+        -18.0,
+        0
+      ],
+      "bbox_max": [
+        18.0,
+        18.0,
+        13.0
+      ],
+      "note": "cap_d 36, neck_d 16 mm. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "cap_d": "36 mm",
+        "neck_d": "16 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 3449.797,
+      "bbox_min": [
+        -54.785,
+        -18.0,
+        0
+      ],
+      "bbox_max": [
+        -18.785,
+        18.0,
+        10.0
+      ],
+      "note": "cap_d 36, neck_d 16 mm. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.8 mm",
+        "seat_h": "14 mm",
+        "cap_d": "36 mm",
+        "neck_d": "22 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 10810.672,
+      "bbox_min": [
+        -18.0,
+        -18.0,
+        0
+      ],
+      "bbox_max": [
+        18.0,
+        18.0,
+        17
+      ],
+      "note": "All at max. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.8 mm",
+        "seat_h": "14 mm",
+        "cap_d": "36 mm",
+        "neck_d": "22 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 4352.094,
+      "bbox_min": [
+        -55.257,
+        -18.0,
+        0
+      ],
+      "bbox_max": [
+        -19.257,
+        18.0,
+        14
+      ],
+      "note": "All at max. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.8 mm",
+        "seat_h": "14 mm",
+        "cap_d": "36 mm",
+        "neck_d": "22 mm"
+      },
+      "body": "Hinge",
+      "volume_mm3": 8.042,
+      "bbox_min": [
+        -19.257,
+        -4,
+        13.2
+      ],
+      "bbox_max": [
+        -18.0,
+        4,
+        14
+      ],
+      "note": "All at max. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.4 mm",
+        "seat_h": "8 mm",
+        "cap_d": "30 mm",
+        "neck_d": "16 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 5312.987,
+      "bbox_min": [
+        -15.0,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        15.0,
+        15.0,
+        11
+      ],
+      "note": "All at min. Base: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.4 mm",
+        "seat_h": "8 mm",
+        "cap_d": "30 mm",
+        "neck_d": "16 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 2284.039,
+      "bbox_min": [
+        -45.628,
+        -15.0,
+        0
+      ],
+      "bbox_max": [
+        -15.628,
+        15.0,
+        8
+      ],
+      "note": "All at min. Lid: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    },
+    {
+      "case": {
+        "hinge_t": "0.4 mm",
+        "seat_h": "8 mm",
+        "cap_d": "30 mm",
+        "neck_d": "16 mm"
+      },
+      "body": "Hinge",
+      "volume_mm3": 2.011,
+      "bbox_min": [
+        -15.628,
+        -4,
+        7.6
+      ],
+      "bbox_max": [
+        -15.0,
+        4,
+        8
+      ],
+      "note": "All at min. Hinge: worked by hand (hand.py: revolved sections by Pappus, minus the orifice, plus the plug and the hinge pads; the web is its length x thickness x width)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Living hinge practice: a thin web folded once, printed flat with its lines across the fold, in PP or PETG; the web's length for a 180 deg fold with no inner radius (pi x thickness / 2) is worked out for this entry",
+    "Snap bead and clearances from library/snap-fit-latch and library/fit-test-coupon",
+    "The base, lid, beads, plug and hinge were designed for this entry and are original",
+    "Untested: hinge fatigue (cycles to failure in PP or PETG), the snap's opening force, the plug's seal, and the fold itself, which CAD shows only flat and folded"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

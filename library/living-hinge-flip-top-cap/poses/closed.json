@@ -1,0 +1,1141 @@
+{
+  "format": "solidcraft/95",
+  "name": "closed",
+  "units": "mm",
+  "params": [
+    {
+      "name": "hinge_t",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Hinge web thickness: 0.4 to 0.8 mm (PP or PETG, printed flat). Range 0.4 to 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "seat_h",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Base height to the seat, and the lid's height (they must match to print flat). Range 8 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "cap_d",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Cap outside diameter. Range 30 to 36 mm.",
+      "model": false
+    },
+    {
+      "name": "neck_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Socket for the bottle's neck (a press fit; match it to the neck). Range 16 to 22 mm.",
+      "model": false
+    },
+    {
+      "name": "hinge_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge web width.",
+      "model": false
+    },
+    {
+      "name": "pad_l",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge pads' depth into the wall from the back plane.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge pads' height from the seat.",
+      "model": false
+    },
+    {
+      "name": "col_w",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Seat ring width: the collar is this far inside the rim.",
+      "model": false
+    },
+    {
+      "name": "col_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: Collar height above the seat.",
+      "model": false
+    },
+    {
+      "name": "deck_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Deck thickness at the collar's top.",
+      "model": false
+    },
+    {
+      "name": "bead_p",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Fixed: Snap beads' projection (both).",
+      "model": false
+    },
+    {
+      "name": "bead_hh",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Snap beads' half height (both).",
+      "model": false
+    },
+    {
+      "name": "col_bz",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Collar bead's crest above the seat.",
+      "model": false
+    },
+    {
+      "name": "lid_bz",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid bead's crest above its rim: its upper flank sits 0.025 mm under the collar bead's lower flank, so the closed lid has no play to speak of.",
+      "model": false
+    },
+    {
+      "name": "skirt_c",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid skirt's inner radius over the collar; 0.1 mm over the collar bead's crest.",
+      "model": false
+    },
+    {
+      "name": "top_t",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid top thickness.",
+      "model": false
+    },
+    {
+      "name": "orif_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: Orifice through the deck.",
+      "model": false
+    },
+    {
+      "name": "plug_c",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Fixed: Radial gap round the plug in the orifice.",
+      "model": false
+    },
+    {
+      "name": "plug_in",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: How far the plug enters the orifice.",
+      "model": false
+    },
+    {
+      "name": "rr",
+      "expr": "cap_d / 2",
+      "unit": "mm",
+      "comment": "Derived: Cap's outer radius.",
+      "model": false
+    },
+    {
+      "name": "r_col",
+      "expr": "rr - col_w",
+      "unit": "mm",
+      "comment": "Derived: Collar's radius.",
+      "model": false
+    },
+    {
+      "name": "r_sk",
+      "expr": "r_col + skirt_c",
+      "unit": "mm",
+      "comment": "Derived: Lid skirt's inner radius.",
+      "model": false
+    },
+    {
+      "name": "hinge_l",
+      "expr": "pi * hinge_t / 2",
+      "unit": "mm",
+      "comment": "Derived: Hinge web's length: a 180 deg fold with no inner radius.",
+      "model": false
+    },
+    {
+      "name": "x_hb",
+      "expr": "-rr",
+      "unit": "mm",
+      "comment": "Derived: Hinge back plane: the pads' faces, where the web joins.",
+      "model": false
+    },
+    {
+      "name": "x_ax",
+      "expr": "-rr - hinge_l / 2",
+      "unit": "mm",
+      "comment": "Derived: Fold axis X, for the lid's 180 deg turn (at Z = seat_h).",
+      "model": false
+    },
+    {
+      "name": "z_top",
+      "expr": "seat_h + col_h",
+      "unit": "mm",
+      "comment": "Derived: Collar's top.",
+      "model": false
+    },
+    {
+      "name": "z_lid",
+      "expr": "2 * seat_h",
+      "unit": "mm",
+      "comment": "Derived: Lid's top when closed.",
+      "model": false
+    },
+    {
+      "name": "d8",
+      "expr": "orif_d - 2 * plug_c",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [10.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "neck_d / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rr"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [15.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rr",
+              "y": "seat_h"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [12.5, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_col",
+              "y": "seat_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [12.5, 11.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_col",
+              "y": "seat_h + col_bz - bead_hh"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.9, 12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_col + bead_p",
+              "y": "seat_h + col_bz"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [12.5, 12.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_col",
+              "y": "seat_h + col_bz + bead_hh"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [12.5, 13.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_col",
+              "y": "z_top"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, 13.0],
+            "fixed": true,
+            "exprs": {
+              "y": "z_top"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 11.0],
+            "fixed": true,
+            "exprs": {
+              "y": "z_top - deck_t"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [10.0, 11.0],
+            "fixed": true,
+            "exprs": {
+              "x": "neck_d / 2",
+              "y": "z_top - deck_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 11,
+          "p": 11
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Section",
+      "suppressed": false,
+      "body_names": [
+        "Base"
+      ],
+      "requested_body_names": [
+        "Base"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 3,
+      "name": "Orifice",
+      "suppressed": false,
+      "param_names": [
+        "d2",
+        "d3"
+      ],
+      "face_names": [
+        "F2:side:l8"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 13.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_top"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "orif_d",
+      "depth": "deck_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Base Hinge Pad",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seat_h - pad_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-hinge_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-13.0, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-13.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb + pad_l",
+              "y": "hinge_w / 2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.0, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Base Hinge Pad",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 4,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pad_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Lid Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [15.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rr",
+              "y": "seat_h"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.0, 20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rr",
+              "y": "z_lid"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 20.0],
+            "fixed": true,
+            "exprs": {
+              "y": "z_lid"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 18.5],
+            "fixed": true,
+            "exprs": {
+              "y": "z_lid - top_t"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [13.0, 18.5],
+            "fixed": true,
+            "exprs": {
+              "x": "r_sk",
+              "y": "z_lid - top_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [13.0, 12.1],
+            "fixed": true,
+            "exprs": {
+              "x": "r_sk",
+              "y": "seat_h + lid_bz + bead_hh"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [12.6, 11.6],
+            "fixed": true,
+            "exprs": {
+              "x": "r_sk - bead_p",
+              "y": "seat_h + lid_bz"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [13.0, 11.1],
+            "fixed": true,
+            "exprs": {
+              "x": "r_sk",
+              "y": "seat_h + lid_bz - bead_hh"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [13.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "r_sk",
+              "y": "seat_h"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 9,
+          "p": 9
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Lid Section",
+      "suppressed": false,
+      "body_names": [
+        "Lid"
+      ],
+      "requested_body_names": [
+        "Lid"
+      ],
+      "param_names": [
+        "d6"
+      ],
+      "type": "revolve",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 8,
+      "name": "Plug",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_top - plug_in"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.95,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 3.9,
+            "param": "d8"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Plug",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_lid - top_t - z_top + plug_in",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Lid Hinge Pad",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seat_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-hinge_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-13.0, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-13.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb + pad_l",
+              "y": "hinge_w / 2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.0, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Lid Hinge Pad",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pad_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Lid"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Hinge Web Folded",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-hinge_w / 2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.0, -9.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-(seat_h - hinge_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-15.0, -10.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-(seat_h + hinge_t)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-15.5, -10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb - hinge_t",
+              "y": "-seat_h"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [-15.0, -10.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-15.0, -10.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-(seat_h + hinge_t)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-15.0, -9.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "-(seat_h - hinge_t)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 1,
+          "l": 1,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Hinge Web Folded",
+      "suppressed": false,
+      "body_names": [
+        "Hinge"
+      ],
+      "requested_body_names": [
+        "Hinge"
+      ],
+      "param_names": [
+        "d13"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 14,
+  "next_component_color_index": 0,
+  "favorites": [
+    "cap_d",
+    "hinge_t",
+    "neck_d",
+    "seat_h"
+  ]
+}
