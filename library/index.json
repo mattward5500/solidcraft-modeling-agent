@@ -2622,6 +2622,61 @@
       ]
     },
     {
+      "id": "mug-with-swept-handle",
+      "name": "Mug with swept handle",
+      "summary": "A mug: a body revolved from a half-section with a rounded foot and a full-round lip, and an elliptical handle swept along a straight-spline-straight path, joined and blended into the body with a fillet that rebuilds at every diameter from 70 to 95 mm.",
+      "teaches": "A swept handle blended into a revolved body so the blend survives a diameter change: build with the handle's side of the wall at X = 0 (the body's axis at -R through a revolve axis given by expressions) so the handle and both blend edges never move, pick each blend edge at a point that lies on it at every diameter (the top of the joint on the mid-plane), then move the finished part +R; tangent straight runs at the path's ends so the section starts square to the wall.",
+      "use_for": [
+        "freeform-product-shell",
+        "replacement-part"
+      ],
+      "take_from_it": "Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity.",
+      "related": [
+        "ergonomic-tool-handle",
+        "spline-profile-bottle-with-cap",
+        "lofted-freeform-shell"
+      ],
+      "tags": [
+        "mug",
+        "cup",
+        "handle",
+        "sweep",
+        "spline",
+        "blend",
+        "fillet",
+        "revolve",
+        "lip",
+        "drinkware",
+        "fdm"
+      ],
+      "interfaces": [
+        "Handle to body: the path's straight runs start 2 mm inside the 3.5 mm wall at 27 and 77 mm, so the handle's ends stay buried in the wall; each joint blended with r_blend"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.arc.center_point and sketch.line from expressions (half-section with foot round and lip)",
+        "solid.revolve about an axis whose origin is an expression",
+        "sketch.spline.fit_point path with sketch.constraint.tangent to straight runs",
+        "sketch.ellipse section",
+        "solid.sweep along a line-spline-line path",
+        "solid.combine join",
+        "solid.fillet on the two joint edges",
+        "solid.move to centre",
+        "timeline.suppress (in fit.py)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/mug-with-swept-handle",
+      "parameters": [
+        "dia",
+        "r_blend"
+      ]
+    },
+    {
       "id": "nema17-planetary-gearbox",
       "name": "NEMA 17 planetary gearbox",
       "summary": "A printed single-stage planetary gearbox on the face of a NEMA 17: the housing takes the motor's pilot and four M3 screws and has a 60 tooth ring gear cut inside it; a sun on the motor's D shaft drives three planets on pins pressed into a carrier, whose output stub runs in a 608 seated in the output cover. The sun's tooth count sets the ratio (4.33, 3.5 or 3:1) without changing the housing or the cover.",
