@@ -2555,6 +2555,81 @@
       ]
     },
     {
+      "id": "nema17-planetary-gearbox",
+      "name": "NEMA 17 planetary gearbox",
+      "summary": "A printed single-stage planetary gearbox on the face of a NEMA 17: the housing takes the motor's pilot and four M3 screws and has a 60 tooth ring gear cut inside it; a sun on the motor's D shaft drives three planets on pins pressed into a carrier, whose output stub runs in a 608 seated in the output cover. The sun's tooth count sets the ratio (4.33, 3.5 or 3:1) without changing the housing or the cover.",
+      "teaches": "Making a gear ratio a real parameter: each gear is one tooth drawn from involute expressions of its tooth count, extruded and patterned that many times, so the sun's teeth drive the planets' teeth, the planet orbit and the carrier's pin circle, while the ring, the motor flange and the cover stay identical. Also: the three conditions for three equally spaced planets (sun + ring teeth divisible by 3, ring - sun even, a tooth or gap of the sun facing each planet as the planets' tooth count is odd or even), and checking the mesh through a tooth pitch with each gear turned by its own ratio.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Draw a gear as one tooth from expressions of its module and tooth count and pattern it by the count, so ratios are parameters; hold the ring fixed and let only the sun, planets and carrier follow the ratio; set the sun's phase from the planets' tooth count; check every mesh at several angles through one pitch, each gear turned by its ratio; seat the output bearing as bearing-pillow-block does, outer ring on a shoulder, inner ring on a spacer.",
+      "related": [
+        "motorized-display-turntable",
+        "bearing-pillow-block",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "gearbox",
+        "planetary",
+        "epicyclic",
+        "sun gear",
+        "planet gear",
+        "ring gear",
+        "internal gear",
+        "involute",
+        "gear ratio",
+        "nema 17",
+        "stepper",
+        "608 bearing",
+        "carrier",
+        "reduction",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "NEMA 17 on the housing's underside: its 22 mm pilot boss in a 22.4 mm recess, four M3 x 6 from inside the housing into its 31 mm square",
+        "Sun on the motor's 5 mm D shaft: a D bore, press fit",
+        "Planets on 5 mm printed pins: 0.15 mm running gap; pins pressed 4 mm into the carrier",
+        "Gears: module 1, 20 degree involute, 0.1 mm backlash on each; ring 60 teeth, sun 18, 24 or 30, planets 21, 18 or 15",
+        "Output: the carrier's 8 mm stub in a 608 seated in the cover (22.1 mm seat, 16 mm shoulder), 12 mm of stub with a 0.5 mm flat above the cover",
+        "Output cover on the housing: four M3 x 10 into inserts at the housing's corners"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with tan, acos, cos and max (involute tooth outlines from the tooth count)",
+        "sketch.line closed (one tooth, points as expressions)",
+        "solid.pattern.circular of features with an expression count (teeth) and of bodies with body names (planets)",
+        "sketch.arc.three_point (D bore)",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore",
+        "solid.move rotate (mesh check through a pitch) and translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/nema17-planetary-gearbox",
+      "parameters": [
+        "z_s",
+        "bl",
+        "planet_clear",
+        "pin_fit",
+        "shaft_clear",
+        "pilot_clear",
+        "brg_clear",
+        "axle_clear",
+        "wall"
+      ]
+    },
+    {
       "id": "over-ear-headphones",
       "name": "Over-ear headphones",
       "summary": "Over-ear headphones in nine printed part types: a headband arc, two yoke-sliders that slide in the band ends and clamp with an M3 screw, two cups that swivel on the yoke, two driver retainer rings and two replaceable TPU pads, around two purchased 40 mm drivers.",

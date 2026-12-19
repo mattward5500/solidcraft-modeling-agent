@@ -1,0 +1,1522 @@
+{
+  "format": "solidcraft/95",
+  "name": "output",
+  "units": "mm",
+  "params": [
+    {
+      "name": "z_s",
+      "expr": "18",
+      "unit": "",
+      "comment": "Sun gear teeth: sets the ratio 1 + z_r/z_s (18 gives 4.33:1, 24 gives 3.5:1, 30 gives 3:1). Range 18 to 30, in steps of 6.",
+      "model": false
+    },
+    {
+      "name": "bl",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Backlash: each gear's teeth are thinned by this at the pitch circle, and the ring's spaces widened by it. Range 0.05 to 0.2 mm.",
+      "model": false
+    },
+    {
+      "name": "planet_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Radial gap between each planet's bore and its pin (a running fit). Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_fit",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Radial gap round each planet pin in the carrier: 0 is a press fit. Range 0 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Gap round the motor's D shaft in the sun (a press fit). Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "pilot_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the motor's pilot boss in the housing's recess. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Diametral clearance of the 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "axle_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the output stub and the 608's bore. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Housing wall outside the ring's root circle, at its thinnest. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear module, all gears.",
+      "model": false
+    },
+    {
+      "name": "z_r",
+      "expr": "60",
+      "unit": "",
+      "comment": "Fixed constant: Ring gear teeth.",
+      "model": false
+    },
+    {
+      "name": "alpha",
+      "expr": "20 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Pressure angle.",
+      "model": false
+    },
+    {
+      "name": "gf",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear face width.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor screw square (Adafruit 324; HT17-275 drawing 31 +-0.1 mm).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable).",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor pilot boss diameter (HT17-275 drawing: 22 mm).",
+      "model": false
+    },
+    {
+      "name": "boss_h",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pilot boss height (HT17-275 drawing: 2 +-0.2 mm).",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft diameter (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length from its front face (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "flat_d",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Across the shaft's flat (assumed: a 0.5 mm flat).",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_d1",
+      "expr": "11.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "shoulder_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hole through the cover's shoulder, as bearing-pillow-block.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm head, ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "hb",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Housing floor thickness.",
+      "model": false
+    },
+    {
+      "name": "clamp",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Floor left under the motor screws' heads: an M3 x 6 then goes 3.5 mm into the motor.",
+      "model": false
+    },
+    {
+      "name": "pin_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Planet pin diameter.",
+      "model": false
+    },
+    {
+      "name": "z_p",
+      "expr": "(z_r - z_s)/2",
+      "unit": "",
+      "comment": "Derived: Planet teeth.",
+      "model": false
+    },
+    {
+      "name": "ratio",
+      "expr": "1 + z_r/z_s",
+      "unit": "",
+      "comment": "Derived: Reduction, sun in, carrier out, ring held.",
+      "model": false
+    },
+    {
+      "name": "a_c",
+      "expr": "gm*(z_s + z_p)/2",
+      "unit": "mm",
+      "comment": "Derived: Planet orbit radius: the sun-planet centre distance.",
+      "model": false
+    },
+    {
+      "name": "ph_s",
+      "expr": "(1 - cos(z_p*pi*1 rad))/2*pi/z_s",
+      "unit": "",
+      "comment": "Derived: Sun phase: a tooth faces each planet when z_p is even, a gap when it's odd.",
+      "model": false
+    },
+    {
+      "name": "ph_p",
+      "expr": "pi/z_p",
+      "unit": "",
+      "comment": "Derived: Planet phase: a gap faces the ring's tooth at +X.",
+      "model": false
+    },
+    {
+      "name": "ph_r",
+      "expr": "pi/z_r",
+      "unit": "",
+      "comment": "Derived: Ring phase: a tooth at +X, so a space at half a pitch.",
+      "model": false
+    },
+    {
+      "name": "invA",
+      "expr": "tan(alpha) - alpha/(1 rad)",
+      "unit": "",
+      "comment": "Derived: Involute function of the pressure angle.",
+      "model": false
+    },
+    {
+      "name": "rr_root",
+      "expr": "gm*z_r/2 + 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Ring root radius.",
+      "model": false
+    },
+    {
+      "name": "rr_tip",
+      "expr": "gm*z_r/2 - gm",
+      "unit": "mm",
+      "comment": "Derived: Ring tip radius.",
+      "model": false
+    },
+    {
+      "name": "hw",
+      "expr": "2*(rr_root + wall)",
+      "unit": "mm",
+      "comment": "Derived: Housing square size.",
+      "model": false
+    },
+    {
+      "name": "ins_o",
+      "expr": "hw/2 - 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Cover screws at the housing's corners, this far along X and Y.",
+      "model": false
+    },
+    {
+      "name": "z_g0",
+      "expr": "hb + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Gear zone bottom: 0.5 mm over the floor.",
+      "model": false
+    },
+    {
+      "name": "z_g1",
+      "expr": "z_g0 + gf",
+      "unit": "mm",
+      "comment": "Derived: Gear zone top.",
+      "model": false
+    },
+    {
+      "name": "z_cb",
+      "expr": "z_g1 + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Carrier underside.",
+      "model": false
+    },
+    {
+      "name": "ct",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Derived: Carrier plate thickness.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "z_cb + ct",
+      "unit": "mm",
+      "comment": "Derived: Carrier plate top.",
+      "model": false
+    },
+    {
+      "name": "z_ht",
+      "expr": "z_ct + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Housing top, the cover's underside and the 608's bottom face: the spacer lifts the inner ring 0.5 mm off the plate.",
+      "model": false
+    },
+    {
+      "name": "cvt",
+      "expr": "brg_w + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Cover thickness: the 608 and a 2 mm shoulder.",
+      "model": false
+    },
+    {
+      "name": "z_cv",
+      "expr": "z_ht + cvt",
+      "unit": "mm",
+      "comment": "Derived: Cover top.",
+      "model": false
+    },
+    {
+      "name": "out_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Derived: Output stub length above the cover.",
+      "model": false
+    },
+    {
+      "name": "z_out",
+      "expr": "z_cv + out_l",
+      "unit": "mm",
+      "comment": "Derived: Output stub top.",
+      "model": false
+    },
+    {
+      "name": "flat_o",
+      "expr": "7.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Across the output stub's flat.",
+      "model": false
+    },
+    {
+      "name": "rc",
+      "expr": "rr_tip - 1.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Carrier plate radius: 1.5 mm inside the ring's tips.",
+      "model": false
+    },
+    {
+      "name": "pin_in",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Derived: Planet pins' depth in the carrier.",
+      "model": false
+    },
+    {
+      "name": "z_pin0",
+      "expr": "z_g0 + 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Planet pins' bottom end.",
+      "model": false
+    },
+    {
+      "name": "fr",
+      "expr": "shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Sun bore radius.",
+      "model": false
+    },
+    {
+      "name": "ff",
+      "expr": "flat_d - shaft_d/2 + shaft_clear",
+      "unit": "mm",
+      "comment": "Derived: Sun bore flat's distance from the axis.",
+      "model": false
+    },
+    {
+      "name": "orr",
+      "expr": "brg_id/2 - axle_clear",
+      "unit": "mm",
+      "comment": "Derived: Output stub radius.",
+      "model": false
+    },
+    {
+      "name": "off",
+      "expr": "flat_o - brg_id/2",
+      "unit": "mm",
+      "comment": "Derived: Output flat's distance from the axis.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "2*rc",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "brg_d1 - 0.2 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "2*orr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d17",
+      "expr": "pin_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d22",
+      "expr": "pin_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d27",
+      "expr": "pin_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Carrier Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_cb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 27.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 55.0,
+            "param": "d2"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Carrier Plate",
+      "suppressed": false,
+      "body_names": [
+        "Carrier"
+      ],
+      "requested_body_names": [
+        "Carrier"
+      ],
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ct",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Inner Race Spacer",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ct"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 11.0,
+            "param": "d5"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Inner Race Spacer",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_ht - z_ct",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Carrier"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Output Stub",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ht"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 3.95,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 7.9,
+            "param": "d8"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Output Stub",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_out - z_ht",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Carrier"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Output Flat",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_cv + 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.5, -4.95],
+            "fixed": true,
+            "exprs": {
+              "x": "off",
+              "y": "-orr - 1 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.95, -4.95],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [4.95, 4.95],
+            "fixed": true,
+            "exprs": {
+              "x": "orr + 1 mm",
+              "y": "orr + 1 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.5, 4.95],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Output Flat",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_out - z_cv - 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Carrier"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Shaft Tip Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d12",
+        "d13"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Carrier"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 19.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_cb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "shaft_d + 1 mm",
+      "depth": "z_ht - z_cb",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Pin Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d14",
+        "d15"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Carrier"
+      ],
+      "type": "hole",
+      "position": [19.5, 0.0, 19.0],
+      "at": [
+        "a_c*cos(0 deg)",
+        "a_c*sin(0 deg)",
+        "z_cb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "pin_d + 2*pin_fit",
+      "depth": "pin_in",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Planet Pin 1",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pin0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [19.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "a_c*cos(0 deg)",
+              "y": "a_c*sin(0 deg)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d17"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Planet Pin 1",
+      "suppressed": false,
+      "body_names": [
+        "Planet Pin 1"
+      ],
+      "requested_body_names": [
+        "Planet Pin 1"
+      ],
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_cb + pin_in - z_pin0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 13,
+      "name": "Pin Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Carrier"
+      ],
+      "type": "hole",
+      "position": [-9.749999999999996, 16.887495373796554, 19.0],
+      "at": [
+        "a_c*cos(120 deg)",
+        "a_c*sin(120 deg)",
+        "z_cb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "pin_d + 2*pin_fit",
+      "depth": "pin_in",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Planet Pin 2",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pin0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-9.749999999999996, 16.887495373796554],
+            "fixed": true,
+            "exprs": {
+              "x": "a_c*cos(120 deg)",
+              "y": "a_c*sin(120 deg)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d22"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Planet Pin 2",
+      "suppressed": false,
+      "body_names": [
+        "Planet Pin 2"
+      ],
+      "requested_body_names": [
+        "Planet Pin 2"
+      ],
+      "param_names": [
+        "d23"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_cb + pin_in - z_pin0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 16,
+      "name": "Pin Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d24",
+        "d25"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Carrier"
+      ],
+      "type": "hole",
+      "position": [-9.750000000000009, -16.88749537379655, 19.0],
+      "at": [
+        "a_c*cos(240 deg)",
+        "a_c*sin(240 deg)",
+        "z_cb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "pin_d + 2*pin_fit",
+      "depth": "pin_in",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Planet Pin 3",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pin0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-9.750000000000009, -16.88749537379655],
+            "fixed": true,
+            "exprs": {
+              "x": "a_c*cos(240 deg)",
+              "y": "a_c*sin(240 deg)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 5.0,
+            "param": "d27"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Planet Pin 3",
+      "suppressed": false,
+      "body_names": [
+        "Planet Pin 3"
+      ],
+      "requested_body_names": [
+        "Planet Pin 3"
+      ],
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_cb + pin_in - z_pin0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "Cover Plate",
+      "suppressed": false,
+      "param_names": [
+        "d29"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_ht"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-34.25, -34.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-hw/2",
+              "y": "-hw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [34.25, -34.25],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [34.25, 34.25],
+            "fixed": true,
+            "exprs": {
+              "x": "hw/2",
+              "y": "hw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-34.25, 34.25],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Cover Plate",
+      "suppressed": false,
+      "body_names": [
+        "Output Cover"
+      ],
+      "requested_body_names": [
+        "Output Cover"
+      ],
+      "param_names": [
+        "d30"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cvt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 21,
+      "name": "Bearing Seat",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "face_names": [
+        "F20:start"
+      ],
+      "participants": [
+        "Output Cover"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 24.5],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_ht"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "shoulder_d",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "brg_od + brg_clear",
+        "cb_depth": "brg_w"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Cover Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35",
+        "d36",
+        "d37"
+      ],
+      "face_names": [
+        "F20:top"
+      ],
+      "participants": [
+        "Output Cover"
+      ],
+      "type": "hole",
+      "position": [-29.25, -29.25, 33.5],
+      "at": [
+        "-ins_o",
+        "-ins_o",
+        "z_cv"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cvt",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.2 mm"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Cover Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39",
+        "d40",
+        "d41"
+      ],
+      "face_names": [
+        "F20:top"
+      ],
+      "participants": [
+        "Output Cover"
+      ],
+      "type": "hole",
+      "position": [-29.25, 29.25, 33.5],
+      "at": [
+        "-ins_o",
+        "ins_o",
+        "z_cv"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cvt",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.2 mm"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Cover Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43",
+        "d44",
+        "d45"
+      ],
+      "face_names": [
+        "F20:top"
+      ],
+      "participants": [
+        "Output Cover"
+      ],
+      "type": "hole",
+      "position": [29.25, -29.25, 33.5],
+      "at": [
+        "ins_o",
+        "-ins_o",
+        "z_cv"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cvt",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.2 mm"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Cover Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d46",
+        "d47",
+        "d48",
+        "d49"
+      ],
+      "face_names": [
+        "F20:top"
+      ],
+      "participants": [
+        "Output Cover"
+      ],
+      "type": "hole",
+      "position": [29.25, 29.25, 33.5],
+      "at": [
+        "ins_o",
+        "ins_o",
+        "z_cv"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "cvt",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.2 mm"
+      }
+    }
+  ],
+  "next_id": 26,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bl",
+    "brg_clear",
+    "planet_clear",
+    "shaft_clear",
+    "z_s"
+  ]
+}
