@@ -545,6 +545,72 @@
       ]
     },
     {
+      "id": "electronics-enclosure",
+      "name": "Electronics enclosure",
+      "summary": "A two-part printed case for a Raspberry Pi 4 Model B: four M2.5 heat-set standoffs on the board's mounting pattern, cutouts for every edge connector sized from the official drawing, floor and lid vents, and a lid held by four M3 screws into heat-set inserts in corner bosses.",
+      "teaches": "Driving a whole enclosure from a block of fixed board constants: the cavity, bosses, standoffs and port cutouts are all derived from the drawing's positions, so another board needs only a new constants block.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable.",
+      "related": [
+        "box-with-lift-off-lid",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "raspberry pi",
+        "enclosure",
+        "standoffs",
+        "connector cutouts",
+        "vents",
+        "heat-set insert",
+        "M2.5",
+        "M3",
+        "lid",
+        "fdm"
+      ],
+      "interfaces": [
+        "board on M2.5 insert standoffs",
+        "lid on rim, four M3 screws into corner boss inserts",
+        "edge connector cutouts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded with expression corners",
+        "solid.extrude join and cut",
+        "solid.hole",
+        "solid.pattern.rectangular",
+        "parts.insert (ISO 4762 screws)",
+        "body.print_face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/electronics-enclosure",
+      "parameters": [
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "standoff_wall",
+        "tip_gap",
+        "vent_count",
+        "vent_w",
+        "vent_pitch",
+        "vent_len"
+      ]
+    },
+    {
       "id": "extrusion-corner-bracket",
       "name": "2020 extrusion corner bracket",
       "summary": "An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at a right angle, with side gussets and M3 clearance holes on each face's slot centreline.",
@@ -1108,6 +1174,94 @@
         "plate_edge",
         "hook_drop",
         "back_clear"
+      ]
+    },
+    {
+      "id": "raspberry-pi-4-case-with-fan",
+      "name": "Raspberry Pi 4 case with fan",
+      "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",
+      "teaches": "Keeping location and retention apart in an electronics case: pins on the standoffs locate the board through its own holes, posts under the lid trap it, a pocket locates the fan and a guard traps it, and a flange traps the light pipe, so the board itself needs no screws.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid.",
+      "related": [
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "box-with-lift-off-lid"
+      ],
+      "tags": [
+        "raspberry pi",
+        "pi 4",
+        "enclosure",
+        "fan",
+        "30 mm fan",
+        "fan guard",
+        "light pipe",
+        "locating pins",
+        "heat-set insert",
+        "M3",
+        "assembly",
+        "exploded",
+        "fdm"
+      ],
+      "interfaces": [
+        "Board on four locating pins through its 2.7 mm holes, on post_od standoffs",
+        "Lid on the base rim, four M3 x 10 into corner boss inserts; four lid posts trap the board clamp_gap above it",
+        "Adafruit 3368 30 x 30 x 8 fan in a lid pocket over the SoC; fan guard over it, four M3 x 8 into lid inserts",
+        "Light pipe through a lid bore over the LEDs, trapped by its flange under the lid",
+        "Edge connector cutouts as electronics-enclosure"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.hole simple and ISO 4762 clearance",
+        "solid.pattern.rectangular",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/raspberry-pi-4-case-with-fan",
+      "parameters": [
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "tip_gap",
+        "vent_count",
+        "vent_w",
+        "vent_pitch",
+        "vent_len",
+        "post_od",
+        "pin_clear",
+        "pin_proud",
+        "clamp_gap",
+        "fan_clear",
+        "pocket_d",
+        "fan_open_d",
+        "fan_clamp",
+        "guard_wall",
+        "guard_flange_t",
+        "guard_top_t",
+        "slot_w",
+        "pipe_d",
+        "pipe_clear",
+        "pipe_gap"
       ]
     },
     {
