@@ -72,6 +72,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
@@ -97,6 +98,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
+| [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
@@ -456,6 +458,20 @@ A printed hook for standard 1/4 in pegboard (1/4 in holes on a 1 in grid): a top
 - **Related:** fit-test-coupon, wall-hook-keyhole, gridfinity-bin-and-baseplate
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [pegboard-hook/](pegboard-hook/)
+
+### Pi timelapse camera pod
+
+Folder and id: `pi-timelapse-camera-pod`
+
+A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.
+
+- **Teaches:** Building an assembly on one datum part so a master dimension survives changes elsewhere: the tripod plate carries the camera carrier and the enclosure separately, so the lens centreline depends only on lens_z and the carrier, and moving the Pi (standoff_h) changes only the enclosure and the ribbon's path. Each board is located on pins through its own holes and trapped by posts on the part that closes over it.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `lens_z`, `tp`, `wall`, `floor_t`, `board_gap`, `standoff_h`, `top_clear`, `port_clear`, `plug_margin`, `lid_t`, `boss_wall`, `boss_clear`, `tip_gap`, `post_od`, `pin_clear`, `pin_proud`, `clamp_gap`, `cam_clear`, `block_clear`, `front_t`, `lens_hole_d`, `side_t`, `cam_post_od`, `back_clear`, `back_t`, `ribbon_gap`, `foot_l`, `foot_t`, `nut_clear`, `nut_x`
+- **SolidCraft features:** sketch.rectangle.rounded, sketch.line closed (hex nut pocket), solid.extrude join and cut on XY, XZ and YZ planes, solid.hole simple and ISO 4762 clearance, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** raspberry-pi-4-case-with-fan, electronics-enclosure, screw-and-insert-bosses, fit-test-coupon, device-stand
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [pi-timelapse-camera-pod/](pi-timelapse-camera-pod/)
 
 ### Raspberry Pi 4 case with fan
 

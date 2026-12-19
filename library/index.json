@@ -1267,6 +1267,98 @@
       ]
     },
     {
+      "id": "pi-timelapse-camera-pod",
+      "name": "Pi timelapse camera pod",
+      "summary": "A tripod-mounted timelapse camera: a Raspberry Pi Zero 2 W in a two-part enclosure and a Raspberry Pi Camera Module 3 in a two-part carrier, both screwed to a tripod plate with a captive 1/4-20 nut. The ribbon drops from the camera and runs back into the Pi through a slot in the enclosure's end wall.",
+      "teaches": "Building an assembly on one datum part so a master dimension survives changes elsewhere: the tripod plate carries the camera carrier and the enclosure separately, so the lens centreline depends only on lens_z and the carrier, and moving the Pi (standoff_h) changes only the enclosure and the ribbon's path. Each board is located on pins through its own holes and trapped by posts on the part that closes over it.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends.",
+      "related": [
+        "raspberry-pi-4-case-with-fan",
+        "electronics-enclosure",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "device-stand"
+      ],
+      "tags": [
+        "raspberry pi",
+        "pi zero 2 w",
+        "camera module 3",
+        "timelapse",
+        "tripod",
+        "1/4-20",
+        "captive nut",
+        "ribbon cable",
+        "locating pins",
+        "heat-set insert",
+        "M3",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Tripod: 1/4-20 nut captive in a hex pocket under the enclosure, 6.6 mm hole for the tripod screw",
+        "Enclosure to plate: two M3 x 8 down through the floor into plate inserts, under the Pi",
+        "Camera carrier to plate: two M3 x 8 through the foot into plate inserts",
+        "Pi Zero 2 W on four locating pins, trapped by lid posts; lid on four M3 x 10 into corner boss inserts",
+        "Camera Module 3 on four pins behind a lens window, trapped by two posts on the back cover; back cover on two M3 x 8 into side wall inserts",
+        "Ribbon from the camera's bottom edge, down and back through a slot in the enclosure's +X wall to the Pi's camera connector"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.rounded",
+        "sketch.line closed (hex nut pocket)",
+        "solid.extrude join and cut on XY, XZ and YZ planes",
+        "solid.hole simple and ISO 4762 clearance",
+        "solid.move translate (exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/pi-timelapse-camera-pod",
+      "parameters": [
+        "lens_z",
+        "tp",
+        "wall",
+        "floor_t",
+        "board_gap",
+        "standoff_h",
+        "top_clear",
+        "port_clear",
+        "plug_margin",
+        "lid_t",
+        "boss_wall",
+        "boss_clear",
+        "tip_gap",
+        "post_od",
+        "pin_clear",
+        "pin_proud",
+        "clamp_gap",
+        "cam_clear",
+        "block_clear",
+        "front_t",
+        "lens_hole_d",
+        "side_t",
+        "cam_post_od",
+        "back_clear",
+        "back_t",
+        "ribbon_gap",
+        "foot_l",
+        "foot_t",
+        "nut_clear",
+        "nut_x"
+      ]
+    },
+    {
       "id": "raspberry-pi-4-case-with-fan",
       "name": "Raspberry Pi 4 case with fan",
       "summary": "A four-part printed case for a Raspberry Pi 4 Model B, extended from electronics-enclosure: a base with locating pins and connector cutouts, a lid whose posts trap the board, a 30 mm fan seated over the SoC under a screwed-on grille guard, and a light pipe that brings the power and activity LEDs up through the lid. M3 screws and inserts only.",
