@@ -1,0 +1,888 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "travel",
+    "expression": "400 mm",
+    "comment": "Carriage travel. The extrusion and rail are travel + 2*x0 long. Range 200 to 800 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carriage_pos",
+    "expression": "0.5",
+    "comment": "Where the carriage sits along its travel, 0 at the motor end to 1 at the idler end. Range 0 to 1.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carr_l",
+    "expression": "60 mm",
+    "comment": "Carriage length along the rail. Range 50 to 80 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carr_t",
+    "expression": "8 mm",
+    "comment": "Carriage plate thickness: holds the 1/4-20 nut. Range 8 to 10 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carr_hw",
+    "expression": "20 mm",
+    "comment": "Carriage half-width; its +Y edge carries the belt clamp. Range 20 to 26 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_l",
+    "expression": "30 mm",
+    "comment": "Belt clamp length along X. Range 20 to 40 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "belt_clear",
+    "expression": "0.2 mm",
+    "comment": "Gap round the belt in the clamp's channel. Range 0.1 to 0.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "4 mm",
+    "comment": "Mount plate thickness under the motor and idler. Range 4 to 6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_l",
+    "expression": "30 mm",
+    "comment": "Length of each mount under the extrusion. Range 25 to 40 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_t",
+    "expression": "4 mm",
+    "comment": "Foot wall thickness. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_gap",
+    "expression": "3 mm",
+    "comment": "Gap from the motor body to the extrusion's end. Range 2 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "idler_gap",
+    "expression": "3 mm",
+    "comment": "Gap from the idler pedestal to the extrusion's end. Range 2 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_t",
+    "expression": "3 mm",
+    "comment": "Idler cap thickness. Range 3 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bearing_gap",
+    "expression": "0.3 mm",
+    "comment": "Axial gap each side of the 608 between its flanges. Range 0.2 to 0.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between the printed axle and the 608's bore. Range 0 to 0.15 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_clear",
+    "expression": "0.15 mm",
+    "comment": "Gap per flat round the 1/4-20 nut. Range 0.1 to 0.3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_depth",
+    "expression": "3.3 mm",
+    "comment": "Counterbore depth for the M3 heads in the carriage: an M3 x 8 then reaches 3.3 mm into the block's 3.5 mm thread. Range 3.3 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ext_s",
+    "expression": "20 mm",
+    "comment": "Fixed constant: 2020 extrusion size (MISUMI 5 series, as extrusion-corner-bracket)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_w",
+    "expression": "12 mm",
+    "comment": "Fixed constant: MGN12 rail width WR (HIWIN MGN12H listing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rail_h",
+    "expression": "8 mm",
+    "comment": "Fixed constant: MGN12 rail height HR."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_h",
+    "expression": "13 mm",
+    "comment": "Fixed constant: Assembly height H, rail bottom to block top (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_h1",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Block bottom above the rail bottom, H1 (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_w",
+    "expression": "27 mm",
+    "comment": "Fixed constant: Block width W (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_l",
+    "expression": "47.6 mm",
+    "comment": "Fixed constant: Block length L (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_b",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Block hole spacing across, B (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "blk_c",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Block hole spacing along, C (MGN12H)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_s",
+    "expression": "42 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_hole_p",
+    "expression": "31 mm",
+    "comment": "Fixed constant: Motor hole square, M3 (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_len",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Motor body length (assumed: not on the listing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Motor pilot boss diameter (NEMA 17, assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Motor shaft, 5 mm x 24 mm (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pulley_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: GT2 20 tooth pulley outer edge (Adafruit 1251)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pulley_l",
+    "expression": "16 mm",
+    "comment": "Fixed constant: GT2 pulley length (Adafruit 1251)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pulley_pd",
+    "expression": "12.732 mm",
+    "comment": "Fixed constant: GT2 20 tooth pitch diameter: 20 x 2 mm / pi."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "teeth_up",
+    "expression": "11.25 mm",
+    "comment": "Fixed constant: Pulley's tooth band centre above its lower end (assumed: hub below, teeth and flanges above)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "belt_w",
+    "expression": "6 mm",
+    "comment": "Fixed constant: GT2 belt width (6 mm belt, Adafruit 1251)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "belt_t",
+    "expression": "1.38 mm",
+    "comment": "Fixed constant: GT2 belt thickness (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md): spacers stay inside it."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_af",
+    "expression": "11.1125 mm",
+    "comment": "Fixed constant: 1/4-20 nut across flats (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_t",
+    "expression": "5.556 mm",
+    "comment": "Fixed constant: 1/4-20 nut thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5 mm",
+    "comment": "Fixed constant: M3 ISO 4762 head diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x0",
+    "expression": "blk_l/2 + 2 mm",
+    "comment": "Derived: Carriage centre at the motor end of its travel: the block stays 2 mm inside the rail."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ext_l",
+    "expression": "travel + 2*x0",
+    "comment": "Derived: Extrusion and rail length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cx",
+    "expression": "x0 + carriage_pos*travel",
+    "comment": "Derived: Carriage centre X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_b",
+    "expression": "-ext_s/2",
+    "comment": "Derived: Belt plane: the middle of the extrusion's side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ys",
+    "expression": "ext_s/2 + 6 mm",
+    "comment": "Derived: Belt's inner strand, the one the carriage clamps."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_p",
+    "expression": "ys + pulley_pd/2",
+    "comment": "Derived: Pulley axis Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_m",
+    "expression": "-(motor_s/2 + motor_gap)",
+    "comment": "Derived: Pulley and motor axis X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_mf",
+    "expression": "z_b - teeth_up - 0.5 mm - plate_t",
+    "comment": "Derived: Motor's front face (the mount plate's underside)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pl",
+    "expression": "z_mf + plate_t",
+    "comment": "Derived: Mount plate top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_foot",
+    "expression": "z_mf - motor_len - 2 mm",
+    "comment": "Derived: Feet: 2 mm under the motor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_i",
+    "expression": "ys + brg_od/2",
+    "comment": "Derived: Idler axis Y: the 608's near side on the inner strand."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_i",
+    "expression": "ext_l + idler_gap + brg_od/2 + 3 mm",
+    "comment": "Derived: Idler axis X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ped_d",
+    "expression": "brg_od + 6 mm",
+    "comment": "Derived: Idler flange diameter: 3 mm of flange round the bearing."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bb",
+    "expression": "z_b - brg_w/2",
+    "comment": "Derived: 608 bottom."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bt",
+    "expression": "z_b + brg_w/2",
+    "comment": "Derived: 608 top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cap",
+    "expression": "z_bt + bearing_gap",
+    "comment": "Derived: Idler cap underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pil_x",
+    "expression": "x_i + ped_d/2 + 4 mm",
+    "comment": "Derived: Idler cap pillars X, beyond the bearing."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pil_dy",
+    "expression": "8 mm",
+    "comment": "Derived: Idler cap pillars either side of the idler axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pil_d",
+    "expression": "ins_hole + 4 mm",
+    "comment": "Derived: Idler cap pillar diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mm_xn",
+    "expression": "x_m - motor_s/2 - 1 mm - foot_t",
+    "comment": "Derived: Motor mount -X end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mm_yn",
+    "expression": "-ext_s/2 - 2 mm",
+    "comment": "Derived: Mount -Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mm_yp",
+    "expression": "y_p + motor_s/2 + 2 mm",
+    "comment": "Derived: Motor mount +Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "im_xp",
+    "expression": "pil_x + pil_d/2 + 2 mm",
+    "comment": "Derived: Idler mount +X end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "im_yp",
+    "expression": "y_i + ped_d/2 + 2 mm",
+    "comment": "Derived: Idler mount +Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_s1",
+    "expression": "8 mm",
+    "comment": "Derived: First slot screw from the extrusion's end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_s2",
+    "expression": "leg_l - 8 mm",
+    "comment": "Derived: Second slot screw from the extrusion's end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_y0",
+    "expression": "ext_s/2 + 4 mm",
+    "comment": "Derived: Belt clamp's inner face: clear of the extrusion and the MGN12H block (13.5 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp_y1",
+    "expression": "carr_hw",
+    "comment": "Derived: Belt clamp's outer face."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Carriage Plate",
+    "offset": "blk_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "cx - carr_l/2",
+     "-carr_hw"
+    ],
+    "p1": [
+     "cx + carr_l/2",
+     "carr_hw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Carriage Plate",
+    "distance": "carr_t",
+    "name": "Carriage Plate",
+    "body_name": "Carriage"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Belt Clamp",
+    "offset": "blk_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "cx - clamp_l/2",
+     "clamp_y0"
+    ],
+    "p1": [
+     "cx + clamp_l/2",
+     "clamp_y1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Belt Clamp",
+    "distance": "blk_h - (z_b - belt_w/2 - 2 mm)",
+    "direction": "negative",
+    "operation": "join",
+    "targets": [
+     "Carriage"
+    ],
+    "name": "Belt Clamp"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Belt Channel",
+    "offset": "cx - clamp_l/2 - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "(ys) - (belt_t + 2*belt_clear)/2",
+     "(z_b) - (belt_w + 2*belt_clear)/2"
+    ],
+    "p1": [
+     "(ys) + (belt_t + 2*belt_clear)/2",
+     "(z_b) + (belt_w + 2*belt_clear)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Belt Channel",
+    "distance": "clamp_l + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Carriage"
+    ],
+    "name": "Belt Channel"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "cx - blk_c/2",
+     "-blk_b/2",
+     "blk_h + carr_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "carr_t",
+    "type": "counterbore",
+    "cb_diameter": "head_d + 0.6 mm",
+    "cb_depth": "cb_depth",
+    "name": "Block Screw Hole 1",
+    "targets": [
+     "Carriage"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "cx - blk_c/2",
+     "blk_b/2",
+     "blk_h + carr_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "carr_t",
+    "type": "counterbore",
+    "cb_diameter": "head_d + 0.6 mm",
+    "cb_depth": "cb_depth",
+    "name": "Block Screw Hole 2",
+    "targets": [
+     "Carriage"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "cx + blk_c/2",
+     "-blk_b/2",
+     "blk_h + carr_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "carr_t",
+    "type": "counterbore",
+    "cb_diameter": "head_d + 0.6 mm",
+    "cb_depth": "cb_depth",
+    "name": "Block Screw Hole 3",
+    "targets": [
+     "Carriage"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "cx + blk_c/2",
+     "blk_b/2",
+     "blk_h + carr_t"
+    ],
+    "diameter": "clear_d",
+    "depth": "carr_t",
+    "type": "counterbore",
+    "cb_diameter": "head_d + 0.6 mm",
+    "cb_depth": "cb_depth",
+    "name": "Block Screw Hole 4",
+    "targets": [
+     "Carriage"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut Pocket",
+    "offset": "blk_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "cx + 2*(nut_af/2 + nut_clear)/sqrt(3)",
+      "0 mm"
+     ],
+     [
+      "cx + (nut_af/2 + nut_clear)/sqrt(3)",
+      "(nut_af/2 + nut_clear)"
+     ],
+     [
+      "cx - (nut_af/2 + nut_clear)/sqrt(3)",
+      "(nut_af/2 + nut_clear)"
+     ],
+     [
+      "cx - 2*(nut_af/2 + nut_clear)/sqrt(3)",
+      "0 mm"
+     ],
+     [
+      "cx - (nut_af/2 + nut_clear)/sqrt(3)",
+      "-(nut_af/2 + nut_clear)"
+     ],
+     [
+      "cx + (nut_af/2 + nut_clear)/sqrt(3)",
+      "-(nut_af/2 + nut_clear)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Nut Pocket",
+    "distance": "nut_t + 0.3 mm",
+    "operation": "cut",
+    "targets": [
+     "Carriage"
+    ],
+    "name": "Nut Pocket"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "cx",
+     "0 mm",
+     "blk_h + carr_t"
+    ],
+    "diameter": "6.6 mm",
+    "depth": "carr_t",
+    "type": "simple",
+    "name": "Camera Screw Hole",
+    "targets": [
+     "Carriage"
+    ]
+   }
+  }
+ ]
+}

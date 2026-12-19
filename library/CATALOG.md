@@ -101,6 +101,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
+| [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
@@ -141,6 +142,7 @@ Phone, tablet, headphone, controller and tool stands.
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
 ### Replacement part or knob
@@ -492,6 +494,20 @@ A stackable three-drawer unit for FDM printing: a frame with a slide rail on eac
 - **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, gridfinity-bin-and-baseplate, filament-spool-holder
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [modular-drawer-unit/](modular-drawer-unit/)
+
+### Motorized camera slider
+
+Folder and id: `motorized-camera-slider`
+
+A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusion's top slot, a printed carriage on its MGN12H block with a belt clamp and a captive 1/4-20 nut, a NEMA 17 with a GT2 20 tooth pulley under a motor mount at one end, and a 608 bearing idler under a cap at the other. Both mounts clamp the extrusion's bottom slot with M3 screws into slot nuts and stand on their own feet.
+
+- **Teaches:** Choosing a datum so a length parameter leaves an interface alone: the motor end is X = 0, so changing travel lengthens the extrusion, rail and belt and moves only the idler end, while the motor mount stays identical. Also: a belt clamp on the carriage that sits outside the rail block's width, a static flanged idler built from a 608, and the extrusion-corner-bracket slot-nut interface reused for end mounts.
+- **Use for:** multi-part-printed-assembly, device-stand
+- **Parameters:** `travel`, `carriage_pos`, `carr_l`, `carr_t`, `carr_hw`, `clamp_l`, `belt_clear`, `plate_t`, `leg_l`, `foot_t`, `motor_gap`, `idler_gap`, `cap_t`, `bearing_gap`, `axle_clear`, `nut_clear`, `cb_depth`
+- **SolidCraft features:** solid.extrude join and cut on XY and YZ planes, sketch.line closed (hex nut pocket), solid.hole simple and counterbore, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** extrusion-corner-bracket, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [motorized-camera-slider/](motorized-camera-slider/)
 
 ### Parametric planter with reservoir
 

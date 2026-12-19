@@ -1,0 +1,740 @@
+{
+  "id": "motorized-camera-slider",
+  "name": "Motorized camera slider",
+  "summary": "A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusion's top slot, a printed carriage on its MGN12H block with a belt clamp and a captive 1/4-20 nut, a NEMA 17 with a GT2 20 tooth pulley under a motor mount at one end, and a 608 bearing idler under a cap at the other. Both mounts clamp the extrusion's bottom slot with M3 screws into slot nuts and stand on their own feet.",
+  "teaches": "Choosing a datum so a length parameter leaves an interface alone: the motor end is X = 0, so changing travel lengthens the extrusion, rail and belt and moves only the idler end, while the motor mount stays identical. Also: a belt clamp on the carriage that sits outside the rail block's width, a static flanged idler built from a 608, and the extrusion-corner-bracket slot-nut interface reused for end mounts.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "device-stand"
+  ],
+  "take_from_it": "Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring.",
+  "related": [
+    "extrusion-corner-bracket",
+    "bearing-pillow-block",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "camera slider",
+    "linear motion",
+    "mgn12",
+    "linear rail",
+    "2020 extrusion",
+    "gt2 belt",
+    "nema 17",
+    "stepper",
+    "608 bearing",
+    "idler",
+    "belt clamp",
+    "1/4-20",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "MGN12 rail on the extrusion's top slot: M3 x 8 through its counterbores into slot nuts, every 25 mm",
+    "Carriage on the MGN12H block: four M3 x 8 in counterbores into the block's 20 x 20 mm M3 holes",
+    "Belt ends in the carriage's clamp channel on the inner strand",
+    "NEMA 17 under the motor plate: pilot boss in a 22.4 mm hole, four M3 x 8 into the motor's 31 mm square",
+    "Motor and idler mounts on the extrusion's bottom slot: two M3 x 10 each into slot nuts (as extrusion-corner-bracket)",
+    "608 on a printed axle, between a pedestal flange and the idler cap; the cap on two M3 x 8 into pillar inserts",
+    "Camera: 1/4-20 nut captive in the carriage, under the block"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut on XY and YZ planes",
+    "sketch.line closed (hex nut pocket)",
+    "solid.hole simple and counterbore",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "travel",
+      "default": 400.0,
+      "min": 200.0,
+      "max": 800.0,
+      "unit": "mm",
+      "purpose": "Carriage travel. The extrusion and rail are travel + 2*x0 long.",
+      "source": "Proposed default; the travel test runs 200 to 800"
+    },
+    {
+      "name": "carriage_pos",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Where the carriage sits along its travel, 0 at the motor end to 1 at the idler end.",
+      "source": "Where the carriage is drawn; 0 and 1 are the two ends checked"
+    },
+    {
+      "name": "carr_l",
+      "default": 60.0,
+      "min": 50.0,
+      "max": 80.0,
+      "unit": "mm",
+      "purpose": "Carriage length along the rail.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "carr_t",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Carriage plate thickness: holds the 1/4-20 nut.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "carr_hw",
+      "default": 20.0,
+      "min": 20.0,
+      "max": 26.0,
+      "unit": "mm",
+      "purpose": "Carriage half-width; its +Y edge carries the belt clamp.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "clamp_l",
+      "default": 30.0,
+      "min": 20.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "Belt clamp length along X.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "belt_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the belt in the clamp's channel.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "plate_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Mount plate thickness under the motor and idler.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "leg_l",
+      "default": 30.0,
+      "min": 25.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "Length of each mount under the extrusion.",
+      "source": "As extrusion-corner-bracket: M3 screws on the slot centreline into slot nuts"
+    },
+    {
+      "name": "foot_t",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Foot wall thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "motor_gap",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Gap from the motor body to the extrusion's end.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "idler_gap",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Gap from the idler pedestal to the extrusion's end.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cap_t",
+      "default": 3.0,
+      "min": 3.0,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Idler cap thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bearing_gap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Axial gap each side of the 608 between its flanges.",
+      "source": "Proposed default: the printed flanges must not drag on the 608's outer ring"
+    },
+    {
+      "name": "axle_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap between the printed axle and the 608's bore.",
+      "source": "Set from fit-test-coupon (a snug fit in the 608's 8 mm bore)"
+    },
+    {
+      "name": "nut_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap per flat round the 1/4-20 nut.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "cb_depth",
+      "default": 3.3,
+      "min": 3.3,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Counterbore depth for the M3 heads in the carriage: an M3 x 8 then reaches 3.3 mm into the block's 3.5 mm thread.",
+      "source": "M3 ISO 4762 head 3 mm plus 0.3 mm; the MGN12H's thread is 3.5 mm deep"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Carriage",
+      "volume_mm3": 22607.904,
+      "bbox_min": [
+        195.8,
+        -20,
+        -15.0
+      ],
+      "bbox_max": [
+        255.8,
+        20,
+        21
+      ],
+      "note": "Defaults. Carriage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -50.0,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        30,
+        45.366,
+        -20
+      ],
+      "note": "Defaults. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        421.6,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        492.6,
+        43.0,
+        -4.7
+      ],
+      "note": "Defaults. Idler Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        454.6,
+        13.0,
+        -6.5
+      ],
+      "bbox_max": [
+        490.6,
+        41.0,
+        -3.2
+      ],
+      "note": "Defaults. Idler Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm",
+        "carriage_pos": "1",
+        "carr_l": "80 mm",
+        "carr_t": "10 mm",
+        "carr_hw": "26 mm",
+        "clamp_l": "40 mm",
+        "belt_clear": "0.4 mm",
+        "plate_t": "6 mm",
+        "leg_l": "40 mm",
+        "foot_t": "6 mm",
+        "motor_gap": "6 mm",
+        "idler_gap": "6 mm",
+        "cap_t": "4 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "nut_clear": "0.3 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 52924.056,
+      "bbox_min": [
+        785.8,
+        -26.0,
+        -15.0
+      ],
+      "bbox_max": [
+        865.8,
+        26.0,
+        23.0
+      ],
+      "note": "Every parameter at its maximum. Carriage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm",
+        "carriage_pos": "1",
+        "carr_l": "80 mm",
+        "carr_t": "10 mm",
+        "carr_hw": "26 mm",
+        "clamp_l": "40 mm",
+        "belt_clear": "0.4 mm",
+        "plate_t": "6 mm",
+        "leg_l": "40 mm",
+        "foot_t": "6 mm",
+        "motor_gap": "6 mm",
+        "idler_gap": "6 mm",
+        "cap_t": "4 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "nut_clear": "0.3 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 56437.615,
+      "bbox_min": [
+        -55.0,
+        -12.0,
+        -63.75
+      ],
+      "bbox_max": [
+        40.0,
+        45.366,
+        -20
+      ],
+      "note": "Every parameter at its maximum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm",
+        "carriage_pos": "1",
+        "carr_l": "80 mm",
+        "carr_t": "10 mm",
+        "carr_hw": "26 mm",
+        "clamp_l": "40 mm",
+        "belt_clear": "0.4 mm",
+        "plate_t": "6 mm",
+        "leg_l": "40 mm",
+        "foot_t": "6 mm",
+        "motor_gap": "6 mm",
+        "idler_gap": "6 mm",
+        "cap_t": "4 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "nut_clear": "0.3 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Idler Mount",
+      "volume_mm3": 59700.541,
+      "bbox_min": [
+        811.6,
+        -12.0,
+        -63.75
+      ],
+      "bbox_max": [
+        895.6,
+        43.0,
+        -4.0
+      ],
+      "note": "Every parameter at its maximum. Idler Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm",
+        "carriage_pos": "1",
+        "carr_l": "80 mm",
+        "carr_t": "10 mm",
+        "carr_hw": "26 mm",
+        "clamp_l": "40 mm",
+        "belt_clear": "0.4 mm",
+        "plate_t": "6 mm",
+        "leg_l": "40 mm",
+        "foot_t": "6 mm",
+        "motor_gap": "6 mm",
+        "idler_gap": "6 mm",
+        "cap_t": "4 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "nut_clear": "0.3 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Idler Cap",
+      "volume_mm3": 3760.991,
+      "bbox_min": [
+        857.6,
+        13.0,
+        -6.5
+      ],
+      "bbox_max": [
+        893.6,
+        41.0,
+        -2.0
+      ],
+      "note": "Every parameter at its maximum. Idler Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm",
+        "carriage_pos": "0",
+        "carr_l": "50 mm",
+        "carr_t": "8 mm",
+        "carr_hw": "20 mm",
+        "clamp_l": "20 mm",
+        "belt_clear": "0.1 mm",
+        "plate_t": "4 mm",
+        "leg_l": "25 mm",
+        "foot_t": "3 mm",
+        "motor_gap": "2 mm",
+        "idler_gap": "2 mm",
+        "cap_t": "3 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "nut_clear": "0.1 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 17885.269,
+      "bbox_min": [
+        0.8,
+        -20.0,
+        -15.0
+      ],
+      "bbox_max": [
+        50.8,
+        20.0,
+        21.0
+      ],
+      "note": "Every parameter at its minimum. Carriage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm",
+        "carriage_pos": "0",
+        "carr_l": "50 mm",
+        "carr_t": "8 mm",
+        "carr_hw": "20 mm",
+        "clamp_l": "20 mm",
+        "belt_clear": "0.1 mm",
+        "plate_t": "4 mm",
+        "leg_l": "25 mm",
+        "foot_t": "3 mm",
+        "motor_gap": "2 mm",
+        "idler_gap": "2 mm",
+        "cap_t": "3 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "nut_clear": "0.1 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 28365.924,
+      "bbox_min": [
+        -48.0,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        25.0,
+        45.366,
+        -20
+      ],
+      "note": "Every parameter at its minimum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm",
+        "carriage_pos": "0",
+        "carr_l": "50 mm",
+        "carr_t": "8 mm",
+        "carr_hw": "20 mm",
+        "clamp_l": "20 mm",
+        "belt_clear": "0.1 mm",
+        "plate_t": "4 mm",
+        "leg_l": "25 mm",
+        "foot_t": "3 mm",
+        "motor_gap": "2 mm",
+        "idler_gap": "2 mm",
+        "cap_t": "3 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "nut_clear": "0.1 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Idler Mount",
+      "volume_mm3": 33932.792,
+      "bbox_min": [
+        226.6,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        291.6,
+        43.0,
+        -4.8
+      ],
+      "note": "Every parameter at its minimum. Idler Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm",
+        "carriage_pos": "0",
+        "carr_l": "50 mm",
+        "carr_t": "8 mm",
+        "carr_hw": "20 mm",
+        "clamp_l": "20 mm",
+        "belt_clear": "0.1 mm",
+        "plate_t": "4 mm",
+        "leg_l": "25 mm",
+        "foot_t": "3 mm",
+        "motor_gap": "2 mm",
+        "idler_gap": "2 mm",
+        "cap_t": "3 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "nut_clear": "0.1 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Idler Cap",
+      "volume_mm3": 2816.24,
+      "bbox_min": [
+        253.6,
+        13.0,
+        -6.5
+      ],
+      "bbox_max": [
+        289.6,
+        41.0,
+        -3.3
+      ],
+      "note": "Every parameter at its minimum. Idler Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 22607.904,
+      "bbox_min": [
+        95.8,
+        -20,
+        -15.0
+      ],
+      "bbox_max": [
+        155.8,
+        20,
+        21
+      ],
+      "note": "Travel test, before: 200 mm. Motor Mount is the same box and volume as at defaults; only the idler end and the carriage's place move. Carriage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -50.0,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        30,
+        45.366,
+        -20
+      ],
+      "note": "Travel test, before: 200 mm. Motor Mount is the same box and volume as at defaults; only the idler end and the carriage's place move. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm"
+      },
+      "body": "Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        221.6,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        292.6,
+        43.0,
+        -4.7
+      ],
+      "note": "Travel test, before: 200 mm. Motor Mount is the same box and volume as at defaults; only the idler end and the carriage's place move. Idler Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "200 mm"
+      },
+      "body": "Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        254.6,
+        13.0,
+        -6.5
+      ],
+      "bbox_max": [
+        290.6,
+        41.0,
+        -3.2
+      ],
+      "note": "Travel test, before: 200 mm. Motor Mount is the same box and volume as at defaults; only the idler end and the carriage's place move. Idler Cap: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 22607.904,
+      "bbox_min": [
+        395.8,
+        -20,
+        -15.0
+      ],
+      "bbox_max": [
+        455.8,
+        20,
+        21
+      ],
+      "note": "Travel test, after: 800 mm. Motor Mount is still the same box and volume as at defaults. Carriage: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -50.0,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        30,
+        45.366,
+        -20
+      ],
+      "note": "Travel test, after: 800 mm. Motor Mount is still the same box and volume as at defaults. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm"
+      },
+      "body": "Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        821.6,
+        -12.0,
+        -61.75
+      ],
+      "bbox_max": [
+        892.6,
+        43.0,
+        -4.7
+      ],
+      "note": "Travel test, after: 800 mm. Motor Mount is still the same box and volume as at defaults. Idler Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "travel": "800 mm"
+      },
+      "body": "Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        854.6,
+        13.0,
+        -6.5
+      ],
+      "bbox_max": [
+        890.6,
+        41.0,
+        -3.2
+      ],
+      "note": "Travel test, after: 800 mm. Motor Mount is still the same box and volume as at defaults. Idler Cap: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 28,
+      "role": "Four carriage to block, four motor, two idler cap, and 18 for the rail at the default travel: (ext_l - 20 mm)/25 mm + 1, rounded down"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Two per mount through the plate and saddle into slot nuts in the bottom slot"
+    },
+    {
+      "part": "m3-slot-nut-2020",
+      "quantity": 22,
+      "role": "18 under the rail at the default travel, four under the mounts"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "Idler cap pillars"
+    },
+    {
+      "part": "608-ball-bearing",
+      "quantity": 1,
+      "role": "Belt idler"
+    },
+    {
+      "part": "1-4-20-hex-nut",
+      "quantity": 1,
+      "role": "Captive camera nut in the carriage"
+    }
+  ],
+  "sources": [
+    "HIWIN MGN12H block and MGN12 rail, as listed by Lily Bearing (https://www.lily-bearing.com/products/mgn12h1r695z0c/): H 13, H1 3, W 27, B 20, C 20, L 47.6, M3 x 3.5; rail 12 x 8, holes 6/3.5 x 4.5 deep, pitch 25, end 10",
+    "Adafruit 324 NEMA 17 (https://www.adafruit.com/product/324): 42 mm square, M3 holes on a 31 mm square, 5 mm x 24 mm shaft",
+    "Adafruit 1251 GT2 20 tooth pulley (https://www.adafruit.com/product/1251): 16 mm outer edge, 16 mm long, 12.2 mm over the teeth, 5 mm bore, 6 mm belt",
+    "608 bearing and the M3 slot nut from hardware/INVENTORY.md; 2020 slot (6 mm, MISUMI 5 series) and the slot-nut screw rules from library/extrusion-corner-bracket",
+    "1/4-20 hex nut from hardware/INVENTORY.md",
+    "Adafruit CircuitPython Motorized Camera Slider guide (https://learn.adafruit.com/circuitpython-motorized-camera-slider): used only for which parts such a slider has and how the belt runs; no geometry or files taken from it",
+    "Assumed: motor body length 34 mm and pilot boss 22 mm; the pulley's tooth band 11.25 mm above its lower end; GT2 belt 1.38 mm thick"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
