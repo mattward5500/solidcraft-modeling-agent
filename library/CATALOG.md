@@ -73,6 +73,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
+| [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Pi timelapse camera pod](pi-timelapse-camera-pod/) | Pick the part the product stands on as the datum and give each subassembly its own interface to it; set the critical axis (here the lens) from a master parameter in the carrier, not from the enclosure; check the ribbon or cable as a reference body at both ends of every parameter that moves its ends. | validated_cad |
@@ -101,6 +102,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
+| [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
@@ -448,6 +450,20 @@ A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height un
 - **Related:** box-with-lift-off-lid, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [gridfinity-bin-and-baseplate/](gridfinity-bin-and-baseplate/)
+
+### Handheld drawing toy
+
+Folder and id: `handheld-drawing-toy`
+
+A two-knob drawing toy held in landscape: a 2.4 in TFT FeatherWing behind a window in the face, a rotary encoder under a knob at each lower corner, a pushbutton and a toggle at the top, and a LiPo battery in the bottom shell. The two shells close with two cantilever snap latches; the knobs are knob-on-shaft knobs.
+
+- **Teaches:** Placing every control from the one part whose size may change: the encoders, button and toggle are placed from the display board's size, and each control's opening in the face is cut from the same placement, so a bigger or smaller display moves each control and its opening together. Also: snap-fit-latch arms rising from one shell into windows in the other, with the parting plane set from the latch so the arm always fits under the face.
+- **Use for:** electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `wing_l`, `wing_w`, `wall`, `floor_t`, `face_t`, `corner_r`, `side_gap`, `edge`, `end_gap`, `win_margin`, `ctrl_clear`, `batt_clear`, `batt_gap`, `post_od`, `pin_clear`, `pin_proud`, `clamp_gap`, `latch_w`, `beam_len`, `beam_t`, `hook_depth`, `lead_in_angle`, `slot_clear`, `snap_gap`
+- **SolidCraft features:** sketch.rectangle.rounded, sketch.line closed (latch arm and hook, knob key), solid.extrude join and cut on XY, XZ and YZ planes, solid.extrude symmetric, solid.pattern.circular about an offset axis, solid.hole simple, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** snap-fit-latch, knob-on-shaft, raspberry-pi-4-case-with-fan, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [handheld-drawing-toy/](handheld-drawing-toy/)
 
 ### Hinged box with latch
 
