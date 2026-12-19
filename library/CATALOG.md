@@ -139,6 +139,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
+| [Servo parallel-jaw gripper](servo-parallel-jaw-gripper/) | Derive the link angle from the jaw gap with asin and turn every link about its own pivot by it, moving the jaws by the same angle's offset without turning them; build the left side as the right side mirrored with the left gear turned half a tooth so the pair meshes; put each stop post tangent to its link's side at its limit angle, and check it touches at the limit and overlaps 0.5 deg past it; check parallelism with two plates between the faces, one 0.1 mm narrower than the gap and one 0.2 mm wider; hang the servo in a pocket from below so the palm prints flat on its underside. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -254,6 +255,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 | [Peristaltic dosing pump](peristaltic-dosing-pump/) | Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size. | validated_cad |
+| [Servo parallel-jaw gripper](servo-parallel-jaw-gripper/) | Derive the link angle from the jaw gap with asin and turn every link about its own pivot by it, moving the jaws by the same angle's offset without turning them; build the left side as the right side mirrored with the left gear turned half a tooth so the pair meshes; put each stop post tangent to its link's side at its limit angle, and check it touches at the limit and overlaps 0.5 deg past it; check parallelism with two plates between the faces, one 0.1 mm narrower than the gap and one 0.2 mm wider; hang the servo in a pocket from below so the palm prints flat on its underside. | validated_cad |
 
 ### Wearable or body-fit product
 
@@ -953,6 +955,20 @@ A hand-turned self-centering gripper: a printed 20 tooth pinion between two oppo
 - **Related:** knob-on-shaft, screw-and-insert-bosses, fit-test-coupon, motorized-camera-slider
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [self-centering-bench-gripper/](self-centering-bench-gripper/)
+
+### Servo parallel-jaw gripper
+
+Folder and id: `servo-parallel-jaw-gripper`
+
+A servo parallel-jaw gripper: a Hitec HS-311 standard servo hangs under a printed palm and turns a module 1 gear whose arm is one link of a parallelogram four-bar; an equal idler gear turns the other side's parallelogram the other way, so two jaws pinned to the links' far ends close from 50 mm to 4 mm with their faces parallel. Printed posts on the palm stop the links at both ends of the travel.
+
+- **Teaches:** Keeping a jaw parallel by mounting it on a parallelogram four-bar (two equal links on two pivots a fixed distance apart, the jaw pinned across their far ends), and driving two mirrored parallelograms from one servo through a pair of equal gears; every pose comes from one gap parameter through an asin expression, and the motion limits are printed posts placed from the same expressions, so each limit is a touch, not a guess.
+- **Use for:** motorized-product, multi-part-printed-assembly
+- **Parameters:** `gap_open`, `gap_closed`, `fl`, `pose`
+- **SolidCraft features:** parameter expressions with asin, sin and cos (link angle from the jaw gap, stop positions from the limit angles), sketch.line closed polygon (involute gear outlines from gear.py), sketch.rectangle.two_point and sketch.circle.center, solid.extrude join and cut, solid.hole simple and counterbore, up and down, solid.move rotate about each pivot and translate (poses), body.print_face, inspect.interference, file.save of each subassembly and of each checked pose
+- **Related:** self-centering-bench-gripper, motorized-display-turntable, hand-operated-iris, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [servo-parallel-jaw-gripper/](servo-parallel-jaw-gripper/)
 
 ### Smart sensor node
 
