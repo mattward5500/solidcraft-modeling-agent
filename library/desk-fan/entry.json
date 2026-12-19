@@ -1,0 +1,773 @@
+{
+  "id": "desk-fan",
+  "name": "Desk fan",
+  "summary": "A tilting desk fan in six printed parts: a motor housing, a bladed hub on the motor shaft, a rear and a front grille that clamp a shroud ring, and a base with a yoke, a tilt pivot, a switch pocket and a cable channel.",
+  "teaches": "Building a motor-driven multi-part assembly around a purchased motor: shaft hub with a set screw, a housing screwed to its grille through a spigot, a lap-jointed shroud that closes with four screws, a pivot that tilts the whole fan by one angle parameter, and a base whose height is derived from the tilt it must clear.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "motorized-product"
+  ],
+  "take_from_it": "Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base.",
+  "related": [
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "speaker-driver-mount",
+    "snap-fit-latch",
+    "lofted-freeform-shell"
+  ],
+  "tags": [
+    "fan",
+    "desk fan",
+    "motor",
+    "blade",
+    "hub",
+    "set screw",
+    "grille",
+    "shroud",
+    "tilt pivot",
+    "yoke",
+    "switch pocket",
+    "cable channel",
+    "heat-set insert",
+    "exploded",
+    "assembly",
+    "DC motor"
+  ],
+  "interfaces": [
+    "hub on motor shaft with an M3 set screw",
+    "housing spigot in the rear grille plate, held by three M3 screws into inserts",
+    "front grille lap lip in the rear ring, held by four M3 screws into inserts",
+    "pivot pads on the ring, held to yoke arms by two M3 screws into inserts",
+    "switch pocket and cable channel in the base"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.cylinder and solid.box primitives with expression sizes",
+    "sketch.rectangle.rounded base outline at 0 dof",
+    "solid.extrude",
+    "solid.hole simple and counterbore with ISO 4762 head",
+    "solid.combine join and cut",
+    "solid.pattern.circular of features (spokes, blades)",
+    "solid.move rotation about the pivot with an expression angle",
+    "parts.insert on bore picks",
+    "inspect.interference with declared exclude_pairs",
+    "body.print_face"
+  ],
+  "parameters": [
+    {
+      "name": "blade_r",
+      "default": 50,
+      "unit": "mm",
+      "min": 35,
+      "max": 70,
+      "purpose": "Blade tip radius.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tip_gap",
+      "default": 4,
+      "unit": "mm",
+      "min": 3,
+      "max": 8,
+      "purpose": "Radial gap between blade tips and the shroud ring.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "blade_n",
+      "default": 5,
+      "min": 3,
+      "max": 7.0,
+      "purpose": "Number of blades.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "blade_chord",
+      "default": 18,
+      "unit": "mm",
+      "min": 12,
+      "max": 24,
+      "purpose": "Blade chord before pitch.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "blade_t",
+      "default": 2,
+      "unit": "mm",
+      "min": 1.6,
+      "max": 3,
+      "purpose": "Blade plate thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "blade_pitch",
+      "default": 25,
+      "unit": "deg",
+      "min": 10,
+      "max": 40,
+      "purpose": "Blade pitch angle about its radial axis.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ring_wall",
+      "default": 4,
+      "unit": "mm",
+      "min": 3,
+      "max": 6,
+      "purpose": "Shroud ring wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hub_gap",
+      "default": 2,
+      "unit": "mm",
+      "min": 1,
+      "max": 5,
+      "purpose": "Axial gap between the motor housing front face and the hub.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "front_gap",
+      "default": 4,
+      "unit": "mm",
+      "min": 3,
+      "max": 8,
+      "purpose": "Axial gap between the blades and the front grille.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tilt_angle",
+      "default": 0,
+      "unit": "deg",
+      "min": 0,
+      "max": 20,
+      "purpose": "Pose: tilt of the fan up about the pivot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tilt_max",
+      "default": 20,
+      "unit": "deg",
+      "min": 10,
+      "max": 30,
+      "purpose": "Largest tilt the base leaves room for.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "motor_d",
+      "default": 20.4,
+      "unit": "mm",
+      "min": 20,
+      "max": 24,
+      "purpose": "ASSUMPTION: round envelope of a 130-size hobby DC motor. Measure yours.",
+      "source": "ASSUMPTION: 130-size hobby DC motor envelope; no datasheet could be read"
+    },
+    {
+      "name": "motor_len",
+      "default": 25.1,
+      "unit": "mm",
+      "min": 24,
+      "max": 30,
+      "purpose": "ASSUMPTION: can length without boss or shaft. Measure yours.",
+      "source": "ASSUMPTION: same motor, no datasheet read"
+    },
+    {
+      "name": "boss_d",
+      "default": 6.15,
+      "unit": "mm",
+      "min": 5,
+      "max": 8,
+      "purpose": "ASSUMPTION: bearing boss diameter.",
+      "source": "ASSUMPTION: Mabuchi RF-130 outline page lists a 6.15 diameter without a readable label; unconfirmed"
+    },
+    {
+      "name": "boss_h",
+      "default": 1.5,
+      "unit": "mm",
+      "min": 1,
+      "max": 2.5,
+      "purpose": "ASSUMPTION: bearing boss height. Keep below hwall.",
+      "source": "ASSUMPTION: unconfirmed"
+    },
+    {
+      "name": "shaft_d",
+      "default": 2,
+      "unit": "mm",
+      "min": 2,
+      "max": 3,
+      "purpose": "ASSUMPTION: motor shaft diameter.",
+      "source": "ASSUMPTION: 2 mm shaft typical of 130-size motors; unconfirmed"
+    },
+    {
+      "name": "shaft_len",
+      "default": 10,
+      "unit": "mm",
+      "min": 8,
+      "max": 12,
+      "purpose": "ASSUMPTION: shaft length beyond the boss face.",
+      "source": "ASSUMPTION: unconfirmed"
+    },
+    {
+      "name": "motor_clear",
+      "default": 0.4,
+      "unit": "mm",
+      "min": 0.2,
+      "max": 0.8,
+      "purpose": "Diametral clearance of the motor in the housing bore.",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "boss_clear",
+      "default": 0.4,
+      "unit": "mm",
+      "min": 0.2,
+      "max": 0.8,
+      "purpose": "Diametral clearance around the motor boss in the front wall.",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "shaft_fit",
+      "default": 0.1,
+      "unit": "mm",
+      "min": 0.05,
+      "max": 0.3,
+      "purpose": "Diametral clearance of the hub bore on the shaft.",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "spig_clear",
+      "default": 0.2,
+      "unit": "mm",
+      "min": 0.1,
+      "max": 0.4,
+      "purpose": "Radial clearance of the rear grille spigot in the housing bore.",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "lap_fit",
+      "default": 0.3,
+      "unit": "mm",
+      "min": 0.15,
+      "max": 0.5,
+      "purpose": "Radial clearance between the two halves of the shroud lap joint.",
+      "source": "Proposed default; take from the fit test coupon"
+    },
+    {
+      "name": "pivot_gap",
+      "default": 0.5,
+      "unit": "mm",
+      "min": 0.3,
+      "max": 1,
+      "purpose": "Gap between each pivot pad and the yoke arm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hwall",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.5,
+      "max": 5,
+      "purpose": "Housing front wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "housing_side",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.4,
+      "max": 5,
+      "purpose": "Housing side wall.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pcd_h",
+      "default": 30,
+      "unit": "mm",
+      "min": 28,
+      "max": 36,
+      "purpose": "Bolt circle of the three housing screws.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "motor_end_gap",
+      "default": 0.5,
+      "unit": "mm",
+      "min": 0.3,
+      "max": 1.5,
+      "purpose": "Axial play of the motor between wall and spigot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "spig",
+      "default": 3,
+      "unit": "mm",
+      "min": 2,
+      "max": 4,
+      "purpose": "Spigot length of the rear grille hub plate.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "plate_t",
+      "default": 5,
+      "unit": "mm",
+      "min": 4.5,
+      "max": 8,
+      "purpose": "Rear grille hub plate thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "collar_l",
+      "default": 8,
+      "unit": "mm",
+      "min": 8,
+      "max": 12,
+      "purpose": "Hub collar length (holds the set screw).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "set_len",
+      "default": 8,
+      "unit": "mm",
+      "purpose": "Hub set screw length (M3 x 8); hub_r = set_len + 0.7 mm. Keep at 8",
+      "source": "M3 x 8 socket head cap screw (inventory m3x8-socket-head-screw)"
+    },
+    {
+      "name": "shaft_end_gap",
+      "default": 1,
+      "unit": "mm",
+      "min": 0.5,
+      "max": 1.5,
+      "purpose": "Gap between the shaft tip and the hub bore floor.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "spoke_n",
+      "default": 12,
+      "min": 8,
+      "max": 24.0,
+      "purpose": "Spokes in each grille.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "spoke_t",
+      "default": 2.4,
+      "unit": "mm",
+      "min": 1.6,
+      "max": 4,
+      "purpose": "Spoke width.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "grille_rw",
+      "default": 2.4,
+      "unit": "mm",
+      "min": 1.6,
+      "max": 4,
+      "purpose": "Width of each concentric grille ring.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "front_plate_t",
+      "default": 3,
+      "unit": "mm",
+      "min": 2.4,
+      "max": 5,
+      "purpose": "Front grille cage thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "front_len",
+      "default": 6,
+      "unit": "mm",
+      "min": 5.5,
+      "max": 10,
+      "purpose": "Front grille ring length.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lap_l",
+      "default": 4,
+      "unit": "mm",
+      "min": 3,
+      "max": 6,
+      "purpose": "Length of the shroud lap joint.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cap_r",
+      "default": 12,
+      "unit": "mm",
+      "min": 10,
+      "max": 20,
+      "purpose": "Front grille centre disc radius.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lug_out",
+      "default": 1.8,
+      "unit": "mm",
+      "min": 0.5,
+      "max": 3,
+      "purpose": "How far each screw lug's centre sits outside the ring.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_r",
+      "default": 6,
+      "unit": "mm",
+      "min": 5,
+      "max": 8,
+      "purpose": "Pivot pad radius.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_h",
+      "default": 8,
+      "unit": "mm",
+      "min": 7.5,
+      "max": 12,
+      "purpose": "How far the pivot pads stand off the ring.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "x_pivot",
+      "default": -1,
+      "unit": "mm",
+      "min": -8,
+      "max": 6,
+      "purpose": "Tilt pivot position along the fan axis; set it to the balance point.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4,
+      "unit": "mm",
+      "min": 3.8,
+      "max": 4.4,
+      "purpose": "Hole for the M3 x 5.7 heat-set insert, D3.",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "unit": "mm",
+      "min": 5.5,
+      "max": 6,
+      "purpose": "Insert length.",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "insert_d",
+      "default": 4.6,
+      "unit": "mm",
+      "purpose": "Insert outside diameter, D1.",
+      "source": "CNC Kitchen M3 Standard (M3 x 5.7) table"
+    },
+    {
+      "name": "boss_wall",
+      "default": 2,
+      "unit": "mm",
+      "min": 1.6,
+      "max": 3,
+      "purpose": "Wall around an insert hole; maker's minimum 1.6 mm.",
+      "source": "Maker's minimum 1.6 mm"
+    },
+    {
+      "name": "base_t",
+      "default": 24,
+      "unit": "mm",
+      "min": 22,
+      "max": 32,
+      "purpose": "Base thickness; must exceed sw_h + 6 mm.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_l",
+      "default": 110,
+      "unit": "mm",
+      "min": 90,
+      "max": 160,
+      "purpose": "Base length along the fan axis.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_margin",
+      "default": 10,
+      "unit": "mm",
+      "min": 6,
+      "max": 20,
+      "purpose": "Base outside the yoke arms.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_r",
+      "default": 12,
+      "unit": "mm",
+      "min": 6,
+      "max": 25,
+      "purpose": "Base corner radius.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "base_gap",
+      "default": 3,
+      "unit": "mm",
+      "min": 2,
+      "max": 8,
+      "purpose": "Clearance between the tilted shroud and the base top.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arm_t",
+      "default": 5,
+      "unit": "mm",
+      "min": 4.5,
+      "max": 8,
+      "purpose": "Yoke arm thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arm_w",
+      "default": 26,
+      "unit": "mm",
+      "min": 22,
+      "max": 40,
+      "purpose": "Yoke arm width and top radius * 2.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "sw_w",
+      "default": 21,
+      "unit": "mm",
+      "min": 15,
+      "max": 30,
+      "purpose": "ASSUMPTION: rocker switch panel cutout width (generic KCD1-style). Measure yours.",
+      "source": "ASSUMPTION: generic rocker switch cutout; measure the switch you buy"
+    },
+    {
+      "name": "sw_h",
+      "default": 15,
+      "unit": "mm",
+      "min": 12,
+      "max": 16,
+      "purpose": "ASSUMPTION: rocker switch panel cutout height.",
+      "source": "ASSUMPTION: generic rocker switch cutout"
+    },
+    {
+      "name": "sw_depth",
+      "default": 25,
+      "unit": "mm",
+      "min": 20,
+      "max": 35,
+      "purpose": "ASSUMPTION: depth of the switch pocket.",
+      "source": "ASSUMPTION: generic rocker switch body depth"
+    },
+    {
+      "name": "cable_d",
+      "default": 5,
+      "unit": "mm",
+      "min": 4,
+      "max": 8,
+      "purpose": "Cable channel and passage diameter.",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Motor",
+      "volume_mm3": 8279.94,
+      "bbox_min": [
+        -28.1,
+        -10.2,
+        -10.2
+      ],
+      "bbox_max": [
+        8.5,
+        10.2,
+        10.2
+      ],
+      "note": "Worked by hand: pi/4 x 20.4^2 x 25.1 = 8203.9, plus the boss pi/4 x 6.15^2 x 1.5 = 44.6, plus the shaft pi/4 x 2^2 x 10 = 31.4. Motor front face at -hwall, shaft tip at -3 + 1.5 + 10 = 8.5"
+    },
+    {
+      "case": {},
+      "body": "Motor Housing",
+      "volume_mm3": 11876.9,
+      "bbox_min": [
+        -31.6,
+        -19,
+        -19
+      ],
+      "bbox_max": [
+        0,
+        19,
+        19
+      ],
+      "note": "By hand: body pi x 13.4^2 x 31.6 = 17825.8, flange ring pi x (19^2 - 13.4^2) x 7.2 = 4104.0, minus bore pi x 10.4^2 x 28.6 = 9718.1, boss hole pi x 3.275^2 x 3 = 101.1 and three insert holes 3 x pi x 2^2 x 6.2 = 233.7"
+    },
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 438163.5,
+      "bbox_min": [
+        -56,
+        -81.5,
+        -93.6781
+      ],
+      "bbox_max": [
+        54,
+        81.5,
+        13
+      ],
+      "note": "By hand: plate (110 x 163 - (4 - pi) x 12^2) x 24 = 427353.6, plus two arms (26 x 5 x 69.678 + pi x 13^2 / 2 x 5) = 20771.4, minus two counterbored pivot holes 259.4, the switch pocket 21 x 15 x 25 = 7875, the cable channel 1640 and the cable rise 186.5. Axis height 24 + 69.678 = 93.678 with 69.678 = 58 x cos(20 deg) + 35.6 x sin(20 deg) + 3"
+    },
+    {
+      "case": {},
+      "body": "Rear Grille",
+      "volume_mm3": 104868.83,
+      "bbox_min": [
+        -36.6,
+        -66,
+        -58
+      ],
+      "bbox_max": [
+        28.1588,
+        66,
+        58
+      ],
+      "note": "Volume measured (spokes, rings, pads and holes not worked by hand). Bounding box by hand: x from -(3 + 25.1 + 0.5 + 3 + 5) = -36.6 to x_split = 10 + 17.1587 + 4 + 3 - 6 = 28.1587, y +-(58 + 8) for the pads, z +-58 for the ring"
+    },
+    {
+      "case": {},
+      "body": "Front Grille",
+      "volume_mm3": 19898.52,
+      "bbox_min": [
+        24.1588,
+        -58,
+        -58
+      ],
+      "bbox_max": [
+        34.1588,
+        58,
+        58
+      ],
+      "note": "Volume measured. Bounding box by hand: lap lip starts at x_split - lap_l = 24.1587, front face at x_front = 34.1587, ring radius 58"
+    },
+    {
+      "case": {},
+      "body": "Hub",
+      "volume_mm3": 13346.49,
+      "bbox_min": [
+        2,
+        -43.22,
+        -49.01
+      ],
+      "bbox_max": [
+        27.1588,
+        50,
+        49.01
+      ],
+      "note": "Volume measured. By hand: hub from x = hub_gap = 2 to 27.1588, one blade tip at y = blade_r = 50"
+    },
+    {
+      "case": {
+        "blade_n": "3"
+      },
+      "body": "Hub",
+      "volume_mm3": 10351.34,
+      "bbox_min": [
+        2,
+        -29.0789,
+        -45.6562
+      ],
+      "bbox_max": [
+        27.1588,
+        50,
+        45.6562
+      ],
+      "note": "Hub with one blade is 7356.18 and each added blade adds 1497.58 (from the five blade build): 7356.18 + 2 x 1497.58 = 10351.3"
+    },
+    {
+      "case": {
+        "tilt_angle": "20 deg"
+      },
+      "body": "Rear Grille",
+      "volume_mm3": 104868.83,
+      "bbox_min": [
+        -54.2902,
+        -66,
+        -66.6781
+      ],
+      "bbox_max": [
+        46.2375,
+        66,
+        64.4751
+      ],
+      "note": "Volume unchanged by the move. Lowest point sits base_gap = 3 mm above the base top (-69.678 + 3 = -66.678) because tilt_angle equals tilt_max"
+    },
+    {
+      "case": {
+        "tilt_max": "30 deg"
+      },
+      "body": "Base",
+      "bbox_min": [
+        -56,
+        -81.5,
+        -95.0295
+      ],
+      "bbox_max": [
+        54,
+        81.5,
+        13
+      ],
+      "note": "By hand: 58 x cos(30 deg) + 35.6 x sin(30 deg) + 3 = 71.0295 above the base top, plus 24 = 95.0295 below the fan axis"
+    },
+    {
+      "case": {
+        "blade_r": "60 mm"
+      },
+      "body": "Rear Grille",
+      "bbox_min": [
+        -36.6,
+        -76,
+        -68
+      ],
+      "bbox_max": [
+        28.1588,
+        76,
+        68
+      ],
+      "note": "By hand: ring radius 60 + 4 + 4 = 68, pads reach 68 + 8 = 76"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 7,
+      "role": "Three hold the rear grille plate to the housing; four hold the front grille to the rear grille"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 3,
+      "role": "Two are the tilt pivots through the yoke arms into the pivot pads; one is the hub set screw on the shaft"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 10,
+      "role": "Three in the housing flange, four in the rear grille lugs, two in the pivot pads, one in the hub collar"
+    }
+  ],
+  "sources": [
+    "Motor: NOT CONFIRMED. A 130-size hobby DC motor is assumed. The manufacturer outline drawings that were reachable (Mabuchi RF-130 series PDF, Pololu RC-260RA datasheet) print numbers without readable dimension labels, so motor_d, motor_len, boss_d, boss_h, shaft_d and shaft_len are named assumptions: measure the motor you buy and set them. https://mikrocontroller.net/attachment/641472/Mabuchi_Motors_Complete.pdf",
+    "Switch: NOT CONFIRMED. sw_w, sw_h and sw_depth are a generic rocker switch cutout. No switch is in hardware/INVENTORY.md; add the part you buy there first.",
+    "CNC Kitchen M3 Standard insert table (hole 4.0, length 5.7, minimum wall 1.6): https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard",
+    "ISO 273 normal clearance and ISO 4762 head from SolidCraft's solid.hole clearance and head tables",
+    "Clearances come from library/fit-test-coupon; insert and screw seats follow library/screw-and-insert-bosses; the shroud lap and spigot follow the alignment-versus-retention split in library/box-with-lift-off-lid and library/snap-fit-latch"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

@@ -1,0 +1,956 @@
+{
+  "id": "modular-drawer-unit",
+  "name": "Modular drawer unit",
+  "summary": "A stackable three-drawer unit for FDM printing: a frame with a slide rail on each side of each bay, three open-tray drawers that ride on the rails, a pull-out stop bump under each bay ceiling, bolt-on D-handles, and stacking keys that register one unit on the next.",
+  "teaches": "A multi-part sliding assembly built from a few shared parameters: the drawer is the bay less named clearances, one groove-on-rail slide gives alignment and travel, the pull-out stop is a ramped bump the drawer back wall snaps past, and every other fit is a diametral clearance from fit-test-coupon.",
+  "use_for": [
+    "organizer-system",
+    "multi-part-printed-assembly",
+    "storage-box"
+  ],
+  "take_from_it": "Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "snap-fit-latch",
+    "gridfinity-bin-and-baseplate",
+    "filament-spool-holder"
+  ],
+  "tags": [
+    "drawer",
+    "drawer unit",
+    "slide",
+    "rail",
+    "groove",
+    "stop",
+    "handle",
+    "stacking",
+    "key",
+    "modular",
+    "desk organizer",
+    "assembly",
+    "heat-set insert",
+    "fdm"
+  ],
+  "interfaces": [
+    "Drawer groove on frame rail: slide_clear diametral on width and depth, from fit-test-coupon; the groove is stopped at the front by the drawer front panel and open at the back",
+    "Closed stop: the drawer front panel's back face meets the rail front end at Y = front_t",
+    "Pull-out stop: ramped bump under each bay ceiling that the drawer back wall snaps past; square stop face at bump_rear",
+    "Handle to drawer: two M3 x 10 screws from inside the drawer front into M3 x 5.7 heat-set inserts in the handle posts",
+    "Stacking: two keys per joint, half in the top sockets of the lower unit and half in the bottom sockets of the next; key_clear from fit-test-coupon"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polylines from expressions",
+    "solid.extrude join, cut and symmetric profiles on one body",
+    "solid.hole clearance with ISO 4762 head counterbore",
+    "parts.insert socket_head_cap_screw seated on counterbored holes",
+    "body.print_face",
+    "inspect.interference with declared exclude_pairs",
+    "inspect.clearance",
+    "parameters.change walk of pull and explode"
+  ],
+  "parameters": [
+    {
+      "name": "unit_w",
+      "default": 140,
+      "min": 120,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Frame width; sets bay_w and drawer_w",
+      "source": "Proposed default: a unit that holds small parts and fits a desk shelf"
+    },
+    {
+      "name": "unit_d",
+      "default": 160,
+      "min": 130,
+      "max": 220,
+      "unit": "mm",
+      "purpose": "Frame depth; sets drawer_len and the rail length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "drawer_h",
+      "default": 32,
+      "min": 24,
+      "max": 48,
+      "unit": "mm",
+      "purpose": "Drawer height; sets the bay height and the frame height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Side and back wall thickness",
+      "source": "Proposed default: about eight 0.5 mm extrusion widths"
+    },
+    {
+      "name": "cap_t",
+      "default": 7,
+      "min": 6,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Top and bottom plate thickness, which hold the key sockets",
+      "source": "Proposed default: key socket depth key_h + 0.5 plus a 2.5 mm floor"
+    },
+    {
+      "name": "shelf_t",
+      "default": 3,
+      "min": 2.4,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Thickness of the two shelves",
+      "source": "Proposed default"
+    },
+    {
+      "name": "gap_z",
+      "default": 1,
+      "min": 0.6,
+      "max": 1.6,
+      "unit": "mm",
+      "purpose": "Vertical gap above and below a drawer",
+      "source": "Proposed default; must stay below bump_h so the stop bump overlaps the drawer back wall"
+    },
+    {
+      "name": "side_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Gap between a drawer side and the frame wall",
+      "source": "Proposed default"
+    },
+    {
+      "name": "back_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Gap behind a drawer",
+      "source": "Proposed default"
+    },
+    {
+      "name": "slide_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the rail in the groove",
+      "source": "Set from fit-test-coupon: a slot the tab slides freely in. Proposed default until the coupon is printed"
+    },
+    {
+      "name": "rail_h",
+      "default": 2.5,
+      "min": 2,
+      "max": 3.5,
+      "unit": "mm",
+      "purpose": "Rail projection from the wall",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rail_w",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Rail height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "drawer_wall",
+      "default": 5,
+      "min": 4.5,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Drawer wall thickness",
+      "source": "Proposed default: leaves 2.1 mm of wall behind the groove"
+    },
+    {
+      "name": "floor_t",
+      "default": 3,
+      "min": 2.4,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Drawer floor thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "front_t",
+      "default": 7,
+      "min": 6,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Drawer front panel thickness; also where the rails stop the drawer",
+      "source": "Proposed default: leaves 3.7 mm of panel behind the screw counterbore"
+    },
+    {
+      "name": "stop_y",
+      "default": 40,
+      "min": 30,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Position of the pull-out stop bump, so the drawer travel",
+      "source": "Proposed default: about 100 mm of travel at the default depth"
+    },
+    {
+      "name": "bump_h",
+      "default": 1.5,
+      "min": 1.2,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Bump height under the ceiling",
+      "source": "Proposed default: 0.5 mm overlap with the drawer back wall at gap_z 1 mm"
+    },
+    {
+      "name": "bump_w",
+      "default": 30,
+      "min": 20,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Bump width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "ramp_l",
+      "default": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Bump insertion ramp length",
+      "source": "Proposed default: about a 14 degree ramp"
+    },
+    {
+      "name": "bump_flat",
+      "default": 3,
+      "min": 2,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Bump flat length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "handle_pitch",
+      "default": 40,
+      "min": 30,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Distance between handle screws",
+      "source": "Proposed default"
+    },
+    {
+      "name": "post_d",
+      "default": 11,
+      "min": 9,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Handle post diameter",
+      "source": "Proposed default: 3.5 mm of wall round the 4.0 mm insert hole, over the maker's 1.6 mm minimum"
+    },
+    {
+      "name": "bar_h",
+      "default": 10,
+      "min": 8,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Handle bar height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bar_t",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Handle bar thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "handle_reach",
+      "default": 24,
+      "min": 20,
+      "max": 35,
+      "unit": "mm",
+      "purpose": "Handle standoff from the drawer front",
+      "source": "Proposed default: 16 mm finger gap"
+    },
+    {
+      "name": "bar_end",
+      "default": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Handle bar overhang past the posts",
+      "source": "Proposed default"
+    },
+    {
+      "name": "insert_d",
+      "default": 4.6,
+      "min": 4.6,
+      "max": 5.6,
+      "unit": "mm",
+      "purpose": "Heat-set insert outside diameter",
+      "source": "CNC Kitchen Threaded Inserts M3 Standard (M3 x 5.7), outer diameter D1 4.6 mm"
+    },
+    {
+      "name": "insert_len",
+      "default": 5.7,
+      "min": 5.7,
+      "max": 5.7,
+      "unit": "mm",
+      "purpose": "Heat-set insert length",
+      "source": "CNC Kitchen M3 x 5.7 table, length L 5.7 mm; fixed by the part"
+    },
+    {
+      "name": "insert_bore_d",
+      "default": 3,
+      "min": 3,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Heat-set insert bore",
+      "source": "M3 nominal thread diameter; fixed by the part"
+    },
+    {
+      "name": "insert_hole_d",
+      "default": 4,
+      "min": 3.8,
+      "max": 4.4,
+      "unit": "mm",
+      "purpose": "Insert hole in the handle posts",
+      "source": "CNC Kitchen M3 x 5.7 table, hole diameter D3 4.0 mm"
+    },
+    {
+      "name": "key_l",
+      "default": 20,
+      "min": 14,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Stacking key length",
+      "source": "Proposed default"
+    },
+    {
+      "name": "key_w",
+      "default": 8,
+      "min": 6,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Stacking key width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "key_h",
+      "default": 4,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Depth a key stands into each unit",
+      "source": "Proposed default"
+    },
+    {
+      "name": "key_lead",
+      "default": 0.8,
+      "min": 0.4,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Key lead-in chamfer",
+      "source": "Proposed default"
+    },
+    {
+      "name": "key_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Diametral clearance of a key in its socket",
+      "source": "Set from fit-test-coupon: a slot the tab slides freely in. Proposed default until the coupon is printed"
+    },
+    {
+      "name": "key_x",
+      "default": 45,
+      "min": 30,
+      "max": 55,
+      "unit": "mm",
+      "purpose": "Key distance from the centre line",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pull",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "How far the drawers are pulled out",
+      "source": "Display offset, not a dimension; 100 mm is just under pull_max (101 mm at the defaults)"
+    },
+    {
+      "name": "explode",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Exploded-view spread",
+      "source": "Display offset for the exploded view, not a dimension"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Frame",
+      "volume_mm3": 639081.52,
+      "bbox_min": [
+        -70.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        70.0,
+        160,
+        122
+      ],
+      "note": "Every parameter at its default. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {},
+      "body": "Drawer 1",
+      "volume_mm3": 144587.171,
+      "bbox_min": [
+        -65.5,
+        0,
+        8
+      ],
+      "bbox_max": [
+        65.5,
+        155,
+        40
+      ],
+      "note": "Every parameter at its default. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {},
+      "body": "Handle 1",
+      "volume_mm3": 7912.672,
+      "bbox_min": [
+        -31.5,
+        -24,
+        18.5
+      ],
+      "bbox_max": [
+        31.5,
+        0,
+        29.5
+      ],
+      "note": "Every parameter at its default. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {},
+      "body": "Key Left",
+      "volume_mm3": 1254.4,
+      "bbox_min": [
+        -49.0,
+        70.0,
+        117.5
+      ],
+      "bbox_max": [
+        -41.0,
+        90.0,
+        125.5
+      ],
+      "note": "Every parameter at its default. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "200 mm",
+        "unit_d": "220 mm",
+        "drawer_h": "48 mm",
+        "wall": "6 mm",
+        "cap_t": "10 mm",
+        "shelf_t": "5 mm",
+        "gap_z": "1.6 mm",
+        "side_clear": "1 mm",
+        "back_gap": "2 mm",
+        "slide_clear": "0.6 mm",
+        "rail_h": "3.5 mm",
+        "rail_w": "6 mm",
+        "drawer_wall": "8 mm",
+        "floor_t": "5 mm",
+        "front_t": "10 mm",
+        "stop_y": "70 mm",
+        "bump_h": "2 mm",
+        "bump_w": "60 mm",
+        "ramp_l": "10 mm",
+        "bump_flat": "6 mm",
+        "handle_pitch": "70 mm",
+        "post_d": "14 mm",
+        "bar_h": "14 mm",
+        "bar_t": "12 mm",
+        "handle_reach": "35 mm",
+        "bar_end": "10 mm",
+        "key_l": "30 mm",
+        "key_w": "12 mm",
+        "key_h": "5 mm",
+        "key_lead": "1.5 mm",
+        "key_clear": "0.6 mm",
+        "key_x": "55 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 1919946.48,
+      "bbox_min": [
+        -100.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        100.0,
+        220,
+        183.6
+      ],
+      "note": "Every sizing parameter at its maximum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "200 mm",
+        "unit_d": "220 mm",
+        "drawer_h": "48 mm",
+        "wall": "6 mm",
+        "cap_t": "10 mm",
+        "shelf_t": "5 mm",
+        "gap_z": "1.6 mm",
+        "side_clear": "1 mm",
+        "back_gap": "2 mm",
+        "slide_clear": "0.6 mm",
+        "rail_h": "3.5 mm",
+        "rail_w": "6 mm",
+        "drawer_wall": "8 mm",
+        "floor_t": "5 mm",
+        "front_t": "10 mm",
+        "stop_y": "70 mm",
+        "bump_h": "2 mm",
+        "bump_w": "60 mm",
+        "ramp_l": "10 mm",
+        "bump_flat": "6 mm",
+        "handle_pitch": "70 mm",
+        "post_d": "14 mm",
+        "bar_h": "14 mm",
+        "bar_t": "12 mm",
+        "handle_reach": "35 mm",
+        "bar_end": "10 mm",
+        "key_l": "30 mm",
+        "key_w": "12 mm",
+        "key_h": "5 mm",
+        "key_lead": "1.5 mm",
+        "key_clear": "0.6 mm",
+        "key_x": "55 mm"
+      },
+      "body": "Drawer 1",
+      "volume_mm3": 466015.616,
+      "bbox_min": [
+        -93.0,
+        0,
+        11.6
+      ],
+      "bbox_max": [
+        93.0,
+        212,
+        59.6
+      ],
+      "note": "Every sizing parameter at its maximum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "200 mm",
+        "unit_d": "220 mm",
+        "drawer_h": "48 mm",
+        "wall": "6 mm",
+        "cap_t": "10 mm",
+        "shelf_t": "5 mm",
+        "gap_z": "1.6 mm",
+        "side_clear": "1 mm",
+        "back_gap": "2 mm",
+        "slide_clear": "0.6 mm",
+        "rail_h": "3.5 mm",
+        "rail_w": "6 mm",
+        "drawer_wall": "8 mm",
+        "floor_t": "5 mm",
+        "front_t": "10 mm",
+        "stop_y": "70 mm",
+        "bump_h": "2 mm",
+        "bump_w": "60 mm",
+        "ramp_l": "10 mm",
+        "bump_flat": "6 mm",
+        "handle_pitch": "70 mm",
+        "post_d": "14 mm",
+        "bar_h": "14 mm",
+        "bar_t": "12 mm",
+        "handle_reach": "35 mm",
+        "bar_end": "10 mm",
+        "key_l": "30 mm",
+        "key_w": "12 mm",
+        "key_h": "5 mm",
+        "key_lead": "1.5 mm",
+        "key_clear": "0.6 mm",
+        "key_x": "55 mm"
+      },
+      "body": "Handle 1",
+      "volume_mm3": 24384.76,
+      "bbox_min": [
+        -52.0,
+        -35,
+        28.6
+      ],
+      "bbox_max": [
+        52.0,
+        0,
+        42.6
+      ],
+      "note": "Every sizing parameter at its maximum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "200 mm",
+        "unit_d": "220 mm",
+        "drawer_h": "48 mm",
+        "wall": "6 mm",
+        "cap_t": "10 mm",
+        "shelf_t": "5 mm",
+        "gap_z": "1.6 mm",
+        "side_clear": "1 mm",
+        "back_gap": "2 mm",
+        "slide_clear": "0.6 mm",
+        "rail_h": "3.5 mm",
+        "rail_w": "6 mm",
+        "drawer_wall": "8 mm",
+        "floor_t": "5 mm",
+        "front_t": "10 mm",
+        "stop_y": "70 mm",
+        "bump_h": "2 mm",
+        "bump_w": "60 mm",
+        "ramp_l": "10 mm",
+        "bump_flat": "6 mm",
+        "handle_pitch": "70 mm",
+        "post_d": "14 mm",
+        "bar_h": "14 mm",
+        "bar_t": "12 mm",
+        "handle_reach": "35 mm",
+        "bar_end": "10 mm",
+        "key_l": "30 mm",
+        "key_w": "12 mm",
+        "key_h": "5 mm",
+        "key_lead": "1.5 mm",
+        "key_clear": "0.6 mm",
+        "key_x": "55 mm"
+      },
+      "body": "Key Left",
+      "volume_mm3": 3465.0,
+      "bbox_min": [
+        -61.0,
+        95.0,
+        178.1
+      ],
+      "bbox_max": [
+        -49.0,
+        125.0,
+        188.1
+      ],
+      "note": "Every sizing parameter at its maximum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "120 mm",
+        "unit_d": "130 mm",
+        "drawer_h": "24 mm",
+        "wall": "3 mm",
+        "cap_t": "6 mm",
+        "shelf_t": "2.4 mm",
+        "gap_z": "0.6 mm",
+        "side_clear": "0.3 mm",
+        "back_gap": "0.5 mm",
+        "slide_clear": "0.2 mm",
+        "rail_h": "2 mm",
+        "rail_w": "3 mm",
+        "drawer_wall": "4.5 mm",
+        "floor_t": "2.4 mm",
+        "front_t": "6 mm",
+        "stop_y": "30 mm",
+        "bump_h": "1.2 mm",
+        "bump_w": "20 mm",
+        "ramp_l": "4 mm",
+        "bump_flat": "2 mm",
+        "handle_pitch": "30 mm",
+        "post_d": "9 mm",
+        "bar_h": "8 mm",
+        "bar_t": "6 mm",
+        "handle_reach": "20 mm",
+        "bar_end": "4 mm",
+        "key_l": "14 mm",
+        "key_w": "6 mm",
+        "key_h": "3 mm",
+        "key_lead": "0.4 mm",
+        "key_clear": "0.2 mm",
+        "key_x": "30 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 350314.64,
+      "bbox_min": [
+        -60.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        60.0,
+        130,
+        92.4
+      ],
+      "note": "Every sizing parameter at its minimum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "120 mm",
+        "unit_d": "130 mm",
+        "drawer_h": "24 mm",
+        "wall": "3 mm",
+        "cap_t": "6 mm",
+        "shelf_t": "2.4 mm",
+        "gap_z": "0.6 mm",
+        "side_clear": "0.3 mm",
+        "back_gap": "0.5 mm",
+        "slide_clear": "0.2 mm",
+        "rail_h": "2 mm",
+        "rail_w": "3 mm",
+        "drawer_wall": "4.5 mm",
+        "floor_t": "2.4 mm",
+        "front_t": "6 mm",
+        "stop_y": "30 mm",
+        "bump_h": "1.2 mm",
+        "bump_w": "20 mm",
+        "ramp_l": "4 mm",
+        "bump_flat": "2 mm",
+        "handle_pitch": "30 mm",
+        "post_d": "9 mm",
+        "bar_h": "8 mm",
+        "bar_t": "6 mm",
+        "handle_reach": "20 mm",
+        "bar_end": "4 mm",
+        "key_l": "14 mm",
+        "key_w": "6 mm",
+        "key_h": "3 mm",
+        "key_lead": "0.4 mm",
+        "key_clear": "0.2 mm",
+        "key_x": "30 mm"
+      },
+      "body": "Drawer 1",
+      "volume_mm3": 80990.57,
+      "bbox_min": [
+        -56.7,
+        0,
+        6.6
+      ],
+      "bbox_max": [
+        56.7,
+        126.5,
+        30.6
+      ],
+      "note": "Every sizing parameter at its minimum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "120 mm",
+        "unit_d": "130 mm",
+        "drawer_h": "24 mm",
+        "wall": "3 mm",
+        "cap_t": "6 mm",
+        "shelf_t": "2.4 mm",
+        "gap_z": "0.6 mm",
+        "side_clear": "0.3 mm",
+        "back_gap": "0.5 mm",
+        "slide_clear": "0.2 mm",
+        "rail_h": "2 mm",
+        "rail_w": "3 mm",
+        "drawer_wall": "4.5 mm",
+        "floor_t": "2.4 mm",
+        "front_t": "6 mm",
+        "stop_y": "30 mm",
+        "bump_h": "1.2 mm",
+        "bump_w": "20 mm",
+        "ramp_l": "4 mm",
+        "bump_flat": "2 mm",
+        "handle_pitch": "30 mm",
+        "post_d": "9 mm",
+        "bar_h": "8 mm",
+        "bar_t": "6 mm",
+        "handle_reach": "20 mm",
+        "bar_end": "4 mm",
+        "key_l": "14 mm",
+        "key_w": "6 mm",
+        "key_h": "3 mm",
+        "key_lead": "0.4 mm",
+        "key_clear": "0.2 mm",
+        "key_x": "30 mm"
+      },
+      "body": "Handle 1",
+      "volume_mm3": 3868.894,
+      "bbox_min": [
+        -23.5,
+        -20,
+        14.1
+      ],
+      "bbox_max": [
+        23.5,
+        0,
+        23.1
+      ],
+      "note": "Every sizing parameter at its minimum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "unit_w": "120 mm",
+        "unit_d": "130 mm",
+        "drawer_h": "24 mm",
+        "wall": "3 mm",
+        "cap_t": "6 mm",
+        "shelf_t": "2.4 mm",
+        "gap_z": "0.6 mm",
+        "side_clear": "0.3 mm",
+        "back_gap": "0.5 mm",
+        "slide_clear": "0.2 mm",
+        "rail_h": "2 mm",
+        "rail_w": "3 mm",
+        "drawer_wall": "4.5 mm",
+        "floor_t": "2.4 mm",
+        "front_t": "6 mm",
+        "stop_y": "30 mm",
+        "bump_h": "1.2 mm",
+        "bump_w": "20 mm",
+        "ramp_l": "4 mm",
+        "bump_flat": "2 mm",
+        "handle_pitch": "30 mm",
+        "post_d": "9 mm",
+        "bar_h": "8 mm",
+        "bar_t": "6 mm",
+        "handle_reach": "20 mm",
+        "bar_end": "4 mm",
+        "key_l": "14 mm",
+        "key_w": "6 mm",
+        "key_h": "3 mm",
+        "key_lead": "0.4 mm",
+        "key_clear": "0.2 mm",
+        "key_x": "30 mm"
+      },
+      "body": "Key Left",
+      "volume_mm3": 499.52,
+      "bbox_min": [
+        -33.0,
+        58.0,
+        88.9
+      ],
+      "bbox_max": [
+        -27.0,
+        72.0,
+        94.9
+      ],
+      "note": "Every sizing parameter at its minimum at once. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "pull": "60 mm"
+      },
+      "body": "Drawer 1",
+      "volume_mm3": 144587.171,
+      "bbox_min": [
+        -65.5,
+        -60,
+        8
+      ],
+      "bbox_max": [
+        65.5,
+        95,
+        40
+      ],
+      "note": "Defaults with every drawer pulled out 60 mm: only the offsets change. Expected values are the README's hand formulas."
+    },
+    {
+      "case": {
+        "pull": "60 mm"
+      },
+      "body": "Handle 1",
+      "volume_mm3": 7912.672,
+      "bbox_min": [
+        -31.5,
+        -84,
+        18.5
+      ],
+      "bbox_max": [
+        31.5,
+        -60,
+        29.5
+      ],
+      "note": "Defaults with every drawer pulled out 60 mm: only the offsets change. Expected values are the README's hand formulas."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 6,
+      "role": "Two per handle, from inside the drawer front into the handle posts"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 6,
+      "role": "Two per handle, in the post-end holes the handle screws thread into"
+    }
+  ],
+  "assembly": {
+    "parts": [
+      {
+        "part": "Frame",
+        "qty": 1,
+        "print": "FDM, PETG or PLA, on its back face (the Y = unit_d face): rails and bumps print as vertical ridges and ramps, shelves as vertical walls, no supports"
+      },
+      {
+        "part": "Drawer 1 to 3",
+        "qty": 3,
+        "print": "FDM, on the floor; the groove is a 4.4 mm horizontal slot bridged in the wall, no supports"
+      },
+      {
+        "part": "Handle 1 to 3",
+        "qty": 3,
+        "print": "FDM, bar face down and posts up, so the insert holes are vertical and need no supports"
+      },
+      {
+        "part": "Key Left, Key Right",
+        "qty": 2,
+        "print": "FDM, standing on the bottom end, so the layers lie in the plane the key is loaded in"
+      }
+    ],
+    "alignment": "Each drawer is located across X by the rail in its groove and vertically by the groove's flanks; along Y it is located closed by the rail's front end meeting the groove's front land. The handle is located on the drawer front by its flat posts and by the screw holes. A stacked unit is located by the keys in the sockets.",
+    "retention": "Drawers are held in the frame by the stop bump (pull-out) and the rail's front end (push-in). Handles are held by two M3 screws into heat-set inserts. Stacked units are held only by gravity and the keys' friction; nothing locks them.",
+    "shared_parameters": [
+      "unit_w and wall set bay_w, drawer_w, the rail span and the handle clearances",
+      "drawer_h, gap_z and shelf_t set the level pitch pitch_z that places every bay, drawer, rail, bump and handle",
+      "slide_clear, rail_h and side_clear set groove_d and groove_h on all three drawers at once",
+      "stop_y, ramp_l and bump_flat set bump_rear, which sets pull_max",
+      "key_x, key_l, key_w and key_clear set the four sockets and both keys"
+    ],
+    "sequence": [
+      "Heat-set the six M3 x 5.7 inserts into the handle posts",
+      "Slide each drawer into its bay from the front, rear first, until the stop bump ramp is passed (flex the frame ceiling by pressing the drawer straight in)",
+      "From the inside of each drawer, drive two M3 x 10 screws through the front panel into the handle",
+      "Press the two keys into the top sockets of the lower unit, then lower the next unit on them"
+    ],
+    "exploded_preview": "preview-exploded.png, made from the saved design with explode = 60 mm"
+  },
+  "sources": [
+    "CNC Kitchen, Threaded Inserts M3 Standard (M3 x 5.7): outer diameter D1 4.6 mm, hole diameter D3 4.0 mm, length 5.7 mm, minimum wall 1.6 mm (https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard), as in hardware/INVENTORY.md",
+    "ISO 4762 M3 socket head cap screw: head diameter 5.5 mm, head height 3.0 mm, from hardware/INVENTORY.md and SolidCraft's standard part",
+    "ISO 273 normal-fit M3 clearance hole, 3.4 mm, from SolidCraft's solid.hole",
+    "Slide, key and stop-bump clearances from library/fit-test-coupon (proposed defaults until the coupon is printed)"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
