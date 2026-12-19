@@ -1167,6 +1167,86 @@
       ]
     },
     {
+      "id": "smart-sensor-node",
+      "name": "Smart sensor node",
+      "summary": "A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.",
+      "teaches": "Building an electronics enclosure around bought parts that have no mounting holes: the board is located by its own header bodies and pins (slots open at one end, rails with lips, a stop), the holder by a frame, and each joint separates location (tongue and pocket, rails, lip) from retention (one screw, the door, two screws), with the assembly paths checked as well as the final positions.",
+      "use_for": [
+        "electronics-enclosure",
+        "wall-mount",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled.",
+      "related": [
+        "wall-hook-keyhole",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "arduino-uno-bumper",
+        "din-rail-mount-clip"
+      ],
+      "tags": [
+        "sensor node",
+        "esp32",
+        "devkitc",
+        "iot",
+        "enclosure",
+        "battery door",
+        "2xaa",
+        "keyhole",
+        "wall mount",
+        "vents",
+        "assembly",
+        "exploded"
+      ],
+      "interfaces": [
+        "Wall: two M3 screws in wall plugs through keyholes in the wall plate",
+        "Enclosure on the wall plate's tongue (location), one M3x8 from below into an insert in the tongue (retention)",
+        "Board carrier in two rail pairs on the enclosure's side walls, held up by the door",
+        "ESP32-DevKitC V4 on the carrier: header bodies on the plate, pins in two slots, rails with lips, a stop",
+        "Battery door lip in the enclosure opening (location), two M3x8 into inserts in side-wall pads (retention)",
+        "Adafruit 4194 2 x AA holder in a frame on the door"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.line closed polyline",
+        "sketch.slot.center_to_center",
+        "sketch.circle.center",
+        "solid.extrude join and cut",
+        "solid.extrude symmetric through two walls",
+        "solid.hole simple and counterbore",
+        "parts.insert in counterbores",
+        "solid.move translate (assembly paths and exploded build)",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/smart-sensor-node",
+      "parameters": [
+        "in_w",
+        "in_d",
+        "in_h",
+        "en_wall",
+        "mount_clear",
+        "tongue_w",
+        "tongue_h",
+        "carrier_clear",
+        "board_clear",
+        "door_clear",
+        "holder_clear",
+        "win_w",
+        "win_h",
+        "vent_w",
+        "vent_l",
+        "head_clear",
+        "shank_clear"
+      ]
+    },
+    {
       "id": "snap-fit-latch",
       "name": "Snap-fit latch",
       "summary": "A cantilever snap-fit arm on a printed base that clips a lid panel down onto two travel stops, with the lead-in, retention face and stop as separate, separately driven features.",

@@ -70,6 +70,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
@@ -91,6 +92,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Hinged tool case with inserts](hinged-tool-case-with-inserts/) | Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
@@ -112,6 +114,7 @@ Hooks, brackets and holders fixed by screws, keyholes or adhesive.
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
+| [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Wall hook with keyhole mount](wall-hook-keyhole/) | Size a keyhole from the screw head (channel = head + clearance, entry a little wider, slot = shank + clearance, lip between wall and head) and seat the screw on the slot's round end so it follows; draw hook, gusset and plate as one profile. | validated_cad |
 
 ### Device stand or holder
@@ -427,6 +430,20 @@ A round jar with a threaded neck and a screw-on lid whose internal thread clears
 - **Related:** fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [screw-top-jar/](screw-top-jar/)
+
+### Smart sensor node
+
+Folder and id: `smart-sensor-node`
+
+A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.
+
+- **Teaches:** Building an electronics enclosure around bought parts that have no mounting holes: the board is located by its own header bodies and pins (slots open at one end, rails with lips, a stop), the holder by a frame, and each joint separates location (tongue and pocket, rails, lip) from retention (one screw, the door, two screws), with the assembly paths checked as well as the final positions.
+- **Use for:** electronics-enclosure, wall-mount, multi-part-printed-assembly
+- **Parameters:** `in_w`, `in_d`, `in_h`, `en_wall`, `mount_clear`, `tongue_w`, `tongue_h`, `carrier_clear`, `board_clear`, `door_clear`, `holder_clear`, `win_w`, `win_h`, `vent_w`, `vent_l`, `head_clear`, `shank_clear`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.line closed polyline, sketch.slot.center_to_center, sketch.circle.center, solid.extrude join and cut, solid.extrude symmetric through two walls, solid.hole simple and counterbore, parts.insert in counterbores, solid.move translate (assembly paths and exploded build), body.print_face, inspect.interference, inspect.clearance
+- **Related:** wall-hook-keyhole, screw-and-insert-bosses, fit-test-coupon, arduino-uno-bumper, din-rail-mount-clip
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [smart-sensor-node/](smart-sensor-node/)
 
 ### Snap-fit latch
 
