@@ -129,6 +129,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
 | [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
+| [NEMA 17 planetary gearbox](nema17-planetary-gearbox/) | Draw a gear as one tooth from expressions of its module and tooth count and pattern it by the count, so ratios are parameters; hold the ring fixed and let only the sun, planets and carrier follow the ratio; set the sun's phase from the planets' tooth count; check every mesh at several angles through one pitch, each gear turned by its ratio; seat the output bearing as bearing-pillow-block does, outer ring on a shoulder, inner ring on a spacer. | validated_cad |
 | [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Peristaltic dosing pump](peristaltic-dosing-pump/) | Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size. | validated_cad |
@@ -144,6 +145,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 | [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 
 ### Cable management
@@ -201,6 +203,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 
 ### Speaker or audio product
 
@@ -258,6 +261,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
+| [NEMA 17 planetary gearbox](nema17-planetary-gearbox/) | Draw a gear as one tooth from expressions of its module and tooth count and pattern it by the count, so ratios are parameters; hold the ring fixed and let only the sun, planets and carrier follow the ratio; set the sun's phase from the planets' tooth count; check every mesh at several angles through one pitch, each gear turned by its ratio; seat the output bearing as bearing-pillow-block does, outer ring on a shoulder, inner ring on a spacer. | validated_cad |
 | [Peristaltic dosing pump](peristaltic-dosing-pump/) | Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size. | validated_cad |
 | [Servo parallel-jaw gripper](servo-parallel-jaw-gripper/) | Derive the link angle from the jaw gap with asin and turn every link about its own pivot by it, moving the jaws by the same angle's offset without turning them; build the left side as the right side mirrored with the left gear turned half a tooth so the pair meshes; put each stop post tangent to its link's side at its limit angle, and check it touches at the limit and overlaps 0.5 deg past it; check parallelism with two plates between the faces, one 0.1 mm narrower than the gap and one 0.2 mm wider; hang the servo in a pocket from below so the palm prints flat on its underside. | validated_cad |
 
@@ -806,6 +810,20 @@ A mug: a body revolved from a half-section with a rounded foot and a full-round 
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [mug-with-swept-handle/](mug-with-swept-handle/)
 
+### NEMA 17 planetary gearbox
+
+Folder and id: `nema17-planetary-gearbox`
+
+A printed single-stage planetary gearbox on the face of a NEMA 17: the housing takes the motor's pilot and four M3 screws and has a 60 tooth ring gear cut inside it; a sun on the motor's D shaft drives three planets on pins pressed into a carrier, whose output stub runs in a 608 seated in the output cover. The sun's tooth count sets the ratio (4.33, 3.5 or 3:1) without changing the housing or the cover.
+
+- **Teaches:** Making a gear ratio a real parameter: each gear is one tooth drawn from involute expressions of its tooth count, extruded and patterned that many times, so the sun's teeth drive the planets' teeth, the planet orbit and the carrier's pin circle, while the ring, the motor flange and the cover stay identical. Also: the three conditions for three equally spaced planets (sun + ring teeth divisible by 3, ring - sun even, a tooth or gap of the sun facing each planet as the planets' tooth count is odd or even), and checking the mesh through a tooth pitch with each gear turned by its own ratio.
+- **Use for:** motorized-product, multi-part-printed-assembly
+- **Parameters:** `z_s`, `bl`, `planet_clear`, `pin_fit`, `shaft_clear`, `pilot_clear`, `brg_clear`, `axle_clear`, `wall`
+- **SolidCraft features:** parameter expressions with tan, acos, cos and max (involute tooth outlines from the tooth count), sketch.line closed (one tooth, points as expressions), solid.pattern.circular of features with an expression count (teeth) and of bodies with body names (planets), sketch.arc.three_point (D bore), solid.extrude join and cut, solid.hole simple and counterbore, solid.move rotate (mesh check through a pitch) and translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** motorized-display-turntable, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [nema17-planetary-gearbox/](nema17-planetary-gearbox/)
+
 ### Over-ear headphones
 
 Folder and id: `over-ear-headphones`
@@ -1043,6 +1061,20 @@ A printed bottle with a 28-400 neck finish and a printed screw cap: a body revol
 - **Related:** screw-top-jar, lofted-freeform-shell, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [spline-profile-bottle-with-cap/](spline-profile-bottle-with-cap/)
+
+### Spring-loaded push button
+
+Folder and id: `spring-loaded-push-button`
+
+A square panel push button: a printed plunger in a flanged housing, pushed up by a Lee Spring LC 022B 05 S compression spring and held by two snap hooks in windows in the housing walls; half way down two flexing bumps click over ridges, and the cap landing on the flange is the travel stop, placed so the spring is never pressed closer than 1.6 mm to its solid height.
+
+- **Teaches:** Sizing a spring pocket from a purchased spring's datasheet so the travel stop protects it: the installed length is the free length less a preload, the housing depth follows the travel, and the spring's length on the stop (installed length less travel) is checked against its solid height plus a margin over the whole travel range; retention, stop and detent are three separate features, each placed from the same travel parameter.
+- **Use for:** multi-part-printed-assembly, replacement-part
+- **Parameters:** `travel`, `cap_hw`, `press`
+- **SolidCraft features:** sketch.rectangle.two_point and sketch.circle.center, sketch.line closed profiles on the XZ and YZ planes (hooks, bumps, ridges), solid.extrude join and cut, solid.move translate (press poses), body.print_face, inspect.interference, file.save of each subassembly and of each checked pose
+- **Related:** snap-fit-latch, screw-and-insert-bosses, fit-test-coupon, bayonet-twist-lock-mount, knob-on-shaft
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [spring-loaded-push-button/](spring-loaded-push-button/)
 
 ### USB foot pedal (Hall effect)
 

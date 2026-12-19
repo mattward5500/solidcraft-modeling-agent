@@ -1,0 +1,954 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_s",
+    "expression": "18",
+    "comment": "Sun gear teeth: sets the ratio 1 + z_r/z_s (18 gives 4.33:1, 24 gives 3.5:1, 30 gives 3:1). Range 18 to 30, in steps of 6.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bl",
+    "expression": "0.1 mm",
+    "comment": "Backlash: each gear's teeth are thinned by this at the pitch circle, and the ring's spaces widened by it. Range 0.05 to 0.2 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "planet_clear",
+    "expression": "0.15 mm",
+    "comment": "Radial gap between each planet's bore and its pin (a running fit). Range 0.1 to 0.3 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_fit",
+    "expression": "0 mm",
+    "comment": "Radial gap round each planet pin in the carrier: 0 is a press fit. Range 0 to 0.1 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_clear",
+    "expression": "0.05 mm",
+    "comment": "Gap round the motor's D shaft in the sun (a press fit). Range 0 to 0.15 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pilot_clear",
+    "expression": "0.2 mm",
+    "comment": "Radial gap round the motor's pilot boss in the housing's recess. Range 0.1 to 0.3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral clearance of the 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between the output stub and the 608's bore. Range 0 to 0.15 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3 mm",
+    "comment": "Housing wall outside the ring's root circle, at its thinnest. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gm",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Gear module, all gears."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_r",
+    "expression": "60",
+    "comment": "Fixed constant: Ring gear teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "alpha",
+    "expression": "20 deg",
+    "comment": "Fixed constant: Pressure angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gf",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Gear face width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_s",
+    "expression": "42 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_hole_p",
+    "expression": "31 mm",
+    "comment": "Fixed constant: Motor screw square (Adafruit 324; HT17-275 drawing 31 +-0.1 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_len",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Motor pilot boss diameter (HT17-275 drawing: 22 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Pilot boss height (HT17-275 drawing: 2 +-0.2 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Motor shaft diameter (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length from its front face (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flat_d",
+    "expression": "4.5 mm",
+    "comment": "Fixed constant: Across the shaft's flat (assumed: a 0.5 mm flat)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Hole through the cover's shoulder, as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm head, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hb",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Housing floor thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clamp",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Floor left under the motor screws' heads: an M3 x 6 then goes 3.5 mm into the motor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Planet pin diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_p",
+    "expression": "(z_r - z_s)/2",
+    "comment": "Derived: Planet teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ratio",
+    "expression": "1 + z_r/z_s",
+    "comment": "Derived: Reduction, sun in, carrier out, ring held.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "a_c",
+    "expression": "gm*(z_s + z_p)/2",
+    "comment": "Derived: Planet orbit radius: the sun-planet centre distance."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ph_s",
+    "expression": "(1 - cos(z_p*pi*1 rad))/2*pi/z_s",
+    "comment": "Derived: Sun phase: a tooth faces each planet when z_p is even, a gap when it's odd.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ph_p",
+    "expression": "pi/z_p",
+    "comment": "Derived: Planet phase: a gap faces the ring's tooth at +X.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ph_r",
+    "expression": "pi/z_r",
+    "comment": "Derived: Ring phase: a tooth at +X, so a space at half a pitch.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "invA",
+    "expression": "tan(alpha) - alpha/(1 rad)",
+    "comment": "Derived: Involute function of the pressure angle.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rr_root",
+    "expression": "gm*z_r/2 + 1.25*gm",
+    "comment": "Derived: Ring root radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rr_tip",
+    "expression": "gm*z_r/2 - gm",
+    "comment": "Derived: Ring tip radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hw",
+    "expression": "2*(rr_root + wall)",
+    "comment": "Derived: Housing square size."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_o",
+    "expression": "hw/2 - 5 mm",
+    "comment": "Derived: Cover screws at the housing's corners, this far along X and Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_g0",
+    "expression": "hb + 0.5 mm",
+    "comment": "Derived: Gear zone bottom: 0.5 mm over the floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_g1",
+    "expression": "z_g0 + gf",
+    "comment": "Derived: Gear zone top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cb",
+    "expression": "z_g1 + 0.5 mm",
+    "comment": "Derived: Carrier underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ct",
+    "expression": "5 mm",
+    "comment": "Derived: Carrier plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ct",
+    "expression": "z_cb + ct",
+    "comment": "Derived: Carrier plate top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ht",
+    "expression": "z_ct + 0.5 mm",
+    "comment": "Derived: Housing top, the cover's underside and the 608's bottom face: the spacer lifts the inner ring 0.5 mm off the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cvt",
+    "expression": "brg_w + 2 mm",
+    "comment": "Derived: Cover thickness: the 608 and a 2 mm shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cv",
+    "expression": "z_ht + cvt",
+    "comment": "Derived: Cover top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "out_l",
+    "expression": "12 mm",
+    "comment": "Derived: Output stub length above the cover."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_out",
+    "expression": "z_cv + out_l",
+    "comment": "Derived: Output stub top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flat_o",
+    "expression": "7.5 mm",
+    "comment": "Derived: Across the output stub's flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rc",
+    "expression": "rr_tip - 1.5 mm",
+    "comment": "Derived: Carrier plate radius: 1.5 mm inside the ring's tips."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_in",
+    "expression": "4 mm",
+    "comment": "Derived: Planet pins' depth in the carrier."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pin0",
+    "expression": "z_g0 + 0.5 mm",
+    "comment": "Derived: Planet pins' bottom end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fr",
+    "expression": "shaft_d/2 + shaft_clear",
+    "comment": "Derived: Sun bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ff",
+    "expression": "flat_d - shaft_d/2 + shaft_clear",
+    "comment": "Derived: Sun bore flat's distance from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "orr",
+    "expression": "brg_id/2 - axle_clear",
+    "comment": "Derived: Output stub radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "off",
+    "expression": "flat_o - brg_id/2",
+    "comment": "Derived: Output flat's distance from the axis."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Sun Root",
+    "offset": "z_g0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*(gm*z_s/2 - 1.25*gm)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Sun Root",
+    "distance": "gf",
+    "name": "Sun Root",
+    "body_name": "Sun"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Sun Tooth",
+    "offset": "z_g0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm + ((gm*z_s/2 - 1.25*gm) - 0.5 mm)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad)))) + ph_s)*1 rad)",
+      "((gm*z_s/2 - 1.25*gm) - 0.5 mm)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (gm*z_s/2 - 1.25*gm)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad)))) + ph_s)*1 rad)",
+      "(gm*z_s/2 - 1.25*gm)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))/(1 rad)))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (gm*z_s/2 + 1*gm)*cos((((-1 + 2*1/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)",
+      "(gm*z_s/2 + 1*gm)*sin((((-1 + 2*1/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (gm*z_s/2 + 1*gm)*cos((((-1 + 2*2/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)",
+      "(gm*z_s/2 + 1*gm)*sin((((-1 + 2*2/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (gm*z_s/2 + 1*gm)*cos((((-1 + 2*3/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)",
+      "(gm*z_s/2 + 1*gm)*sin((((-1 + 2*3/4)*(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))) - acos((gm*z_s/2*cos(alpha))/((gm*z_s/2 + 1*gm)))/(1 rad)))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*6/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*5/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*4/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*3/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*2/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*1/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))/(1 rad))))) + ph_s)*1 rad)",
+      "(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))) - acos((gm*z_s/2*cos(alpha))/((max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)) + ((gm*z_s/2 + 1*gm) - max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm)))*0/6)))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (gm*z_s/2 - 1.25*gm)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad))))) + ph_s)*1 rad)",
+      "(gm*z_s/2 - 1.25*gm)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad))))) + ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + ((gm*z_s/2 - 1.25*gm) - 0.5 mm)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad))))) + ph_s)*1 rad)",
+      "((gm*z_s/2 - 1.25*gm) - 0.5 mm)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_s/2))) + invA - (tan(acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))) - acos((gm*z_s/2*cos(alpha))/(max((gm*z_s/2*cos(alpha)), (gm*z_s/2 - 1.25*gm))))/(1 rad))))) + ph_s)*1 rad)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Sun Tooth",
+    "distance": "gf",
+    "operation": "join",
+    "targets": [
+     "Sun"
+    ],
+    "name": "Sun Tooth"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Sun Tooth"
+    ],
+    "axis": {
+     "origin": [
+      "0 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "z_s",
+    "name": "Sun Tooth Pattern"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Sun Bore",
+    "offset": "z_g0"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + ff",
+     "sqrt(fr^2 - ff^2)"
+    ],
+    "end": [
+     "0 mm + ff",
+     "-sqrt(fr^2 - ff^2)"
+    ],
+    "through": [
+     "0 mm - fr",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + ff",
+      "-sqrt(fr^2 - ff^2)"
+     ],
+     [
+      "0 mm + ff",
+      "sqrt(fr^2 - ff^2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Sun Bore",
+    "distance": "gf",
+    "operation": "cut",
+    "targets": [
+     "Sun"
+    ],
+    "name": "Sun Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Planet Root",
+    "offset": "z_g0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "a_c",
+     "0 mm"
+    ],
+    "diameter": "2*(gm*z_p/2 - 1.25*gm)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Planet Root",
+    "distance": "gf",
+    "name": "Planet Root",
+    "body_name": "Planet 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Planet Tooth",
+    "offset": "z_g0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "a_c + ((gm*z_p/2 - 1.25*gm) - 0.5 mm)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad)))) + ph_p)*1 rad)",
+      "((gm*z_p/2 - 1.25*gm) - 0.5 mm)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (gm*z_p/2 - 1.25*gm)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad)))) + ph_p)*1 rad)",
+      "(gm*z_p/2 - 1.25*gm)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)*cos(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))/(1 rad)))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)*sin(((-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (gm*z_p/2 + 1*gm)*cos((((-1 + 2*1/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)",
+      "(gm*z_p/2 + 1*gm)*sin((((-1 + 2*1/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (gm*z_p/2 + 1*gm)*cos((((-1 + 2*2/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)",
+      "(gm*z_p/2 + 1*gm)*sin((((-1 + 2*2/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (gm*z_p/2 + 1*gm)*cos((((-1 + 2*3/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)",
+      "(gm*z_p/2 + 1*gm)*sin((((-1 + 2*3/4)*(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))) - acos((gm*z_p/2*cos(alpha))/((gm*z_p/2 + 1*gm)))/(1 rad)))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*6/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*5/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*4/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*3/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*2/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*1/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))/(1 rad))))) + ph_p)*1 rad)",
+      "(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))) - acos((gm*z_p/2*cos(alpha))/((max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)) + ((gm*z_p/2 + 1*gm) - max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm)))*0/6)))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + (gm*z_p/2 - 1.25*gm)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad))))) + ph_p)*1 rad)",
+      "(gm*z_p/2 - 1.25*gm)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad))))) + ph_p)*1 rad)"
+     ],
+     [
+      "a_c + ((gm*z_p/2 - 1.25*gm) - 0.5 mm)*cos(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad))))) + ph_p)*1 rad)",
+      "((gm*z_p/2 - 1.25*gm) - 0.5 mm)*sin(((-(-(((pi*gm/2 - (bl))/(2*(gm*z_p/2))) + invA - (tan(acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))) - acos((gm*z_p/2*cos(alpha))/(max((gm*z_p/2*cos(alpha)), (gm*z_p/2 - 1.25*gm))))/(1 rad))))) + ph_p)*1 rad)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Planet Tooth",
+    "distance": "gf",
+    "operation": "join",
+    "targets": [
+     "Planet 1"
+    ],
+    "name": "Planet Tooth"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Planet Tooth"
+    ],
+    "axis": {
+     "origin": [
+      "a_c",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "z_p",
+    "name": "Planet Tooth Pattern"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "a_c",
+     "0 mm",
+     "z_g1"
+    ],
+    "diameter": "pin_d + 2*planet_clear",
+    "depth": "gf",
+    "type": "simple",
+    "name": "Planet Bore",
+    "targets": [
+     "Planet 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "bodies": [
+     "Planet 1"
+    ],
+    "axis": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 3,
+    "body_names": [
+     "Planet 2",
+     "Planet 3"
+    ],
+    "name": "Planets"
+   }
+  }
+ ]
+}
