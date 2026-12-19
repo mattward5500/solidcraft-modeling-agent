@@ -124,6 +124,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Raspberry Pi 4 case with fan](raspberry-pi-4-case-with-fan/) | Start from electronics-enclosure's board constants and cutouts; locate the board on pins through its holes and trap it with lid posts (clamp_gap smaller than pin_proud); seat a fan in a lid pocket and hold it with a guard on M3 inserts; trap a light pipe by a flange under the lid. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
+| [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -252,6 +253,7 @@ Fixtures that locate a part and make contact with it: board nests, spring-probe 
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Quick-change PCB test fixture](quick-change-pcb-test-fixture/) | Split a fixture into a fixed datum and swappable personalities with fixed outsides; give the board and the probes the same pad parameters; derive the plate's stop height from the probe's free tip and the chosen compression so board thickness never changes it; and write the position error budget as a derived parameter checked in the before/after test. | validated_cad |
+| [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
 
@@ -772,6 +774,20 @@ A round jar with a threaded neck and a screw-on lid whose internal thread clears
 - **Related:** fit-test-coupon, box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [screw-top-jar/](screw-top-jar/)
+
+### Self-centering bench gripper
+
+Folder and id: `self-centering-bench-gripper`
+
+A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.
+
+- **Teaches:** Keeping two moving parts synchronised and centred by driving both from one gear: the pinion axis is the datum, rack A at +Y and rack B (rack A turned half a turn) at -Y move equal and opposite, so the pad faces stay at -opening/2 and +opening/2; the pinion's drawn angle follows the opening so the teeth are always drawn in mesh. Also: an involute pinion and rack drawn as parametric polylines from the standard basic rack, and backlash checked with inspect.clearance at many openings.
+- **Use for:** multi-part-printed-assembly, test-fixture
+- **Parameters:** `opening`, `gear_bl`, `face_w`, `rack_back`, `side_clear`, `vgap`, `wall_t`, `end_t`, `base_t`, `cover_t`, `slot_clear`, `pad_t`, `pad_w`, `pad_h`, `pad_gap`, `post_clear`, `shaft_clear`, `hex_clear`, `knob_d`, `knob_h`, `foot_t`
+- **SolidCraft features:** solid.extrude join and cut, sketch.line closed with parameter expressions (involute polyline, rack teeth, hexes), solid.hole simple and counterbore, solid.move translate (exploded build), body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** knob-on-shaft, screw-and-insert-bosses, fit-test-coupon, motorized-camera-slider
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [self-centering-bench-gripper/](self-centering-bench-gripper/)
 
 ### Smart sensor node
 

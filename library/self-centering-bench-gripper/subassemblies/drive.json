@@ -1,0 +1,6338 @@
+{
+  "format": "solidcraft/95",
+  "name": "drive",
+  "units": "mm",
+  "params": [
+    {
+      "name": "opening",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Jaw opening: the pad faces sit at X = -opening/2 and +opening/2. Range 10 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "gear_bl",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Backlash per mesh on the pitch line, half taken off each rack tooth and half off each pinion tooth. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "face_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Gear face width: rack and pinion height above the floor. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "rack_back",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Rack body behind the tooth roots; also the post's width. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "side_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from each rack's back to its side wall. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "vgap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from the racks' and pinion's tops to the cover. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Side wall thickness: holds the cover inserts. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "end_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "End wall thickness; the end walls are the racks' travel stops. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Housing floor thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "cover_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Cover thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap round each post in its cover slot. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Jaw pad thickness along X. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_w",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Jaw pad width along Y. Range 56 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Jaw pad height. Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Gap from the cover's top to the pads' undersides. Range 0.5 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "post_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap round the post in the pad's pocket. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the pinion's shafts in the floor and cover bores. Range 0.15 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "hex_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap per flat round the pinion's hex in the knob. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "64 mm",
+      "unit": "mm",
+      "comment": "Knob diameter. Range 40 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_h",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Knob height. Range 14 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Foot wall thickness under each end. Range 5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear module (pitch diameter / teeth). 20 teeth are a generator constant.",
+      "model": false
+    },
+    {
+      "name": "galpha",
+      "expr": "20 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Pressure angle of the standard basic rack (Cambridge gear notes; DIN 867).",
+      "model": false
+    },
+    {
+      "name": "open_max",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Largest opening the housing is sized for: the top of the opening range.",
+      "model": false
+    },
+    {
+      "name": "end_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rack A's +X end to the end wall at open_max.",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion shaft diameter above and below the gear.",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex across flats (across corners 9.81 mm, so it passes the floor bore).",
+      "model": false
+    },
+    {
+      "name": "hex_l",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex length, into the knob.",
+      "model": false
+    },
+    {
+      "name": "kgap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap from the floor's underside to the knob's top (the knob seats on the shaft's shoulder).",
+      "model": false
+    },
+    {
+      "name": "pk",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Depth of the pad's locating pocket over the post.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 head diameter.",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 head: head_d + 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "pp",
+      "expr": "pi*gm",
+      "unit": "mm",
+      "comment": "Derived: Circular pitch.",
+      "model": false
+    },
+    {
+      "name": "rp",
+      "expr": "20*gm/2",
+      "unit": "mm",
+      "comment": "Derived: Pinion pitch radius; also the racks' pitch lines at Y = +rp and -rp.",
+      "model": false
+    },
+    {
+      "name": "ra",
+      "expr": "rp + gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion tip radius (addendum 1.0 m).",
+      "model": false
+    },
+    {
+      "name": "rf",
+      "expr": "rp - 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion root radius (dedendum 1.25 m).",
+      "model": false
+    },
+    {
+      "name": "rb",
+      "expr": "rp*cos(galpha)",
+      "unit": "mm",
+      "comment": "Derived: Pinion base circle radius.",
+      "model": false
+    },
+    {
+      "name": "inv_al",
+      "expr": "tan(galpha) - galpha/(1 rad)",
+      "unit": "",
+      "comment": "Derived: Involute function of the pressure angle.",
+      "model": false
+    },
+    {
+      "name": "bp",
+      "expr": "(pp/2 - gear_bl/2)/(2*rp)",
+      "unit": "",
+      "comment": "Derived: Half the pinion tooth's angle on the pitch circle, radians.",
+      "model": false
+    },
+    {
+      "name": "s",
+      "expr": "opening/2",
+      "unit": "mm",
+      "comment": "Derived: Rack travel from the centred position: each pad face is s from X = 0.",
+      "model": false
+    },
+    {
+      "name": "rot",
+      "expr": "-s/rp",
+      "unit": "",
+      "comment": "Derived: Pinion angle, radians: clockwise as rack A moves +X.",
+      "model": false
+    },
+    {
+      "name": "y_tip",
+      "expr": "rp - gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth tips.",
+      "model": false
+    },
+    {
+      "name": "y_root",
+      "expr": "rp + 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth roots.",
+      "model": false
+    },
+    {
+      "name": "y_back",
+      "expr": "y_root + rack_back",
+      "unit": "mm",
+      "comment": "Derived: Rack A's back face.",
+      "model": false
+    },
+    {
+      "name": "hp",
+      "expr": "pp/4 - gear_bl/4",
+      "unit": "mm",
+      "comment": "Derived: Half a rack tooth's thickness on the pitch line.",
+      "model": false
+    },
+    {
+      "name": "r_off",
+      "expr": "2.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's +X end from s (half a gap past its last tooth).",
+      "model": false
+    },
+    {
+      "name": "l_off",
+      "expr": "10.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's -X end before s.",
+      "model": false
+    },
+    {
+      "name": "hl",
+      "expr": "open_max/2 + r_off + end_clear",
+      "unit": "mm",
+      "comment": "Derived: Inside half-length of the housing: the end walls stop the racks.",
+      "model": false
+    },
+    {
+      "name": "y_in",
+      "expr": "y_back + side_clear",
+      "unit": "mm",
+      "comment": "Derived: Side walls' inner faces.",
+      "model": false
+    },
+    {
+      "name": "y_out",
+      "expr": "y_in + wall_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-width.",
+      "model": false
+    },
+    {
+      "name": "x_out",
+      "expr": "hl + end_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-length.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "face_w + vgap",
+      "unit": "mm",
+      "comment": "Derived: Wall tops and the cover's underside.",
+      "model": false
+    },
+    {
+      "name": "z_tc",
+      "expr": "z_ct + cover_t",
+      "unit": "mm",
+      "comment": "Derived: Cover top.",
+      "model": false
+    },
+    {
+      "name": "z_pb",
+      "expr": "z_tc + pad_gap",
+      "unit": "mm",
+      "comment": "Derived: Pad undersides.",
+      "model": false
+    },
+    {
+      "name": "z_post",
+      "expr": "z_pb + pk",
+      "unit": "mm",
+      "comment": "Derived: Post tops: the pads' pocket ceilings rest on them.",
+      "model": false
+    },
+    {
+      "name": "s_lo",
+      "expr": "l_off - hl",
+      "unit": "mm",
+      "comment": "Derived: Smallest s the end walls allow (rack B's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "s_hi",
+      "expr": "hl - r_off",
+      "unit": "mm",
+      "comment": "Derived: Largest s the end walls allow (rack A's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "z_kt",
+      "expr": "-base_t - kgap",
+      "unit": "mm",
+      "comment": "Derived: Knob top: the shaft's shoulder.",
+      "model": false
+    },
+    {
+      "name": "z_kb",
+      "expr": "z_kt - knob_h",
+      "unit": "mm",
+      "comment": "Derived: Knob underside.",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "z_kb - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Feet: 2 mm under the knob.",
+      "model": false
+    },
+    {
+      "name": "y_post",
+      "expr": "(y_root + y_back)/2",
+      "unit": "mm",
+      "comment": "Derived: Post and pad screw centre, Y (rack A).",
+      "model": false
+    },
+    {
+      "name": "fr0",
+      "expr": "rb + 0*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 0 radius.",
+      "model": false
+    },
+    {
+      "name": "fth0",
+      "expr": "bp + inv_al - (tan(acos(rb/fr0)) - acos(rb/fr0)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr0, radians.",
+      "model": false
+    },
+    {
+      "name": "fr1",
+      "expr": "rb + 1*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 1 radius.",
+      "model": false
+    },
+    {
+      "name": "fth1",
+      "expr": "bp + inv_al - (tan(acos(rb/fr1)) - acos(rb/fr1)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr1, radians.",
+      "model": false
+    },
+    {
+      "name": "fr2",
+      "expr": "rb + 2*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 2 radius.",
+      "model": false
+    },
+    {
+      "name": "fth2",
+      "expr": "bp + inv_al - (tan(acos(rb/fr2)) - acos(rb/fr2)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr2, radians.",
+      "model": false
+    },
+    {
+      "name": "fr3",
+      "expr": "rb + 3*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 3 radius.",
+      "model": false
+    },
+    {
+      "name": "fth3",
+      "expr": "bp + inv_al - (tan(acos(rb/fr3)) - acos(rb/fr3)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr3, radians.",
+      "model": false
+    },
+    {
+      "name": "fr4",
+      "expr": "rb + 4*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 4 radius.",
+      "model": false
+    },
+    {
+      "name": "fth4",
+      "expr": "bp + inv_al - (tan(acos(rb/fr4)) - acos(rb/fr4)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr4, radians.",
+      "model": false
+    },
+    {
+      "name": "fr5",
+      "expr": "rb + 5*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 5 radius.",
+      "model": false
+    },
+    {
+      "name": "fth5",
+      "expr": "bp + inv_al - (tan(acos(rb/fr5)) - acos(rb/fr5)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr5, radians.",
+      "model": false
+    },
+    {
+      "name": "d3",
+      "expr": "shaft_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "shaft_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "knob_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Pinion Teeth",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [12.756684955393482, 3.0874931496017353],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 9.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 9.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.514904422067797, 3.955097003425817],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [13.440186668866335, 4.247514821270513],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [13.872808462685422, 4.473705491922115],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [14.281396741562709, 4.770952777566194],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [14.671104782889532, 5.117906581306796],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [15.04260059768187, 5.507360785249172],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [15.395557942818694, 5.935216561281672],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 9.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 9.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [15.23234573886359, 6.342368902210294],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 9.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 9.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [15.058368154859926, 6.745038807353186],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [14.506058382790984, 6.795963931285891],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [13.967942301457619, 6.806678425536081],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [13.44715872319829, 6.774526224674065],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [12.948351285409354, 6.6939565624859165],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [12.483041889675382, 6.546271078369324],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p16",
+            "pos": [11.623653747893469, 6.095596652427235],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 9.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 9.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [11.178240499908151, 6.878412922049181],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 27.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 27.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [10.680189212958606, 7.628838927084686],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [11.469822848016525, 8.192872737080876],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p20",
+            "pos": [11.811373862919055, 8.541680334756327],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p21",
+            "pos": [12.108109945231277, 8.950640024594666],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p22",
+            "pos": [12.371529695768896, 9.401039108110117],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p23",
+            "pos": [12.604495243654567, 9.886230586678057],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p24",
+            "pos": [12.807962920785656, 10.402215428445029],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 27.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 27.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p25",
+            "pos": [12.526921898028773, 10.739004970698504],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 27.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 27.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p26",
+            "pos": [12.237027539260298, 11.068204777803176],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p27",
+            "pos": [11.696013002784785, 10.945964343033857],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p28",
+            "pos": [11.180923236300034, 10.789867418530847],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p29",
+            "pos": [10.695564197089912, 10.598357882314268],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p30",
+            "pos": [10.24606752785144, 10.367591604877122],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p31",
+            "pos": [9.849169319359806, 10.083345851921699],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p32",
+            "pos": [9.171108683637613, 9.38916346182698],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 27.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 27.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p33",
+            "pos": [8.505591980910605, 9.996025712965588],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 45.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 45.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p34",
+            "pos": [7.800022670431182, 10.555816943314223],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p35",
+            "pos": [8.376712851847973, 11.336255186284845],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p36",
+            "pos": [8.593759694769432, 11.773535993038232],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p37",
+            "pos": [8.74959698529801, 12.25417626323975],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p38",
+            "pos": [8.860943084510483, 12.763932426120618],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p39",
+            "pos": [8.932574074496019, 13.29736725686408],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p40",
+            "pos": [8.966635249741117, 13.850972972975583],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 45.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 45.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p41",
+            "pos": [8.595275661617846, 14.084432409607421],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 45.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 45.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p42",
+            "pos": [8.217841407733586, 14.307937747884539],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p43",
+            "pos": [7.741080379151648, 14.024497499867607],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p44",
+            "pos": [7.29943750270047, 13.716869011172975],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p45",
+            "pos": [6.897013326992716, 13.384748427332111],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p46",
+            "pos": [6.540827292117224, 13.026374545724716],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p47",
+            "pos": [6.251191432867509, 12.633392478686352],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p48",
+            "pos": [5.82083160255577, 11.763653533434585],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 45.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 45.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p49",
+            "pos": [5.000356856877517, 12.135157860690482],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 63.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 63.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p50",
+            "pos": [4.156335562968394, 12.449518050430877],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p51",
+            "pos": [4.463631837750222, 13.369965993520987],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p52",
+            "pos": [4.534928451451181, 13.852915917272757],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p53",
+            "pos": [4.534612510416933, 14.358188349372451],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p54",
+            "pos": [4.482985626319448, 14.877403106715928],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p55",
+            "pos": [4.3862703180226115, 15.406864971742731],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p56",
+            "pos": [4.2475908462305645, 15.943900777507942],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 63.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 63.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p57",
+            "pos": [3.822263956640808, 16.051177472253073],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 63.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 63.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p58",
+            "pos": [3.394235702150031, 16.147110081938816],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p59",
+            "pos": [3.02839687272868, 15.730215126994498],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p60",
+            "pos": [2.7034319681649746, 15.301167893955387],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p61",
+            "pos": [2.4233347381319663, 14.860946539256759],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p62",
+            "pos": [2.195325308407097, 14.410045185948503],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p63",
+            "pos": [2.041303374314359, 13.946794627615976],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p64",
+            "pos": [1.9007709680972407, 12.986635234995964],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 63.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 63.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p65",
+            "pos": [1.0056519641584265, 13.086416206394487],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 81.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 81.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p66",
+            "pos": [0.10579737170957251, 13.124573589878619],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p67",
+            "pos": [0.11361943942174757, 14.094931375280638],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p68",
+            "pos": [0.03218681460044083, 14.57627591258399],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p69",
+            "pos": [-0.12425143148691281, 15.0567209204879],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p70",
+            "pos": [-0.33379769977323964, 15.534569914263272],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p71",
+            "pos": [-0.5893921381211775, 16.008231397246867],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p72",
+            "pos": [-0.8872373440146666, 16.476128486249003],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 81.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 81.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p73",
+            "pos": [-1.3248975756911738, 16.446721448785095],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 81.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 81.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p74",
+            "pos": [-1.7616214429907002, 16.40569077764162],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p75",
+            "pos": [-1.9807272196786954, 15.89614969863782],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p76",
+            "pos": [-2.1572043233326066, 15.387681853771952],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p77",
+            "pos": [-2.2875567392630836, 14.88245166161599],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p78",
+            "pos": [-2.3650704122207493, 14.383160202683149],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p79",
+            "pos": [-2.3684016811135966, 13.894987345362475],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p80",
+            "pos": [-2.2053503721687138, 12.938394596547722],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 81.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 81.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p81",
+            "pos": [-3.087493149601735, 12.756684955393482],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 99.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 99.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p82",
+            "pos": [-3.955097003425815, 12.514904422067797],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p83",
+            "pos": [-4.247514821270511, 13.440186668866335],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p84",
+            "pos": [-4.473705491922115, 13.872808462685422],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p85",
+            "pos": [-4.770952777566192, 14.281396741562709],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p86",
+            "pos": [-5.117906581306794, 14.671104782889532],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p87",
+            "pos": [-5.50736078524917, 15.042600597681872],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p88",
+            "pos": [-5.935216561281672, 15.395557942818694],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 99.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 99.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p89",
+            "pos": [-6.342368902210293, 15.232345738863591],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 99.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 99.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p90",
+            "pos": [-6.745038807353185, 15.058368154859926],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p91",
+            "pos": [-6.795963931285891, 14.506058382790984],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p92",
+            "pos": [-6.806678425536077, 13.96794230145762],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p93",
+            "pos": [-6.774526224674062, 13.447158723198292],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p94",
+            "pos": [-6.693956562485915, 12.948351285409355],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p95",
+            "pos": [-6.546271078369324, 12.483041889675382],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p96",
+            "pos": [-6.095596652427235, 11.623653747893469],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 99.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 99.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p97",
+            "pos": [-6.878412922049184, 11.178240499908151],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 117.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 117.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p98",
+            "pos": [-7.628838927084691, 10.680189212958602],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p99",
+            "pos": [-8.192872737080881, 11.469822848016523],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p100",
+            "pos": [-8.541680334756327, 11.811373862919055],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p101",
+            "pos": [-8.950640024594668, 12.108109945231275],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p102",
+            "pos": [-9.40103910811012, 12.371529695768894],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p103",
+            "pos": [-9.886230586678062, 12.604495243654563],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p104",
+            "pos": [-10.402215428445029, 12.807962920785656],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 117.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 117.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p105",
+            "pos": [-10.739004970698506, 12.526921898028771],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 117.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 117.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p106",
+            "pos": [-11.06820477780318, 12.237027539260295],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p107",
+            "pos": [-10.945964343033856, 11.696013002784785],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p108",
+            "pos": [-10.789867418530848, 11.180923236300032],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p109",
+            "pos": [-10.59835788231427, 10.69556419708991],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p110",
+            "pos": [-10.367591604877125, 10.246067527851439],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p111",
+            "pos": [-10.083345851921697, 9.849169319359806],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p112",
+            "pos": [-9.389163461826978, 9.171108683637613],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 117.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 117.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p113",
+            "pos": [-9.99602571296559, 8.505591980910603],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 135.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 135.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p114",
+            "pos": [-10.555816943314227, 7.8000226704311775],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p115",
+            "pos": [-11.336255186284848, 8.37671285184797],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p116",
+            "pos": [-11.773535993038232, 8.593759694769432],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p117",
+            "pos": [-12.25417626323975, 8.749596985298009],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p118",
+            "pos": [-12.76393242612062, 8.860943084510481],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p119",
+            "pos": [-13.297367256864083, 8.932574074496014],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p120",
+            "pos": [-13.850972972975583, 8.966635249741117],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 135.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 135.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p121",
+            "pos": [-14.084432409607423, 8.595275661617844],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 135.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 135.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p122",
+            "pos": [-14.307937747884543, 8.21784140773358],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p123",
+            "pos": [-14.024497499867607, 7.741080379151649],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p124",
+            "pos": [-13.716869011172976, 7.299437502700467],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p125",
+            "pos": [-13.384748427332111, 6.897013326992714],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p126",
+            "pos": [-13.02637454572472, 6.540827292117219],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p127",
+            "pos": [-12.633392478686352, 6.25119143286751],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p128",
+            "pos": [-11.763653533434585, 5.820831602555771],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 135.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 135.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p129",
+            "pos": [-12.135157860690482, 5.000356856877516],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 153.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 153.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p130",
+            "pos": [-12.449518050430878, 4.156335562968389],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p131",
+            "pos": [-13.369965993520989, 4.463631837750216],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p132",
+            "pos": [-13.852915917272757, 4.534928451451182],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p133",
+            "pos": [-14.358188349372451, 4.534612510416931],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p134",
+            "pos": [-14.877403106715928, 4.482985626319445],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p135",
+            "pos": [-15.406864971742733, 4.386270318022605],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p136",
+            "pos": [-15.943900777507942, 4.247590846230565],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 153.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 153.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p137",
+            "pos": [-16.051177472253073, 3.822263956640805],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 153.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 153.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p138",
+            "pos": [-16.147110081938816, 3.3942357021500245],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p139",
+            "pos": [-15.730215126994498, 3.0283968727286807],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p140",
+            "pos": [-15.301167893955387, 2.7034319681649723],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p141",
+            "pos": [-14.860946539256759, 2.4233347381319637],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p142",
+            "pos": [-14.410045185948503, 2.195325308407092],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p143",
+            "pos": [-13.946794627615976, 2.04130337431436],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p144",
+            "pos": [-12.986635234995964, 1.9007709680972413],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 153.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 153.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p145",
+            "pos": [-13.086416206394487, 1.0056519641584243],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 171.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 171.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p146",
+            "pos": [-13.124573589878619, 0.10579737170956749],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p147",
+            "pos": [-14.094931375280638, 0.11361943942174216],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p148",
+            "pos": [-14.57627591258399, 0.032186814600441725],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p149",
+            "pos": [-15.0567209204879, -0.12425143148691523],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p150",
+            "pos": [-15.534569914263272, -0.3337976997732422],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p151",
+            "pos": [-16.008231397246863, -0.5893921381211836],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p152",
+            "pos": [-16.476128486249003, -0.8872373440146656],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 171.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 171.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p153",
+            "pos": [-16.446721448785095, -1.3248975756911767],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 171.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 171.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p154",
+            "pos": [-16.40569077764162, -1.7616214429907064],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p155",
+            "pos": [-15.89614969863782, -1.9807272196786945],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p156",
+            "pos": [-15.387681853771952, -2.1572043233326093],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p157",
+            "pos": [-14.88245166161599, -2.2875567392630862],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p158",
+            "pos": [-14.383160202683147, -2.3650704122207546],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p159",
+            "pos": [-13.894987345362477, -2.3684016811135957],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p160",
+            "pos": [-12.938394596547724, -2.205350372168713],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 171.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 171.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p161",
+            "pos": [-12.75668495539348, -3.0874931496017366],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 189.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 189.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p162",
+            "pos": [-12.514904422067797, -3.9550970034258204],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p163",
+            "pos": [-13.440186668866334, -4.247514821270516],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p164",
+            "pos": [-13.872808462685422, -4.473705491922114],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p165",
+            "pos": [-14.281396741562709, -4.770952777566194],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p166",
+            "pos": [-14.671104782889532, -5.117906581306796],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p167",
+            "pos": [-15.042600597681869, -5.507360785249175],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p168",
+            "pos": [-15.395557942818694, -5.935216561281671],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 189.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 189.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p169",
+            "pos": [-15.23234573886359, -6.342368902210295],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 189.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 189.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p170",
+            "pos": [-15.058368154859924, -6.745038807353191],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p171",
+            "pos": [-14.506058382790984, -6.79596393128589],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p172",
+            "pos": [-13.967942301457619, -6.8066784255360835],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p173",
+            "pos": [-13.447158723198289, -6.774526224674068],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p174",
+            "pos": [-12.948351285409352, -6.693956562485919],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p175",
+            "pos": [-12.483041889675382, -6.546271078369323],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p176",
+            "pos": [-11.623653747893469, -6.0955966524272345],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 189.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 189.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p177",
+            "pos": [-11.178240499908151, -6.878412922049182],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 207.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 207.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p178",
+            "pos": [-10.680189212958604, -7.628838927084691],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p179",
+            "pos": [-11.469822848016525, -8.192872737080881],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p180",
+            "pos": [-11.811373862919055, -8.541680334756327],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p181",
+            "pos": [-12.108109945231275, -8.950640024594668],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p182",
+            "pos": [-12.371529695768896, -9.401039108110119],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p183",
+            "pos": [-12.604495243654563, -9.886230586678062],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p184",
+            "pos": [-12.807962920785656, -10.402215428445029],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 207.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 207.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p185",
+            "pos": [-12.526921898028773, -10.739004970698506],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 207.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 207.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p186",
+            "pos": [-12.237027539260296, -11.068204777803178],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p187",
+            "pos": [-11.696013002784785, -10.945964343033856],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p188",
+            "pos": [-11.180923236300032, -10.789867418530847],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p189",
+            "pos": [-10.695564197089912, -10.598357882314268],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p190",
+            "pos": [-10.246067527851439, -10.367591604877125],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p191",
+            "pos": [-9.849169319359806, -10.083345851921697],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p192",
+            "pos": [-9.171108683637613, -9.389163461826978],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 207.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 207.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p193",
+            "pos": [-8.505591980910605, -9.99602571296559],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 225.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 225.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p194",
+            "pos": [-7.8000226704311775, -10.555816943314225],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p195",
+            "pos": [-8.37671285184797, -11.336255186284847],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p196",
+            "pos": [-8.593759694769432, -11.773535993038232],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p197",
+            "pos": [-8.749596985298004, -12.254176263239753],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p198",
+            "pos": [-8.860943084510481, -12.76393242612062],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p199",
+            "pos": [-8.93257407449602, -13.297367256864078],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p200",
+            "pos": [-8.966635249741111, -13.850972972975587],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 225.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 225.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p201",
+            "pos": [-8.595275661617846, -14.084432409607421],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 225.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 225.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p202",
+            "pos": [-8.217841407733587, -14.307937747884537],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p203",
+            "pos": [-7.741080379151644, -14.024497499867609],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p204",
+            "pos": [-7.299437502700468, -13.716869011172975],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p205",
+            "pos": [-6.89701332699272, -13.384748427332108],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p206",
+            "pos": [-6.5408272921172195, -13.02637454572472],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p207",
+            "pos": [-6.251191432867511, -12.633392478686352],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p208",
+            "pos": [-5.820831602555772, -11.763653533434585],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 225.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 225.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p209",
+            "pos": [-5.0003568568775165, -12.135157860690482],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 243.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 243.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p210",
+            "pos": [-4.15633556296839, -12.449518050430878],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p211",
+            "pos": [-4.463631837750217, -13.369965993520989],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p212",
+            "pos": [-4.534928451451183, -13.852915917272757],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p213",
+            "pos": [-4.534612510416926, -14.358188349372453],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p214",
+            "pos": [-4.482985626319446, -14.877403106715928],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p215",
+            "pos": [-4.386270318022613, -15.406864971742731],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p216",
+            "pos": [-4.24759084623056, -15.943900777507944],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 243.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 243.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p217",
+            "pos": [-3.822263956640806, -16.051177472253073],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 243.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 243.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p218",
+            "pos": [-3.394235702150033, -16.147110081938813],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p219",
+            "pos": [-3.028396872728675, -15.730215126994498],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p220",
+            "pos": [-2.703431968164973, -15.301167893955387],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p221",
+            "pos": [-2.423334738131971, -14.860946539256757],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p222",
+            "pos": [-2.1953253084070927, -14.410045185948503],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p223",
+            "pos": [-2.041303374314361, -13.946794627615976],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p224",
+            "pos": [-1.900770968097242, -12.986635234995964],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 243.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 243.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p225",
+            "pos": [-1.0056519641584252, -13.086416206394487],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 261.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 261.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p226",
+            "pos": [-0.10579737170956828, -13.124573589878619],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p227",
+            "pos": [-0.11361943942174302, -14.094931375280638],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p228",
+            "pos": [-0.03218681460044261, -14.57627591258399],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p229",
+            "pos": [0.124251431486921, -15.0567209204879],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p230",
+            "pos": [0.3337976997732412, -15.534569914263272],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p231",
+            "pos": [0.5893921381211755, -16.008231397246867],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p232",
+            "pos": [0.8872373440146719, -16.476128486249003],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 261.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 261.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p233",
+            "pos": [1.3248975756911758, -16.446721448785095],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 261.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 261.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p234",
+            "pos": [1.761621442990698, -16.40569077764162],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p235",
+            "pos": [1.9807272196787005, -15.896149698637819],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p236",
+            "pos": [2.1572043233326084, -15.387681853771952],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p237",
+            "pos": [2.2875567392630787, -14.882451661615992],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p238",
+            "pos": [2.3650704122207538, -14.383160202683147],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p239",
+            "pos": [2.368401681113595, -13.894987345362477],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p240",
+            "pos": [2.205350372168712, -12.938394596547724],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 261.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 261.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p241",
+            "pos": [3.0874931496017357, -12.756684955393482],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 279.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 279.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p242",
+            "pos": [3.955097003425819, -12.514904422067797],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p243",
+            "pos": [4.247514821270515, -13.440186668866335],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p244",
+            "pos": [4.4737054919221135, -13.872808462685423],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p245",
+            "pos": [4.770952777566199, -14.281396741562707],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p246",
+            "pos": [5.117906581306795, -14.671104782889532],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p247",
+            "pos": [5.507360785249168, -15.042600597681872],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p248",
+            "pos": [5.935216561281677, -15.39555794281869],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 279.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 279.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p249",
+            "pos": [6.3423689022102945, -15.23234573886359],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 279.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 279.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p250",
+            "pos": [6.745038807353183, -15.058368154859927],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p251",
+            "pos": [6.795963931285895, -14.506058382790982],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p252",
+            "pos": [6.806678425536083, -13.967942301457619],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p253",
+            "pos": [6.7745262246740605, -13.447158723198292],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p254",
+            "pos": [6.693956562485918, -12.948351285409352],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p255",
+            "pos": [6.5462710783693225, -12.483041889675384],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p256",
+            "pos": [6.095596652427234, -11.62365374789347],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 279.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 279.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p257",
+            "pos": [6.878412922049182, -11.178240499908151],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 297.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 297.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p258",
+            "pos": [7.628838927084689, -10.680189212958604],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p259",
+            "pos": [8.19287273708088, -11.469822848016525],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p260",
+            "pos": [8.541680334756325, -11.811373862919055],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p261",
+            "pos": [8.950640024594671, -12.108109945231272],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p262",
+            "pos": [9.401039108110119, -12.371529695768896],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p263",
+            "pos": [9.886230586678055, -12.604495243654569],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p264",
+            "pos": [10.402215428445034, -12.80796292078565],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 297.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 297.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p265",
+            "pos": [10.739004970698506, -12.526921898028773],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 297.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 297.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p266",
+            "pos": [11.068204777803173, -12.237027539260302],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p267",
+            "pos": [10.945964343033861, -11.696013002784781],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p268",
+            "pos": [10.789867418530847, -11.180923236300034],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p269",
+            "pos": [10.598357882314263, -10.695564197089915],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p270",
+            "pos": [10.367591604877124, -10.24606752785144],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p271",
+            "pos": [10.083345851921697, -9.849169319359808],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p272",
+            "pos": [9.389163461826978, -9.171108683637614],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 297.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 297.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p273",
+            "pos": [9.996025712965588, -8.505591980910605],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 315.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 315.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p274",
+            "pos": [10.555816943314225, -7.800022670431179],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p275",
+            "pos": [11.336255186284847, -8.376712851847971],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p276",
+            "pos": [11.773535993038232, -8.593759694769433],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p277",
+            "pos": [12.254176263239753, -8.749596985298005],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p278",
+            "pos": [12.763932426120618, -8.860943084510481],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p279",
+            "pos": [13.297367256864078, -8.93257407449602],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p280",
+            "pos": [13.850972972975587, -8.966635249741113],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 315.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 315.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p281",
+            "pos": [14.084432409607421, -8.595275661617846],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 315.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 315.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p282",
+            "pos": [14.307937747884537, -8.217841407733589],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p283",
+            "pos": [14.024497499867609, -7.7410803791516445],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p284",
+            "pos": [13.716869011172975, -7.299437502700469],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p285",
+            "pos": [13.384748427332108, -6.897013326992721],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p286",
+            "pos": [13.026374545724718, -6.54082729211722],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p287",
+            "pos": [12.633392478686352, -6.251191432867511],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p288",
+            "pos": [11.763653533434585, -5.8208316025557725],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 315.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 315.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p289",
+            "pos": [12.135157860690482, -5.000356856877517],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 333.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 333.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p290",
+            "pos": [12.449518050430877, -4.156335562968391],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p291",
+            "pos": [13.369965993520987, -4.463631837750219],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p292",
+            "pos": [13.852915917272757, -4.534928451451184],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p293",
+            "pos": [14.358188349372453, -4.534612510416926],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p294",
+            "pos": [14.877403106715928, -4.482985626319447],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p295",
+            "pos": [15.406864971742731, -4.386270318022614],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p296",
+            "pos": [15.943900777507942, -4.247590846230561],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 333.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 333.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p297",
+            "pos": [16.051177472253073, -3.822263956640807],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 333.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 333.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p298",
+            "pos": [16.147110081938813, -3.394235702150034],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p299",
+            "pos": [15.730215126994498, -3.028396872728676],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p300",
+            "pos": [15.301167893955387, -2.703431968164974],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p301",
+            "pos": [14.860946539256757, -2.423334738131972],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p302",
+            "pos": [14.410045185948503, -2.195325308407093],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p303",
+            "pos": [13.946794627615976, -2.041303374314362],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p304",
+            "pos": [12.986635234995964, -1.900770968097243],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 333.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 333.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p305",
+            "pos": [13.086416206394487, -1.0056519641584258],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 351.0 deg + rot*(1 rad)) - 9.0 deg))",
+              "y": "rf*sin(((90 deg + 351.0 deg + rot*(1 rad)) - 9.0 deg))"
+            }
+          },
+          {
+            "id": "p306",
+            "pos": [13.124573589878619, -0.1057973717095691],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p307",
+            "pos": [14.094931375280638, -0.1136194394217439],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p308",
+            "pos": [14.57627591258399, -0.032186814600443515],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p309",
+            "pos": [15.0567209204879, 0.12425143148692008],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p310",
+            "pos": [15.534569914263272, 0.33379769977324025],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p311",
+            "pos": [16.008231397246867, 0.5893921381211746],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p312",
+            "pos": [16.476128486249003, 0.8872373440146708],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 351.0 deg + rot*(1 rad)) - fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 351.0 deg + rot*(1 rad)) - fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p313",
+            "pos": [16.446721448785095, 1.3248975756911747],
+            "fixed": true,
+            "exprs": {
+              "x": "ra*cos((90 deg + 351.0 deg + rot*(1 rad)))",
+              "y": "ra*sin((90 deg + 351.0 deg + rot*(1 rad)))"
+            }
+          },
+          {
+            "id": "p314",
+            "pos": [16.40569077764162, 1.7616214429906971],
+            "fixed": true,
+            "exprs": {
+              "x": "fr5*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth5*(1 rad)))",
+              "y": "fr5*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth5*(1 rad)))"
+            }
+          },
+          {
+            "id": "p315",
+            "pos": [15.896149698637819, 1.9807272196786996],
+            "fixed": true,
+            "exprs": {
+              "x": "fr4*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth4*(1 rad)))",
+              "y": "fr4*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth4*(1 rad)))"
+            }
+          },
+          {
+            "id": "p316",
+            "pos": [15.387681853771952, 2.1572043233326075],
+            "fixed": true,
+            "exprs": {
+              "x": "fr3*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth3*(1 rad)))",
+              "y": "fr3*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth3*(1 rad)))"
+            }
+          },
+          {
+            "id": "p317",
+            "pos": [14.882451661615992, 2.287556739263078],
+            "fixed": true,
+            "exprs": {
+              "x": "fr2*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth2*(1 rad)))",
+              "y": "fr2*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth2*(1 rad)))"
+            }
+          },
+          {
+            "id": "p318",
+            "pos": [14.383160202683147, 2.365070412220753],
+            "fixed": true,
+            "exprs": {
+              "x": "fr1*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth1*(1 rad)))",
+              "y": "fr1*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth1*(1 rad)))"
+            }
+          },
+          {
+            "id": "p319",
+            "pos": [13.894987345362477, 2.368401681113594],
+            "fixed": true,
+            "exprs": {
+              "x": "fr0*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "fr0*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          },
+          {
+            "id": "p320",
+            "pos": [12.938394596547724, 2.205350372168711],
+            "fixed": true,
+            "exprs": {
+              "x": "rf*cos(((90 deg + 351.0 deg + rot*(1 rad)) + fth0*(1 rad)))",
+              "y": "rf*sin(((90 deg + 351.0 deg + rot*(1 rad)) + fth0*(1 rad)))"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 17,
+            "construction": false
+          },
+          {
+            "id": "l17",
+            "type": "line",
+            "a": 17,
+            "b": 18,
+            "construction": false
+          },
+          {
+            "id": "l18",
+            "type": "line",
+            "a": 18,
+            "b": 19,
+            "construction": false
+          },
+          {
+            "id": "l19",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "l20",
+            "type": "line",
+            "a": 20,
+            "b": 21,
+            "construction": false
+          },
+          {
+            "id": "l21",
+            "type": "line",
+            "a": 21,
+            "b": 22,
+            "construction": false
+          },
+          {
+            "id": "l22",
+            "type": "line",
+            "a": 22,
+            "b": 23,
+            "construction": false
+          },
+          {
+            "id": "l23",
+            "type": "line",
+            "a": 23,
+            "b": 24,
+            "construction": false
+          },
+          {
+            "id": "l24",
+            "type": "line",
+            "a": 24,
+            "b": 25,
+            "construction": false
+          },
+          {
+            "id": "l25",
+            "type": "line",
+            "a": 25,
+            "b": 26,
+            "construction": false
+          },
+          {
+            "id": "l26",
+            "type": "line",
+            "a": 26,
+            "b": 27,
+            "construction": false
+          },
+          {
+            "id": "l27",
+            "type": "line",
+            "a": 27,
+            "b": 28,
+            "construction": false
+          },
+          {
+            "id": "l28",
+            "type": "line",
+            "a": 28,
+            "b": 29,
+            "construction": false
+          },
+          {
+            "id": "l29",
+            "type": "line",
+            "a": 29,
+            "b": 30,
+            "construction": false
+          },
+          {
+            "id": "l30",
+            "type": "line",
+            "a": 30,
+            "b": 31,
+            "construction": false
+          },
+          {
+            "id": "l31",
+            "type": "line",
+            "a": 31,
+            "b": 32,
+            "construction": false
+          },
+          {
+            "id": "l32",
+            "type": "line",
+            "a": 32,
+            "b": 33,
+            "construction": false
+          },
+          {
+            "id": "l33",
+            "type": "line",
+            "a": 33,
+            "b": 34,
+            "construction": false
+          },
+          {
+            "id": "l34",
+            "type": "line",
+            "a": 34,
+            "b": 35,
+            "construction": false
+          },
+          {
+            "id": "l35",
+            "type": "line",
+            "a": 35,
+            "b": 36,
+            "construction": false
+          },
+          {
+            "id": "l36",
+            "type": "line",
+            "a": 36,
+            "b": 37,
+            "construction": false
+          },
+          {
+            "id": "l37",
+            "type": "line",
+            "a": 37,
+            "b": 38,
+            "construction": false
+          },
+          {
+            "id": "l38",
+            "type": "line",
+            "a": 38,
+            "b": 39,
+            "construction": false
+          },
+          {
+            "id": "l39",
+            "type": "line",
+            "a": 39,
+            "b": 40,
+            "construction": false
+          },
+          {
+            "id": "l40",
+            "type": "line",
+            "a": 40,
+            "b": 41,
+            "construction": false
+          },
+          {
+            "id": "l41",
+            "type": "line",
+            "a": 41,
+            "b": 42,
+            "construction": false
+          },
+          {
+            "id": "l42",
+            "type": "line",
+            "a": 42,
+            "b": 43,
+            "construction": false
+          },
+          {
+            "id": "l43",
+            "type": "line",
+            "a": 43,
+            "b": 44,
+            "construction": false
+          },
+          {
+            "id": "l44",
+            "type": "line",
+            "a": 44,
+            "b": 45,
+            "construction": false
+          },
+          {
+            "id": "l45",
+            "type": "line",
+            "a": 45,
+            "b": 46,
+            "construction": false
+          },
+          {
+            "id": "l46",
+            "type": "line",
+            "a": 46,
+            "b": 47,
+            "construction": false
+          },
+          {
+            "id": "l47",
+            "type": "line",
+            "a": 47,
+            "b": 48,
+            "construction": false
+          },
+          {
+            "id": "l48",
+            "type": "line",
+            "a": 48,
+            "b": 49,
+            "construction": false
+          },
+          {
+            "id": "l49",
+            "type": "line",
+            "a": 49,
+            "b": 50,
+            "construction": false
+          },
+          {
+            "id": "l50",
+            "type": "line",
+            "a": 50,
+            "b": 51,
+            "construction": false
+          },
+          {
+            "id": "l51",
+            "type": "line",
+            "a": 51,
+            "b": 52,
+            "construction": false
+          },
+          {
+            "id": "l52",
+            "type": "line",
+            "a": 52,
+            "b": 53,
+            "construction": false
+          },
+          {
+            "id": "l53",
+            "type": "line",
+            "a": 53,
+            "b": 54,
+            "construction": false
+          },
+          {
+            "id": "l54",
+            "type": "line",
+            "a": 54,
+            "b": 55,
+            "construction": false
+          },
+          {
+            "id": "l55",
+            "type": "line",
+            "a": 55,
+            "b": 56,
+            "construction": false
+          },
+          {
+            "id": "l56",
+            "type": "line",
+            "a": 56,
+            "b": 57,
+            "construction": false
+          },
+          {
+            "id": "l57",
+            "type": "line",
+            "a": 57,
+            "b": 58,
+            "construction": false
+          },
+          {
+            "id": "l58",
+            "type": "line",
+            "a": 58,
+            "b": 59,
+            "construction": false
+          },
+          {
+            "id": "l59",
+            "type": "line",
+            "a": 59,
+            "b": 60,
+            "construction": false
+          },
+          {
+            "id": "l60",
+            "type": "line",
+            "a": 60,
+            "b": 61,
+            "construction": false
+          },
+          {
+            "id": "l61",
+            "type": "line",
+            "a": 61,
+            "b": 62,
+            "construction": false
+          },
+          {
+            "id": "l62",
+            "type": "line",
+            "a": 62,
+            "b": 63,
+            "construction": false
+          },
+          {
+            "id": "l63",
+            "type": "line",
+            "a": 63,
+            "b": 64,
+            "construction": false
+          },
+          {
+            "id": "l64",
+            "type": "line",
+            "a": 64,
+            "b": 65,
+            "construction": false
+          },
+          {
+            "id": "l65",
+            "type": "line",
+            "a": 65,
+            "b": 66,
+            "construction": false
+          },
+          {
+            "id": "l66",
+            "type": "line",
+            "a": 66,
+            "b": 67,
+            "construction": false
+          },
+          {
+            "id": "l67",
+            "type": "line",
+            "a": 67,
+            "b": 68,
+            "construction": false
+          },
+          {
+            "id": "l68",
+            "type": "line",
+            "a": 68,
+            "b": 69,
+            "construction": false
+          },
+          {
+            "id": "l69",
+            "type": "line",
+            "a": 69,
+            "b": 70,
+            "construction": false
+          },
+          {
+            "id": "l70",
+            "type": "line",
+            "a": 70,
+            "b": 71,
+            "construction": false
+          },
+          {
+            "id": "l71",
+            "type": "line",
+            "a": 71,
+            "b": 72,
+            "construction": false
+          },
+          {
+            "id": "l72",
+            "type": "line",
+            "a": 72,
+            "b": 73,
+            "construction": false
+          },
+          {
+            "id": "l73",
+            "type": "line",
+            "a": 73,
+            "b": 74,
+            "construction": false
+          },
+          {
+            "id": "l74",
+            "type": "line",
+            "a": 74,
+            "b": 75,
+            "construction": false
+          },
+          {
+            "id": "l75",
+            "type": "line",
+            "a": 75,
+            "b": 76,
+            "construction": false
+          },
+          {
+            "id": "l76",
+            "type": "line",
+            "a": 76,
+            "b": 77,
+            "construction": false
+          },
+          {
+            "id": "l77",
+            "type": "line",
+            "a": 77,
+            "b": 78,
+            "construction": false
+          },
+          {
+            "id": "l78",
+            "type": "line",
+            "a": 78,
+            "b": 79,
+            "construction": false
+          },
+          {
+            "id": "l79",
+            "type": "line",
+            "a": 79,
+            "b": 80,
+            "construction": false
+          },
+          {
+            "id": "l80",
+            "type": "line",
+            "a": 80,
+            "b": 81,
+            "construction": false
+          },
+          {
+            "id": "l81",
+            "type": "line",
+            "a": 81,
+            "b": 82,
+            "construction": false
+          },
+          {
+            "id": "l82",
+            "type": "line",
+            "a": 82,
+            "b": 83,
+            "construction": false
+          },
+          {
+            "id": "l83",
+            "type": "line",
+            "a": 83,
+            "b": 84,
+            "construction": false
+          },
+          {
+            "id": "l84",
+            "type": "line",
+            "a": 84,
+            "b": 85,
+            "construction": false
+          },
+          {
+            "id": "l85",
+            "type": "line",
+            "a": 85,
+            "b": 86,
+            "construction": false
+          },
+          {
+            "id": "l86",
+            "type": "line",
+            "a": 86,
+            "b": 87,
+            "construction": false
+          },
+          {
+            "id": "l87",
+            "type": "line",
+            "a": 87,
+            "b": 88,
+            "construction": false
+          },
+          {
+            "id": "l88",
+            "type": "line",
+            "a": 88,
+            "b": 89,
+            "construction": false
+          },
+          {
+            "id": "l89",
+            "type": "line",
+            "a": 89,
+            "b": 90,
+            "construction": false
+          },
+          {
+            "id": "l90",
+            "type": "line",
+            "a": 90,
+            "b": 91,
+            "construction": false
+          },
+          {
+            "id": "l91",
+            "type": "line",
+            "a": 91,
+            "b": 92,
+            "construction": false
+          },
+          {
+            "id": "l92",
+            "type": "line",
+            "a": 92,
+            "b": 93,
+            "construction": false
+          },
+          {
+            "id": "l93",
+            "type": "line",
+            "a": 93,
+            "b": 94,
+            "construction": false
+          },
+          {
+            "id": "l94",
+            "type": "line",
+            "a": 94,
+            "b": 95,
+            "construction": false
+          },
+          {
+            "id": "l95",
+            "type": "line",
+            "a": 95,
+            "b": 96,
+            "construction": false
+          },
+          {
+            "id": "l96",
+            "type": "line",
+            "a": 96,
+            "b": 97,
+            "construction": false
+          },
+          {
+            "id": "l97",
+            "type": "line",
+            "a": 97,
+            "b": 98,
+            "construction": false
+          },
+          {
+            "id": "l98",
+            "type": "line",
+            "a": 98,
+            "b": 99,
+            "construction": false
+          },
+          {
+            "id": "l99",
+            "type": "line",
+            "a": 99,
+            "b": 100,
+            "construction": false
+          },
+          {
+            "id": "l100",
+            "type": "line",
+            "a": 100,
+            "b": 101,
+            "construction": false
+          },
+          {
+            "id": "l101",
+            "type": "line",
+            "a": 101,
+            "b": 102,
+            "construction": false
+          },
+          {
+            "id": "l102",
+            "type": "line",
+            "a": 102,
+            "b": 103,
+            "construction": false
+          },
+          {
+            "id": "l103",
+            "type": "line",
+            "a": 103,
+            "b": 104,
+            "construction": false
+          },
+          {
+            "id": "l104",
+            "type": "line",
+            "a": 104,
+            "b": 105,
+            "construction": false
+          },
+          {
+            "id": "l105",
+            "type": "line",
+            "a": 105,
+            "b": 106,
+            "construction": false
+          },
+          {
+            "id": "l106",
+            "type": "line",
+            "a": 106,
+            "b": 107,
+            "construction": false
+          },
+          {
+            "id": "l107",
+            "type": "line",
+            "a": 107,
+            "b": 108,
+            "construction": false
+          },
+          {
+            "id": "l108",
+            "type": "line",
+            "a": 108,
+            "b": 109,
+            "construction": false
+          },
+          {
+            "id": "l109",
+            "type": "line",
+            "a": 109,
+            "b": 110,
+            "construction": false
+          },
+          {
+            "id": "l110",
+            "type": "line",
+            "a": 110,
+            "b": 111,
+            "construction": false
+          },
+          {
+            "id": "l111",
+            "type": "line",
+            "a": 111,
+            "b": 112,
+            "construction": false
+          },
+          {
+            "id": "l112",
+            "type": "line",
+            "a": 112,
+            "b": 113,
+            "construction": false
+          },
+          {
+            "id": "l113",
+            "type": "line",
+            "a": 113,
+            "b": 114,
+            "construction": false
+          },
+          {
+            "id": "l114",
+            "type": "line",
+            "a": 114,
+            "b": 115,
+            "construction": false
+          },
+          {
+            "id": "l115",
+            "type": "line",
+            "a": 115,
+            "b": 116,
+            "construction": false
+          },
+          {
+            "id": "l116",
+            "type": "line",
+            "a": 116,
+            "b": 117,
+            "construction": false
+          },
+          {
+            "id": "l117",
+            "type": "line",
+            "a": 117,
+            "b": 118,
+            "construction": false
+          },
+          {
+            "id": "l118",
+            "type": "line",
+            "a": 118,
+            "b": 119,
+            "construction": false
+          },
+          {
+            "id": "l119",
+            "type": "line",
+            "a": 119,
+            "b": 120,
+            "construction": false
+          },
+          {
+            "id": "l120",
+            "type": "line",
+            "a": 120,
+            "b": 121,
+            "construction": false
+          },
+          {
+            "id": "l121",
+            "type": "line",
+            "a": 121,
+            "b": 122,
+            "construction": false
+          },
+          {
+            "id": "l122",
+            "type": "line",
+            "a": 122,
+            "b": 123,
+            "construction": false
+          },
+          {
+            "id": "l123",
+            "type": "line",
+            "a": 123,
+            "b": 124,
+            "construction": false
+          },
+          {
+            "id": "l124",
+            "type": "line",
+            "a": 124,
+            "b": 125,
+            "construction": false
+          },
+          {
+            "id": "l125",
+            "type": "line",
+            "a": 125,
+            "b": 126,
+            "construction": false
+          },
+          {
+            "id": "l126",
+            "type": "line",
+            "a": 126,
+            "b": 127,
+            "construction": false
+          },
+          {
+            "id": "l127",
+            "type": "line",
+            "a": 127,
+            "b": 128,
+            "construction": false
+          },
+          {
+            "id": "l128",
+            "type": "line",
+            "a": 128,
+            "b": 129,
+            "construction": false
+          },
+          {
+            "id": "l129",
+            "type": "line",
+            "a": 129,
+            "b": 130,
+            "construction": false
+          },
+          {
+            "id": "l130",
+            "type": "line",
+            "a": 130,
+            "b": 131,
+            "construction": false
+          },
+          {
+            "id": "l131",
+            "type": "line",
+            "a": 131,
+            "b": 132,
+            "construction": false
+          },
+          {
+            "id": "l132",
+            "type": "line",
+            "a": 132,
+            "b": 133,
+            "construction": false
+          },
+          {
+            "id": "l133",
+            "type": "line",
+            "a": 133,
+            "b": 134,
+            "construction": false
+          },
+          {
+            "id": "l134",
+            "type": "line",
+            "a": 134,
+            "b": 135,
+            "construction": false
+          },
+          {
+            "id": "l135",
+            "type": "line",
+            "a": 135,
+            "b": 136,
+            "construction": false
+          },
+          {
+            "id": "l136",
+            "type": "line",
+            "a": 136,
+            "b": 137,
+            "construction": false
+          },
+          {
+            "id": "l137",
+            "type": "line",
+            "a": 137,
+            "b": 138,
+            "construction": false
+          },
+          {
+            "id": "l138",
+            "type": "line",
+            "a": 138,
+            "b": 139,
+            "construction": false
+          },
+          {
+            "id": "l139",
+            "type": "line",
+            "a": 139,
+            "b": 140,
+            "construction": false
+          },
+          {
+            "id": "l140",
+            "type": "line",
+            "a": 140,
+            "b": 141,
+            "construction": false
+          },
+          {
+            "id": "l141",
+            "type": "line",
+            "a": 141,
+            "b": 142,
+            "construction": false
+          },
+          {
+            "id": "l142",
+            "type": "line",
+            "a": 142,
+            "b": 143,
+            "construction": false
+          },
+          {
+            "id": "l143",
+            "type": "line",
+            "a": 143,
+            "b": 144,
+            "construction": false
+          },
+          {
+            "id": "l144",
+            "type": "line",
+            "a": 144,
+            "b": 145,
+            "construction": false
+          },
+          {
+            "id": "l145",
+            "type": "line",
+            "a": 145,
+            "b": 146,
+            "construction": false
+          },
+          {
+            "id": "l146",
+            "type": "line",
+            "a": 146,
+            "b": 147,
+            "construction": false
+          },
+          {
+            "id": "l147",
+            "type": "line",
+            "a": 147,
+            "b": 148,
+            "construction": false
+          },
+          {
+            "id": "l148",
+            "type": "line",
+            "a": 148,
+            "b": 149,
+            "construction": false
+          },
+          {
+            "id": "l149",
+            "type": "line",
+            "a": 149,
+            "b": 150,
+            "construction": false
+          },
+          {
+            "id": "l150",
+            "type": "line",
+            "a": 150,
+            "b": 151,
+            "construction": false
+          },
+          {
+            "id": "l151",
+            "type": "line",
+            "a": 151,
+            "b": 152,
+            "construction": false
+          },
+          {
+            "id": "l152",
+            "type": "line",
+            "a": 152,
+            "b": 153,
+            "construction": false
+          },
+          {
+            "id": "l153",
+            "type": "line",
+            "a": 153,
+            "b": 154,
+            "construction": false
+          },
+          {
+            "id": "l154",
+            "type": "line",
+            "a": 154,
+            "b": 155,
+            "construction": false
+          },
+          {
+            "id": "l155",
+            "type": "line",
+            "a": 155,
+            "b": 156,
+            "construction": false
+          },
+          {
+            "id": "l156",
+            "type": "line",
+            "a": 156,
+            "b": 157,
+            "construction": false
+          },
+          {
+            "id": "l157",
+            "type": "line",
+            "a": 157,
+            "b": 158,
+            "construction": false
+          },
+          {
+            "id": "l158",
+            "type": "line",
+            "a": 158,
+            "b": 159,
+            "construction": false
+          },
+          {
+            "id": "l159",
+            "type": "line",
+            "a": 159,
+            "b": 160,
+            "construction": false
+          },
+          {
+            "id": "l160",
+            "type": "line",
+            "a": 160,
+            "b": 161,
+            "construction": false
+          },
+          {
+            "id": "l161",
+            "type": "line",
+            "a": 161,
+            "b": 162,
+            "construction": false
+          },
+          {
+            "id": "l162",
+            "type": "line",
+            "a": 162,
+            "b": 163,
+            "construction": false
+          },
+          {
+            "id": "l163",
+            "type": "line",
+            "a": 163,
+            "b": 164,
+            "construction": false
+          },
+          {
+            "id": "l164",
+            "type": "line",
+            "a": 164,
+            "b": 165,
+            "construction": false
+          },
+          {
+            "id": "l165",
+            "type": "line",
+            "a": 165,
+            "b": 166,
+            "construction": false
+          },
+          {
+            "id": "l166",
+            "type": "line",
+            "a": 166,
+            "b": 167,
+            "construction": false
+          },
+          {
+            "id": "l167",
+            "type": "line",
+            "a": 167,
+            "b": 168,
+            "construction": false
+          },
+          {
+            "id": "l168",
+            "type": "line",
+            "a": 168,
+            "b": 169,
+            "construction": false
+          },
+          {
+            "id": "l169",
+            "type": "line",
+            "a": 169,
+            "b": 170,
+            "construction": false
+          },
+          {
+            "id": "l170",
+            "type": "line",
+            "a": 170,
+            "b": 171,
+            "construction": false
+          },
+          {
+            "id": "l171",
+            "type": "line",
+            "a": 171,
+            "b": 172,
+            "construction": false
+          },
+          {
+            "id": "l172",
+            "type": "line",
+            "a": 172,
+            "b": 173,
+            "construction": false
+          },
+          {
+            "id": "l173",
+            "type": "line",
+            "a": 173,
+            "b": 174,
+            "construction": false
+          },
+          {
+            "id": "l174",
+            "type": "line",
+            "a": 174,
+            "b": 175,
+            "construction": false
+          },
+          {
+            "id": "l175",
+            "type": "line",
+            "a": 175,
+            "b": 176,
+            "construction": false
+          },
+          {
+            "id": "l176",
+            "type": "line",
+            "a": 176,
+            "b": 177,
+            "construction": false
+          },
+          {
+            "id": "l177",
+            "type": "line",
+            "a": 177,
+            "b": 178,
+            "construction": false
+          },
+          {
+            "id": "l178",
+            "type": "line",
+            "a": 178,
+            "b": 179,
+            "construction": false
+          },
+          {
+            "id": "l179",
+            "type": "line",
+            "a": 179,
+            "b": 180,
+            "construction": false
+          },
+          {
+            "id": "l180",
+            "type": "line",
+            "a": 180,
+            "b": 181,
+            "construction": false
+          },
+          {
+            "id": "l181",
+            "type": "line",
+            "a": 181,
+            "b": 182,
+            "construction": false
+          },
+          {
+            "id": "l182",
+            "type": "line",
+            "a": 182,
+            "b": 183,
+            "construction": false
+          },
+          {
+            "id": "l183",
+            "type": "line",
+            "a": 183,
+            "b": 184,
+            "construction": false
+          },
+          {
+            "id": "l184",
+            "type": "line",
+            "a": 184,
+            "b": 185,
+            "construction": false
+          },
+          {
+            "id": "l185",
+            "type": "line",
+            "a": 185,
+            "b": 186,
+            "construction": false
+          },
+          {
+            "id": "l186",
+            "type": "line",
+            "a": 186,
+            "b": 187,
+            "construction": false
+          },
+          {
+            "id": "l187",
+            "type": "line",
+            "a": 187,
+            "b": 188,
+            "construction": false
+          },
+          {
+            "id": "l188",
+            "type": "line",
+            "a": 188,
+            "b": 189,
+            "construction": false
+          },
+          {
+            "id": "l189",
+            "type": "line",
+            "a": 189,
+            "b": 190,
+            "construction": false
+          },
+          {
+            "id": "l190",
+            "type": "line",
+            "a": 190,
+            "b": 191,
+            "construction": false
+          },
+          {
+            "id": "l191",
+            "type": "line",
+            "a": 191,
+            "b": 192,
+            "construction": false
+          },
+          {
+            "id": "l192",
+            "type": "line",
+            "a": 192,
+            "b": 193,
+            "construction": false
+          },
+          {
+            "id": "l193",
+            "type": "line",
+            "a": 193,
+            "b": 194,
+            "construction": false
+          },
+          {
+            "id": "l194",
+            "type": "line",
+            "a": 194,
+            "b": 195,
+            "construction": false
+          },
+          {
+            "id": "l195",
+            "type": "line",
+            "a": 195,
+            "b": 196,
+            "construction": false
+          },
+          {
+            "id": "l196",
+            "type": "line",
+            "a": 196,
+            "b": 197,
+            "construction": false
+          },
+          {
+            "id": "l197",
+            "type": "line",
+            "a": 197,
+            "b": 198,
+            "construction": false
+          },
+          {
+            "id": "l198",
+            "type": "line",
+            "a": 198,
+            "b": 199,
+            "construction": false
+          },
+          {
+            "id": "l199",
+            "type": "line",
+            "a": 199,
+            "b": 200,
+            "construction": false
+          },
+          {
+            "id": "l200",
+            "type": "line",
+            "a": 200,
+            "b": 201,
+            "construction": false
+          },
+          {
+            "id": "l201",
+            "type": "line",
+            "a": 201,
+            "b": 202,
+            "construction": false
+          },
+          {
+            "id": "l202",
+            "type": "line",
+            "a": 202,
+            "b": 203,
+            "construction": false
+          },
+          {
+            "id": "l203",
+            "type": "line",
+            "a": 203,
+            "b": 204,
+            "construction": false
+          },
+          {
+            "id": "l204",
+            "type": "line",
+            "a": 204,
+            "b": 205,
+            "construction": false
+          },
+          {
+            "id": "l205",
+            "type": "line",
+            "a": 205,
+            "b": 206,
+            "construction": false
+          },
+          {
+            "id": "l206",
+            "type": "line",
+            "a": 206,
+            "b": 207,
+            "construction": false
+          },
+          {
+            "id": "l207",
+            "type": "line",
+            "a": 207,
+            "b": 208,
+            "construction": false
+          },
+          {
+            "id": "l208",
+            "type": "line",
+            "a": 208,
+            "b": 209,
+            "construction": false
+          },
+          {
+            "id": "l209",
+            "type": "line",
+            "a": 209,
+            "b": 210,
+            "construction": false
+          },
+          {
+            "id": "l210",
+            "type": "line",
+            "a": 210,
+            "b": 211,
+            "construction": false
+          },
+          {
+            "id": "l211",
+            "type": "line",
+            "a": 211,
+            "b": 212,
+            "construction": false
+          },
+          {
+            "id": "l212",
+            "type": "line",
+            "a": 212,
+            "b": 213,
+            "construction": false
+          },
+          {
+            "id": "l213",
+            "type": "line",
+            "a": 213,
+            "b": 214,
+            "construction": false
+          },
+          {
+            "id": "l214",
+            "type": "line",
+            "a": 214,
+            "b": 215,
+            "construction": false
+          },
+          {
+            "id": "l215",
+            "type": "line",
+            "a": 215,
+            "b": 216,
+            "construction": false
+          },
+          {
+            "id": "l216",
+            "type": "line",
+            "a": 216,
+            "b": 217,
+            "construction": false
+          },
+          {
+            "id": "l217",
+            "type": "line",
+            "a": 217,
+            "b": 218,
+            "construction": false
+          },
+          {
+            "id": "l218",
+            "type": "line",
+            "a": 218,
+            "b": 219,
+            "construction": false
+          },
+          {
+            "id": "l219",
+            "type": "line",
+            "a": 219,
+            "b": 220,
+            "construction": false
+          },
+          {
+            "id": "l220",
+            "type": "line",
+            "a": 220,
+            "b": 221,
+            "construction": false
+          },
+          {
+            "id": "l221",
+            "type": "line",
+            "a": 221,
+            "b": 222,
+            "construction": false
+          },
+          {
+            "id": "l222",
+            "type": "line",
+            "a": 222,
+            "b": 223,
+            "construction": false
+          },
+          {
+            "id": "l223",
+            "type": "line",
+            "a": 223,
+            "b": 224,
+            "construction": false
+          },
+          {
+            "id": "l224",
+            "type": "line",
+            "a": 224,
+            "b": 225,
+            "construction": false
+          },
+          {
+            "id": "l225",
+            "type": "line",
+            "a": 225,
+            "b": 226,
+            "construction": false
+          },
+          {
+            "id": "l226",
+            "type": "line",
+            "a": 226,
+            "b": 227,
+            "construction": false
+          },
+          {
+            "id": "l227",
+            "type": "line",
+            "a": 227,
+            "b": 228,
+            "construction": false
+          },
+          {
+            "id": "l228",
+            "type": "line",
+            "a": 228,
+            "b": 229,
+            "construction": false
+          },
+          {
+            "id": "l229",
+            "type": "line",
+            "a": 229,
+            "b": 230,
+            "construction": false
+          },
+          {
+            "id": "l230",
+            "type": "line",
+            "a": 230,
+            "b": 231,
+            "construction": false
+          },
+          {
+            "id": "l231",
+            "type": "line",
+            "a": 231,
+            "b": 232,
+            "construction": false
+          },
+          {
+            "id": "l232",
+            "type": "line",
+            "a": 232,
+            "b": 233,
+            "construction": false
+          },
+          {
+            "id": "l233",
+            "type": "line",
+            "a": 233,
+            "b": 234,
+            "construction": false
+          },
+          {
+            "id": "l234",
+            "type": "line",
+            "a": 234,
+            "b": 235,
+            "construction": false
+          },
+          {
+            "id": "l235",
+            "type": "line",
+            "a": 235,
+            "b": 236,
+            "construction": false
+          },
+          {
+            "id": "l236",
+            "type": "line",
+            "a": 236,
+            "b": 237,
+            "construction": false
+          },
+          {
+            "id": "l237",
+            "type": "line",
+            "a": 237,
+            "b": 238,
+            "construction": false
+          },
+          {
+            "id": "l238",
+            "type": "line",
+            "a": 238,
+            "b": 239,
+            "construction": false
+          },
+          {
+            "id": "l239",
+            "type": "line",
+            "a": 239,
+            "b": 240,
+            "construction": false
+          },
+          {
+            "id": "l240",
+            "type": "line",
+            "a": 240,
+            "b": 241,
+            "construction": false
+          },
+          {
+            "id": "l241",
+            "type": "line",
+            "a": 241,
+            "b": 242,
+            "construction": false
+          },
+          {
+            "id": "l242",
+            "type": "line",
+            "a": 242,
+            "b": 243,
+            "construction": false
+          },
+          {
+            "id": "l243",
+            "type": "line",
+            "a": 243,
+            "b": 244,
+            "construction": false
+          },
+          {
+            "id": "l244",
+            "type": "line",
+            "a": 244,
+            "b": 245,
+            "construction": false
+          },
+          {
+            "id": "l245",
+            "type": "line",
+            "a": 245,
+            "b": 246,
+            "construction": false
+          },
+          {
+            "id": "l246",
+            "type": "line",
+            "a": 246,
+            "b": 247,
+            "construction": false
+          },
+          {
+            "id": "l247",
+            "type": "line",
+            "a": 247,
+            "b": 248,
+            "construction": false
+          },
+          {
+            "id": "l248",
+            "type": "line",
+            "a": 248,
+            "b": 249,
+            "construction": false
+          },
+          {
+            "id": "l249",
+            "type": "line",
+            "a": 249,
+            "b": 250,
+            "construction": false
+          },
+          {
+            "id": "l250",
+            "type": "line",
+            "a": 250,
+            "b": 251,
+            "construction": false
+          },
+          {
+            "id": "l251",
+            "type": "line",
+            "a": 251,
+            "b": 252,
+            "construction": false
+          },
+          {
+            "id": "l252",
+            "type": "line",
+            "a": 252,
+            "b": 253,
+            "construction": false
+          },
+          {
+            "id": "l253",
+            "type": "line",
+            "a": 253,
+            "b": 254,
+            "construction": false
+          },
+          {
+            "id": "l254",
+            "type": "line",
+            "a": 254,
+            "b": 255,
+            "construction": false
+          },
+          {
+            "id": "l255",
+            "type": "line",
+            "a": 255,
+            "b": 256,
+            "construction": false
+          },
+          {
+            "id": "l256",
+            "type": "line",
+            "a": 256,
+            "b": 257,
+            "construction": false
+          },
+          {
+            "id": "l257",
+            "type": "line",
+            "a": 257,
+            "b": 258,
+            "construction": false
+          },
+          {
+            "id": "l258",
+            "type": "line",
+            "a": 258,
+            "b": 259,
+            "construction": false
+          },
+          {
+            "id": "l259",
+            "type": "line",
+            "a": 259,
+            "b": 260,
+            "construction": false
+          },
+          {
+            "id": "l260",
+            "type": "line",
+            "a": 260,
+            "b": 261,
+            "construction": false
+          },
+          {
+            "id": "l261",
+            "type": "line",
+            "a": 261,
+            "b": 262,
+            "construction": false
+          },
+          {
+            "id": "l262",
+            "type": "line",
+            "a": 262,
+            "b": 263,
+            "construction": false
+          },
+          {
+            "id": "l263",
+            "type": "line",
+            "a": 263,
+            "b": 264,
+            "construction": false
+          },
+          {
+            "id": "l264",
+            "type": "line",
+            "a": 264,
+            "b": 265,
+            "construction": false
+          },
+          {
+            "id": "l265",
+            "type": "line",
+            "a": 265,
+            "b": 266,
+            "construction": false
+          },
+          {
+            "id": "l266",
+            "type": "line",
+            "a": 266,
+            "b": 267,
+            "construction": false
+          },
+          {
+            "id": "l267",
+            "type": "line",
+            "a": 267,
+            "b": 268,
+            "construction": false
+          },
+          {
+            "id": "l268",
+            "type": "line",
+            "a": 268,
+            "b": 269,
+            "construction": false
+          },
+          {
+            "id": "l269",
+            "type": "line",
+            "a": 269,
+            "b": 270,
+            "construction": false
+          },
+          {
+            "id": "l270",
+            "type": "line",
+            "a": 270,
+            "b": 271,
+            "construction": false
+          },
+          {
+            "id": "l271",
+            "type": "line",
+            "a": 271,
+            "b": 272,
+            "construction": false
+          },
+          {
+            "id": "l272",
+            "type": "line",
+            "a": 272,
+            "b": 273,
+            "construction": false
+          },
+          {
+            "id": "l273",
+            "type": "line",
+            "a": 273,
+            "b": 274,
+            "construction": false
+          },
+          {
+            "id": "l274",
+            "type": "line",
+            "a": 274,
+            "b": 275,
+            "construction": false
+          },
+          {
+            "id": "l275",
+            "type": "line",
+            "a": 275,
+            "b": 276,
+            "construction": false
+          },
+          {
+            "id": "l276",
+            "type": "line",
+            "a": 276,
+            "b": 277,
+            "construction": false
+          },
+          {
+            "id": "l277",
+            "type": "line",
+            "a": 277,
+            "b": 278,
+            "construction": false
+          },
+          {
+            "id": "l278",
+            "type": "line",
+            "a": 278,
+            "b": 279,
+            "construction": false
+          },
+          {
+            "id": "l279",
+            "type": "line",
+            "a": 279,
+            "b": 280,
+            "construction": false
+          },
+          {
+            "id": "l280",
+            "type": "line",
+            "a": 280,
+            "b": 281,
+            "construction": false
+          },
+          {
+            "id": "l281",
+            "type": "line",
+            "a": 281,
+            "b": 282,
+            "construction": false
+          },
+          {
+            "id": "l282",
+            "type": "line",
+            "a": 282,
+            "b": 283,
+            "construction": false
+          },
+          {
+            "id": "l283",
+            "type": "line",
+            "a": 283,
+            "b": 284,
+            "construction": false
+          },
+          {
+            "id": "l284",
+            "type": "line",
+            "a": 284,
+            "b": 285,
+            "construction": false
+          },
+          {
+            "id": "l285",
+            "type": "line",
+            "a": 285,
+            "b": 286,
+            "construction": false
+          },
+          {
+            "id": "l286",
+            "type": "line",
+            "a": 286,
+            "b": 287,
+            "construction": false
+          },
+          {
+            "id": "l287",
+            "type": "line",
+            "a": 287,
+            "b": 288,
+            "construction": false
+          },
+          {
+            "id": "l288",
+            "type": "line",
+            "a": 288,
+            "b": 289,
+            "construction": false
+          },
+          {
+            "id": "l289",
+            "type": "line",
+            "a": 289,
+            "b": 290,
+            "construction": false
+          },
+          {
+            "id": "l290",
+            "type": "line",
+            "a": 290,
+            "b": 291,
+            "construction": false
+          },
+          {
+            "id": "l291",
+            "type": "line",
+            "a": 291,
+            "b": 292,
+            "construction": false
+          },
+          {
+            "id": "l292",
+            "type": "line",
+            "a": 292,
+            "b": 293,
+            "construction": false
+          },
+          {
+            "id": "l293",
+            "type": "line",
+            "a": 293,
+            "b": 294,
+            "construction": false
+          },
+          {
+            "id": "l294",
+            "type": "line",
+            "a": 294,
+            "b": 295,
+            "construction": false
+          },
+          {
+            "id": "l295",
+            "type": "line",
+            "a": 295,
+            "b": 296,
+            "construction": false
+          },
+          {
+            "id": "l296",
+            "type": "line",
+            "a": 296,
+            "b": 297,
+            "construction": false
+          },
+          {
+            "id": "l297",
+            "type": "line",
+            "a": 297,
+            "b": 298,
+            "construction": false
+          },
+          {
+            "id": "l298",
+            "type": "line",
+            "a": 298,
+            "b": 299,
+            "construction": false
+          },
+          {
+            "id": "l299",
+            "type": "line",
+            "a": 299,
+            "b": 300,
+            "construction": false
+          },
+          {
+            "id": "l300",
+            "type": "line",
+            "a": 300,
+            "b": 301,
+            "construction": false
+          },
+          {
+            "id": "l301",
+            "type": "line",
+            "a": 301,
+            "b": 302,
+            "construction": false
+          },
+          {
+            "id": "l302",
+            "type": "line",
+            "a": 302,
+            "b": 303,
+            "construction": false
+          },
+          {
+            "id": "l303",
+            "type": "line",
+            "a": 303,
+            "b": 304,
+            "construction": false
+          },
+          {
+            "id": "l304",
+            "type": "line",
+            "a": 304,
+            "b": 305,
+            "construction": false
+          },
+          {
+            "id": "l305",
+            "type": "line",
+            "a": 305,
+            "b": 306,
+            "construction": false
+          },
+          {
+            "id": "l306",
+            "type": "line",
+            "a": 306,
+            "b": 307,
+            "construction": false
+          },
+          {
+            "id": "l307",
+            "type": "line",
+            "a": 307,
+            "b": 308,
+            "construction": false
+          },
+          {
+            "id": "l308",
+            "type": "line",
+            "a": 308,
+            "b": 309,
+            "construction": false
+          },
+          {
+            "id": "l309",
+            "type": "line",
+            "a": 309,
+            "b": 310,
+            "construction": false
+          },
+          {
+            "id": "l310",
+            "type": "line",
+            "a": 310,
+            "b": 311,
+            "construction": false
+          },
+          {
+            "id": "l311",
+            "type": "line",
+            "a": 311,
+            "b": 312,
+            "construction": false
+          },
+          {
+            "id": "l312",
+            "type": "line",
+            "a": 312,
+            "b": 313,
+            "construction": false
+          },
+          {
+            "id": "l313",
+            "type": "line",
+            "a": 313,
+            "b": 314,
+            "construction": false
+          },
+          {
+            "id": "l314",
+            "type": "line",
+            "a": 314,
+            "b": 315,
+            "construction": false
+          },
+          {
+            "id": "l315",
+            "type": "line",
+            "a": 315,
+            "b": 316,
+            "construction": false
+          },
+          {
+            "id": "l316",
+            "type": "line",
+            "a": 316,
+            "b": 317,
+            "construction": false
+          },
+          {
+            "id": "l317",
+            "type": "line",
+            "a": 317,
+            "b": 318,
+            "construction": false
+          },
+          {
+            "id": "l318",
+            "type": "line",
+            "a": 318,
+            "b": 319,
+            "construction": false
+          },
+          {
+            "id": "l319",
+            "type": "line",
+            "a": 319,
+            "b": 320,
+            "construction": false
+          },
+          {
+            "id": "l320",
+            "type": "line",
+            "a": 320,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 320,
+          "p": 320
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Pinion Teeth",
+      "suppressed": false,
+      "body_names": [
+        "Pinion"
+      ],
+      "requested_body_names": [
+        "Pinion"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "face_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Upper Spigot",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "face_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 10.0,
+            "param": "d3"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Upper Spigot",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_tc - 0.5 mm - face_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Pinion"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lower Shaft",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 5.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 10.0,
+            "param": "d5"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Lower Shaft",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "-z_kt",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Pinion"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Pinion Hex",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_kt"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [4.907477288111819, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [2.4537386440559095, 4.25],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af)/sqrt(3)/2",
+              "y": "(hex_af)/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-2.4537386440559095, 4.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af)/sqrt(3)/2",
+              "y": "(hex_af)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.907477288111819, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-2.4537386440559095, -4.25],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af)/sqrt(3)/2",
+              "y": "-(hex_af)/2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [2.4537386440559095, -4.25],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af)/sqrt(3)/2",
+              "y": "-(hex_af)/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Pinion Hex",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hex_l",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "join",
+      "targets": [
+        "Pinion"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Knob Insert Hole",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F8:bottom"
+      ],
+      "participants": [
+        "Pinion"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, -12.5],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_kt - hex_l"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Knob Body",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_kb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 32.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 64.0,
+            "param": "d12"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Knob Body",
+      "suppressed": false,
+      "body_names": [
+        "Knob"
+      ],
+      "requested_body_names": [
+        "Knob"
+      ],
+      "param_names": [
+        "d13"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "knob_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 12,
+      "name": "Knob Socket",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_kt"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [5.0806823688687075, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af + 2*hex_clear)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [2.5403411844343537, 4.4],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af + 2*hex_clear)/sqrt(3)/2",
+              "y": "(hex_af + 2*hex_clear)/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-2.5403411844343537, 4.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af + 2*hex_clear)/sqrt(3)/2",
+              "y": "(hex_af + 2*hex_clear)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.0806823688687075, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af + 2*hex_clear)/sqrt(3)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-2.5403411844343537, -4.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-(hex_af + 2*hex_clear)/sqrt(3)/2",
+              "y": "-(hex_af + 2*hex_clear)/2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [2.5403411844343537, -4.4],
+            "fixed": true,
+            "exprs": {
+              "x": "(hex_af + 2*hex_clear)/sqrt(3)/2",
+              "y": "-(hex_af + 2*hex_clear)/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Knob Socket",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hex_l + 0.5 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Knob Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17",
+        "d18",
+        "d19"
+      ],
+      "face_names": [
+        "F11:start"
+      ],
+      "participants": [
+        "Knob"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, -18.5],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_kb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "clear_d",
+      "depth": "knob_h - hex_l - 0.5 mm",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.3 mm"
+      }
+    }
+  ],
+  "next_id": 15,
+  "next_component_color_index": 0,
+  "favorites": [
+    "face_w",
+    "gear_bl",
+    "knob_d",
+    "opening",
+    "pad_h",
+    "pad_t",
+    "pad_w"
+  ]
+}

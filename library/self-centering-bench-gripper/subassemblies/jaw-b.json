@@ -1,0 +1,1961 @@
+{
+  "format": "solidcraft/95",
+  "name": "jaw-b",
+  "units": "mm",
+  "params": [
+    {
+      "name": "opening",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Jaw opening: the pad faces sit at X = -opening/2 and +opening/2. Range 10 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "gear_bl",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Backlash per mesh on the pitch line, half taken off each rack tooth and half off each pinion tooth. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "face_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Gear face width: rack and pinion height above the floor. Range 6 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "rack_back",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Rack body behind the tooth roots; also the post's width. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "side_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from each rack's back to its side wall. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "vgap",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap from the racks' and pinion's tops to the cover. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Side wall thickness: holds the cover inserts. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "end_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "End wall thickness; the end walls are the racks' travel stops. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Housing floor thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "cover_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Cover thickness. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap round each post in its cover slot. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Jaw pad thickness along X. Range 8 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_w",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Jaw pad width along Y. Range 56 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Jaw pad height. Range 15 to 30 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Gap from the cover's top to the pads' undersides. Range 0.5 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "post_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap round the post in the pad's pocket. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "shaft_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the pinion's shafts in the floor and cover bores. Range 0.15 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "hex_clear",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap per flat round the pinion's hex in the knob. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "64 mm",
+      "unit": "mm",
+      "comment": "Knob diameter. Range 40 to 70 mm.",
+      "model": false
+    },
+    {
+      "name": "knob_h",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Knob height. Range 14 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "foot_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Foot wall thickness under each end. Range 5 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gear module (pitch diameter / teeth). 20 teeth are a generator constant.",
+      "model": false
+    },
+    {
+      "name": "galpha",
+      "expr": "20 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Pressure angle of the standard basic rack (Cambridge gear notes; DIN 867).",
+      "model": false
+    },
+    {
+      "name": "open_max",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Largest opening the housing is sized for: the top of the opening range.",
+      "model": false
+    },
+    {
+      "name": "end_clear",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rack A's +X end to the end wall at open_max.",
+      "model": false
+    },
+    {
+      "name": "shaft_d",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion shaft diameter above and below the gear.",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex across flats (across corners 9.81 mm, so it passes the floor bore).",
+      "model": false
+    },
+    {
+      "name": "hex_l",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pinion hex length, into the knob.",
+      "model": false
+    },
+    {
+      "name": "kgap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap from the floor's underside to the knob's top (the knob seats on the shaft's shoulder).",
+      "model": false
+    },
+    {
+      "name": "pk",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Depth of the pad's locating pocket over the post.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 ISO 4762 head diameter.",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 head: head_d + 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "pp",
+      "expr": "pi*gm",
+      "unit": "mm",
+      "comment": "Derived: Circular pitch.",
+      "model": false
+    },
+    {
+      "name": "rp",
+      "expr": "20*gm/2",
+      "unit": "mm",
+      "comment": "Derived: Pinion pitch radius; also the racks' pitch lines at Y = +rp and -rp.",
+      "model": false
+    },
+    {
+      "name": "ra",
+      "expr": "rp + gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion tip radius (addendum 1.0 m).",
+      "model": false
+    },
+    {
+      "name": "rf",
+      "expr": "rp - 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Pinion root radius (dedendum 1.25 m).",
+      "model": false
+    },
+    {
+      "name": "rb",
+      "expr": "rp*cos(galpha)",
+      "unit": "mm",
+      "comment": "Derived: Pinion base circle radius.",
+      "model": false
+    },
+    {
+      "name": "inv_al",
+      "expr": "tan(galpha) - galpha/(1 rad)",
+      "unit": "",
+      "comment": "Derived: Involute function of the pressure angle.",
+      "model": false
+    },
+    {
+      "name": "bp",
+      "expr": "(pp/2 - gear_bl/2)/(2*rp)",
+      "unit": "",
+      "comment": "Derived: Half the pinion tooth's angle on the pitch circle, radians.",
+      "model": false
+    },
+    {
+      "name": "s",
+      "expr": "opening/2",
+      "unit": "mm",
+      "comment": "Derived: Rack travel from the centred position: each pad face is s from X = 0.",
+      "model": false
+    },
+    {
+      "name": "rot",
+      "expr": "-s/rp",
+      "unit": "",
+      "comment": "Derived: Pinion angle, radians: clockwise as rack A moves +X.",
+      "model": false
+    },
+    {
+      "name": "y_tip",
+      "expr": "rp - gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth tips.",
+      "model": false
+    },
+    {
+      "name": "y_root",
+      "expr": "rp + 1.25*gm",
+      "unit": "mm",
+      "comment": "Derived: Rack A's tooth roots.",
+      "model": false
+    },
+    {
+      "name": "y_back",
+      "expr": "y_root + rack_back",
+      "unit": "mm",
+      "comment": "Derived: Rack A's back face.",
+      "model": false
+    },
+    {
+      "name": "hp",
+      "expr": "pp/4 - gear_bl/4",
+      "unit": "mm",
+      "comment": "Derived: Half a rack tooth's thickness on the pitch line.",
+      "model": false
+    },
+    {
+      "name": "r_off",
+      "expr": "2.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's +X end from s (half a gap past its last tooth).",
+      "model": false
+    },
+    {
+      "name": "l_off",
+      "expr": "10.5*pp",
+      "unit": "mm",
+      "comment": "Derived: Rack A's -X end before s.",
+      "model": false
+    },
+    {
+      "name": "hl",
+      "expr": "open_max/2 + r_off + end_clear",
+      "unit": "mm",
+      "comment": "Derived: Inside half-length of the housing: the end walls stop the racks.",
+      "model": false
+    },
+    {
+      "name": "y_in",
+      "expr": "y_back + side_clear",
+      "unit": "mm",
+      "comment": "Derived: Side walls' inner faces.",
+      "model": false
+    },
+    {
+      "name": "y_out",
+      "expr": "y_in + wall_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-width.",
+      "model": false
+    },
+    {
+      "name": "x_out",
+      "expr": "hl + end_t",
+      "unit": "mm",
+      "comment": "Derived: Housing half-length.",
+      "model": false
+    },
+    {
+      "name": "z_ct",
+      "expr": "face_w + vgap",
+      "unit": "mm",
+      "comment": "Derived: Wall tops and the cover's underside.",
+      "model": false
+    },
+    {
+      "name": "z_tc",
+      "expr": "z_ct + cover_t",
+      "unit": "mm",
+      "comment": "Derived: Cover top.",
+      "model": false
+    },
+    {
+      "name": "z_pb",
+      "expr": "z_tc + pad_gap",
+      "unit": "mm",
+      "comment": "Derived: Pad undersides.",
+      "model": false
+    },
+    {
+      "name": "z_post",
+      "expr": "z_pb + pk",
+      "unit": "mm",
+      "comment": "Derived: Post tops: the pads' pocket ceilings rest on them.",
+      "model": false
+    },
+    {
+      "name": "s_lo",
+      "expr": "l_off - hl",
+      "unit": "mm",
+      "comment": "Derived: Smallest s the end walls allow (rack B's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "s_hi",
+      "expr": "hl - r_off",
+      "unit": "mm",
+      "comment": "Derived: Largest s the end walls allow (rack A's +X end on the +X wall).",
+      "model": false
+    },
+    {
+      "name": "z_kt",
+      "expr": "-base_t - kgap",
+      "unit": "mm",
+      "comment": "Derived: Knob top: the shaft's shoulder.",
+      "model": false
+    },
+    {
+      "name": "z_kb",
+      "expr": "z_kt - knob_h",
+      "unit": "mm",
+      "comment": "Derived: Knob underside.",
+      "model": false
+    },
+    {
+      "name": "z_foot",
+      "expr": "z_kb - 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Feet: 2 mm under the knob.",
+      "model": false
+    },
+    {
+      "name": "y_post",
+      "expr": "(y_root + y_back)/2",
+      "unit": "mm",
+      "comment": "Derived: Post and pad screw centre, Y (rack A).",
+      "model": false
+    },
+    {
+      "name": "fr0",
+      "expr": "rb + 0*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 0 radius.",
+      "model": false
+    },
+    {
+      "name": "fth0",
+      "expr": "bp + inv_al - (tan(acos(rb/fr0)) - acos(rb/fr0)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr0, radians.",
+      "model": false
+    },
+    {
+      "name": "fr1",
+      "expr": "rb + 1*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 1 radius.",
+      "model": false
+    },
+    {
+      "name": "fth1",
+      "expr": "bp + inv_al - (tan(acos(rb/fr1)) - acos(rb/fr1)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr1, radians.",
+      "model": false
+    },
+    {
+      "name": "fr2",
+      "expr": "rb + 2*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 2 radius.",
+      "model": false
+    },
+    {
+      "name": "fth2",
+      "expr": "bp + inv_al - (tan(acos(rb/fr2)) - acos(rb/fr2)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr2, radians.",
+      "model": false
+    },
+    {
+      "name": "fr3",
+      "expr": "rb + 3*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 3 radius.",
+      "model": false
+    },
+    {
+      "name": "fth3",
+      "expr": "bp + inv_al - (tan(acos(rb/fr3)) - acos(rb/fr3)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr3, radians.",
+      "model": false
+    },
+    {
+      "name": "fr4",
+      "expr": "rb + 4*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 4 radius.",
+      "model": false
+    },
+    {
+      "name": "fth4",
+      "expr": "bp + inv_al - (tan(acos(rb/fr4)) - acos(rb/fr4)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr4, radians.",
+      "model": false
+    },
+    {
+      "name": "fr5",
+      "expr": "rb + 5*(ra - rb)/5",
+      "unit": "mm",
+      "comment": "Derived: involute flank point 5 radius.",
+      "model": false
+    },
+    {
+      "name": "fth5",
+      "expr": "bp + inv_al - (tan(acos(rb/fr5)) - acos(rb/fr5)/(1 rad))",
+      "unit": "",
+      "comment": "Derived: half-angle of the tooth at fr5, radians.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Rack B Teeth",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [29.480084294039244, -24.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s - l_off)",
+              "y": "-(y_back)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-31.780972450961723, -24.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + r_off)",
+              "y": "-(y_back)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-31.780972450961723, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + r_off)",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-31.21031939511468, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 2*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-29.98191985446625, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 2*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-28.86763606707251, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 2*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-27.639236526424078, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 2*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-26.49793041472999, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 1*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-25.269530874081557, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 1*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-24.15524708668782, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 1*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-22.926847546039387, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 1*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-21.7855414343453, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 0*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-20.55714189369687, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 0*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-19.44285810630313, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 0*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [-18.2144585656547, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + 0*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p16",
+            "pos": [-17.07315245396061, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -1*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [-15.844752913312178, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -1*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [-14.730469125918441, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -1*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [-13.502069585270009, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -1*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p20",
+            "pos": [-12.360763473575922, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -2*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p21",
+            "pos": [-11.13236393292749, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -2*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p22",
+            "pos": [-10.018080145533752, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -2*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p23",
+            "pos": [-8.78968060488532, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -2*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p24",
+            "pos": [-7.648374493191233, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -3*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p25",
+            "pos": [-6.4199749525428, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -3*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p26",
+            "pos": [-5.305691165149062, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -3*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p27",
+            "pos": [-4.077291624500629, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -3*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p28",
+            "pos": [-2.9359855128065435, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -4*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p29",
+            "pos": [-1.7075859721581104, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -4*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p30",
+            "pos": [-0.5933021847643724, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -4*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p31",
+            "pos": [0.6350973558840606, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -4*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p32",
+            "pos": [1.7764034675781444, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -5*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p33",
+            "pos": [3.0048030082265775, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -5*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p34",
+            "pos": [4.119086795620316, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -5*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p35",
+            "pos": [5.347486336268749, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -5*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p36",
+            "pos": [6.488792447962836, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -6*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p37",
+            "pos": [7.717191988611269, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -6*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p38",
+            "pos": [8.831475776005007, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -6*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p39",
+            "pos": [10.05987531665344, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -6*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p40",
+            "pos": [11.201181428347528, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -7*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p41",
+            "pos": [12.42958096899596, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -7*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p42",
+            "pos": [13.543864756389699, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -7*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p43",
+            "pos": [14.77226429703813, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -7*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p44",
+            "pos": [15.913570408732216, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -8*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p45",
+            "pos": [17.14196994938065, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -8*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p46",
+            "pos": [18.256253736774386, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -8*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p47",
+            "pos": [19.48465327742282, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -8*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p48",
+            "pos": [20.625959389116904, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -9*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p49",
+            "pos": [21.854358929765336, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -9*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p50",
+            "pos": [22.968642717159074, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -9*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p51",
+            "pos": [24.197042257807507, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -9*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p52",
+            "pos": [25.338348369501592, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -10*pp) + hp + 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p53",
+            "pos": [26.566747910150024, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -10*pp) + hp - gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p54",
+            "pos": [27.681031697543762, -13.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -10*pp) - hp + gm*tan(galpha))",
+              "y": "-(y_tip)"
+            }
+          },
+          {
+            "id": "p55",
+            "pos": [28.909431238192195, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-((s + -10*pp) - hp - 1.25*gm*tan(galpha))",
+              "y": "-(y_root)"
+            }
+          },
+          {
+            "id": "p56",
+            "pos": [29.480084294039244, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s - l_off)",
+              "y": "-(y_root)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 17,
+            "construction": false
+          },
+          {
+            "id": "l17",
+            "type": "line",
+            "a": 17,
+            "b": 18,
+            "construction": false
+          },
+          {
+            "id": "l18",
+            "type": "line",
+            "a": 18,
+            "b": 19,
+            "construction": false
+          },
+          {
+            "id": "l19",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "l20",
+            "type": "line",
+            "a": 20,
+            "b": 21,
+            "construction": false
+          },
+          {
+            "id": "l21",
+            "type": "line",
+            "a": 21,
+            "b": 22,
+            "construction": false
+          },
+          {
+            "id": "l22",
+            "type": "line",
+            "a": 22,
+            "b": 23,
+            "construction": false
+          },
+          {
+            "id": "l23",
+            "type": "line",
+            "a": 23,
+            "b": 24,
+            "construction": false
+          },
+          {
+            "id": "l24",
+            "type": "line",
+            "a": 24,
+            "b": 25,
+            "construction": false
+          },
+          {
+            "id": "l25",
+            "type": "line",
+            "a": 25,
+            "b": 26,
+            "construction": false
+          },
+          {
+            "id": "l26",
+            "type": "line",
+            "a": 26,
+            "b": 27,
+            "construction": false
+          },
+          {
+            "id": "l27",
+            "type": "line",
+            "a": 27,
+            "b": 28,
+            "construction": false
+          },
+          {
+            "id": "l28",
+            "type": "line",
+            "a": 28,
+            "b": 29,
+            "construction": false
+          },
+          {
+            "id": "l29",
+            "type": "line",
+            "a": 29,
+            "b": 30,
+            "construction": false
+          },
+          {
+            "id": "l30",
+            "type": "line",
+            "a": 30,
+            "b": 31,
+            "construction": false
+          },
+          {
+            "id": "l31",
+            "type": "line",
+            "a": 31,
+            "b": 32,
+            "construction": false
+          },
+          {
+            "id": "l32",
+            "type": "line",
+            "a": 32,
+            "b": 33,
+            "construction": false
+          },
+          {
+            "id": "l33",
+            "type": "line",
+            "a": 33,
+            "b": 34,
+            "construction": false
+          },
+          {
+            "id": "l34",
+            "type": "line",
+            "a": 34,
+            "b": 35,
+            "construction": false
+          },
+          {
+            "id": "l35",
+            "type": "line",
+            "a": 35,
+            "b": 36,
+            "construction": false
+          },
+          {
+            "id": "l36",
+            "type": "line",
+            "a": 36,
+            "b": 37,
+            "construction": false
+          },
+          {
+            "id": "l37",
+            "type": "line",
+            "a": 37,
+            "b": 38,
+            "construction": false
+          },
+          {
+            "id": "l38",
+            "type": "line",
+            "a": 38,
+            "b": 39,
+            "construction": false
+          },
+          {
+            "id": "l39",
+            "type": "line",
+            "a": 39,
+            "b": 40,
+            "construction": false
+          },
+          {
+            "id": "l40",
+            "type": "line",
+            "a": 40,
+            "b": 41,
+            "construction": false
+          },
+          {
+            "id": "l41",
+            "type": "line",
+            "a": 41,
+            "b": 42,
+            "construction": false
+          },
+          {
+            "id": "l42",
+            "type": "line",
+            "a": 42,
+            "b": 43,
+            "construction": false
+          },
+          {
+            "id": "l43",
+            "type": "line",
+            "a": 43,
+            "b": 44,
+            "construction": false
+          },
+          {
+            "id": "l44",
+            "type": "line",
+            "a": 44,
+            "b": 45,
+            "construction": false
+          },
+          {
+            "id": "l45",
+            "type": "line",
+            "a": 45,
+            "b": 46,
+            "construction": false
+          },
+          {
+            "id": "l46",
+            "type": "line",
+            "a": 46,
+            "b": 47,
+            "construction": false
+          },
+          {
+            "id": "l47",
+            "type": "line",
+            "a": 47,
+            "b": 48,
+            "construction": false
+          },
+          {
+            "id": "l48",
+            "type": "line",
+            "a": 48,
+            "b": 49,
+            "construction": false
+          },
+          {
+            "id": "l49",
+            "type": "line",
+            "a": 49,
+            "b": 50,
+            "construction": false
+          },
+          {
+            "id": "l50",
+            "type": "line",
+            "a": 50,
+            "b": 51,
+            "construction": false
+          },
+          {
+            "id": "l51",
+            "type": "line",
+            "a": 51,
+            "b": 52,
+            "construction": false
+          },
+          {
+            "id": "l52",
+            "type": "line",
+            "a": 52,
+            "b": 53,
+            "construction": false
+          },
+          {
+            "id": "l53",
+            "type": "line",
+            "a": 53,
+            "b": 54,
+            "construction": false
+          },
+          {
+            "id": "l54",
+            "type": "line",
+            "a": 54,
+            "b": 55,
+            "construction": false
+          },
+          {
+            "id": "l55",
+            "type": "line",
+            "a": 55,
+            "b": 56,
+            "construction": false
+          },
+          {
+            "id": "l56",
+            "type": "line",
+            "a": 56,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 56,
+          "p": 56
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Rack B Teeth",
+      "suppressed": false,
+      "body_names": [
+        "Rack B"
+      ],
+      "requested_body_names": [
+        "Rack B"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "face_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Rack B Post",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "face_w"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-29.0, -24.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + pad_t - 1 mm)",
+              "y": "-y_back"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-21.0, -24.875],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-21.0, -16.875],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + 1 mm)",
+              "y": "-y_root"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-29.0, -16.875],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Rack B Post",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_post - face_w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Rack B"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Rack B Insert Hole",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5"
+      ],
+      "face_names": [
+        "F4:top"
+      ],
+      "participants": [
+        "Rack B"
+      ],
+      "type": "hole",
+      "position": [-25.0, -20.875, 14.8],
+      "at": [
+        "-(s + pad_t/2)",
+        "-(y_post)",
+        "z_post"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Pad B Block",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + pad_t)",
+              "y": "-pad_w/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-20.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-20.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-s",
+              "y": "pad_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Pad B Block",
+      "suppressed": false,
+      "body_names": [
+        "Pad B"
+      ],
+      "requested_body_names": [
+        "Pad B"
+      ],
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pad_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 8,
+      "name": "Pad B Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-29.15, -25.025],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + pad_t - 1 mm + post_clear)",
+              "y": "-(y_back + post_clear)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-20.85, -25.025],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-20.85, -16.725],
+            "fixed": true,
+            "exprs": {
+              "x": "-(s + 1 mm - post_clear)",
+              "y": "-(y_root - post_clear)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-29.15, -16.725],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Pad B Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pk",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Pad B"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Pad B Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11",
+        "d12",
+        "d13"
+      ],
+      "face_names": [
+        "F7:top"
+      ],
+      "participants": [
+        "Pad B"
+      ],
+      "type": "hole",
+      "position": [-25.0, -20.875, 32.8],
+      "at": [
+        "-(s + pad_t/2)",
+        "-(y_post)",
+        "z_pb + pad_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "pad_h - pk",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "pad_h - pk - 3 mm"
+      }
+    }
+  ],
+  "next_id": 11,
+  "next_component_color_index": 0,
+  "favorites": [
+    "face_w",
+    "gear_bl",
+    "knob_d",
+    "opening",
+    "pad_h",
+    "pad_t",
+    "pad_w"
+  ]
+}
