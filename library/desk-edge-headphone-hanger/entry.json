@@ -1,0 +1,315 @@
+{
+  "id": "desk-edge-headphone-hanger",
+  "name": "Desk-edge headphone hanger",
+  "summary": "A headphone hook that clamps to a desk edge: a C-shaped clamp over the desk top with an M3 screw in a heat-set insert in the lower jaw, a printed thumb knob on the screw head, and an open seat with an end lip below the desk. Desk thickness is a parameter.",
+  "teaches": "Driving a clamp from the thing it grips: the jaw opening is the desk thickness plus a slide-on gap, and the screw length sets the largest gap, since the screw has to cross it before it can bear on the desk.",
+  "use_for": [
+    "device-stand",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range.",
+  "related": [
+    "screw-and-insert-bosses",
+    "desk-cable-grommet",
+    "wall-hook-keyhole"
+  ],
+  "tags": [
+    "headphone hanger",
+    "headphone hook",
+    "desk clamp",
+    "c-clamp",
+    "thumbscrew",
+    "heat-set insert",
+    "m3",
+    "fdm"
+  ],
+  "interfaces": [
+    "Desk top 19 to 40 mm thick, clamped between the upper jaw and the screw tip",
+    "M3x10 socket head screw in an M3x5.7 heat-set insert in the lower jaw",
+    "Printed knob pressed or glued over the screw head",
+    "Headphone headband on the seat, held by the end lip"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline",
+    "solid.extrude symmetric",
+    "solid.hole",
+    "sketch.circle.center",
+    "solid.extrude cut",
+    "parts.insert",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "desk_t",
+      "default": 34,
+      "min": 19,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Desk top thickness the clamp is set for",
+      "source": "IKEA LAGKAPTEN table top: thickness 3.4 cm. Range: 19 mm desk tops (Hafele grommet catalogue, panel 19 to 64 mm) up to IKEA KARLBY worktop 3.8 cm, with 2 mm margin"
+    },
+    {
+      "name": "clamp_gap",
+      "default": 3,
+      "min": 1.5,
+      "max": 3.5,
+      "unit": "mm",
+      "purpose": "Gap between the desk underside and the lower jaw, closed by the screw",
+      "source": "Proposed default: slack to slide the clamp on. Must stay under the 4 mm the M3x10 screw stands above the jaw"
+    },
+    {
+      "name": "edge_c",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Gap between the desk edge and the clamp back",
+      "source": "Proposed default"
+    },
+    {
+      "name": "jaw_l",
+      "default": 30,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Jaw reach over and under the desk",
+      "source": "Proposed default"
+    },
+    {
+      "name": "jaw_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Upper jaw thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Back, seat and lip wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "width",
+      "default": 30,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Hanger width along the desk edge",
+      "source": "Proposed default"
+    },
+    {
+      "name": "drop",
+      "default": 20,
+      "min": 10,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Drop from the lower jaw to the seat",
+      "source": "Proposed default"
+    },
+    {
+      "name": "seat",
+      "default": 35,
+      "min": 25,
+      "max": 45,
+      "unit": "mm",
+      "purpose": "Seat depth the headband rests on",
+      "source": "Proposed default: no published headband width found, so the range is a margin, not a measured fit"
+    },
+    {
+      "name": "hook_lip",
+      "default": 10,
+      "min": 6,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Height of the lip at the seat's end",
+      "source": "Proposed default"
+    },
+    {
+      "name": "knob_d",
+      "default": 14,
+      "min": 12,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Thumb knob diameter",
+      "source": "Proposed default: more than twice the 5.5 mm M3 socket head"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Hanger",
+      "volume_mm3": 23474.602,
+      "bbox_min": [
+        -30,
+        -15.0,
+        -67
+      ],
+      "bbox_max": [
+        43.5,
+        15.0,
+        4
+      ],
+      "note": "Hanger = shoelace area of the 14-point profile * width - pi*2^2*6 (insert hole, 4 mm through the 6 mm lower jaw). Knob = pi*(knob_d/2)^2*6 - pi*(5.7/2)^2*3 (head pocket 5.5 + 0.2). zj = -desk_t - clamp_gap, z0 = zj - 6, zs = z0 - drop, xb = edge_c + wall."
+    },
+    {
+      "case": {},
+      "body": "Knob",
+      "volume_mm3": 847.075,
+      "bbox_min": [
+        -22.0,
+        -7.0,
+        -49
+      ],
+      "bbox_max": [
+        -8.0,
+        7.0,
+        -43
+      ],
+      "note": "Defaults: 34 mm desk top"
+    },
+    {
+      "case": {
+        "desk_t": "40 mm",
+        "clamp_gap": "3.5 mm",
+        "edge_c": "1 mm",
+        "jaw_l": "40 mm",
+        "jaw_t": "6 mm",
+        "wall": "6 mm",
+        "width": "40 mm",
+        "drop": "40 mm",
+        "seat": "45 mm",
+        "hook_lip": "15 mm",
+        "knob_d": "20 mm"
+      },
+      "body": "Hanger",
+      "volume_mm3": 59804.602,
+      "bbox_min": [
+        -40,
+        -20.0,
+        -95.5
+      ],
+      "bbox_max": [
+        58,
+        20.0,
+        6
+      ],
+      "note": "Same formula: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "desk_t": "40 mm",
+        "clamp_gap": "3.5 mm",
+        "edge_c": "1 mm",
+        "jaw_l": "40 mm",
+        "jaw_t": "6 mm",
+        "wall": "6 mm",
+        "width": "40 mm",
+        "drop": "40 mm",
+        "seat": "45 mm",
+        "hook_lip": "15 mm",
+        "knob_d": "20 mm"
+      },
+      "body": "Knob",
+      "volume_mm3": 1808.403,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        -55.5
+      ],
+      "bbox_max": [
+        -10.0,
+        10.0,
+        -49.5
+      ],
+      "note": "Same formula: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "desk_t": "19 mm",
+        "clamp_gap": "1.5 mm",
+        "edge_c": "0.2 mm",
+        "jaw_l": "20 mm",
+        "jaw_t": "3 mm",
+        "wall": "3 mm",
+        "width": "20 mm",
+        "drop": "10 mm",
+        "seat": "25 mm",
+        "hook_lip": "6 mm",
+        "knob_d": "12 mm"
+      },
+      "body": "Hanger",
+      "volume_mm3": 8150.602,
+      "bbox_min": [
+        -20,
+        -10.0,
+        -39.5
+      ],
+      "bbox_max": [
+        31.2,
+        10.0,
+        3
+      ],
+      "note": "Same formula: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "desk_t": "19 mm",
+        "clamp_gap": "1.5 mm",
+        "edge_c": "0.2 mm",
+        "jaw_l": "20 mm",
+        "jaw_t": "3 mm",
+        "wall": "3 mm",
+        "width": "20 mm",
+        "drop": "10 mm",
+        "seat": "25 mm",
+        "hook_lip": "6 mm",
+        "knob_d": "12 mm"
+      },
+      "body": "Knob",
+      "volume_mm3": 602.031,
+      "bbox_min": [
+        -16.0,
+        -6.0,
+        -32.5
+      ],
+      "bbox_max": [
+        -4.0,
+        6.0,
+        -26.5
+      ],
+      "note": "Same formula: every parameter at its minimum"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 1,
+      "role": "In the lower jaw; the clamp screw runs in it"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 1,
+      "role": "Clamp screw, tip bears on the desk underside, knob on its head"
+    }
+  ],
+  "sources": [
+    "IKEA LAGKAPTEN table top, product page: thickness 3.4 cm (https://www.ikea.com/de/en/p/lagkapten-table-top-white-00460836)",
+    "IKEA KARLBY worktop, product page: thickness 3.8 cm (https://www.ikea.com/cz/en/p/karlby-worktop-oak-veneer-60335199/)",
+    "Hafele selection catalogue 5.33, desk grommets for panel thickness 19 to 64 mm, the 19 mm lower end of desk_t (https://cdn.shopify.com/s/files/1/0062/7892/files/selection_5.33-5.33.pdf)",
+    "M3x5.7 heat-set insert (hole 4.0 mm, boss wall 1.6 mm) and M3x10 socket head screw (head 5.5 x 3 mm, ISO 4762) from hardware/INVENTORY.md"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

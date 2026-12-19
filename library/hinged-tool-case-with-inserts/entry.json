@@ -1,0 +1,895 @@
+{
+  "id": "hinged-tool-case-with-inserts",
+  "name": "Hinged tool case with inserts",
+  "summary": "A printed tool case: a bottom shell and a deep lid joined by a five-knuckle printed pin hinge, closed by two snap latches, located by a lip on the lid, with three removable organizer trays on a grid. Inside size and grid are parameters.",
+  "teaches": "Assembling a case from library pieces: the hinge and catch of hinged-box-with-latch and the arm of snap-fit-latch on two shells, alignment (the lid lip) kept apart from retention (the latches), the hinge axis set on the parting plane so a deep lid swings clear, and trays laid out on a grid that one pair of counts drives.",
+  "use_for": [
+    "hinged-box",
+    "organizer-system",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Put the hinge axis on the parting plane behind the back wall for a deep lid, check the lid swing at several angles, keep the locating lip and the latches as separate features with separate clearances, and size trays from inner size / count with rounded corners that clear the shell's own corner radius.",
+  "related": [
+    "hinged-box-with-latch",
+    "snap-fit-latch",
+    "fit-test-coupon",
+    "gridfinity-bin-and-baseplate",
+    "box-with-lift-off-lid"
+  ],
+  "tags": [
+    "tool case",
+    "toolbox",
+    "hinged case",
+    "pin hinge",
+    "snap latch",
+    "organizer",
+    "inserts",
+    "trays",
+    "grid",
+    "assembly",
+    "exploded"
+  ],
+  "interfaces": [
+    "Lid to bottom shell: five-knuckle hinge on a printed pin",
+    "Lid lip inside the bottom shell rim, lip_clear per side (alignment)",
+    "Two cantilever snap latches over catch ridges on the front wall (retention)",
+    "Organizer trays on a cols x rows grid, insert_clear apart, lifting out"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded",
+    "solid.extrude cut to a floor",
+    "sketch.line closed polyline",
+    "solid.extrude symmetric on offset YZ planes",
+    "solid.extrude cut through_all",
+    "sketch.circle.center",
+    "solid.move rotation (swing check)",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "inner_l",
+      "default": 200,
+      "min": 120,
+      "max": 300,
+      "unit": "mm",
+      "purpose": "Inside length of the bottom shell",
+      "source": "Proposed default"
+    },
+    {
+      "name": "inner_w",
+      "default": 120,
+      "min": 80,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Inside width of the bottom shell",
+      "source": "Proposed default"
+    },
+    {
+      "name": "inner_h",
+      "default": 48,
+      "min": 30,
+      "max": 80,
+      "unit": "mm",
+      "purpose": "Inside depth of the bottom shell",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_h",
+      "default": 20,
+      "min": 12,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Outside height of the lid shell",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Wall and floor thickness of both shells",
+      "source": "Proposed default: six 0.4 mm extrusion widths"
+    },
+    {
+      "name": "corner_r",
+      "default": 8,
+      "min": 8,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Outside corner radius in plan",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_h",
+      "default": 5,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "How far the lid's locating lip drops inside the bottom shell",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance per side, lip to bottom shell",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "knuckle_od",
+      "default": 10,
+      "min": 8,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Hinge knuckle outside diameter",
+      "source": "hinged-box-with-latch hinge, scaled up for a larger lid"
+    },
+    {
+      "name": "pin_d",
+      "default": 4,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Printed hinge pin diameter",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Radial clearance, pin to lid knuckles (they turn)",
+      "source": "Set from fit-test-coupon; hinged-box-with-latch default"
+    },
+    {
+      "name": "pin_hold",
+      "default": 0.05,
+      "min": 0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial clearance, pin to bottom knuckles (they hold it)",
+      "source": "hinged-box-with-latch default"
+    },
+    {
+      "name": "knuckle_gap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Axial gap between knuckles",
+      "source": "hinged-box-with-latch default"
+    },
+    {
+      "name": "hinge_gap",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Radial gap, knuckle barrels to back walls",
+      "source": "hinged-box-with-latch default"
+    },
+    {
+      "name": "latch_w",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "unit": "mm",
+      "purpose": "Latch arm and catch width",
+      "source": "hinged-box-with-latch default"
+    },
+    {
+      "name": "beam_len",
+      "default": 12,
+      "min": 10,
+      "max": 16,
+      "unit": "mm",
+      "purpose": "Free arm length",
+      "source": "snap-fit-latch arm; proposed 12 mm for 1.5 % strain"
+    },
+    {
+      "name": "beam_t",
+      "default": 2,
+      "min": 1.6,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Arm thickness",
+      "source": "snap-fit-latch default"
+    },
+    {
+      "name": "hook_depth",
+      "default": 1,
+      "min": 0.6,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Hook undercut",
+      "source": "snap-fit-latch default"
+    },
+    {
+      "name": "lead_in_angle",
+      "default": 30,
+      "min": 20,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Hook lead-in angle from the arm axis",
+      "source": "snap-fit-latch default"
+    },
+    {
+      "name": "slot_clear",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance, arm to catch ridge",
+      "source": "Set from fit-test-coupon; snap-fit-latch default"
+    },
+    {
+      "name": "snap_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Vertical play, hook to catch ridge",
+      "source": "snap-fit-latch default"
+    },
+    {
+      "name": "cols",
+      "default": 3,
+      "min": 2,
+      "max": 5,
+      "unit": "",
+      "purpose": "Insert grid cells along the case",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rows",
+      "default": 2,
+      "min": 2,
+      "max": 4,
+      "unit": "",
+      "purpose": "Insert grid cells front to back",
+      "source": "Proposed default"
+    },
+    {
+      "name": "insert_clear",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Gap between neighbouring inserts",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "insert_wall",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Insert wall thickness",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Bottom Shell",
+      "volume_mm3": 144948.179,
+      "bbox_min": [
+        -102.4,
+        -63.9,
+        0
+      ],
+      "bbox_max": [
+        102.4,
+        72.8,
+        55.4
+      ],
+      "note": "Bottom = A(0)*box_h - A(wall)*inner_h + (web + 3/4 barrel - pin hole)*3*knuckle_l + 2 catch ridges; Lid = A(0)*lid_h - A(wall)*(lid_h - wall) + lip [A(wall) - A(wall+lip_clear+1.6)]*3 + [A(wall+lip_clear) - A(wall+lip_clear+1.6)]*lip_h + (web + 3/4 barrel - pin hole)*2*knuckle_l + 2 tabs + 2 arm profiles * latch_w; A(o) = (box_l-2o)(box_w-2o) - (4-pi)(corner_r-o)^2. Pin = pi*(pin_d/2)^2*hinge_len. Inserts = rounded tray outside*insert_h - pocket*(insert_h - 1.2)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 104555.213,
+      "bbox_min": [
+        -102.4,
+        -66.2,
+        36.068
+      ],
+      "bbox_max": [
+        102.4,
+        72.8,
+        70.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Hinge Pin",
+      "volume_mm3": 2372.531,
+      "bbox_min": [
+        -94.4,
+        65.8,
+        48.4
+      ],
+      "bbox_max": [
+        94.4,
+        69.8,
+        52.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Insert Single",
+      "volume_mm3": 20139.101,
+      "bbox_min": [
+        -99.7,
+        -59.7,
+        2.4
+      ],
+      "bbox_max": [
+        -33.633,
+        -0.3,
+        44.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Insert Rest Of Row",
+      "volume_mm3": 33595.101,
+      "bbox_min": [
+        -33.033,
+        -59.7,
+        2.4
+      ],
+      "bbox_max": [
+        99.7,
+        -0.3,
+        44.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Insert Back Row",
+      "volume_mm3": 47051.101,
+      "bbox_min": [
+        -99.7,
+        0.3,
+        2.4
+      ],
+      "bbox_max": [
+        99.7,
+        59.7,
+        44.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 595649.482,
+      "bbox_min": [
+        -154.0,
+        -106.0,
+        0
+      ],
+      "bbox_max": [
+        154.0,
+        116.8,
+        90.0
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 437761.389,
+      "bbox_min": [
+        -154.0,
+        -108.9,
+        65.9
+      ],
+      "bbox_max": [
+        154.0,
+        116.8,
+        124
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Hinge Pin",
+      "volume_mm3": 5458.517,
+      "bbox_min": [
+        -139.0,
+        108.3,
+        81.5
+      ],
+      "bbox_max": [
+        139.0,
+        113.3,
+        86.5
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Insert Single",
+      "volume_mm3": 35257.073,
+      "bbox_min": [
+        -149.5,
+        -99.5,
+        4
+      ],
+      "bbox_max": [
+        -90.5,
+        -50.5,
+        75
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Insert Rest Of Row",
+      "volume_mm3": 106148.273,
+      "bbox_min": [
+        -89.5,
+        -99.5,
+        4
+      ],
+      "bbox_max": [
+        149.5,
+        -50.5,
+        75
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "300 mm",
+        "inner_w": "200 mm",
+        "inner_h": "80 mm",
+        "lid_h": "40 mm",
+        "wall": "4 mm",
+        "corner_r": "15 mm",
+        "lip_h": "8 mm",
+        "lip_clear": "0.5 mm",
+        "knuckle_od": "12 mm",
+        "pin_d": "5 mm",
+        "pin_clear": "0.4 mm",
+        "pin_hold": "0.15 mm",
+        "knuckle_gap": "0.6 mm",
+        "hinge_gap": "0.8 mm",
+        "latch_w": "20 mm",
+        "beam_len": "16 mm",
+        "beam_t": "2.4 mm",
+        "hook_depth": "1.5 mm",
+        "lead_in_angle": "45 deg",
+        "slot_clear": "0.5 mm",
+        "snap_gap": "0.5 mm",
+        "cols": "5",
+        "rows": "4",
+        "insert_clear": "1 mm",
+        "insert_wall": "2.4 mm"
+      },
+      "body": "Insert Back Row",
+      "volume_mm3": 129778.673,
+      "bbox_min": [
+        -149.5,
+        50.5,
+        4
+      ],
+      "bbox_max": [
+        149.5,
+        99.5,
+        75
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Bottom Shell",
+      "volume_mm3": 48273.336,
+      "bbox_min": [
+        -62.0,
+        -43.1,
+        0
+      ],
+      "bbox_max": [
+        62.0,
+        50.2,
+        36.0
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 35357.626,
+      "bbox_min": [
+        -62.0,
+        -44.8,
+        19.752
+      ],
+      "bbox_max": [
+        62.0,
+        50.2,
+        44
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Hinge Pin",
+      "volume_mm3": 763.407,
+      "bbox_min": [
+        -54.0,
+        44.7,
+        30.5
+      ],
+      "bbox_max": [
+        54.0,
+        47.7,
+        33.5
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Insert Single",
+      "volume_mm3": 8314.061,
+      "bbox_min": [
+        -59.85,
+        -39.85,
+        2
+      ],
+      "bbox_max": [
+        -0.15,
+        -0.15,
+        28
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Insert Rest Of Row",
+      "volume_mm3": 8314.061,
+      "bbox_min": [
+        0.15,
+        -39.85,
+        2
+      ],
+      "bbox_max": [
+        59.85,
+        -0.15,
+        28
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "inner_l": "120 mm",
+        "inner_w": "80 mm",
+        "inner_h": "30 mm",
+        "lid_h": "12 mm",
+        "wall": "2 mm",
+        "corner_r": "8 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.15 mm",
+        "knuckle_od": "8 mm",
+        "pin_d": "3 mm",
+        "pin_clear": "0.1 mm",
+        "pin_hold": "0 mm",
+        "knuckle_gap": "0.2 mm",
+        "hinge_gap": "0.2 mm",
+        "latch_w": "8 mm",
+        "beam_len": "10 mm",
+        "beam_t": "1.6 mm",
+        "hook_depth": "0.6 mm",
+        "lead_in_angle": "20 deg",
+        "slot_clear": "0.1 mm",
+        "snap_gap": "0.1 mm",
+        "cols": "2",
+        "rows": "2",
+        "insert_clear": "0.3 mm",
+        "insert_wall": "1.2 mm"
+      },
+      "body": "Insert Back Row",
+      "volume_mm3": 14743.661,
+      "bbox_min": [
+        -59.85,
+        0.15,
+        2
+      ],
+      "bbox_max": [
+        59.85,
+        39.85,
+        28
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Hinge (knuckle layout, 45 degree web, pin hold and clearance) and catch ridge from library/hinged-box-with-latch",
+    "Latch arm and hook profile, strain formula 1.5*t*y/L^2 from library/snap-fit-latch",
+    "Clearances (lip_clear, pin_clear, slot_clear, insert_clear) from library/fit-test-coupon",
+    "Inside size, lid height, grid and wall are proposed defaults, not taken from a datasheet; no bought parts"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

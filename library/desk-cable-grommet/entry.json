@@ -1,0 +1,320 @@
+{
+  "id": "desk-cable-grommet",
+  "name": "Desk cable grommet",
+  "summary": "A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that lines the hole with a flange on the desk top, and a cap that drops flush into the flange with a slot for the cables.",
+  "teaches": "A two-part round fitting from one revolved half-section: the sleeve's outside diameter is the hole minus a fit clearance, a counterbore in the flange seats a separate cap flush, and the cap's slot is a stadium cut from its centre out past its rim.",
+  "use_for": [
+    "cable-management",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush.",
+  "related": [
+    "fit-test-coupon",
+    "cable-clip",
+    "screw-top-jar"
+  ],
+  "tags": [
+    "desk grommet",
+    "cable grommet",
+    "cable management",
+    "desk hole",
+    "60 mm",
+    "80 mm",
+    "two-part",
+    "cap",
+    "revolve",
+    "fdm"
+  ],
+  "interfaces": [
+    "Round desk hole, 60 mm or 80 mm, in a top 19 to 64 mm thick (sleeve clearance set by hole_clear)",
+    "Cap in the sleeve's counterbore (clearance fit from the fit test coupon)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline",
+    "solid.revolve about Z",
+    "sketch.circle.center",
+    "sketch.slot.center_to_center",
+    "solid.extrude join and cut on one body",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "hole_d",
+      "default": 60,
+      "min": 60,
+      "max": 80,
+      "unit": "mm",
+      "purpose": "Desk hole diameter",
+      "source": "Hafele two-piece round grommet: hole diameters 60 mm (631.26.301) and 80 mm (631.26.302)"
+    },
+    {
+      "name": "hole_clear",
+      "default": 0.5,
+      "min": 0.2,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the sleeve in the desk hole",
+      "source": "Proposed default: a drilled or hole-saw hole is rarely smaller than nominal; set it from the measured hole"
+    },
+    {
+      "name": "desk_t",
+      "default": 19,
+      "min": 19,
+      "max": 64,
+      "unit": "mm",
+      "purpose": "Sleeve length, the thickest desk top it lines",
+      "source": "Hafele grommet panel thickness range 19 to 64 mm; 19 mm is also the grommet depth on CableOrganizer's flexible desk grommet drawing"
+    },
+    {
+      "name": "cap_clear",
+      "default": 0.4,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Diametral clearance of the cap in the counterbore",
+      "source": "Set from fit-test-coupon: a hole that slides freely; the range is the coupon's ladder"
+    },
+    {
+      "name": "slot_w",
+      "default": 22,
+      "min": 10,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Cable slot width",
+      "source": "Hafele two-piece grommet drawing: 22 mm opening beside the open-cap view (the dimension is not labelled on the drawing)"
+    },
+    {
+      "name": "flange_lap",
+      "default": 5,
+      "min": 4,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Flange overlap on the desk top past the hole",
+      "source": "Hafele flange 70 mm on a 60 mm hole and 88 mm on an 80 mm hole (lap 5 and 4 mm); Tameson OCS 49.80.018 rim 68 mm on 60 mm (lap 4 mm)"
+    },
+    {
+      "name": "flange_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Flange thickness above the desk",
+      "source": "Proposed default: CableOrganizer's desk grommet drawing gives 3 mm overall rim thickness; 4 mm leaves room for a 3 mm cap and a 1 mm ledge"
+    },
+    {
+      "name": "cap_t",
+      "default": 3,
+      "min": 2,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Cap thickness, equal to the counterbore depth so it sits flush",
+      "source": "Proposed default, as thick as CableOrganizer's 3 mm rim; max is the smallest flange_t so the ledge never vanishes"
+    },
+    {
+      "name": "wall",
+      "default": 2.5,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Sleeve wall thickness",
+      "source": "Proposed default: five 0.5 mm extrusion widths; 2 mm is four"
+    },
+    {
+      "name": "ledge",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Width of the ledge the cap rests on",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Sleeve",
+      "volume_mm3": 13503.351,
+      "bbox_min": [
+        -35.0,
+        -35.0,
+        -19.0
+      ],
+      "bbox_max": [
+        35.0,
+        35.0,
+        4.0
+      ],
+      "note": "ro = (hole_d - hole_clear)/2, ri = ro - wall, rf = hole_d/2 + flange_lap, rs = ri + ledge, zs = flange_t - cap_t. Sleeve = pi*((ro^2 - ri^2)*desk_t + (rf^2 - ri^2)*zs + (rf^2 - rs^2)*cap_t)."
+    },
+    {
+      "case": {},
+      "body": "Cap",
+      "volume_mm3": 5512.952,
+      "bbox_min": [
+        -29.05,
+        -29.05,
+        1.0
+      ],
+      "bbox_max": [
+        26.887,
+        29.05,
+        4.0
+      ],
+      "note": "R = rs - cap_clear/2, h = slot_w/2. Cap = cap_t*(pi*R^2 - pi*h^2/2 - (h*sqrt(R^2 - h^2) + R^2*asin(h/R))): the disc less the slot's round end at the centre and its straight part out to the rim. Max X is sqrt(R^2 - h^2), where the slot leaves the rim."
+    },
+    {
+      "case": {
+        "hole_d": "80 mm",
+        "desk_t": "64 mm",
+        "slot_w": "30 mm",
+        "wall": "4 mm",
+        "ledge": "3 mm",
+        "flange_lap": "6 mm",
+        "flange_t": "6 mm"
+      },
+      "body": "Sleeve",
+      "volume_mm3": 74409.015,
+      "bbox_min": [
+        -46.0,
+        -46.0,
+        -64.0
+      ],
+      "bbox_max": [
+        46.0,
+        46.0,
+        6.0
+      ],
+      "note": "Same formula: 80 mm hole, thickest desk, widest sleeve, flange and ledge"
+    },
+    {
+      "case": {
+        "hole_d": "80 mm",
+        "desk_t": "64 mm",
+        "slot_w": "30 mm",
+        "wall": "4 mm",
+        "ledge": "3 mm",
+        "flange_lap": "6 mm",
+        "flange_t": "6 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 9566.052,
+      "bbox_min": [
+        -38.55,
+        -38.55,
+        3.0
+      ],
+      "bbox_max": [
+        35.51,
+        38.55,
+        6.0
+      ],
+      "note": "Same formula: widest slot"
+    },
+    {
+      "case": {
+        "hole_d": "80 mm",
+        "hole_clear": "1.5 mm",
+        "cap_clear": "0.1 mm",
+        "slot_w": "10 mm",
+        "cap_t": "2 mm",
+        "flange_t": "3 mm"
+      },
+      "body": "Sleeve",
+      "volume_mm3": 16748.812,
+      "bbox_min": [
+        -45.0,
+        -45.0,
+        -19.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        3.0
+      ],
+      "note": "Same formula: 80 mm hole, loosest in the desk, thinnest flange and cap"
+    },
+    {
+      "case": {
+        "hole_d": "80 mm",
+        "hole_clear": "1.5 mm",
+        "cap_clear": "0.1 mm",
+        "slot_w": "10 mm",
+        "cap_t": "2 mm",
+        "flange_t": "3 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 8559.883,
+      "bbox_min": [
+        -38.7,
+        -38.7,
+        1.0
+      ],
+      "bbox_max": [
+        38.38,
+        38.7,
+        3.0
+      ],
+      "note": "Same formula: tightest cap, narrowest slot"
+    },
+    {
+      "case": {
+        "hole_clear": "0.2 mm",
+        "cap_clear": "0.6 mm",
+        "wall": "2 mm",
+        "ledge": "1.5 mm",
+        "flange_lap": "4 mm"
+      },
+      "body": "Sleeve",
+      "volume_mm3": 10835.07,
+      "bbox_min": [
+        -34.0,
+        -34.0,
+        -19.0
+      ],
+      "bbox_max": [
+        34.0,
+        34.0,
+        4.0
+      ],
+      "note": "Same formula: 60 mm hole, tightest in the desk, thinnest wall, narrowest ledge and flange"
+    },
+    {
+      "case": {
+        "hole_clear": "0.2 mm",
+        "cap_clear": "0.6 mm",
+        "wall": "2 mm",
+        "ledge": "1.5 mm",
+        "flange_lap": "4 mm"
+      },
+      "body": "Cap",
+      "volume_mm3": 5536.97,
+      "bbox_min": [
+        -29.1,
+        -29.1,
+        1.0
+      ],
+      "bbox_max": [
+        26.94,
+        29.1,
+        4.0
+      ],
+      "note": "Same formula: loosest cap"
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Hafele selection catalogue 5.33, two-piece round grommet with rotating top: hole 60 mm with 70 mm flange (631.26.301/901), hole 80 mm with 88 mm flange (631.26.302/902), 22 mm cap opening, panel thickness 19 to 64 mm (https://cdn.shopify.com/s/files/1/0062/7892/files/selection_5.33-5.33.pdf)",
+    "CableOrganizer Economical Desk Grommets drawing: grommet depth 24 mm (round) and 19 mm (flexible), overall rim thickness 3 mm",
+    "Tameson OCS 49.80.018 cable grommet: 60 mm hole, 68 mm rim",
+    "Cap clearance from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

@@ -1,0 +1,184 @@
+{
+  "id": "extrusion-corner-bracket",
+  "name": "2020 extrusion corner bracket",
+  "summary": "An L bracket that joins two 20 x 20 mm aluminium extrusions with a 6 mm slot at a right angle, with side gussets and M3 clearance holes on each face's slot centreline.",
+  "teaches": "Placing fastener holes from a vendor's slot drawing: the bracket's width is the extrusion face, every hole sits on the slot centreline, the holes are patterned along each leg with a parameter count, and the first hole is pushed out far enough that the two legs' screw heads clear each other.",
+  "use_for": [
+    "replacement-part",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth.",
+  "related": [
+    "screw-and-insert-bosses",
+    "device-stand",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "2020",
+    "aluminium extrusion",
+    "aluminum extrusion",
+    "t-slot",
+    "corner bracket",
+    "angle bracket",
+    "gusset",
+    "misumi 5 series",
+    "m3",
+    "fdm"
+  ],
+  "interfaces": [
+    "20 x 20 mm aluminium extrusion, 6 mm slot (Misumi 5 series): M3 screws into M3 slot nuts on each face's slot centreline"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline",
+    "solid.extrude symmetric and join",
+    "sketch on an offset XZ plane",
+    "solid.hole with ISO 273 clearance",
+    "solid.pattern.rectangular with a parameter count and spacing",
+    "parts.insert socket head cap screw seated on a hole",
+    "body.print_face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "leg_l",
+      "default": 25,
+      "min": 25,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Length of each leg from the outside corner",
+      "source": "Proposed default: the shortest leg that still fits two M3 heads at the thickest t"
+    },
+    {
+      "name": "screws_n",
+      "default": 1,
+      "min": 1,
+      "max": 2,
+      "unit": "",
+      "purpose": "M3 screws in each leg, on the slot centreline",
+      "source": "Proposed default: one screw per leg; two stop the bracket turning on its screw"
+    },
+    {
+      "name": "t",
+      "default": 4,
+      "min": 3,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "Leg thickness",
+      "source": "With an M3 x 8 screw the tip sits 8 - t, so 3 to 5 mm, into the 6 mm deep slot (MISUMI 5 series slot depth h = 6)"
+    },
+    {
+      "name": "gusset_t",
+      "default": 3,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Thickness of each side gusset",
+      "source": "Proposed default: six 0.5 mm extrusion widths. Max 4 keeps the gussets clear of the 5.5 mm screw heads on the centreline"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Corner Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        25.0,
+        10.0,
+        25.0
+      ],
+      "note": "V = face_w*t*(2*leg_l - t) + gusset_t*(leg_l - t)^2 - 2*screws_n*pi*1.7^2*t: the L section times the 20 mm face width, two triangular gussets with legs leg_l - t, less 2*screws_n holes of 3.4 mm through t (the holes are on Y = 0, clear of the gussets)."
+    },
+    {
+      "case": {
+        "leg_l": "40 mm",
+        "screws_n": "2",
+        "t": "5 mm",
+        "gusset_t": "4 mm"
+      },
+      "body": "Corner Bracket",
+      "volume_mm3": 12218.416,
+      "bbox_min": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        10.0,
+        40.0
+      ],
+      "note": "Same formula: longest, thickest, two screws a leg"
+    },
+    {
+      "case": {
+        "leg_l": "25 mm",
+        "screws_n": "2",
+        "t": "5 mm"
+      },
+      "body": "Corner Bracket",
+      "volume_mm3": 5518.416,
+      "bbox_min": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        25.0,
+        10.0,
+        25.0
+      ],
+      "note": "Same formula: two screws on the shortest, thickest leg, the tightest hole spacing (6.875 mm)"
+    },
+    {
+      "case": {
+        "leg_l": "40 mm",
+        "t": "3 mm",
+        "gusset_t": "2 mm"
+      },
+      "body": "Corner Bracket",
+      "volume_mm3": 7303.525,
+      "bbox_min": [
+        0.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        10.0,
+        40.0
+      ],
+      "note": "Same formula: longest, thinnest"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "One per leg at the default screws_n; 2*screws_n in all. Through the leg into a slot nut"
+    },
+    {
+      "part": "m3-slot-nut-2020",
+      "quantity": 2,
+      "role": "One per screw, in the extrusion's 6 mm slot (not modelled; see the README)"
+    }
+  ],
+  "sources": [
+    "MISUMI nut catalogue P.557-558 (https://uk.misumi-ec.com/pdf/fa/2014/P2_0557-0558_F40_EN_001.pdf): 5 series frame, slot width 6 mm, frame size 20, slot depth h 6; M3-6 to M3-18 screws for the 5-3 nut",
+    "MISUMI HNTAJ5 short post-assembly nut for 5 series (groove width 6 mm) frames, in M3 (https://my.misumi-ec.com/vona2/detail/110302247910/)",
+    "MISUMI HFS5-2020 frame: 4.2 mm centre hole (MISUMI US 2019 catalogue p.2686), used only in the reference extrusion of the check",
+    "M3 screw head 5.5 mm x 3 mm and M3 clearance hole 3.4 mm (ISO 4762, ISO 273 normal) from hardware/inventory.json"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-18"
+}

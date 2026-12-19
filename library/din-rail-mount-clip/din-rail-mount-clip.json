@@ -1,0 +1,1434 @@
+{
+  "format": "solidcraft/95",
+  "name": "din-rail-mount-clip",
+  "units": "mm",
+  "params": [
+    {
+      "name": "hole_s",
+      "expr": "73.7 mm",
+      "unit": "mm",
+      "comment": "Distance between the board's two mounting holes, along the rail. Default: the Adafruit Perma-Proto half-sized board. Range 40 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "rail_t",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Thickness of the rail's flanges: 1 mm on 7.5 mm deep rail, 1.5 mm on 15 mm deep rail. Range 1 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "fit_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Total clearance of the hooks round the flange, across and through it. Take it from fit-test-coupon: a slot that slides freely. Range 0.1 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "lip",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "How far the latch lip reaches under the flange, which is also how far the latch beam bends to snap on. Range 0.6 to 1.5 mm.",
+      "model": false
+    },
+    {
+      "name": "boss_h",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Height of the insert bosses above the plate; the board sits on them. Range 7 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Plate thickness over the rail. Range 2.5 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "hook_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Thickness of the hook walls and of the latch beam. Range 1.6 to 2.5 mm.",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Thickness of both hook lips under the flange. Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "latch_w",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Length of the latch lip along the rail, centred on the beam. Range 6 to 16 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_w",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Width of the relief slot that frees the latch beam from the plate. Range 1 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "rail_w",
+      "expr": "35 mm",
+      "unit": "mm",
+      "comment": "Derived: rail width over the flanges, EN 60715 TH35.",
+      "model": false
+    },
+    {
+      "name": "w2",
+      "expr": "rail_w/2",
+      "unit": "mm",
+      "comment": "Derived: Y of each flange's outer edge.",
+      "model": false
+    },
+    {
+      "name": "yi",
+      "expr": "w2 + fit_clear/2",
+      "unit": "mm",
+      "comment": "Derived: Y of each hook wall's inner face.",
+      "model": false
+    },
+    {
+      "name": "yo",
+      "expr": "yi + hook_t",
+      "unit": "mm",
+      "comment": "Derived: Y of each hook wall's outer face, the clip's half-width.",
+      "model": false
+    },
+    {
+      "name": "zp",
+      "expr": "fit_clear/2",
+      "unit": "mm",
+      "comment": "Derived: Z of the plate's underside, half the clearance above the flange tops.",
+      "model": false
+    },
+    {
+      "name": "ztop",
+      "expr": "zp + plate_t",
+      "unit": "mm",
+      "comment": "Derived: Z of the plate's top.",
+      "model": false
+    },
+    {
+      "name": "zt",
+      "expr": "-rail_t - fit_clear/2",
+      "unit": "mm",
+      "comment": "Derived: Z of the lips' tops, half the clearance under the flanges.",
+      "model": false
+    },
+    {
+      "name": "zb",
+      "expr": "zt - lip_t",
+      "unit": "mm",
+      "comment": "Derived: Z of the lips' undersides, the bottom of the clip.",
+      "model": false
+    },
+    {
+      "name": "lip_f",
+      "expr": "lip + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: reach of the fixed hook's lip under its flange.",
+      "model": false
+    },
+    {
+      "name": "insert_hole_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Derived: hole for the M3 x 5.7 heat-set insert (inventory m3x5.7-heat-set-insert).",
+      "model": false
+    },
+    {
+      "name": "boss_od",
+      "expr": "insert_hole_d + 4 mm",
+      "unit": "mm",
+      "comment": "Derived: boss diameter, a 2 mm wall round the insert hole (maker's minimum 1.6 mm).",
+      "model": false
+    },
+    {
+      "name": "insert_depth",
+      "expr": "8.5 mm",
+      "unit": "mm",
+      "comment": "Derived: insert hole depth, deep enough that an M3 x 8 screw seated on the boss top never bottoms.",
+      "model": false
+    },
+    {
+      "name": "end_m",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Derived: solid plate kept beyond each end of the relief slot.",
+      "model": false
+    },
+    {
+      "name": "clip_l",
+      "expr": "hole_s + boss_od + 2*end_m",
+      "unit": "mm",
+      "comment": "Derived: clip length along the rail.",
+      "model": false
+    },
+    {
+      "name": "arm_l",
+      "expr": "clip_l - 2*end_m",
+      "unit": "mm",
+      "comment": "Derived: free length of the latch beam, the relief slot's length.",
+      "model": false
+    },
+    {
+      "name": "d6",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d7",
+      "expr": "boss_od",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Clip Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-19.65, -3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-yo",
+              "y": "zb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-15.5, -3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w2 - lip_f)",
+              "y": "zb"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-15.5, -1.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w2 - lip_f)",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-17.65, -1.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-yi",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-17.65, 0.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-yi",
+              "y": "zp"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [19.65, 0.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yo",
+              "y": "zp"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [19.65, 3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yo",
+              "y": "ztop"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-19.65, 3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-yo",
+              "y": "ztop"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Clip Plate",
+      "suppressed": false,
+      "body_names": [
+        "Clip"
+      ],
+      "requested_body_names": [
+        "Clip"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "clip_l",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Latch Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [17.65, 3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yi",
+              "y": "ztop"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [17.65, -1.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yi",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [16.5, -1.15],
+            "fixed": true,
+            "exprs": {
+              "x": "w2 - lip",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [17.65, -3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yi",
+              "y": "zb"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [19.65, -3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yo",
+              "y": "zb"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [19.65, 3.15],
+            "fixed": true,
+            "exprs": {
+              "x": "yo",
+              "y": "ztop"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Latch",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "latch_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Clip"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Relief Slot Outline",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zp"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-40.85, 16.15],
+            "fixed": true,
+            "exprs": {
+              "x": "-arm_l/2",
+              "y": "yi - slot_w"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [40.85, 16.15],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_l/2",
+              "y": "yi - slot_w"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [40.85, 17.65],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_l/2",
+              "y": "yi"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-40.85, 17.65],
+            "fixed": true,
+            "exprs": {
+              "x": "-arm_l/2",
+              "y": "yi"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Relief Slot",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "plate_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Clip"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Boss Profiles",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "ztop"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-36.85, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hole_s/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [36.85, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hole_s/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d6"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d7"
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 2,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Bosses",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "boss_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Clip"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Insert Hole",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c1]"
+      ],
+      "participants": [
+        "Clip"
+      ],
+      "type": "hole",
+      "position": [-36.85, 0.0, 11.15],
+      "at": [
+        "-hole_s/2",
+        "0 mm",
+        "ztop + boss_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "insert_hole_d",
+      "depth": "insert_depth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Insert Holes",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "type": "pattern",
+      "features": [9],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "2",
+        "spacing1": "hole_s"
+      },
+      "blend_copies_together": true
+    },
+    {
+      "id": 13,
+      "name": "Sketch1",
+      "suppressed": false,
+      "component": 11,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 8.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [1.19, 8.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [1.5, 7.69],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [1.5, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [2.75, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [2.75, -2.7],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [2.4500000000000073, -2.7000000000000117],
+            "fixed": false
+          },
+          {
+            "id": "a1.start",
+            "pos": [2.45, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 7,
+            "a": 8,
+            "b": 6,
+            "construction": false,
+            "reversed": true,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k2",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k3",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k4",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k5",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k6",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k7",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k8",
+            "type": "fix",
+            "p": 8
+          },
+          {
+            "id": "k9",
+            "type": "fix",
+            "p": 9
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 9,
+          "l": 7
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Revolve1",
+      "suppressed": false,
+      "body_names": [
+        "Body1"
+      ],
+      "param_names": [
+        "d13"
+      ],
+      "component": 11,
+      "type": "revolve",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "sketch_axis",
+        "axis": "y"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 15,
+      "name": "Sketch2",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "component": 11,
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "3 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.7216878364870318, 1.25],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.4433756729740643, 1.7676253978748447e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.7216878364870328, -1.2499999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.7216878364870312, -1.2500000000000004],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [1.4433756729740643, -3.5352507957496894e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [0.7216878364870317, 1.2500000000000002],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 1.25,
+            "construction": true,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 1.4433756729740643,
+            "construction": true,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          },
+          {
+            "id": "k16",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k17",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k18",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k19",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k20",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k21",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k22",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k23",
+            "type": "fix",
+            "p": 8
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 23,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Extrude1",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "component": 11,
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.3 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut"
+    },
+    {
+      "id": 17,
+      "name": "Thread1",
+      "suppressed": false,
+      "component": 11,
+      "face_names": [
+        "F14:side:l3"
+      ],
+      "type": "thread",
+      "face": [1.5, 0.0, -4.0],
+      "designation": "M3",
+      "continuous_flanks": true,
+      "cone_tip": true
+    }
+  ],
+  "next_id": 21,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 11,
+      "identification_color_index": 0,
+      "name": "M3 Screw",
+      "parent": 0,
+      "metadata": {
+        "description": "Socket head cap screw M3x8",
+        "part_number": "ISO 4762 M3x8"
+      }
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 12,
+      "component": 11,
+      "parent": 0,
+      "name": "M3 Screw:1",
+      "transform": [
+        [1.0, -1.224646799147357e-16, 7.264639819746375e-16, 0.0],
+        [1.2246467991473532e-16, 1.0, 5.109902035406984e-16, 0.0],
+        [-7.264639819746376e-16, -5.109902035406983e-16, 1.0, 0.0],
+        [-36.85000000000001, -4.343416730095937e-15, 11.150000000000002, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 18,
+      "component": 11,
+      "parent": 0,
+      "name": "M3 Screw:2",
+      "transform": [
+        [1.0, -1.224646799147357e-16, 7.264639819746375e-16, 0.0],
+        [1.2246467991473532e-16, 1.0, 5.109902035406984e-16, 0.0],
+        [-7.264639819746376e-16, -5.109902035406983e-16, 1.0, 0.0],
+        [36.849999999999994, -4.343416730095937e-15, 11.150000000000002, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 19,
+        "name": "M3 Screw seat",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-34.85000000000001, 5.1099020354057105e-17, 11.050000000000002],
+            "face": "F9:bore:side:0",
+            "end": "F8:top#[F8:side:c1]",
+            "x": [-0.0, 1.0, 5.109902035406983e-16]
+          }
+        },
+        "b": {
+          "occurrence": 12,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      },
+      {
+        "id": 20,
+        "name": "M3 Screw seat 2",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [38.849999999999994, 5.1099020354057105e-17, 11.050000000000002],
+            "face": "F9:bore:side:0@F10.1",
+            "end": "F8:top#[F8:side:c2]",
+            "x": [-0.0, 1.0, 5.109902035406983e-16]
+          }
+        },
+        "b": {
+          "occurrence": 18,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      }
+    ]
+  },
+  "parts": {
+    "11": {
+      "family": "socket_head_cap_screw",
+      "size": "M3",
+      "length": 8.0
+    }
+  },
+  "favorites": [
+    "boss_h",
+    "fit_clear",
+    "hole_s",
+    "lip",
+    "rail_t"
+  ],
+  "materials": {
+    "Body1": "Steel"
+  },
+  "print_faces": {
+    "Clip": {
+      "body": "Clip",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [-46.85, -19.65, -3.15],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_d",
+    "expression": "60 mm",
+    "comment": "Desk hole diameter. Grommets are sold for 60 mm and 80 mm holes (Hafele two-piece round grommet). Range 60 to 80 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_clear",
+    "expression": "0.5 mm",
+    "comment": "Diametral (total) clearance of the sleeve in the desk hole. Measure the drilled hole; a hole saw cuts slightly oversize. Range 0.2 to 1.5 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "desk_t",
+    "expression": "19 mm",
+    "comment": "Thickest desk top the sleeve lines; the sleeve is this long. Range 19 to 64 mm, the panel range Hafele gives for its grommets.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_clear",
+    "expression": "0.4 mm",
+    "comment": "Diametral (total) clearance of the cap in the flange's counterbore, so it lifts out and turns freely. Take it from fit-test-coupon: a hole that slides freely. Range 0.1 to 0.6 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "22 mm",
+    "comment": "Width of the cable slot in the cap. 22 mm is the opening on Hafele's grommet drawing; set it to the largest plug that must pass. Range 10 to 30 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_lap",
+    "expression": "5 mm",
+    "comment": "How far the flange reaches past the hole on the desk top: Hafele's flanges are 70 mm on a 60 mm hole and 88 mm on an 80 mm hole. Range 4 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_t",
+    "expression": "4 mm",
+    "comment": "Flange thickness above the desk. Keep it at least cap_t. Range 3 to 6 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_t",
+    "expression": "3 mm",
+    "comment": "Cap thickness; the counterbore is as deep, so the cap sits flush. Range 2 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2.5 mm",
+    "comment": "Sleeve wall thickness. Range 2 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ledge",
+    "expression": "2 mm",
+    "comment": "Width of the ledge the cap rests on inside the flange. Range 1.5 to 3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_out",
+    "expression": "(hole_d - hole_clear)/2",
+    "comment": "Derived: sleeve outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_in",
+    "expression": "r_out - wall",
+    "comment": "Derived: sleeve bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_flange",
+    "expression": "hole_d/2 + flange_lap",
+    "comment": "Derived: flange outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_seat",
+    "expression": "r_in + ledge",
+    "comment": "Derived: counterbore radius the cap drops into."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_seat",
+    "expression": "flange_t - cap_t",
+    "comment": "Derived: height of the ledge the cap rests on."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_r",
+    "expression": "r_seat - cap_clear/2",
+    "comment": "Derived: cap radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Sleeve Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "r_in",
+      "-desk_t"
+     ],
+     [
+      "r_out",
+      "-desk_t"
+     ],
+     [
+      "r_out",
+      "0 mm"
+     ],
+     [
+      "r_flange",
+      "0 mm"
+     ],
+     [
+      "r_flange",
+      "flange_t"
+     ],
+     [
+      "r_seat",
+      "flange_t"
+     ],
+     [
+      "r_seat",
+      "z_seat"
+     ],
+     [
+      "r_in",
+      "z_seat"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Sleeve Section",
+    "axis": "Z",
+    "name": "Sleeve",
+    "body_name": "Sleeve"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cap Outline",
+    "offset": "z_seat"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*cap_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cap Outline",
+    "distance": "cap_t",
+    "name": "Cap Disc",
+    "body_name": "Cap"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cable Slot Outline",
+    "offset": "z_seat"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "0 mm",
+     "0 mm"
+    ],
+    "p1": [
+     "cap_r + slot_w/2 + 1 mm",
+     "0 mm"
+    ],
+    "width": "slot_w"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cable Slot Outline",
+    "distance": "cap_t",
+    "operation": "cut",
+    "targets": [
+     "Cap"
+    ],
+    "name": "Cable Slot"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Sleeve",
+    "point": [
+     0,
+     32,
+     4
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Cap",
+    "point": [
+     0,
+     -20,
+     4
+    ]
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
