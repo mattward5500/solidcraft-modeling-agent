@@ -86,6 +86,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
@@ -155,7 +156,16 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+
+### Planter or garden product
+
+Pots, self-watering planters, reservoirs and trays for plants.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 
 ## All models
 
@@ -368,6 +378,20 @@ A hollow product body lofted through four elliptical sections (foot, belly, shou
 - **Related:** box-with-lift-off-lid
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [lofted-freeform-shell/](lofted-freeform-shell/)
+
+### Parametric planter with reservoir
+
+Folder and id: `parametric-planter-with-reservoir`
+
+A self-watering planter: a tapered outer pot that holds the water, an inner planting pot that nests in it, a wick sleeve through the inner floor, and a fill tower with a float whose flag shows the water level in a window above the rim.
+
+- **Teaches:** Building a nested multi-part assembly from revolved half-sections that share one taper, so a single clearance separates the parts; building off-axis parts on the axis and moving them out with an expression; a sealed ring-cavity float whose buoyancy is checked from a derived volume; and the interference sweep that finds which parameter pairs must be kept apart.
+- **Use for:** planter, multi-part-printed-assembly, freeform-product-shell
+- **Parameters:** `pot_d`, `pot_h`, `taper`, `wall`, `floor_t`, `res_h`, `ip_wall`, `ip_floor`, `flange_t`, `rim_lip`, `nest_gap`, `plug_clear`, `wick_d`, `wick_clear`, `sleeve_wall`, `sleeve_foot`, `sleeve_rise`, `collar_w`, `collar_t`, `wick_rise`, `float_r`, `float_clear`, `float_h`, `shell_t`, `core_r`, `stem_d`, `flag_r`, `flag_h`, `petg_rho`, `tube_wall`, `lip_t`, `stop_w`, `foot_gap`, `full_gap`, `tower_gap`, `guide_h`, `guide_w`, `win_w`, `win_rim`, `top_margin`, `overflow_d`
+- **SolidCraft features:** sketch.line closed half-section with expression points, solid.revolve, solid.revolve cut for a sealed cavity, solid.extrude join and cut with plane offsets, solid.move with an expression translate, min() in a derived parameter, derived check parameters, body.print_face, inspect.interference
+- **Related:** fit-test-coupon, screw-top-jar, box-with-lift-off-lid
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [parametric-planter-with-reservoir/](parametric-planter-with-reservoir/)
 
 ### Pegboard hook
 
