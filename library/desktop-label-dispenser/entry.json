@@ -1,0 +1,402 @@
+{
+  "id": "desktop-label-dispenser",
+  "name": "Desktop label dispenser",
+  "summary": "A manual peel-off dispenser for a roll of backed labels in seven printed parts: a base with cheeks, a roll cradle (spindle) with a screwed-on flange cap, a feed guide, a peel plate with a radiused nose, and a sensor bracket and clamp that hold an Omron EE-SX670 slot sensor over the web's edge.",
+  "teaches": "Designing a path for flexible material: the web's height and centre line are fixed by the roll and the peel nose, and the roll cradle, guide rails and sensor all hang from those, so changing the label width moves only X positions and the feed path and the sensor's optical axis stay where they were.",
+  "use_for": [
+    "flexible-material-feed",
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention).",
+  "related": [
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "smart-sensor-node",
+    "desktop-bluetooth-speaker",
+    "modular-drawer-unit"
+  ],
+  "tags": [
+    "label dispenser",
+    "peel",
+    "label roll",
+    "slot sensor",
+    "gap sensor",
+    "feed path",
+    "spindle",
+    "guide",
+    "web",
+    "flexible material",
+    "assembly",
+    "exploded",
+    "subassemblies"
+  ],
+  "interfaces": [
+    "Roll cradle journals in open-top U slots in the base cheeks (location); the roll's weight holds them down",
+    "Flange cap on the spindle's right end by its bore (location), one M3 x 10 into an insert in the spindle's end (retention)",
+    "Sensor in a pocket (location), held by the clamp with two M3 x 8 into inserts in the bracket; a hook stops it sliding out toward the web",
+    "Sensor bracket on the base, two M3 x 8 into inserts through its foot",
+    "Feed guide on the base, two M3 x 8 into inserts through its feet; rails set guide_clear from the web",
+    "Peel plate on the base, two M3 x 8 into inserts through deep counterbores"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.two_point",
+    "sketch.line closed polyline",
+    "sketch.slot.center_to_center",
+    "sketch.circle.center",
+    "solid.extrude new body, join and cut",
+    "solid.extrude direction negative and symmetric",
+    "solid.hole simple and counterbore",
+    "parts.insert with at, and with point and direction",
+    "solid.move (exploded build and assembly-path test)",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "lab_w",
+      "default": 40,
+      "min": 20,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Label width: the cheeks, flanges, sensor X position, guide rails and base width follow it; nothing in Y or Z does",
+      "source": "Zebra desktop range 15 to 108 mm (docs.zebra.com); checked 20 to 100"
+    },
+    {
+      "name": "liner_m",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Backing liner margin past each label edge",
+      "source": "Assumed, varies by stock"
+    },
+    {
+      "name": "roll_od",
+      "default": 76,
+      "min": 60,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Roll outside diameter: spindle height and Y, sensor Y and everything ahead of it",
+      "source": "Assumed 3 in; Zebra maximum 127 mm"
+    },
+    {
+      "name": "core_fit",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Core to spindle clearance (diameter)",
+      "source": "From fit-test-coupon"
+    },
+    {
+      "name": "side_clear",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Roll to flange clearance per side",
+      "source": "Proposed"
+    },
+    {
+      "name": "guide_clear",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Web to guide rail clearance per side",
+      "source": "Proposed"
+    },
+    {
+      "name": "edge_gap",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Web edge to sensor slot floor; sets how far the optical axis is inside the label (4.8 - edge_gap - liner_m)",
+      "source": "Proposed"
+    },
+    {
+      "name": "peel_r",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "unit": "mm",
+      "purpose": "Peel nose radius",
+      "source": "Assumed, not tested"
+    },
+    {
+      "name": "peel_gap",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Web to peel plate top",
+      "source": "Proposed"
+    },
+    {
+      "name": "mount_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Cap bore, journal slot and sensor pocket clearance",
+      "source": "From fit-test-coupon"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 2,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Wall thickness (sensor bracket back wall)",
+      "source": "Proposed"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Peel Plate",
+      "volume_mm3": 19978.691,
+      "bbox_min": [
+        -32.0,
+        144.5,
+        8.0
+      ],
+      "bbox_max": [
+        32.0,
+        174.5,
+        21.8
+      ],
+      "note": "Hand: wedge polygon 323.4 mm2 + nose sector 1.98 mm2 = 325.35 mm2 x 64 mm wide, less two counterbored holes (pi/4*6.5^2*12.3 + pi/4*3.4^2*1.5 each) = 19978.69. bbox from p0 = 144.5, p1 = 174.5, plate half-width 32, top web_z - peel_gap = 21.8"
+    },
+    {
+      "case": {},
+      "body": "Flange Cap",
+      "volume_mm3": 5582.292,
+      "bbox_min": [
+        22.0,
+        23.3,
+        39.3
+      ],
+      "bbox_max": [
+        34.0,
+        64.7,
+        80.7
+      ],
+      "note": "Hand: disk d41.4 x 5 - bore d25.5 x 3 + boss d10 x 7 - hole d3.4 x 9 - (counterbore d6.5 less d3.4) x 3.5 = 5582.29"
+    },
+    {
+      "case": {},
+      "body": "Sensor Clamp",
+      "volume_mm3": 1482.041,
+      "bbox_min": [
+        -33.1,
+        84.5,
+        29.1
+      ],
+      "bbox_max": [
+        -19.3,
+        107.5,
+        36.9
+      ],
+      "note": "Hand: plate 13.8 x 23 x 5 + hook 2.4 x 23 x 2.8 - two counterbored holes = 1482.04"
+    },
+    {
+      "case": {},
+      "body": "Roll Cradle",
+      "volume_mm3": 27544.188,
+      "bbox_min": [
+        -34.0,
+        23.3,
+        39.3
+      ],
+      "bbox_max": [
+        25.0,
+        64.7,
+        80.7
+      ],
+      "note": "Hand: journal d10 x 9 + flange d41.4 x 3 + spindle d24.9 x 47 - insert hole d4 x 7 = 27544.19"
+    },
+    {
+      "case": {},
+      "body": "Ref Label Roll",
+      "volume_mm3": 169249.597,
+      "bbox_min": [
+        -21.0,
+        6.0,
+        22.0
+      ],
+      "bbox_max": [
+        21.0,
+        82.0,
+        98.0
+      ],
+      "note": "Hand: pi/4*(76^2 - 25.4^2) x 42 = 169249.60"
+    },
+    {
+      "case": {},
+      "body": "Ref Web",
+      "volume_mm3": 1054.2,
+      "bbox_min": [
+        -21.0,
+        49.0,
+        22.0
+      ],
+      "bbox_max": [
+        21.0,
+        174.5,
+        22.2
+      ],
+      "note": "Hand: 42 x (174.5 - 49) x 0.2 = 1054.2"
+    },
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 150185.376,
+      "bbox_min": [
+        -46.1,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        46.1,
+        161.5,
+        73.0
+      ],
+      "note": "Regression value from the first verified build (plate, two cheeks with slots, six insert holes); bbox worked out by hand: width 2 x 46.1, length deck_l = 161.5, height cheek_top = 73"
+    },
+    {
+      "case": {},
+      "body": "Sensor Bracket",
+      "volume_mm3": 5507.582,
+      "bbox_min": [
+        -42.1,
+        84.5,
+        8.0
+      ],
+      "bbox_max": [
+        -22.0,
+        107.5,
+        31.9
+      ],
+      "note": "Regression value; bbox by hand: x0 - foot = -42.1 to xb = -22, y sy +/- 11.5, z base_t to zc_top = 31.9"
+    },
+    {
+      "case": {},
+      "body": "Feed Guide",
+      "volume_mm3": 5154.881,
+      "bbox_min": [
+        -33.0,
+        111.5,
+        8.0
+      ],
+      "bbox_max": [
+        33.0,
+        141.5,
+        28.5
+      ],
+      "note": "Regression value; bbox by hand: x +/- 33, y 111.5 to 141.5, z base_t to web_z + 2.5 + 4"
+    },
+    {
+      "case": {
+        "lab_w": "100 mm",
+        "roll_od": "100 mm",
+        "liner_m": "2 mm",
+        "wall": "3.2 mm"
+      },
+      "body": "Ref Web",
+      "volume_mm3": 2860.0,
+      "bbox_min": [
+        -52.0,
+        61.0,
+        22.0
+      ],
+      "bbox_max": [
+        52.0,
+        198.5,
+        22.2
+      ],
+      "note": "Hand: 104 x (198.5 - 61) x 0.2 = 2860.0 (100 mm labels, 2 mm liner, 100 mm roll)"
+    },
+    {
+      "case": {
+        "lab_w": "100 mm",
+        "roll_od": "100 mm",
+        "liner_m": "2 mm",
+        "wall": "3.2 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 268438.176,
+      "bbox_min": [
+        -77.9,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        77.9,
+        185.5,
+        85.0
+      ],
+      "note": "Regression value at the largest label, roll and liner; bbox: width 2 x 77.9, length 185.5, cheek top 85"
+    },
+    {
+      "case": {
+        "lab_w": "100 mm",
+        "roll_od": "100 mm",
+        "liner_m": "2 mm",
+        "wall": "3.2 mm"
+      },
+      "body": "Peel Plate",
+      "volume_mm3": 40150.228,
+      "bbox_min": [
+        -63.0,
+        168.5,
+        8.0
+      ],
+      "bbox_max": [
+        63.0,
+        198.5,
+        21.8
+      ],
+      "note": "Regression value at the largest case: plate half-width 63, y 168.5 to 198.5"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 9,
+      "role": "Six in the base (guide 2, peel plate 2, bracket 2), two in the sensor bracket (clamp), one in the spindle's end"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 8,
+      "role": "Guide 2, peel plate 2, bracket 2, clamp 2"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 1,
+      "role": "Flange cap into the spindle's end insert"
+    },
+    {
+      "part": "omron-ee-sx670-slot-sensor",
+      "quantity": 1,
+      "role": "Label gap / edge sensor (reference body only)"
+    }
+  ],
+  "sources": [
+    "Zebra ZD421 / ZD621 user guide, General Media and Print Specifications: label width 15 to 108 mm (direct thermal), roll OD max 127 mm, core ID 12.7 and 25.4 mm, media thickness 0.06 to 0.1905 mm (https://docs.zebra.com/us/en/printers/desktop/zd421-and-zd621-desktop-printers-user-guide/media/general-media-and-print-specifications.html)",
+    "Omron EE-SX47/67 datasheet: EE-SX670 slot width 5 mm, sensing object opaque 2 x 0.8 mm min., 940 nm infrared LED (Ratings and Specifications); outline from the Dimensions page, scaled by eye from a PDF view: body block 8.4 x 19 x 6.4 mm, arms 13.8 mm long and 13.4 mm over both, optical axis 9 mm from the tips (https://www.fa.omron.co.jp/data_pdf/cat/ee-sx47_67_ds_e_13_4_csm483.pdf)",
+    "ASSUMED, not cited: liner margin 1 mm, roll width equal to the liner width, roll outside diameter default 76 mm, peel nose radius 1 mm, all clearances other than those from library/fit-test-coupon, spindle and cheek sizes",
+    "UNCONFIRMED: the sensor's depth (6.4 mm) and the mounting-hole axis directions in the drawing (its holes are not used); whether a transmissive on/off slot sensor separates a particular label stock's gap from its label, which depends on the stock's opacity and needs a bench test",
+    "M3 head 5.5 x 3 mm (ISO 4762), insert hole 4 mm and wall 1.6 mm from hardware/INVENTORY.md; clearances from library/fit-test-coupon"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
