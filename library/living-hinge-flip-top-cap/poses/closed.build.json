@@ -1,0 +1,549 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hinge_t",
+    "expression": "0.5 mm",
+    "comment": "Hinge web thickness: 0.4 to 0.8 mm (PP or PETG, printed flat). Range 0.4 to 0.8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seat_h",
+    "expression": "10 mm",
+    "comment": "Base height to the seat, and the lid's height (they must match to print flat). Range 8 to 14 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_d",
+    "expression": "30 mm",
+    "comment": "Cap outside diameter. Range 30 to 36 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_d",
+    "expression": "20 mm",
+    "comment": "Socket for the bottle's neck (a press fit; match it to the neck). Range 16 to 22 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hinge_w",
+    "expression": "8 mm",
+    "comment": "Fixed: Hinge web width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_l",
+    "expression": "2 mm",
+    "comment": "Fixed: Hinge pads' depth into the wall from the back plane."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_h",
+    "expression": "3 mm",
+    "comment": "Fixed: Hinge pads' height from the seat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "col_w",
+    "expression": "2.5 mm",
+    "comment": "Fixed: Seat ring width: the collar is this far inside the rim."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "col_h",
+    "expression": "3 mm",
+    "comment": "Fixed: Collar height above the seat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "deck_t",
+    "expression": "2 mm",
+    "comment": "Fixed: Deck thickness at the collar's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bead_p",
+    "expression": "0.4 mm",
+    "comment": "Fixed: Snap beads' projection (both)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bead_hh",
+    "expression": "0.5 mm",
+    "comment": "Fixed: Snap beads' half height (both)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "col_bz",
+    "expression": "2 mm",
+    "comment": "Fixed: Collar bead's crest above the seat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_bz",
+    "expression": "1.6 mm",
+    "comment": "Fixed: Lid bead's crest above its rim: its upper flank sits 0.025 mm under the collar bead's lower flank, so the closed lid has no play to speak of."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "skirt_c",
+    "expression": "0.5 mm",
+    "comment": "Fixed: Lid skirt's inner radius over the collar; 0.1 mm over the collar bead's crest."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_t",
+    "expression": "1.5 mm",
+    "comment": "Fixed: Lid top thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "orif_d",
+    "expression": "4 mm",
+    "comment": "Fixed: Orifice through the deck."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plug_c",
+    "expression": "0.05 mm",
+    "comment": "Fixed: Radial gap round the plug in the orifice."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plug_in",
+    "expression": "1.5 mm",
+    "comment": "Fixed: How far the plug enters the orifice."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rr",
+    "expression": "cap_d / 2",
+    "comment": "Derived: Cap's outer radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_col",
+    "expression": "rr - col_w",
+    "comment": "Derived: Collar's radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r_sk",
+    "expression": "r_col + skirt_c",
+    "comment": "Derived: Lid skirt's inner radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hinge_l",
+    "expression": "pi * hinge_t / 2",
+    "comment": "Derived: Hinge web's length: a 180 deg fold with no inner radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_hb",
+    "expression": "-rr",
+    "comment": "Derived: Hinge back plane: the pads' faces, where the web joins."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "x_ax",
+    "expression": "-rr - hinge_l / 2",
+    "comment": "Derived: Fold axis X, for the lid's 180 deg turn (at Z = seat_h)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_top",
+    "expression": "seat_h + col_h",
+    "comment": "Derived: Collar's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lid",
+    "expression": "2 * seat_h",
+    "comment": "Derived: Lid's top when closed."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Base Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "neck_d / 2",
+      "0 mm"
+     ],
+     [
+      "rr",
+      "0 mm"
+     ],
+     [
+      "rr",
+      "seat_h"
+     ],
+     [
+      "r_col",
+      "seat_h"
+     ],
+     [
+      "r_col",
+      "seat_h + col_bz - bead_hh"
+     ],
+     [
+      "r_col + bead_p",
+      "seat_h + col_bz"
+     ],
+     [
+      "r_col",
+      "seat_h + col_bz + bead_hh"
+     ],
+     [
+      "r_col",
+      "z_top"
+     ],
+     [
+      "0 mm",
+      "z_top"
+     ],
+     [
+      "0 mm",
+      "z_top - deck_t"
+     ],
+     [
+      "neck_d / 2",
+      "z_top - deck_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Base Section",
+    "axis": "Z",
+    "angle": "360 deg",
+    "name": "Base Section",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "z_top"
+    ],
+    "diameter": "orif_d",
+    "depth": "deck_t",
+    "type": "simple",
+    "name": "Orifice",
+    "targets": [
+     "Base"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Hinge Pad",
+    "offset": "seat_h - pad_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "x_hb",
+     "-hinge_w / 2"
+    ],
+    "p1": [
+     "x_hb + pad_l",
+     "hinge_w / 2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Hinge Pad",
+    "distance": "pad_h",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Hinge Pad"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Lid Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "rr",
+      "seat_h"
+     ],
+     [
+      "rr",
+      "z_lid"
+     ],
+     [
+      "0 mm",
+      "z_lid"
+     ],
+     [
+      "0 mm",
+      "z_lid - top_t"
+     ],
+     [
+      "r_sk",
+      "z_lid - top_t"
+     ],
+     [
+      "r_sk",
+      "seat_h + lid_bz + bead_hh"
+     ],
+     [
+      "r_sk - bead_p",
+      "seat_h + lid_bz"
+     ],
+     [
+      "r_sk",
+      "seat_h + lid_bz - bead_hh"
+     ],
+     [
+      "r_sk",
+      "seat_h"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Lid Section",
+    "axis": "Z",
+    "angle": "360 deg",
+    "name": "Lid Section",
+    "body_name": "Lid"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Plug",
+    "offset": "z_top - plug_in"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "orif_d - 2 * plug_c"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Plug",
+    "distance": "z_lid - top_t - z_top + plug_in",
+    "operation": "join",
+    "targets": [
+     "Lid"
+    ],
+    "name": "Plug"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Lid Hinge Pad",
+    "offset": "seat_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "x_hb",
+     "-hinge_w / 2"
+    ],
+    "p1": [
+     "x_hb + pad_l",
+     "hinge_w / 2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Lid Hinge Pad",
+    "distance": "pad_h",
+    "operation": "join",
+    "targets": [
+     "Lid"
+    ],
+    "name": "Lid Hinge Pad"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Hinge Web Folded",
+    "offset": "-hinge_w / 2"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "x_hb",
+     "-(seat_h - hinge_t)"
+    ],
+    "through": [
+     "x_hb - hinge_t",
+     "-seat_h"
+    ],
+    "end": [
+     "x_hb",
+     "-(seat_h + hinge_t)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "x_hb",
+      "-(seat_h + hinge_t)"
+     ],
+     [
+      "x_hb",
+      "-(seat_h - hinge_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Hinge Web Folded",
+    "distance": "hinge_w",
+    "name": "Hinge Web Folded",
+    "body_name": "Hinge"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

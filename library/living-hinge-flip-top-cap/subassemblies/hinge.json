@@ -1,0 +1,342 @@
+{
+  "format": "solidcraft/95",
+  "name": "hinge",
+  "units": "mm",
+  "params": [
+    {
+      "name": "hinge_t",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Hinge web thickness: 0.4 to 0.8 mm (PP or PETG, printed flat). Range 0.4 to 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "seat_h",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Base height to the seat, and the lid's height (they must match to print flat). Range 8 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "cap_d",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Cap outside diameter. Range 30 to 36 mm.",
+      "model": false
+    },
+    {
+      "name": "neck_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Socket for the bottle's neck (a press fit; match it to the neck). Range 16 to 22 mm.",
+      "model": false
+    },
+    {
+      "name": "hinge_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge web width.",
+      "model": false
+    },
+    {
+      "name": "pad_l",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge pads' depth into the wall from the back plane.",
+      "model": false
+    },
+    {
+      "name": "pad_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: Hinge pads' height from the seat.",
+      "model": false
+    },
+    {
+      "name": "col_w",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Seat ring width: the collar is this far inside the rim.",
+      "model": false
+    },
+    {
+      "name": "col_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed: Collar height above the seat.",
+      "model": false
+    },
+    {
+      "name": "deck_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Deck thickness at the collar's top.",
+      "model": false
+    },
+    {
+      "name": "bead_p",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Fixed: Snap beads' projection (both).",
+      "model": false
+    },
+    {
+      "name": "bead_hh",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Snap beads' half height (both).",
+      "model": false
+    },
+    {
+      "name": "col_bz",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed: Collar bead's crest above the seat.",
+      "model": false
+    },
+    {
+      "name": "lid_bz",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid bead's crest above its rim: its upper flank sits 0.025 mm under the collar bead's lower flank, so the closed lid has no play to speak of.",
+      "model": false
+    },
+    {
+      "name": "skirt_c",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid skirt's inner radius over the collar; 0.1 mm over the collar bead's crest.",
+      "model": false
+    },
+    {
+      "name": "top_t",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: Lid top thickness.",
+      "model": false
+    },
+    {
+      "name": "orif_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: Orifice through the deck.",
+      "model": false
+    },
+    {
+      "name": "plug_c",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Fixed: Radial gap round the plug in the orifice.",
+      "model": false
+    },
+    {
+      "name": "plug_in",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: How far the plug enters the orifice.",
+      "model": false
+    },
+    {
+      "name": "rr",
+      "expr": "cap_d / 2",
+      "unit": "mm",
+      "comment": "Derived: Cap's outer radius.",
+      "model": false
+    },
+    {
+      "name": "r_col",
+      "expr": "rr - col_w",
+      "unit": "mm",
+      "comment": "Derived: Collar's radius.",
+      "model": false
+    },
+    {
+      "name": "r_sk",
+      "expr": "r_col + skirt_c",
+      "unit": "mm",
+      "comment": "Derived: Lid skirt's inner radius.",
+      "model": false
+    },
+    {
+      "name": "hinge_l",
+      "expr": "pi * hinge_t / 2",
+      "unit": "mm",
+      "comment": "Derived: Hinge web's length: a 180 deg fold with no inner radius.",
+      "model": false
+    },
+    {
+      "name": "x_hb",
+      "expr": "-rr",
+      "unit": "mm",
+      "comment": "Derived: Hinge back plane: the pads' faces, where the web joins.",
+      "model": false
+    },
+    {
+      "name": "x_ax",
+      "expr": "-rr - hinge_l / 2",
+      "unit": "mm",
+      "comment": "Derived: Fold axis X, for the lid's 180 deg turn (at Z = seat_h).",
+      "model": false
+    },
+    {
+      "name": "z_top",
+      "expr": "seat_h + col_h",
+      "unit": "mm",
+      "comment": "Derived: Collar's top.",
+      "model": false
+    },
+    {
+      "name": "z_lid",
+      "expr": "2 * seat_h",
+      "unit": "mm",
+      "comment": "Derived: Lid's top when closed.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Hinge Web",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seat_h - hinge_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.78539816339745, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb - hinge_l",
+              "y": "-hinge_w / 2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-15.0, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-15.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_hb",
+              "y": "hinge_w / 2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.78539816339745, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Hinge Web",
+      "suppressed": false,
+      "body_names": [
+        "Hinge"
+      ],
+      "requested_body_names": [
+        "Hinge"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hinge_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 3,
+  "next_component_color_index": 0,
+  "favorites": [
+    "cap_d",
+    "hinge_t",
+    "neck_d",
+    "seat_h"
+  ]
+}
