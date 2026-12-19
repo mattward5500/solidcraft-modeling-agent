@@ -83,6 +83,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Flexure microscope stage](flexure-microscope-stage/) | Put the origin on the axis that must stay aligned and give every other part a placement that only moves away from it; nest flexure frames so each axis has its own parallelogram, and make the push pad length set the travel; print a flexure plate upside down so every flexure starts on the bed; locate a camera board by its edges in a pocket when its holes are too small for M3. | validated_cad |
 | [Flip-up desk display](flip-up-desk-display/) | Put the hinge axis on the flat cable, split the hinge into two with the cable between them, drop the cable straight down at the axis into a connector placed under it, keep the moving part's end wall bend_r + 1.5 mm from the axis, and check the cable as a body at several angles from closed to the stop. | validated_cad |
 | [Gasketed outdoor sensor hub](gasketed-outdoor-sensor-hub/) | Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes. | validated_cad |
+| [Graphite handheld console](handheld-console-graphite/) | The section-sketch loft, inset cavity loft, offset envelope that trims the shoulder caps, and M3 insert closure from the back. | validated_cad |
 | [Handheld drawing toy](handheld-drawing-toy/) | Derive every control position from the part whose size drives the layout, and cut each opening from the same named position; place snap latches where they clear every control and set the parting plane from the latch's height; locate the display board on pins and trap it with posts from the other shell. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -245,6 +246,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
+| [Graphite handheld console](handheld-console-graphite/) | The section-sketch loft, inset cavity loft, offset envelope that trims the shoulder caps, and M3 insert closure from the back. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
@@ -720,6 +722,20 @@ A hand-operated iris: six identical printed blades in two layers pivot on M3 soc
 - **Related:** screw-and-insert-bosses, fit-test-coupon, knob-on-shaft, bayonet-twist-lock-mount
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [hand-operated-iris/](hand-operated-iris/)
+
+### Graphite handheld console
+
+Folder and id: `handheld-console-graphite`
+
+Landscape handheld game console with a lofted bean-shaped two-part shell, D-pad and four buttons, screen bezel, speaker grilles and shoulder buttons.
+
+- **Teaches:** Lofting a grip-lobed handheld from parameter-driven cross sections, hollowing it with a second inset loft, and splitting it on a parting plane.
+- **Use for:** electronics-enclosure, freeform-product-shell
+- **Parameters:** `half_w`, `x_mid`, `x_lobe`, `x_side`, `face_z`, `top_c`, `bot_c`, `bot_lobe`, `back_c`, `back_lobe`, `r_face`, `wall`, `ctl_x`, `ctl_y`, `scr_y`, `bez_w`, `bez_h`, `bez_d`, `dwell_d`, `ring_d`, `dpad_s`, `dpad_w`, `ab_pitch`, `ab_d`, `clear`, `spk_y`, `spk_pitch`, `spk_d`, `ss_x`, `ss_y`, `ss_d`, `sh_x`
+- **SolidCraft features:** loft, split_body, extrude, cylinder, box, combine, standard parts, exploded view
+- **Related:** lofted-freeform-shell, handheld-drawing-toy, screw-and-insert-bosses
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [handheld-console-graphite/](handheld-console-graphite/)
 
 ### Handheld drawing toy
 
