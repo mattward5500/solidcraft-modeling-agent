@@ -69,6 +69,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [DIN rail mount clip](din-rail-mount-clip/) | To snap onto a rail or edge, draw the cross-section with the mating profile at a known plane, put half the fit clearance on each side, and make the latch a short lip on a long beam cut free by a slot, sized so 12*deflection*thickness/length^2 stays low. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
@@ -93,6 +94,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
@@ -196,6 +198,14 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
+
+### Flexible material feed path
+
+Dispensers, spoolers and feeders for labels, tape, film and filament: roll cradle, guides, peel or cut edge and a sensor on a fixed web line.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 
 ## All models
 
@@ -324,6 +334,20 @@ An upward-firing desktop Bluetooth speaker, about 5 in across and 10 in tall, in
 - **Related:** speaker-driver-mount, lofted-freeform-shell, screw-and-insert-bosses, fit-test-coupon, knob-on-shaft
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [desktop-bluetooth-speaker/](desktop-bluetooth-speaker/)
+
+### Desktop label dispenser
+
+Folder and id: `desktop-label-dispenser`
+
+A manual peel-off dispenser for a roll of backed labels in seven printed parts: a base with cheeks, a roll cradle (spindle) with a screwed-on flange cap, a feed guide, a peel plate with a radiused nose, and a sensor bracket and clamp that hold an Omron EE-SX670 slot sensor over the web's edge.
+
+- **Teaches:** Designing a path for flexible material: the web's height and centre line are fixed by the roll and the peel nose, and the roll cradle, guide rails and sensor all hang from those, so changing the label width moves only X positions and the feed path and the sensor's optical axis stay where they were.
+- **Use for:** flexible-material-feed, multi-part-printed-assembly, electronics-enclosure
+- **Parameters:** `lab_w`, `liner_m`, `roll_od`, `core_fit`, `side_clear`, `guide_clear`, `edge_gap`, `peel_r`, `peel_gap`, `mount_clear`, `wall`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.line closed polyline, sketch.slot.center_to_center, sketch.circle.center, solid.extrude new body, join and cut, solid.extrude direction negative and symmetric, solid.hole simple and counterbore, parts.insert with at, and with point and direction, solid.move (exploded build and assembly-path test), inspect.interference, inspect.clearance
+- **Related:** screw-and-insert-bosses, fit-test-coupon, smart-sensor-node, desktop-bluetooth-speaker, modular-drawer-unit
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [desktop-label-dispenser/](desktop-label-dispenser/)
 
 ### Device stand
 

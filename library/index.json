@@ -637,6 +637,80 @@
       ]
     },
     {
+      "id": "desktop-label-dispenser",
+      "name": "Desktop label dispenser",
+      "summary": "A manual peel-off dispenser for a roll of backed labels in seven printed parts: a base with cheeks, a roll cradle (spindle) with a screwed-on flange cap, a feed guide, a peel plate with a radiused nose, and a sensor bracket and clamp that hold an Omron EE-SX670 slot sensor over the web's edge.",
+      "teaches": "Designing a path for flexible material: the web's height and centre line are fixed by the roll and the peel nose, and the roll cradle, guide rails and sensor all hang from those, so changing the label width moves only X positions and the feed path and the sensor's optical axis stay where they were.",
+      "use_for": [
+        "flexible-material-feed",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention).",
+      "related": [
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "smart-sensor-node",
+        "desktop-bluetooth-speaker",
+        "modular-drawer-unit"
+      ],
+      "tags": [
+        "label dispenser",
+        "peel",
+        "label roll",
+        "slot sensor",
+        "gap sensor",
+        "feed path",
+        "spindle",
+        "guide",
+        "web",
+        "flexible material",
+        "assembly",
+        "exploded",
+        "subassemblies"
+      ],
+      "interfaces": [
+        "Roll cradle journals in open-top U slots in the base cheeks (location); the roll's weight holds them down",
+        "Flange cap on the spindle's right end by its bore (location), one M3 x 10 into an insert in the spindle's end (retention)",
+        "Sensor in a pocket (location), held by the clamp with two M3 x 8 into inserts in the bracket; a hook stops it sliding out toward the web",
+        "Sensor bracket on the base, two M3 x 8 into inserts through its foot",
+        "Feed guide on the base, two M3 x 8 into inserts through its feet; rails set guide_clear from the web",
+        "Peel plate on the base, two M3 x 8 into inserts through deep counterbores"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.line closed polyline",
+        "sketch.slot.center_to_center",
+        "sketch.circle.center",
+        "solid.extrude new body, join and cut",
+        "solid.extrude direction negative and symmetric",
+        "solid.hole simple and counterbore",
+        "parts.insert with at, and with point and direction",
+        "solid.move (exploded build and assembly-path test)",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/desktop-label-dispenser",
+      "parameters": [
+        "lab_w",
+        "liner_m",
+        "roll_od",
+        "core_fit",
+        "side_clear",
+        "guide_clear",
+        "edge_gap",
+        "peel_r",
+        "peel_gap",
+        "mount_clear",
+        "wall"
+      ]
+    },
+    {
       "id": "device-stand",
       "name": "Device stand",
       "summary": "A phone or small tablet stand with a front lip, a slanted back support at a set lean angle, a rear leg with a weight-saving window, and a cable notch through the lip.",
