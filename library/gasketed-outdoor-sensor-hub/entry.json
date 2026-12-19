@@ -1,0 +1,583 @@
+{
+  "id": "gasketed-outdoor-sensor-hub",
+  "name": "Gasketed outdoor sensor hub",
+  "summary": "A printed sensor housing that seals its lid on a 3.53 mm silicone cord: a box with a flanged rim carrying the gasket channel, a lid located by a lip inside the cavity and screwed through ears outside the seal line, an M16 x 1.5 cable gland in one end wall, and a removable sensor tray on four floor pillars.",
+  "teaches": "Keeping a seal's section when the housing is resized: the gasket channel and its two lands are offsets from the cavity wall, with depth and width taken from a face-seal gland table for the cord, and the lands are the lid's compression stops, so the cord is squeezed by the same 0.888 mm at any size. Also: lid screws outside the seal line, a lip that locates the lid separately from the screws that hold it, and a gland placed from the floor so resizing moves it with its wall.",
+  "use_for": [
+    "sensor-product",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Draw the seal channel, its lands and the lid's lip as offsets from one cavity outline, take channel depth and width from a gland table for the cord you buy, let the lid bottom out on the lands, put the fasteners outside the seal, and check the squeeze as the overlap of a cord envelope with the lid at several sizes.",
+  "related": [
+    "box-with-lift-off-lid",
+    "screw-and-insert-bosses",
+    "smart-sensor-node",
+    "electronics-enclosure",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "outdoor",
+    "enclosure",
+    "gasket",
+    "o-ring cord",
+    "face seal",
+    "seal channel",
+    "compression stop",
+    "cable gland",
+    "m16",
+    "lock nut",
+    "sensor tray",
+    "removable tray",
+    "lid lip",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Lid on the rim: located by its lip inside the cavity (lip_clear), held by four M3 x 10 through ears into inserts in the box's ears, outside the seal",
+    "Seal: 0.139 in silicone cord in a 4.953 x 2.642 mm channel in the rim top; the lid bears on the rim's two lands, squeezing the cord 0.888 mm (25.2%)",
+    "Cable gland: LAPP SKINTOP ST-M 16 x 1.5 through a 16.3 mm hole in the 3 mm +X wall, gl_z above the floor, with its GMP-GL-M lock nut inside",
+    "Tray on four floor pillars: four M3 x 8 into pillar inserts",
+    "Sensor board on the tray: four M2.5 x 6 into M2.5 inserts in bosses at bp_x x bp_y"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.rounded nested pairs (rim flange, gasket channel and lid lip as rings)",
+    "solid.extrude join and cut",
+    "solid.hole simple, along -X for the gland",
+    "solid.move translate (exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "in_l",
+      "default": 100.0,
+      "min": 80.0,
+      "max": 160.0,
+      "unit": "mm",
+      "purpose": "Cavity length along X.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "in_w",
+      "default": 70.0,
+      "min": 60.0,
+      "max": 120.0,
+      "unit": "mm",
+      "purpose": "Cavity width along Y.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "in_h",
+      "default": 50.0,
+      "min": 45.0,
+      "max": 90.0,
+      "unit": "mm",
+      "purpose": "Cavity depth, floor top to rim top.",
+      "source": "Proposed default; 45 mm keeps the gland's hex below the rim flange"
+    },
+    {
+      "name": "floor_t",
+      "default": 3.0,
+      "min": 3.0,
+      "max": 5.0,
+      "unit": "mm",
+      "purpose": "Floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "land",
+      "default": 2.0,
+      "min": 2.0,
+      "max": 3.0,
+      "unit": "mm",
+      "purpose": "Rim land each side of the gasket channel: the lid's compression stops.",
+      "source": "Proposed; at least the inserts' 1.6 mm minimum wall"
+    },
+    {
+      "name": "rim_h",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Height of the rim flange below its top.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lid_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Lid plate thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_h",
+      "default": 3.0,
+      "min": 3.0,
+      "max": 5.0,
+      "unit": "mm",
+      "purpose": "Depth of the lid's locating lip inside the cavity.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lip_clear",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap from the lid's lip to the cavity wall.",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "tray_z",
+      "default": 8.0,
+      "min": 8.0,
+      "max": 12.0,
+      "unit": "mm",
+      "purpose": "Pillar height: the tray's underside above the floor.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tray_t",
+      "default": 3.0,
+      "min": 3.0,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Tray thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bp_x",
+      "default": 40.0,
+      "min": 20.0,
+      "max": 50.0,
+      "unit": "mm",
+      "purpose": "Board hole spacing along X on the tray (set to your sensor board).",
+      "source": "Proposed: set to the sensor board's mounting holes"
+    },
+    {
+      "name": "bp_y",
+      "default": 25.0,
+      "min": 15.0,
+      "max": 30.0,
+      "unit": "mm",
+      "purpose": "Board hole spacing along Y on the tray (set to your sensor board).",
+      "source": "Proposed: set to the sensor board's mounting holes"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Box",
+      "volume_mm3": 91834.672,
+      "bbox_min": [
+        -58.953,
+        -53.953,
+        0
+      ],
+      "bbox_max": [
+        58.953,
+        53.953,
+        53
+      ],
+      "note": "Defaults. Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Lid",
+      "volume_mm3": 44394.765,
+      "bbox_min": [
+        -58.953,
+        -53.953,
+        50
+      ],
+      "bbox_max": [
+        58.953,
+        53.953,
+        57
+      ],
+      "note": "Defaults. Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Tray",
+      "volume_mm3": 16510.165,
+      "bbox_min": [
+        -48.0,
+        -33.0,
+        11
+      ],
+      "bbox_max": [
+        32.0,
+        33.0,
+        19
+      ],
+      "note": "Defaults. Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm",
+        "floor_t": "5 mm",
+        "land": "3 mm",
+        "rim_h": "10 mm",
+        "lid_t": "6 mm",
+        "lip_h": "5 mm",
+        "lip_clear": "0.5 mm",
+        "tray_z": "12 mm",
+        "tray_t": "4 mm",
+        "bp_x": "50 mm",
+        "bp_y": "30 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 300719.42,
+      "bbox_min": [
+        -90.953,
+        -80.953,
+        0
+      ],
+      "bbox_max": [
+        90.953,
+        80.953,
+        95.0
+      ],
+      "note": "Every parameter at its maximum. Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm",
+        "floor_t": "5 mm",
+        "land": "3 mm",
+        "rim_h": "10 mm",
+        "lid_t": "6 mm",
+        "lip_h": "5 mm",
+        "lip_clear": "0.5 mm",
+        "tray_z": "12 mm",
+        "tray_t": "4 mm",
+        "bp_x": "50 mm",
+        "bp_y": "30 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 161465.9,
+      "bbox_min": [
+        -90.953,
+        -80.953,
+        90.0
+      ],
+      "bbox_max": [
+        90.953,
+        80.953,
+        101.0
+      ],
+      "note": "Every parameter at its maximum. Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm",
+        "floor_t": "5 mm",
+        "land": "3 mm",
+        "rim_h": "10 mm",
+        "lid_t": "6 mm",
+        "lip_h": "5 mm",
+        "lip_clear": "0.5 mm",
+        "tray_z": "12 mm",
+        "tray_t": "4 mm",
+        "bp_x": "50 mm",
+        "bp_y": "30 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 65593.848,
+      "bbox_min": [
+        -78.0,
+        -58.0,
+        17.0
+      ],
+      "bbox_max": [
+        62.0,
+        58.0,
+        26.0
+      ],
+      "note": "Every parameter at its maximum. Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm",
+        "floor_t": "3 mm",
+        "land": "2 mm",
+        "rim_h": "8 mm",
+        "lid_t": "4 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.2 mm",
+        "tray_z": "8 mm",
+        "tray_t": "3 mm",
+        "bp_x": "20 mm",
+        "bp_y": "15 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 69435.523,
+      "bbox_min": [
+        -48.953,
+        -48.953,
+        0
+      ],
+      "bbox_max": [
+        48.953,
+        48.953,
+        48.0
+      ],
+      "note": "Every parameter at its minimum. Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm",
+        "floor_t": "3 mm",
+        "land": "2 mm",
+        "rim_h": "8 mm",
+        "lid_t": "4 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.2 mm",
+        "tray_z": "8 mm",
+        "tray_t": "3 mm",
+        "bp_x": "20 mm",
+        "bp_y": "15 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 33089.815,
+      "bbox_min": [
+        -48.953,
+        -48.953,
+        45.0
+      ],
+      "bbox_max": [
+        48.953,
+        48.953,
+        52.0
+      ],
+      "note": "Every parameter at its minimum. Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm",
+        "floor_t": "3 mm",
+        "land": "2 mm",
+        "rim_h": "8 mm",
+        "lid_t": "4 mm",
+        "lip_h": "3 mm",
+        "lip_clear": "0.2 mm",
+        "tray_z": "8 mm",
+        "tray_t": "3 mm",
+        "bp_x": "20 mm",
+        "bp_y": "15 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 10750.165,
+      "bbox_min": [
+        -38.0,
+        -28.0,
+        11.0
+      ],
+      "bbox_max": [
+        22.0,
+        28.0,
+        19.0
+      ],
+      "note": "Every parameter at its minimum. Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 69435.523,
+      "bbox_min": [
+        -48.953,
+        -48.953,
+        0
+      ],
+      "bbox_max": [
+        48.953,
+        48.953,
+        48
+      ],
+      "note": "Resize test, before: 80 x 60 x 45 cavity. Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 33086.045,
+      "bbox_min": [
+        -48.953,
+        -48.953,
+        45
+      ],
+      "bbox_max": [
+        48.953,
+        48.953,
+        52
+      ],
+      "note": "Resize test, before: 80 x 60 x 45 cavity. Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "80 mm",
+        "in_w": "60 mm",
+        "in_h": "45 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 10750.165,
+      "bbox_min": [
+        -38.0,
+        -28.0,
+        11
+      ],
+      "bbox_max": [
+        22.0,
+        28.0,
+        19
+      ],
+      "note": "Resize test, before: 80 x 60 x 45 cavity. Tray: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm"
+      },
+      "body": "Box",
+      "volume_mm3": 238107.937,
+      "bbox_min": [
+        -88.953,
+        -78.953,
+        0
+      ],
+      "bbox_max": [
+        88.953,
+        78.953,
+        93
+      ],
+      "note": "Resize test, after: 160 x 120 x 90 cavity. Box: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm"
+      },
+      "body": "Lid",
+      "volume_mm3": 102393.405,
+      "bbox_min": [
+        -88.953,
+        -78.953,
+        90
+      ],
+      "bbox_max": [
+        88.953,
+        78.953,
+        97
+      ],
+      "note": "Resize test, after: 160 x 120 x 90 cavity. Lid: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "in_l": "160 mm",
+        "in_w": "120 mm",
+        "in_h": "90 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 49390.165,
+      "bbox_min": [
+        -78.0,
+        -58.0,
+        11
+      ],
+      "bbox_max": [
+        62.0,
+        58.0,
+        19
+      ],
+      "note": "Resize test, after: 160 x 120 x 90 cavity. Tray: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Lid ears into the box's ears"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 4,
+      "role": "Tray to its pillars"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 8,
+      "role": "Four in the box's ears, four in the tray pillars"
+    },
+    {
+      "part": "m2.5x6-socket-head-screw",
+      "quantity": 4,
+      "role": "Sensor board to the tray's bosses"
+    },
+    {
+      "part": "m2.5x4-heat-set-insert",
+      "quantity": 4,
+      "role": "Tray bosses"
+    },
+    {
+      "part": "m16-cable-gland-skintop-st-m",
+      "quantity": 1,
+      "role": "Cable entry through the +X wall"
+    },
+    {
+      "part": "m16-gland-lock-nut",
+      "quantity": 1,
+      "role": "Inside the +X wall on the gland's thread"
+    },
+    {
+      "part": "0.139in-silicone-cord",
+      "quantity": 1,
+      "role": "Gasket, cut to the channel's centre-line length (about 358 mm at the defaults) and joined"
+    }
+  ],
+  "sources": [
+    "LAPP SKINTOP ST-M table (https://products.lappgroup.com/artno=53017030): M16 x 1.5, clamping range 4 to 10 mm, SW 19 mm, overall length 34.0 mm, thread length 8 mm (53111210 black, 53111010 grey)",
+    "LAPP T21 thread and installation dimensions for cable glands (https://t3.lappcdn.com/fileadmin/DAM/Miltronic_LV_LT_EE/testfolder/FAQ/T21_Thread_Dimensions_Tightening_Torque_Values_and_Dimensions_for_Cable_Glands.pdf): 16.3 mm for M16 x 1.5",
+    "LAPP SKINTOP GMP-GL-M lock nut (https://products.lappgroup.com/artno=53119000): M16 x 1.5, SW 22 mm (53119110 black)",
+    "Apple Rubber O-ring gland design for static seals (https://www.applerubber.com/src/pdf/table-a-static.pdf): cross-section 0.139 in, axial gland depth 0.100 to 0.108 in, groove width 0.195 in without backup rings",
+    "U.S. Plastic 101663 (https://www.usplastic.com/catalog/item.aspx?itemid=170373): 0.139 in silicone round cord, 70A",
+    "M3 and M2.5 screws and inserts from hardware/INVENTORY.md; M3 clearance 3.4 mm (ISO 273 normal)",
+    "Hash Define Electronics IP65 automotive electronics enclosure (https://www.hashdefineelectronics.com/ip65-automotive-electronics-enclosure/): used only as a reference for which parts a gasketed printed enclosure has (a lid, a main seal, a removable board carrier); no geometry or files taken from it",
+    "Assumed: lock nut thickness 5 mm (not listed by LAPP); the gland and nut checked as cylinders across their hex corners; the board hole pattern is a proposal to set to your board"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
