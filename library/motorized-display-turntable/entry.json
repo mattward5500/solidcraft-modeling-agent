@@ -1,0 +1,719 @@
+{
+  "id": "motorized-display-turntable",
+  "name": "Motorized display turntable",
+  "summary": "A slow display turntable: a NEMA 17 hangs under a motor mount on two posts of the base and drives a printed 14 tooth involute pinion on its D shaft, which turns a 70 tooth gear on a hub. The hub carries a 608 bearing in its underside and rides on a printed stub axle on the base's centre column; the platter lifts off the hub, located by a spigot and turned by a drive pin.",
+  "teaches": "Stacking an assembly so the part that changes most sits on top of everything that must not move: the platter rests on the hub above the gears, so its diameter and thickness change nothing in the gear mesh, the hub or the motor mount. Also: a printed involute gear pair drawn from computed points with backlash, checked through a full tooth pitch; a bearing carried in the turning part on a fixed stub axle, loaded only through its rings.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side.",
+  "related": [
+    "motorized-camera-slider",
+    "bearing-pillow-block",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "turntable",
+    "display",
+    "gear",
+    "spur gear",
+    "involute",
+    "pinion",
+    "nema 17",
+    "stepper",
+    "608 bearing",
+    "platter",
+    "removable",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "NEMA 17 under the motor mount: pilot boss in a 22.4 mm hole, four M3 x 8 into the motor's 31 mm square",
+    "Motor mount on two posts of the base: a 3 mm pin each, and an M3 x 10 each into an insert",
+    "Pinion on the motor's 5 mm D shaft: a D bore, press fit",
+    "608 in the hub's underside pocket; its bore on the base's stub axle; its inner ring on a 0.5 mm spacer on the centre column",
+    "Gear pair: module 1.5, 14 and 70 teeth, 63 mm centre distance, 0.1 mm backlash",
+    "Platter on the hub: a 20 mm spigot locates it, a 4 mm drive pin turns it, gravity holds it"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed (involute gear outlines from computed points)",
+    "sketch.arc.three_point (D bore)",
+    "solid.extrude join and cut",
+    "solid.hole simple",
+    "solid.move translate and rotate (exploded build, mesh check)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "platter_d",
+      "default": 160.0,
+      "min": 100.0,
+      "max": 250.0,
+      "unit": "mm",
+      "purpose": "Platter diameter.",
+      "source": "Platter test runs 100 to 250 mm"
+    },
+    {
+      "name": "platter_t",
+      "default": 6.0,
+      "min": 6.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Platter thickness: 3 mm of skin over the spigot pocket at the least.",
+      "source": "Platter test's after case is 10 mm"
+    },
+    {
+      "name": "base_w",
+      "default": 150.0,
+      "min": 120.0,
+      "max": 200.0,
+      "unit": "mm",
+      "purpose": "Base floor size across Y, and its -X half-length.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "floor_t",
+      "default": 4.0,
+      "min": 3.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Base floor thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "mp_t",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Motor mount plate thickness.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "brg_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap round the 608 in the hub's pocket (a snug push fit).",
+      "source": "Set from fit-test-coupon (snug fit)"
+    },
+    {
+      "name": "axle_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap between the stub axle and the 608's bore.",
+      "source": "Set from fit-test-coupon (snug fit in the 608's 8 mm bore)"
+    },
+    {
+      "name": "shaft_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Gap round the motor's D shaft in the pinion (a press fit).",
+      "source": "Set from fit-test-coupon (press fit)"
+    },
+    {
+      "name": "spig_clear",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round the hub's spigot in the platter.",
+      "source": "Set from fit-test-coupon (sliding fit)"
+    },
+    {
+      "name": "pin_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Radial gap round each locating pin: the platter's drive pin and the motor mount's pins.",
+      "source": "Set from fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 146002.242,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        0
+      ],
+      "bbox_max": [
+        90.0,
+        75.0,
+        62.5
+      ],
+      "note": "Defaults. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Motor Mount",
+      "volume_mm3": 11013.14,
+      "bbox_min": [
+        40.0,
+        -35.0,
+        40
+      ],
+      "bbox_max": [
+        86.0,
+        35.0,
+        44
+      ],
+      "note": "Defaults. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Pinion",
+      "volume_mm3": 3953.53,
+      "bbox_min": [
+        51.213,
+        -12.0,
+        45
+      ],
+      "bbox_max": [
+        74.787,
+        12.0,
+        64
+      ],
+      "note": "Defaults. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Hub",
+      "volume_mm3": 68333.462,
+      "bbox_min": [
+        -54.0,
+        -53.967,
+        56
+      ],
+      "bbox_max": [
+        54.0,
+        53.967,
+        68.5
+      ],
+      "note": "Defaults. Hub: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Platter",
+      "volume_mm3": 119620.578,
+      "bbox_min": [
+        -80.0,
+        -80.0,
+        66
+      ],
+      "bbox_max": [
+        80.0,
+        80.0,
+        72
+      ],
+      "note": "Defaults. Platter: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm",
+        "base_w": "200 mm",
+        "floor_t": "6 mm",
+        "mp_t": "6 mm",
+        "brg_clear": "0.15 mm",
+        "axle_clear": "0.15 mm",
+        "shaft_clear": "0.15 mm",
+        "spig_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 286986.314,
+      "bbox_min": [
+        -100.0,
+        -100.0,
+        0
+      ],
+      "bbox_max": [
+        100.0,
+        100.0,
+        64.5
+      ],
+      "note": "Every parameter at its maximum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm",
+        "base_w": "200 mm",
+        "floor_t": "6 mm",
+        "mp_t": "6 mm",
+        "brg_clear": "0.15 mm",
+        "axle_clear": "0.15 mm",
+        "shaft_clear": "0.15 mm",
+        "spig_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 16506.515,
+      "bbox_min": [
+        40.0,
+        -35.0,
+        42.0
+      ],
+      "bbox_max": [
+        86.0,
+        35.0,
+        48.0
+      ],
+      "note": "Every parameter at its maximum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm",
+        "base_w": "200 mm",
+        "floor_t": "6 mm",
+        "mp_t": "6 mm",
+        "brg_clear": "0.15 mm",
+        "axle_clear": "0.15 mm",
+        "shaft_clear": "0.15 mm",
+        "spig_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 3657.036,
+      "bbox_min": [
+        51.213,
+        -12.0,
+        49.0
+      ],
+      "bbox_max": [
+        74.787,
+        12.0,
+        66.0
+      ],
+      "note": "Every parameter at its maximum. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm",
+        "base_w": "200 mm",
+        "floor_t": "6 mm",
+        "mp_t": "6 mm",
+        "brg_clear": "0.15 mm",
+        "axle_clear": "0.15 mm",
+        "shaft_clear": "0.15 mm",
+        "spig_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Hub",
+      "volume_mm3": 68284.642,
+      "bbox_min": [
+        -54.0,
+        -53.967,
+        58.0
+      ],
+      "bbox_max": [
+        54.0,
+        53.967,
+        70.5
+      ],
+      "note": "Every parameter at its maximum. Hub: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm",
+        "base_w": "200 mm",
+        "floor_t": "6 mm",
+        "mp_t": "6 mm",
+        "brg_clear": "0.15 mm",
+        "axle_clear": "0.15 mm",
+        "shaft_clear": "0.15 mm",
+        "spig_clear": "0.3 mm",
+        "pin_clear": "0.3 mm"
+      },
+      "body": "Platter",
+      "volume_mm3": 489824.365,
+      "bbox_min": [
+        -125.0,
+        -125.0,
+        68.0
+      ],
+      "bbox_max": [
+        125.0,
+        125.0,
+        78.0
+      ],
+      "note": "Every parameter at its maximum. Platter: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm",
+        "platter_t": "6 mm",
+        "base_w": "120 mm",
+        "floor_t": "3 mm",
+        "mp_t": "4 mm",
+        "brg_clear": "0 mm",
+        "axle_clear": "0 mm",
+        "shaft_clear": "0 mm",
+        "spig_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 101010.359,
+      "bbox_min": [
+        -60.0,
+        -60.0,
+        0
+      ],
+      "bbox_max": [
+        90.0,
+        60.0,
+        61.5
+      ],
+      "note": "Every parameter at its minimum. Base: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm",
+        "platter_t": "6 mm",
+        "base_w": "120 mm",
+        "floor_t": "3 mm",
+        "mp_t": "4 mm",
+        "brg_clear": "0 mm",
+        "axle_clear": "0 mm",
+        "shaft_clear": "0 mm",
+        "spig_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 11021.434,
+      "bbox_min": [
+        40.0,
+        -35.0,
+        39.0
+      ],
+      "bbox_max": [
+        86.0,
+        35.0,
+        43.0
+      ],
+      "note": "Every parameter at its minimum. Motor Mount: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm",
+        "platter_t": "6 mm",
+        "base_w": "120 mm",
+        "floor_t": "3 mm",
+        "mp_t": "4 mm",
+        "brg_clear": "0 mm",
+        "axle_clear": "0 mm",
+        "shaft_clear": "0 mm",
+        "spig_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 3968.397,
+      "bbox_min": [
+        51.213,
+        -12.0,
+        44.0
+      ],
+      "bbox_max": [
+        74.787,
+        12.0,
+        63.0
+      ],
+      "note": "Every parameter at its minimum. Pinion: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm",
+        "platter_t": "6 mm",
+        "base_w": "120 mm",
+        "floor_t": "3 mm",
+        "mp_t": "4 mm",
+        "brg_clear": "0 mm",
+        "axle_clear": "0 mm",
+        "shaft_clear": "0 mm",
+        "spig_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Hub",
+      "volume_mm3": 68357.708,
+      "bbox_min": [
+        -54.0,
+        -53.967,
+        55.0
+      ],
+      "bbox_max": [
+        54.0,
+        53.967,
+        67.5
+      ],
+      "note": "Every parameter at its minimum. Hub: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm",
+        "platter_t": "6 mm",
+        "base_w": "120 mm",
+        "floor_t": "3 mm",
+        "mp_t": "4 mm",
+        "brg_clear": "0 mm",
+        "axle_clear": "0 mm",
+        "shaft_clear": "0 mm",
+        "spig_clear": "0.1 mm",
+        "pin_clear": "0.1 mm"
+      },
+      "body": "Platter",
+      "volume_mm3": 46120.905,
+      "bbox_min": [
+        -50.0,
+        -50.0,
+        65.0
+      ],
+      "bbox_max": [
+        50.0,
+        50.0,
+        71.0
+      ],
+      "note": "Every parameter at its minimum. Platter: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 146002.242,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        0
+      ],
+      "bbox_max": [
+        90.0,
+        75.0,
+        62.5
+      ],
+      "note": "Platter test, before: platter_d 100 mm. Base: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 11013.14,
+      "bbox_min": [
+        40.0,
+        -35.0,
+        40
+      ],
+      "bbox_max": [
+        86.0,
+        35.0,
+        44
+      ],
+      "note": "Platter test, before: platter_d 100 mm. Motor Mount: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 3953.53,
+      "bbox_min": [
+        51.213,
+        -12.0,
+        45
+      ],
+      "bbox_max": [
+        74.787,
+        12.0,
+        64
+      ],
+      "note": "Platter test, before: platter_d 100 mm. Pinion: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm"
+      },
+      "body": "Hub",
+      "volume_mm3": 68333.462,
+      "bbox_min": [
+        -54.0,
+        -53.967,
+        56
+      ],
+      "bbox_max": [
+        54.0,
+        53.967,
+        68.5
+      ],
+      "note": "Platter test, before: platter_d 100 mm. Hub: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "100 mm"
+      },
+      "body": "Platter",
+      "volume_mm3": 46107.31,
+      "bbox_min": [
+        -50.0,
+        -50.0,
+        66
+      ],
+      "bbox_max": [
+        50.0,
+        50.0,
+        72
+      ],
+      "note": "Platter test, before: platter_d 100 mm. Platter: volume and box worked by hand (hand.py)."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 146002.242,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        0
+      ],
+      "bbox_max": [
+        90.0,
+        75.0,
+        62.5
+      ],
+      "note": "Platter test, after: platter_d 250 mm and platter_t 10 mm. Base: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm"
+      },
+      "body": "Motor Mount",
+      "volume_mm3": 11013.14,
+      "bbox_min": [
+        40.0,
+        -35.0,
+        40
+      ],
+      "bbox_max": [
+        86.0,
+        35.0,
+        44
+      ],
+      "note": "Platter test, after: platter_d 250 mm and platter_t 10 mm. Motor Mount: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm"
+      },
+      "body": "Pinion",
+      "volume_mm3": 3953.53,
+      "bbox_min": [
+        51.213,
+        -12.0,
+        45
+      ],
+      "bbox_max": [
+        74.787,
+        12.0,
+        64
+      ],
+      "note": "Platter test, after: platter_d 250 mm and platter_t 10 mm. Pinion: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm"
+      },
+      "body": "Hub",
+      "volume_mm3": 68333.462,
+      "bbox_min": [
+        -54.0,
+        -53.967,
+        56
+      ],
+      "bbox_max": [
+        54.0,
+        53.967,
+        68.5
+      ],
+      "note": "Platter test, after: platter_d 250 mm and platter_t 10 mm. Hub: volume and box worked by hand (hand.py). Identical to the defaults: the gear mesh and the motor mount don't move."
+    },
+    {
+      "case": {
+        "platter_d": "250 mm",
+        "platter_t": "10 mm"
+      },
+      "body": "Platter",
+      "volume_mm3": 489857.272,
+      "bbox_min": [
+        -125.0,
+        -125.0,
+        66
+      ],
+      "bbox_max": [
+        125.0,
+        125.0,
+        76.0
+      ],
+      "note": "Platter test, after: platter_d 250 mm and platter_t 10 mm. Platter: volume and box worked by hand (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 1,
+      "role": "Hub bearing"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 4,
+      "role": "Motor to the motor mount"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Motor mount to the base's posts"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "In the base's posts"
+    }
+  ],
+  "sources": [
+    "Adafruit 324 NEMA 17 (https://www.adafruit.com/product/324): 42 mm square, M3 holes on a 31 mm square, 5 mm x 24 mm shaft, as motorized-camera-slider",
+    "608 bearing and M3 hardware from hardware/INVENTORY.md; the bearing's inner ring shoulder (11.2 mm) sets the spacer",
+    "Gear geometry: standard involute spur gears, 20 degree pressure angle, addendum 1 module, dedendum 1.25 module; outlines computed in gear.py",
+    "Assumed: motor body 34 mm long and pilot boss 22 mm (as motorized-camera-slider); a 0.5 mm flat on the shaft (4.5 mm across it)",
+    "Untested: printed gear wear and noise, the pinion's press fit on the D shaft, platter deflection under load"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

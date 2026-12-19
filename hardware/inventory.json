@@ -345,6 +345,172 @@
         }
       ],
       "cad_file": "hardware/cad/lawson-91105.step"
+    },
+    {
+      "id": "m4x16-socket-head-screw",
+      "name": "M4 x 16 mm socket head cap screw, A2 stainless",
+      "category": "screw",
+      "standard": "ISO 4762 / DIN 912",
+      "specs": {
+        "thread": "M4 x 0.7 coarse",
+        "length_mm": 16,
+        "head_diameter_mm": 7.0,
+        "head_height_mm": 4.0,
+        "drive": "3 mm hex socket"
+      },
+      "in_model_as": "SolidCraft standard part: parts.insert family socket_head_cap_screw, size M4, length 16",
+      "suppliers": [
+        {
+          "supplier": "Accu",
+          "part_number": "SSCF-M4-16-A2",
+          "url": "https://accu-components.com/us/metric-cap-head-screws/3841-SSCF-M4-16-A2",
+          "note": "head dimensions are the ISO 4762 values for M4 (not read off the supplier page)"
+        }
+      ],
+      "cad_file": "hardware/cad/SSCF-M4-16-A2.step"
+    },
+    {
+      "id": "adafruit-4543-bar-load-cell",
+      "name": "Adafruit 4543 strain gauge load cell, 4 wires, 20 kg (bar type)",
+      "category": "sensor",
+      "standard": "none (maker's drawing)",
+      "specs": {
+        "size_mm": "75 x 12.7 x 12.7 (drawing: 75 +/- 0.15)",
+        "mounting_holes": "4 x M4: two at each end 10 mm apart, the pairs 44 mm apart (drawing); 5.5 mm from each end (derived: (75 - 44 - 2 x 10) / 2)",
+        "capacity": "20 kg on the product page; the drawing's spec list says 1 to 10 kg",
+        "output": "1.0 +/- 0.1 mV/V, 1000 +/- 10 ohm (drawing)",
+        "wires": "4, 200 mm"
+      },
+      "in_model_as": "Reference body 'Ref Load Cell': a 75 x 12.7 x 12.7 bar with its four 4 mm mounting holes; the sensing cut-outs, strain gauge patch and wires are not modelled (library/compact-bench-scale)",
+      "suppliers": [
+        {
+          "supplier": "Adafruit",
+          "part_number": "4543",
+          "url": "https://www.adafruit.com/product/4543",
+          "note": "dimensions from the product page and from its diagram https://cdn-shop.adafruit.com/product-files/4543/4543_diagram.jpg"
+        }
+      ],
+      "cad_file": "hardware/cad/adafruit-4543.step"
+    },
+    {
+      "id": "adafruit-4538-nau7802-breakout",
+      "name": "Adafruit 4538 NAU7802 24-bit ADC breakout (STEMMA QT / Qwiic)",
+      "category": "electronics",
+      "standard": "none (maker's fab print)",
+      "specs": {
+        "board_mm": "25.4 x 22.86 (1.00 x 0.90 in, Rev C fab print)",
+        "mounting_holes": "2, 20.32 mm apart (0.8 in), 2.54 mm from the top edge, drill size not given",
+        "thickness": "4.5 mm overall with connector (product page)",
+        "interface": "I2C, fixed address"
+      },
+      "in_model_as": "Reference bodies 'Ref NAU7802 Board' (plate with two 2.7 mm holes, an assumed size) and 'Ref NAU7802 Keepout' (a block over the middle of the board up to the 4.5 mm overall height); not the real component layout (library/compact-bench-scale)",
+      "suppliers": [
+        {
+          "supplier": "Adafruit",
+          "part_number": "4538",
+          "url": "https://www.adafruit.com/product/4538",
+          "note": "fab print https://learn.adafruit.com/assets/137926; 3D model and PCB files https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4538%20NAU7802"
+        }
+      ],
+      "cad_file": "hardware/cad/adafruit-4538.step"
+    },
+    {
+      "id": "p75-b1-pogo-pin",
+      "name": "P75-B1 spring-loaded test probe (pogo pin), needle head",
+      "category": "probe",
+      "standard": "none (seller's listing)",
+      "specs": {
+        "barrel_diameter_mm": 1.0,
+        "contact_head_diameter_mm": 0.7,
+        "length_free_mm": 16,
+        "length_compressed_mm": 13,
+        "stroke_mm": "3, derived from the two lengths (the listing does not state it)",
+        "tip": "needle head",
+        "barrel_length_mm": "not on the listing: measure"
+      },
+      "in_model_as": "Reference bodies 'Ref Probe A' to 'D': a 1 mm barrel with a 0.7 mm head, at the working compression; the barrel length (12.5 mm) is an assumption to measure (library/quick-change-pcb-test-fixture)",
+      "suppliers": [
+        {
+          "supplier": "Adafruit",
+          "part_number": "2430",
+          "url": "https://www.adafruit.com/products/2430",
+          "note": "10-pack; body 1.0 mm, head 0.7 mm, 16 mm long free and 13 mm compressed"
+        }
+      ],
+      "cad_file": "hardware/cad/adafruit-2430.step"
+    },
+    {
+      "id": "m16-cable-gland-skintop-st-m",
+      "name": "LAPP SKINTOP ST-M 16 x 1.5 polyamide cable gland",
+      "category": "cable gland",
+      "standard": "none (maker's table); metric thread M16 x 1.5",
+      "specs": {
+        "thread": "M16 x 1.5",
+        "clamping_range_mm": "4 to 10",
+        "width_across_flats_mm": 19,
+        "overall_length_mm": 34.0,
+        "thread_length_mm": 8,
+        "hole_diameter_mm": 16.3
+      },
+      "in_model_as": "Not modelled as a body: sized as the 16.3 mm hole in a 3 mm wall (library/gasketed-outdoor-sensor-hub); its 19 mm hex is checked as a 21.94 mm cylinder outside the wall",
+      "suppliers": [
+        {
+          "supplier": "LAPP",
+          "part_number": "53111210",
+          "url": "https://products.lappgroup.com/artno=53017030",
+          "note": "SKINTOP ST-M table: M16 x 1.5, clamping 4 to 10 mm, SW 19, overall length 34.0, thread length 8 (black 53111210, grey 53111010)"
+        },
+        {
+          "supplier": "LAPP",
+          "part_number": "T21 installation table",
+          "url": "https://t3.lappcdn.com/fileadmin/DAM/Miltronic_LV_LT_EE/testfolder/FAQ/T21_Thread_Dimensions_Tightening_Torque_Values_and_Dimensions_for_Cable_Glands.pdf",
+          "note": "source of the 16.3 mm hole for M16 x 1.5"
+        }
+      ],
+      "cad_file": "hardware/cad/lapp-53111210.step"
+    },
+    {
+      "id": "m16-gland-lock-nut",
+      "name": "LAPP SKINTOP GMP-GL-M 16 x 1.5 polyamide lock nut",
+      "category": "nut",
+      "standard": "none (maker's table); metric thread M16 x 1.5",
+      "specs": {
+        "thread": "M16 x 1.5",
+        "width_across_flats_mm": 22,
+        "thickness_mm": "not listed (5 mm assumed)"
+      },
+      "in_model_as": "Not modelled as a body: checked as a 25.4 mm (across corners) x 5 mm cylinder inside the gland wall (library/gasketed-outdoor-sensor-hub)",
+      "suppliers": [
+        {
+          "supplier": "LAPP",
+          "part_number": "53119110",
+          "url": "https://products.lappgroup.com/artno=53119000",
+          "note": "M16 x 1.5, SW 22 (black 53119110, grey 53119010)"
+        }
+      ],
+      "cad_file": "hardware/cad/lapp-53119110.step"
+    },
+    {
+      "id": "0.139in-silicone-cord",
+      "name": "0.139 in (3.53 mm) round silicone cord, 70A",
+      "category": "seal",
+      "standard": "none (cord stock; cross-section of AS568 2-xxx O-rings)",
+      "specs": {
+        "diameter_mm": 3.53,
+        "diameter_in": 0.139,
+        "material": "silicone, Shore 70A",
+        "length": "5 ft"
+      },
+      "in_model_as": "Not modelled as a body: sized as the gasket channel; checked as a 3.53 mm square envelope in it (library/gasketed-outdoor-sensor-hub)",
+      "suppliers": [
+        {
+          "supplier": "U.S. Plastic",
+          "part_number": "101663",
+          "url": "https://www.usplastic.com/catalog/item.aspx?itemid=170373",
+          "note": "0.139 in red food-grade silicone round cord, 70A, 5 ft (maker part ZUSA-RC-1042)"
+        }
+      ],
+      "cad_file": "hardware/cad/usplastic-101663.step"
     }
   ]
 }

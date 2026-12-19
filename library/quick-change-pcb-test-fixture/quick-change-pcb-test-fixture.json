@@ -1,0 +1,4404 @@
+{
+  "format": "solidcraft/95",
+  "name": "quick-change-pcb-test-fixture",
+  "units": "mm",
+  "params": [
+    {
+      "name": "board_l",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Board length (X). Range 30 to 44 mm. Board A default; board B is 30.",
+      "model": false
+    },
+    {
+      "name": "board_w",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Board width (Y). Range 20 to 32 mm. Board B is 20.",
+      "model": false
+    },
+    {
+      "name": "pcb_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Board thickness. Range 0.8 to 2.4 mm (the nest floor is 5 - pcb_t thick). Board B is 1.0.",
+      "model": false
+    },
+    {
+      "name": "pad_a_x",
+      "expr": "-13 mm",
+      "unit": "mm",
+      "comment": "Pad A X from the board's centre, which is also probe A's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "model": false
+    },
+    {
+      "name": "pad_a_y",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Pad A Y from the board's centre, also probe A's Y. Range 3 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_b_x",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "Pad B X from the board's centre, which is also probe B's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "model": false
+    },
+    {
+      "name": "pad_b_y",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Pad B Y from the board's centre, also probe B's Y. Range 3 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_c_x",
+      "expr": "-13 mm",
+      "unit": "mm",
+      "comment": "Pad C X from the board's centre, which is also probe C's X. Range -13 to -3 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "model": false
+    },
+    {
+      "name": "pad_c_y",
+      "expr": "-8 mm",
+      "unit": "mm",
+      "comment": "Pad C Y from the board's centre, also probe C's Y. Range -8 to -3 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_d_x",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "Pad D X from the board's centre, which is also probe D's X. Range 3 to 13 mm (its own quadrant, at least 3 mm from the centre lines, so pads stay apart and 0.75 mm in from the edge of the smallest board).",
+      "model": false
+    },
+    {
+      "name": "pad_d_y",
+      "expr": "-8 mm",
+      "unit": "mm",
+      "comment": "Pad D Y from the board's centre, also probe D's Y. Range -8 to -3 mm.",
+      "model": false
+    },
+    {
+      "name": "pad_d",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Test pad diameter. Range 2 to 4 mm. Must be at least head_d + 2 x pos_err (see the margin check in the README).",
+      "model": false
+    },
+    {
+      "name": "cu_t",
+      "expr": "0.035 mm",
+      "unit": "mm",
+      "comment": "Pad copper height above the board face (1 oz copper: assumed).",
+      "model": false
+    },
+    {
+      "name": "probe_free_len",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Cited: P75-B1 total length uncompressed (Adafruit product 2430).",
+      "model": false
+    },
+    {
+      "name": "probe_comp_len",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "Cited: P75-B1 total length compressed (Adafruit product 2430).",
+      "model": false
+    },
+    {
+      "name": "stroke",
+      "expr": "probe_free_len - probe_comp_len",
+      "unit": "mm",
+      "comment": "Derived: working stroke, 3 mm (the listing does not state it directly).",
+      "model": false
+    },
+    {
+      "name": "barrel_d",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Cited: P75-B1 body diameter (Adafruit product 2430).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "0.7 mm",
+      "unit": "mm",
+      "comment": "Cited: P75-B1 contact head diameter (Adafruit product 2430).",
+      "model": false
+    },
+    {
+      "name": "barrel_len",
+      "expr": "12.5 mm",
+      "unit": "mm",
+      "comment": "ASSUMED: barrel length, not on the listing. Measure with calipers; head_free follows.",
+      "model": false
+    },
+    {
+      "name": "head_free",
+      "expr": "probe_free_len - barrel_len",
+      "unit": "mm",
+      "comment": "Derived: plunger length out of the barrel when free, 3.5 mm.",
+      "model": false
+    },
+    {
+      "name": "c_lo",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: least compression accepted (contact force and board flatness margin).",
+      "model": false
+    },
+    {
+      "name": "c_hi",
+      "expr": "stroke - 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: largest compression accepted, leaves 0.5 mm before the plunger bottoms out.",
+      "model": false
+    },
+    {
+      "name": "c_nom",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Probe compression at the pads. Range 0.8 to 2.2 mm (inside c_lo to c_hi with margin for pcb_tol).",
+      "model": false
+    },
+    {
+      "name": "pcb_tol",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Board thickness tolerance. Range 0 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "b_below",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Barrel end below the plate's underside. Range 0.5 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "nest_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Clearance per side, nest in the base pocket. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "board_clear",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Clearance per side, board in the nest pocket. Range 0.15 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "peg_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Clearance per side, peg in the probe plate's hole. Take it from the fit-test-coupon. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "probe_clear",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Probe hole diameter over the barrel. Range 0 to 0.15 mm. The probe is held by friction and its wire: bench test.",
+      "model": false
+    },
+    {
+      "name": "nest_l",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Fixed: nest length (X), the same for every board.",
+      "model": false
+    },
+    {
+      "name": "nest_w",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed: nest width (Y), the same for every board.",
+      "model": false
+    },
+    {
+      "name": "seat_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: depth of the base pocket.",
+      "model": false
+    },
+    {
+      "name": "nest_up",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed: how far the nest's top stands above the base's top.",
+      "model": false
+    },
+    {
+      "name": "nest_t",
+      "expr": "seat_d + nest_up",
+      "unit": "mm",
+      "comment": "Derived: nest height.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: base plate thickness.",
+      "model": false
+    },
+    {
+      "name": "base_l",
+      "expr": "92 mm",
+      "unit": "mm",
+      "comment": "Fixed: base length (X).",
+      "model": false
+    },
+    {
+      "name": "base_w",
+      "expr": "72 mm",
+      "unit": "mm",
+      "comment": "Fixed: base width (Y).",
+      "model": false
+    },
+    {
+      "name": "stop_x",
+      "expr": "38 mm",
+      "unit": "mm",
+      "comment": "Fixed: stop pads and screws at +-stop_x (X).",
+      "model": false
+    },
+    {
+      "name": "stop_y",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Fixed: stop pads and screws at +-stop_y (Y).",
+      "model": false
+    },
+    {
+      "name": "stop_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed: stop pad diameter: insert 4 mm hole plus 2 mm wall each side.",
+      "model": false
+    },
+    {
+      "name": "peg_x",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed: locating pegs at +-peg_x on the X axis.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: peg diameter.",
+      "model": false
+    },
+    {
+      "name": "plate_l",
+      "expr": "86 mm",
+      "unit": "mm",
+      "comment": "Fixed: probe plate and clamp length (X).",
+      "model": false
+    },
+    {
+      "name": "plate_w",
+      "expr": "66 mm",
+      "unit": "mm",
+      "comment": "Fixed: probe plate and clamp width (Y).",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed: probe plate thickness, 5 x the probe's diameter to hold it upright.",
+      "model": false
+    },
+    {
+      "name": "clamp_t",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: clamp frame thickness (3.5 mm counterbore plus 1 mm).",
+      "model": false
+    },
+    {
+      "name": "win_l",
+      "expr": "52 mm",
+      "unit": "mm",
+      "comment": "Fixed: clamp window length (X), over the probes' tails.",
+      "model": false
+    },
+    {
+      "name": "win_w",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed: clamp window width (Y).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed: hole for the M3 x 5.7 heat-set insert (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_deep",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: insert hole depth.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed: M3 clearance hole.",
+      "model": false
+    },
+    {
+      "name": "cbore_d",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: counterbore for the M3 head, 5.5 mm plus 1 mm.",
+      "model": false
+    },
+    {
+      "name": "cbore_h",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed: counterbore depth, the 3 mm head plus 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "notch_w",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed: width of the two thumb notches that let the nest be lifted out.",
+      "model": false
+    },
+    {
+      "name": "z_pad",
+      "expr": "nest_up + cu_t",
+      "unit": "mm",
+      "comment": "Derived: Z of the pad tops, where the probe tips land. The board's face is flush with the nest's top.",
+      "model": false
+    },
+    {
+      "name": "tip_out",
+      "expr": "b_below + head_free",
+      "unit": "mm",
+      "comment": "Derived: how far a free plunger sticks out below the plate.",
+      "model": false
+    },
+    {
+      "name": "z_stop",
+      "expr": "z_pad - c_nom + tip_out",
+      "unit": "mm",
+      "comment": "Derived: Z of the stop pads' top and the probe plate's underside.",
+      "model": false
+    },
+    {
+      "name": "z_clamp",
+      "expr": "z_stop + plate_t",
+      "unit": "mm",
+      "comment": "Derived: Z of the plate's top and the clamp's underside.",
+      "model": false
+    },
+    {
+      "name": "z_screw",
+      "expr": "z_clamp + clamp_t - cbore_h",
+      "unit": "mm",
+      "comment": "Derived: Z of the screw head's seat in the counterbore.",
+      "model": false
+    },
+    {
+      "name": "peg_h",
+      "expr": "z_clamp - 0.5 mm",
+      "unit": "mm",
+      "comment": "Derived: peg height: it ends 0.5 mm below the plate's top, clear of the clamp.",
+      "model": false
+    },
+    {
+      "name": "hole_d",
+      "expr": "barrel_d + probe_clear",
+      "unit": "mm",
+      "comment": "Derived: probe hole diameter.",
+      "model": false
+    },
+    {
+      "name": "peg_hole_d",
+      "expr": "peg_d + 2*peg_clear",
+      "unit": "mm",
+      "comment": "Derived: peg hole diameter.",
+      "model": false
+    },
+    {
+      "name": "pos_err",
+      "expr": "nest_clear + board_clear + peg_clear + probe_clear/2",
+      "unit": "mm",
+      "comment": "Derived: worst-case offset of a probe from its pad's centre along one axis.",
+      "model": false
+    },
+    {
+      "name": "d8",
+      "expr": "stop_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d9",
+      "expr": "stop_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "stop_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d11",
+      "expr": "stop_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "peg_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "peg_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d52",
+      "expr": "pad_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d55",
+      "expr": "pad_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d58",
+      "expr": "pad_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d61",
+      "expr": "pad_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d86",
+      "expr": "barrel_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d89",
+      "expr": "head_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d92",
+      "expr": "barrel_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d95",
+      "expr": "head_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d98",
+      "expr": "barrel_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d101",
+      "expr": "head_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d104",
+      "expr": "barrel_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d107",
+      "expr": "head_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Outline",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-base_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-46.0, -36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(base_l/2)",
+              "y": "-(base_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [46.0, -36.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [46.0, 36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l/2",
+              "y": "base_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-46.0, 36.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Plate",
+      "suppressed": false,
+      "body_names": [
+        "Base"
+      ],
+      "requested_body_names": [
+        "Base"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Nest Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-25.2, -20.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-(nest_l/2 + nest_clear)",
+              "y": "-(nest_w/2 + nest_clear)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [25.2, -20.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [25.2, 20.2],
+            "fixed": true,
+            "exprs": {
+              "x": "nest_l/2 + nest_clear",
+              "y": "nest_w/2 + nest_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-25.2, 20.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Nest Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "seat_d",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Thumb Notches",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-8.0, 19.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-notch_w/2",
+              "y": "nest_w/2 + nest_clear - 1 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [8.0, 19.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [8.0, 27.2],
+            "fixed": true,
+            "exprs": {
+              "x": "notch_w/2",
+              "y": "nest_w/2 + nest_clear + 7 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.0, 27.2],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-8.0, -27.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-notch_w/2",
+              "y": "-(nest_w/2 + nest_clear + 7 mm)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [8.0, -27.2],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [8.0, -19.2],
+            "fixed": true,
+            "exprs": {
+              "x": "notch_w/2",
+              "y": "-(nest_w/2 + nest_clear - 1 mm)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-8.0, -19.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          }
+        ],
+        "counters": {
+          "k": 8,
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Thumb Notches",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "seat_d",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Stop Pads",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-38.0, -28.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-stop_x",
+              "y": "-stop_y"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [38.0, -28.0],
+            "fixed": true,
+            "exprs": {
+              "x": "stop_x",
+              "y": "-stop_y"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-38.0, 28.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-stop_x",
+              "y": "stop_y"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [38.0, 28.0],
+            "fixed": true,
+            "exprs": {
+              "x": "stop_x",
+              "y": "stop_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 4.0,
+            "construction": false
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 4.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 8.0,
+            "param": "d8"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 8.0,
+            "param": "d9"
+          },
+          {
+            "id": "k3",
+            "type": "diameter",
+            "c": 2,
+            "value": 8.0,
+            "param": "d10"
+          },
+          {
+            "id": "k4",
+            "type": "diameter",
+            "c": 3,
+            "value": 8.0,
+            "param": "d11"
+          }
+        ],
+        "counters": {
+          "c": 4,
+          "k": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Stop Pads",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_stop",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Locating Pegs",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-peg_x"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [30.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "peg_x"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 2.0,
+            "construction": false
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 2.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 4.0,
+            "param": "d14"
+          },
+          {
+            "id": "k2",
+            "type": "diameter",
+            "c": 1,
+            "value": 4.0,
+            "param": "d15"
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 2,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Locating Pegs",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "peg_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c1]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-38.0, -28.0, 4.035],
+      "at": [
+        "-stop_x",
+        "-stop_y",
+        "z_stop"
+      ],
+      "direction": [-1.4273567806216133e-16, -1.4273567806216133e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_deep",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c2]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [38.0, -28.0, 4.035],
+      "at": [
+        "stop_x",
+        "-stop_y",
+        "z_stop"
+      ],
+      "direction": [-1.4273567806216133e-16, -1.4273567806216133e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_deep",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c3]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-38.0, 28.0, 4.035],
+      "at": [
+        "-stop_x",
+        "stop_y",
+        "z_stop"
+      ],
+      "direction": [-0.0, -1.4273567806216133e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_deep",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F8:top#[F8:side:c4]"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [38.0, 28.0, 4.035],
+      "at": [
+        "stop_x",
+        "stop_y",
+        "z_stop"
+      ],
+      "direction": [-0.0, -1.4273567806216133e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_deep",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Clamp Outline",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_clamp"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-43.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(plate_l/2)",
+              "y": "-(plate_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [43.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [43.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "plate_l/2",
+              "y": "plate_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-43.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Clamp Frame",
+      "suppressed": false,
+      "body_names": [
+        "Clamp"
+      ],
+      "requested_body_names": [
+        "Clamp"
+      ],
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "clamp_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 17,
+      "name": "Clamp Window",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_clamp"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-26.0, -21.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(win_l/2)",
+              "y": "-(win_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [26.0, -21.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [26.0, 21.0],
+            "fixed": true,
+            "exprs": {
+              "x": "win_l/2",
+              "y": "win_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-26.0, 21.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Clamp Window",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "clamp_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Clamp"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Clamp Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30",
+        "d31",
+        "d32"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Clamp"
+      ],
+      "type": "hole",
+      "position": [-38.0, -28.0, 13.535],
+      "at": [
+        "-stop_x",
+        "-stop_y",
+        "z_clamp + clamp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "clamp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Clamp Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Clamp"
+      ],
+      "type": "hole",
+      "position": [38.0, -28.0, 13.535],
+      "at": [
+        "stop_x",
+        "-stop_y",
+        "z_clamp + clamp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "clamp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Clamp Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38",
+        "d39",
+        "d40"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Clamp"
+      ],
+      "type": "hole",
+      "position": [-38.0, 28.0, 13.535],
+      "at": [
+        "-stop_x",
+        "stop_y",
+        "z_clamp + clamp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "clamp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Clamp Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42",
+        "d43",
+        "d44"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Clamp"
+      ],
+      "type": "hole",
+      "position": [38.0, 28.0, 13.535],
+      "at": [
+        "stop_x",
+        "stop_y",
+        "z_clamp + clamp_t"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "clamp_t",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cbore_d",
+        "cb_depth": "cbore_h"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Nest Outline",
+      "suppressed": false,
+      "param_names": [
+        "d45"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-seat_d"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-25.0, -20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(nest_l/2)",
+              "y": "-(nest_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [25.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [25.0, 20.0],
+            "fixed": true,
+            "exprs": {
+              "x": "nest_l/2",
+              "y": "nest_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-25.0, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 24,
+      "name": "Nest Block",
+      "suppressed": false,
+      "body_names": [
+        "Nest"
+      ],
+      "requested_body_names": [
+        "Nest"
+      ],
+      "param_names": [
+        "d46"
+      ],
+      "type": "extrude",
+      "sketch": 23,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nest_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 25,
+      "name": "Board Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d47"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.3, -14.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-(board_l/2 + board_clear)",
+              "y": "-(board_w/2 + board_clear)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.3, -14.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.3, 14.3],
+            "fixed": true,
+            "exprs": {
+              "x": "board_l/2 + board_clear",
+              "y": "board_w/2 + board_clear"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.3, 14.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Board Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d48"
+      ],
+      "type": "extrude",
+      "sketch": 25,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pcb_t",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut",
+      "targets": [
+        "Nest"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Board Outline",
+      "suppressed": false,
+      "param_names": [
+        "d49"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up - pcb_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(board_l/2)",
+              "y": "-(board_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.0, -14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "board_l/2",
+              "y": "board_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.0, 14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Board",
+      "suppressed": false,
+      "body_names": [
+        "Ref Board"
+      ],
+      "requested_body_names": [
+        "Ref Board"
+      ],
+      "param_names": [
+        "d50"
+      ],
+      "type": "extrude",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pcb_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 29,
+      "name": "Pad A",
+      "suppressed": false,
+      "param_names": [
+        "d51"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_a_x",
+              "y": "pad_a_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 2.5,
+            "param": "d52"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "Pad A",
+      "suppressed": false,
+      "body_names": [
+        "Ref Pad A"
+      ],
+      "requested_body_names": [
+        "Ref Pad A"
+      ],
+      "param_names": [
+        "d53"
+      ],
+      "type": "extrude",
+      "sketch": 29,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cu_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 31,
+      "name": "Pad B",
+      "suppressed": false,
+      "param_names": [
+        "d54"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_b_x",
+              "y": "pad_b_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 2.5,
+            "param": "d55"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 32,
+      "name": "Pad B",
+      "suppressed": false,
+      "body_names": [
+        "Ref Pad B"
+      ],
+      "requested_body_names": [
+        "Ref Pad B"
+      ],
+      "param_names": [
+        "d56"
+      ],
+      "type": "extrude",
+      "sketch": 31,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cu_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 33,
+      "name": "Pad C",
+      "suppressed": false,
+      "param_names": [
+        "d57"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_c_x",
+              "y": "pad_c_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 2.5,
+            "param": "d58"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Pad C",
+      "suppressed": false,
+      "body_names": [
+        "Ref Pad C"
+      ],
+      "requested_body_names": [
+        "Ref Pad C"
+      ],
+      "param_names": [
+        "d59"
+      ],
+      "type": "extrude",
+      "sketch": 33,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cu_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 35,
+      "name": "Pad D",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "nest_up"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_d_x",
+              "y": "pad_d_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.25,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 2.5,
+            "param": "d61"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Pad D",
+      "suppressed": false,
+      "body_names": [
+        "Ref Pad D"
+      ],
+      "requested_body_names": [
+        "Ref Pad D"
+      ],
+      "param_names": [
+        "d62"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cu_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 37,
+      "name": "Plate Outline",
+      "suppressed": false,
+      "param_names": [
+        "d63"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_stop"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-43.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(plate_l/2)",
+              "y": "-(plate_w/2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [43.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [43.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "plate_l/2",
+              "y": "plate_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-43.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 38,
+      "name": "Plate Block",
+      "suppressed": false,
+      "body_names": [
+        "Probe Plate"
+      ],
+      "requested_body_names": [
+        "Probe Plate"
+      ],
+      "param_names": [
+        "d64"
+      ],
+      "type": "extrude",
+      "sketch": 37,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "plate_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 39,
+      "name": "Probe Hole A",
+      "suppressed": false,
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [-13.0, 8.0, 9.035],
+      "at": [
+        "pad_a_x",
+        "pad_a_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 40,
+      "name": "Probe Hole B",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [13.0, 8.0, 9.035],
+      "at": [
+        "pad_b_x",
+        "pad_b_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 41,
+      "name": "Probe Hole C",
+      "suppressed": false,
+      "param_names": [
+        "d69",
+        "d70"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [-13.0, -8.0, 9.035],
+      "at": [
+        "pad_c_x",
+        "pad_c_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 42,
+      "name": "Probe Hole D",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [13.0, -8.0, 9.035],
+      "at": [
+        "pad_d_x",
+        "pad_d_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 43,
+      "name": "Peg Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d73",
+        "d74"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [-30.0, 0.0, 9.035],
+      "at": [
+        "-peg_x",
+        "0 mm",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "peg_hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 44,
+      "name": "Peg Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 9.035],
+      "at": [
+        "peg_x",
+        "0 mm",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "peg_hole_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 45,
+      "name": "Plate Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [-38.0, -28.0, 9.035],
+      "at": [
+        "-stop_x",
+        "-stop_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 46,
+      "name": "Plate Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [38.0, -28.0, 9.035],
+      "at": [
+        "stop_x",
+        "-stop_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 47,
+      "name": "Plate Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [-38.0, 28.0, 9.035],
+      "at": [
+        "-stop_x",
+        "stop_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 48,
+      "name": "Plate Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d83",
+        "d84"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Probe Plate"
+      ],
+      "type": "hole",
+      "position": [38.0, 28.0, 9.035],
+      "at": [
+        "stop_x",
+        "stop_y",
+        "z_clamp"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "plate_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 49,
+      "name": "Probe A Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d85"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_stop - b_below"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_a_x",
+              "y": "pad_a_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 1.0,
+            "param": "d86"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 50,
+      "name": "Probe A Barrel",
+      "suppressed": false,
+      "body_names": [
+        "Ref Probe A"
+      ],
+      "requested_body_names": [
+        "Ref Probe A"
+      ],
+      "param_names": [
+        "d87"
+      ],
+      "type": "extrude",
+      "sketch": 49,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "barrel_len",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 51,
+      "name": "Probe A Head",
+      "suppressed": false,
+      "param_names": [
+        "d88"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pad"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_a_x",
+              "y": "pad_a_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.35,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 0.7,
+            "param": "d89"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 52,
+      "name": "Probe A Head",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "type": "extrude",
+      "sketch": 51,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_stop - b_below - z_pad + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Ref Probe A"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Probe B Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d91"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_stop - b_below"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_b_x",
+              "y": "pad_b_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 1.0,
+            "param": "d92"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 54,
+      "name": "Probe B Barrel",
+      "suppressed": false,
+      "body_names": [
+        "Ref Probe B"
+      ],
+      "requested_body_names": [
+        "Ref Probe B"
+      ],
+      "param_names": [
+        "d93"
+      ],
+      "type": "extrude",
+      "sketch": 53,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "barrel_len",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 55,
+      "name": "Probe B Head",
+      "suppressed": false,
+      "param_names": [
+        "d94"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pad"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_b_x",
+              "y": "pad_b_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.35,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 0.7,
+            "param": "d95"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 56,
+      "name": "Probe B Head",
+      "suppressed": false,
+      "param_names": [
+        "d96"
+      ],
+      "type": "extrude",
+      "sketch": 55,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_stop - b_below - z_pad + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Ref Probe B"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Probe C Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d97"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_stop - b_below"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_c_x",
+              "y": "pad_c_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 1.0,
+            "param": "d98"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 58,
+      "name": "Probe C Barrel",
+      "suppressed": false,
+      "body_names": [
+        "Ref Probe C"
+      ],
+      "requested_body_names": [
+        "Ref Probe C"
+      ],
+      "param_names": [
+        "d99"
+      ],
+      "type": "extrude",
+      "sketch": 57,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "barrel_len",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 59,
+      "name": "Probe C Head",
+      "suppressed": false,
+      "param_names": [
+        "d100"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pad"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_c_x",
+              "y": "pad_c_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.35,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 0.7,
+            "param": "d101"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 60,
+      "name": "Probe C Head",
+      "suppressed": false,
+      "param_names": [
+        "d102"
+      ],
+      "type": "extrude",
+      "sketch": 59,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_stop - b_below - z_pad + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Ref Probe C"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Probe D Barrel",
+      "suppressed": false,
+      "param_names": [
+        "d103"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_stop - b_below"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_d_x",
+              "y": "pad_d_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 1.0,
+            "param": "d104"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 62,
+      "name": "Probe D Barrel",
+      "suppressed": false,
+      "body_names": [
+        "Ref Probe D"
+      ],
+      "requested_body_names": [
+        "Ref Probe D"
+      ],
+      "param_names": [
+        "d105"
+      ],
+      "type": "extrude",
+      "sketch": 61,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "barrel_len",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 63,
+      "name": "Probe D Head",
+      "suppressed": false,
+      "param_names": [
+        "d106"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_pad"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [13.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pad_d_x",
+              "y": "pad_d_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 0.35,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 0.7,
+            "param": "d107"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 64,
+      "name": "Probe D Head",
+      "suppressed": false,
+      "param_names": [
+        "d108"
+      ],
+      "type": "extrude",
+      "sketch": 63,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_stop - b_below - z_pad + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Ref Probe D"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Sketch1",
+      "suppressed": false,
+      "component": 65,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [1.19, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [1.5, 9.69],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [1.5, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [2.75, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [2.75, -2.7],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [2.4500000000000073, -2.7000000000000117],
+            "fixed": false
+          },
+          {
+            "id": "a1.start",
+            "pos": [2.45, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 7,
+            "a": 8,
+            "b": 6,
+            "construction": false,
+            "reversed": true,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k2",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k3",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k4",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k5",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k6",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k7",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k8",
+            "type": "fix",
+            "p": 8
+          },
+          {
+            "id": "k9",
+            "type": "fix",
+            "p": 9
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 9,
+          "l": 7
+        }
+      }
+    },
+    {
+      "id": 68,
+      "name": "Revolve1",
+      "suppressed": false,
+      "body_names": [
+        "Body1"
+      ],
+      "param_names": [
+        "d109"
+      ],
+      "component": 65,
+      "type": "revolve",
+      "sketch": 67,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "sketch_axis",
+        "axis": "y"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 69,
+      "name": "Sketch2",
+      "suppressed": false,
+      "param_names": [
+        "d110"
+      ],
+      "component": 65,
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "3 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.7216878364870318, 1.25],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.4433756729740643, 1.7676253978748447e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.7216878364870328, -1.2499999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.7216878364870312, -1.2500000000000004],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [1.4433756729740643, -3.5352507957496894e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [0.7216878364870317, 1.2500000000000002],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 1.25,
+            "construction": true,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 1.4433756729740643,
+            "construction": true,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          },
+          {
+            "id": "k16",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k17",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k18",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k19",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k20",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k21",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k22",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k23",
+            "type": "fix",
+            "p": 8
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 23,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 70,
+      "name": "Extrude1",
+      "suppressed": false,
+      "param_names": [
+        "d111"
+      ],
+      "component": 65,
+      "type": "extrude",
+      "sketch": 69,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.3 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut"
+    },
+    {
+      "id": 71,
+      "name": "Thread1",
+      "suppressed": false,
+      "component": 65,
+      "face_names": [
+        "F68:side:l3"
+      ],
+      "type": "thread",
+      "face": [1.5, 0.0, -5.0],
+      "designation": "M3",
+      "continuous_flanks": true,
+      "cone_tip": true
+    }
+  ],
+  "next_id": 79,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 65,
+      "identification_color_index": 0,
+      "name": "Clamp Screws",
+      "parent": 0,
+      "metadata": {
+        "description": "Socket head cap screw M3x10",
+        "part_number": "ISO 4762 M3x10"
+      }
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 66,
+      "component": 65,
+      "parent": 0,
+      "name": "Clamp Screws:1",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [-38.0, -28.0, 10.035000000000004, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 72,
+      "component": 65,
+      "parent": 0,
+      "name": "Clamp Screws:2",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [38.0, -28.0, 10.035000000000004, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 73,
+      "component": 65,
+      "parent": 0,
+      "name": "Clamp Screws:3",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [-38.0, 28.0, 10.035, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 74,
+      "component": 65,
+      "parent": 0,
+      "name": "Clamp Screws:4",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [38.0, 28.0, 10.035000000000004, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 75,
+        "name": "Clamp Screws seat",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-36.300000000000004, -28.0, 9.935000000000002],
+            "face": "F19:bore:side:0",
+            "end": "F19:cbore:base",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 66,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      },
+      {
+        "id": 76,
+        "name": "Clamp Screws seat 2",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [39.699999999999996, -28.0, 9.935000000000004],
+            "face": "F20:bore:side:0",
+            "end": "F20:cbore:base",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 72,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      },
+      {
+        "id": 77,
+        "name": "Clamp Screws seat 3",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-36.300000000000004, 28.0, 9.935],
+            "face": "F21:bore:side:0",
+            "end": "F21:cbore:base",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 73,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      },
+      {
+        "id": 78,
+        "name": "Clamp Screws seat 4",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [39.699999999999996, 28.0, 9.935000000000002],
+            "face": "F22:bore:side:0",
+            "end": "F22:cbore:base",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 74,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793
+      }
+    ]
+  },
+  "parts": {
+    "65": {
+      "family": "socket_head_cap_screw",
+      "size": "M3",
+      "length": 10.0
+    }
+  },
+  "favorites": [
+    "board_clear",
+    "board_l",
+    "board_w",
+    "c_nom",
+    "nest_clear",
+    "pad_a_x",
+    "pad_a_y",
+    "pad_b_x",
+    "pad_b_y",
+    "pad_c_x",
+    "pad_c_y",
+    "pad_d_x",
+    "pad_d_y",
+    "pcb_t",
+    "peg_clear"
+  ],
+  "materials": {
+    "Body1": "Steel"
+  },
+  "print_faces": {
+    "Base": {
+      "body": "Base",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -8.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Clamp": {
+      "body": "Clamp",
+      "origin_feature": 16,
+      "name": "F16:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 9.035],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 15,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Nest": {
+      "body": "Nest",
+      "origin_feature": 24,
+      "name": "F24:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -4.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 23,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Probe Plate": {
+      "body": "Probe Plate",
+      "origin_feature": 38,
+      "name": "F38:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 4.035],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 37,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
