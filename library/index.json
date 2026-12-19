@@ -376,6 +376,73 @@
       ]
     },
     {
+      "id": "cam-follower-mechanism",
+      "name": "Cam and follower mechanism",
+      "summary": "A hand-cranked cam and follower mechanism: one printed shaft on two 608 bearings turns an eccentric cam and a tangent cam half a turn apart, each lifting a flat-faced follower that slides in a D-shaped guide and is pushed back onto its cam by a cited compression spring.",
+      "teaches": "Placing a follower from its cam's support function, the height of the cam's highest point at the shaft angle (Ra - e cos(ang) for an eccentric disc, max(Rb, rn + d cos(ang)) for a tangent cam), so one angle parameter poses the whole mechanism with the follower's face touching its cam at every angle and lift; a tangent cam drawn as two circles and their straight flanks from expressions; D-flats that key the cams to the shaft and stop the followers turning.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "motorized-product"
+      ],
+      "take_from_it": "Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions.",
+      "related": [
+        "bearing-pillow-block",
+        "knob-on-shaft",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "hand-operated-iris"
+      ],
+      "tags": [
+        "cam",
+        "follower",
+        "eccentric cam",
+        "tangent cam",
+        "flat-faced follower",
+        "compression spring",
+        "camshaft",
+        "d-shaft",
+        "608 bearing",
+        "crank",
+        "mechanism",
+        "poses",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Shaft in two 608 bearings (8 mm bore), each pressed flush into a counterbored seat (22.1 x 7 mm, 15 mm shoulder) in a cheek's inner face; end play 0.5 mm each side between the shaft's collar, the crank and the cheeks",
+        "Cams on the shaft: a D-bore (r 4.15, flat 3.65) on the shaft's D-flat (r 4, flat 3.5); each cam's hub meets the other at the middle and a printed spacer fills the gap from its outer face to its bearing's inner ring (hub 11 mm across, inside the inner ring's 11.2 mm)",
+        "Followers in the bridge: a D-stem (r 1.75, flat 1.25) in a D-guide 0.1 mm larger all round, 8 mm long; the flat stops the follower turning",
+        "Follower faces on the cams: flat faces 10 x 34 mm resting on the cams, placed from each cam's support function; the widest contact offset (Cam B's flank) is 15.5 mm at 10 mm lift, inside the 17 mm half-face",
+        "Springs: Lee Spring LC 026BC 09S round each stem between the foot and the bridge's underside, 23.4 mm long on the base circle (2 mm preload) and 13.4 mm at 10 mm lift, over the 10.57 mm solid height",
+        "Bridge on the cheeks: two M3 x 10 through counterbores into heat-set inserts in the cheek tops",
+        "Crank on the shaft's end: a D-bore on the end D-flat, pressed on (assumed)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions with max, cos and acos (follower heights from the cams' support functions)",
+        "sketch.arc.center_point and sketch.line from expressions (tangent cam, D-profiles, rounded follower faces)",
+        "solid.extrude join and cut on YZ and XY planes",
+        "solid.hole counterbore (bearing seats, bridge screws) and simple (insert holes)",
+        "solid.move rotate about the shaft axis",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly and each checked pose"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/cam-follower-mechanism",
+      "parameters": [
+        "lift",
+        "ang",
+        "cam_t"
+      ]
+    },
+    {
       "id": "compact-bench-scale",
       "name": "Compact bench scale",
       "summary": "A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.",

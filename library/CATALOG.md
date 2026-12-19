@@ -104,6 +104,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
@@ -245,6 +246,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
 | [Motorized display turntable](motorized-display-turntable/) | Put the part users resize on top of the drive, located by a spigot and turned by a pin, so it lifts off; draw gears from computed involute points, set the centre distance from the module and tooth counts, and check the mesh at several angles through one pitch; carry a 608 in the turning part and support only its inner ring on the fixed side. | validated_cad |
 | [Peristaltic dosing pump](peristaltic-dosing-pump/) | Put the datum on the motor's shaft and face; derive the track radius from the roller radius plus the tube's two walls times a squeeze factor; keep every rotating part inside the smallest radius of the part that must come off; check the gap with a gauge body at the rollers' mid-height for each tube size. | validated_cad |
@@ -359,6 +361,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Cam and follower mechanism
+
+Folder and id: `cam-follower-mechanism`
+
+A hand-cranked cam and follower mechanism: one printed shaft on two 608 bearings turns an eccentric cam and a tangent cam half a turn apart, each lifting a flat-faced follower that slides in a D-shaped guide and is pushed back onto its cam by a cited compression spring.
+
+- **Teaches:** Placing a follower from its cam's support function, the height of the cam's highest point at the shaft angle (Ra - e cos(ang) for an eccentric disc, max(Rb, rn + d cos(ang)) for a tangent cam), so one angle parameter poses the whole mechanism with the follower's face touching its cam at every angle and lift; a tangent cam drawn as two circles and their straight flanks from expressions; D-flats that key the cams to the shaft and stop the followers turning.
+- **Use for:** multi-part-printed-assembly, motorized-product
+- **Parameters:** `lift`, `ang`, `cam_t`
+- **SolidCraft features:** parameter expressions with max, cos and acos (follower heights from the cams' support functions), sketch.arc.center_point and sketch.line from expressions (tangent cam, D-profiles, rounded follower faces), solid.extrude join and cut on YZ and XY planes, solid.hole counterbore (bearing seats, bridge screws) and simple (insert holes), solid.move rotate about the shaft axis, body.print_face, inspect.interference, inspect.clearance, file.save of each subassembly and each checked pose
+- **Related:** bearing-pillow-block, knob-on-shaft, fit-test-coupon, screw-and-insert-bosses, hand-operated-iris
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [cam-follower-mechanism/](cam-follower-mechanism/)
 
 ### Compact bench scale
 
