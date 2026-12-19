@@ -1,0 +1,580 @@
+{
+  "id": "smart-sensor-node",
+  "name": "Smart sensor node",
+  "summary": "A wall-mounted battery sensor node in four printed parts: a wall plate with two keyholes and a tongue, an enclosure with a sensor window and vents that is pushed onto the tongue and screwed from below, a board carrier for an ESP32-DevKitC V4, and a battery door that holds a 2 x AA holder.",
+  "teaches": "Building an electronics enclosure around bought parts that have no mounting holes: the board is located by its own header bodies and pins (slots open at one end, rails with lips, a stop), the holder by a frame, and each joint separates location (tongue and pocket, rails, lip) from retention (one screw, the door, two screws), with the assembly paths checked as well as the final positions.",
+  "use_for": [
+    "electronics-enclosure",
+    "wall-mount",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled.",
+  "related": [
+    "wall-hook-keyhole",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "arduino-uno-bumper",
+    "din-rail-mount-clip"
+  ],
+  "tags": [
+    "sensor node",
+    "esp32",
+    "devkitc",
+    "iot",
+    "enclosure",
+    "battery door",
+    "2xaa",
+    "keyhole",
+    "wall mount",
+    "vents",
+    "assembly",
+    "exploded"
+  ],
+  "interfaces": [
+    "Wall: two M3 screws in wall plugs through keyholes in the wall plate",
+    "Enclosure on the wall plate's tongue (location), one M3x8 from below into an insert in the tongue (retention)",
+    "Board carrier in two rail pairs on the enclosure's side walls, held up by the door",
+    "ESP32-DevKitC V4 on the carrier: header bodies on the plate, pins in two slots, rails with lips, a stop",
+    "Battery door lip in the enclosure opening (location), two M3x8 into inserts in side-wall pads (retention)",
+    "Adafruit 4194 2 x AA holder in a frame on the door"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.rectangle.two_point",
+    "sketch.line closed polyline",
+    "sketch.slot.center_to_center",
+    "sketch.circle.center",
+    "solid.extrude join and cut",
+    "solid.extrude symmetric through two walls",
+    "solid.hole simple and counterbore",
+    "parts.insert in counterbores",
+    "solid.move translate (assembly paths and exploded build)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "in_w",
+      "default": 80,
+      "min": 80,
+      "max": 110,
+      "unit": "mm",
+      "purpose": "Inside width of the enclosure",
+      "source": "Proposed default: fits the 58.2 mm holder's frame and the door screw pads"
+    },
+    {
+      "name": "in_d",
+      "default": 48,
+      "min": 48,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Inside depth of the enclosure",
+      "source": "Proposed default: carrier, pin room and the 32 mm holder's frame"
+    },
+    {
+      "name": "in_h",
+      "default": 100,
+      "min": 100,
+      "max": 140,
+      "unit": "mm",
+      "purpose": "Inside height of the enclosure",
+      "source": "Proposed default: holder, board (54.4 mm) and the sensor window"
+    },
+    {
+      "name": "en_wall",
+      "default": 2.4,
+      "min": 2,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Enclosure wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "mount_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance, tongue to pocket",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "tongue_w",
+      "default": 30,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Tongue width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tongue_h",
+      "default": 30,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Tongue height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "carrier_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance, carrier plate to its rails",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "board_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Clearance round the DevKitC's board and pins on the carrier",
+      "source": "Proposed default"
+    },
+    {
+      "name": "door_clear",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Clearance, door lip to enclosure opening",
+      "source": "Set from fit-test-coupon"
+    },
+    {
+      "name": "holder_clear",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Clearance round the 2 x AA holder",
+      "source": "Proposed default"
+    },
+    {
+      "name": "win_w",
+      "default": 14,
+      "min": 10,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "Sensor window width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "win_h",
+      "default": 14,
+      "min": 10,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "Sensor window height",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_w",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Vent slot width",
+      "source": "Proposed default"
+    },
+    {
+      "name": "vent_l",
+      "default": 24,
+      "min": 16,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Vent slot length between end centres",
+      "source": "Proposed default"
+    },
+    {
+      "name": "head_clear",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Keyhole head channel clearance",
+      "source": "wall-hook-keyhole; set from fit-test-coupon"
+    },
+    {
+      "name": "shank_clear",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "unit": "mm",
+      "purpose": "Keyhole shank slot clearance",
+      "source": "wall-hook-keyhole; set from fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Wall Plate",
+      "volume_mm3": 75756.455,
+      "bbox_min": [
+        -42.4,
+        0,
+        0
+      ],
+      "bbox_max": [
+        42.4,
+        16,
+        102.4
+      ],
+      "note": "Wall Plate = en_w*8*en_h + tongue - insert hole (pi*2^2*6.5) - 2 keyholes (entry circle union stadium, per layer). Enclosure = block - cavity - tongue pocket - heel counterbored hole - window - 12 vent slots (stadium*wall) + 4 rail ribs + 2 pads - 2 insert holes. Board Carrier = profile (plate with narrow foot)*2.4 - 2 pin slots + 2 rails + 2 lips + stop. Battery Door = plate + lip ring - pad notches + battery frame ring - 2 counterbored holes."
+    },
+    {
+      "case": {},
+      "body": "Enclosure",
+      "volume_mm3": 138855.832,
+      "bbox_min": [
+        -42.4,
+        8,
+        0
+      ],
+      "bbox_max": [
+        42.4,
+        69.1,
+        102.4
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Board Carrier",
+      "volume_mm3": 20130.416,
+      "bbox_min": [
+        -39.7,
+        23.7,
+        0
+      ],
+      "bbox_max": [
+        39.7,
+        34.8,
+        99.7
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {},
+      "body": "Battery Door",
+      "volume_mm3": 24108.481,
+      "bbox_min": [
+        -42.4,
+        18.7,
+        -5
+      ],
+      "bbox_max": [
+        42.4,
+        69.1,
+        5
+      ],
+      "note": "Defaults"
+    },
+    {
+      "case": {
+        "in_w": "110 mm",
+        "in_d": "70 mm",
+        "in_h": "140 mm",
+        "en_wall": "3.2 mm",
+        "mount_clear": "0.5 mm",
+        "tongue_w": "40 mm",
+        "tongue_h": "40 mm",
+        "carrier_clear": "0.5 mm",
+        "board_clear": "0.8 mm",
+        "door_clear": "0.5 mm",
+        "holder_clear": "1 mm",
+        "win_w": "25 mm",
+        "win_h": "25 mm",
+        "vent_w": "3 mm",
+        "vent_l": "30 mm",
+        "head_clear": "1 mm",
+        "shank_clear": "0.8 mm"
+      },
+      "body": "Wall Plate",
+      "volume_mm3": 145155.999,
+      "bbox_min": [
+        -58.2,
+        0,
+        0
+      ],
+      "bbox_max": [
+        58.2,
+        16,
+        143.2
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "110 mm",
+        "in_d": "70 mm",
+        "in_h": "140 mm",
+        "en_wall": "3.2 mm",
+        "mount_clear": "0.5 mm",
+        "tongue_w": "40 mm",
+        "tongue_h": "40 mm",
+        "carrier_clear": "0.5 mm",
+        "board_clear": "0.8 mm",
+        "door_clear": "0.5 mm",
+        "holder_clear": "1 mm",
+        "win_w": "25 mm",
+        "win_h": "25 mm",
+        "vent_w": "3 mm",
+        "vent_l": "30 mm",
+        "head_clear": "1 mm",
+        "shank_clear": "0.8 mm"
+      },
+      "body": "Enclosure",
+      "volume_mm3": 319755.9,
+      "bbox_min": [
+        -58.2,
+        8,
+        0
+      ],
+      "bbox_max": [
+        58.2,
+        92.9,
+        143.2
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "110 mm",
+        "in_d": "70 mm",
+        "in_h": "140 mm",
+        "en_wall": "3.2 mm",
+        "mount_clear": "0.5 mm",
+        "tongue_w": "40 mm",
+        "tongue_h": "40 mm",
+        "carrier_clear": "0.5 mm",
+        "board_clear": "0.8 mm",
+        "door_clear": "0.5 mm",
+        "holder_clear": "1 mm",
+        "win_w": "25 mm",
+        "win_h": "25 mm",
+        "vent_w": "3 mm",
+        "vent_l": "30 mm",
+        "head_clear": "1 mm",
+        "shank_clear": "0.8 mm"
+      },
+      "body": "Board Carrier",
+      "volume_mm3": 36597.926,
+      "bbox_min": [
+        -54.5,
+        24.7,
+        0
+      ],
+      "bbox_max": [
+        54.5,
+        35.8,
+        139.5
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "110 mm",
+        "in_d": "70 mm",
+        "in_h": "140 mm",
+        "en_wall": "3.2 mm",
+        "mount_clear": "0.5 mm",
+        "tongue_w": "40 mm",
+        "tongue_h": "40 mm",
+        "carrier_clear": "0.5 mm",
+        "board_clear": "0.8 mm",
+        "door_clear": "0.5 mm",
+        "holder_clear": "1 mm",
+        "win_w": "25 mm",
+        "win_h": "25 mm",
+        "vent_w": "3 mm",
+        "vent_l": "30 mm",
+        "head_clear": "1 mm",
+        "shank_clear": "0.8 mm"
+      },
+      "body": "Battery Door",
+      "volume_mm3": 46023.521,
+      "bbox_min": [
+        -58.2,
+        19.7,
+        -5
+      ],
+      "bbox_max": [
+        58.2,
+        92.9,
+        5
+      ],
+      "note": "Same formulas: every parameter at its maximum"
+    },
+    {
+      "case": {
+        "in_w": "80 mm",
+        "in_d": "48 mm",
+        "in_h": "100 mm",
+        "en_wall": "2 mm",
+        "mount_clear": "0.15 mm",
+        "tongue_w": "20 mm",
+        "tongue_h": "20 mm",
+        "carrier_clear": "0.15 mm",
+        "board_clear": "0.2 mm",
+        "door_clear": "0.15 mm",
+        "holder_clear": "0.3 mm",
+        "win_w": "10 mm",
+        "win_h": "10 mm",
+        "vent_w": "1.5 mm",
+        "vent_l": "16 mm",
+        "head_clear": "0.3 mm",
+        "shank_clear": "0.2 mm"
+      },
+      "body": "Wall Plate",
+      "volume_mm3": 70887.628,
+      "bbox_min": [
+        -42.0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        42.0,
+        16,
+        102
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "in_w": "80 mm",
+        "in_d": "48 mm",
+        "in_h": "100 mm",
+        "en_wall": "2 mm",
+        "mount_clear": "0.15 mm",
+        "tongue_w": "20 mm",
+        "tongue_h": "20 mm",
+        "carrier_clear": "0.15 mm",
+        "board_clear": "0.2 mm",
+        "door_clear": "0.15 mm",
+        "holder_clear": "0.3 mm",
+        "win_w": "10 mm",
+        "win_h": "10 mm",
+        "vent_w": "1.5 mm",
+        "vent_l": "16 mm",
+        "head_clear": "0.3 mm",
+        "shank_clear": "0.2 mm"
+      },
+      "body": "Enclosure",
+      "volume_mm3": 129144.704,
+      "bbox_min": [
+        -42.0,
+        8,
+        0
+      ],
+      "bbox_max": [
+        42.0,
+        68.15,
+        102
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "in_w": "80 mm",
+        "in_d": "48 mm",
+        "in_h": "100 mm",
+        "en_wall": "2 mm",
+        "mount_clear": "0.15 mm",
+        "tongue_w": "20 mm",
+        "tongue_h": "20 mm",
+        "carrier_clear": "0.15 mm",
+        "board_clear": "0.2 mm",
+        "door_clear": "0.15 mm",
+        "holder_clear": "0.3 mm",
+        "win_w": "10 mm",
+        "win_h": "10 mm",
+        "vent_w": "1.5 mm",
+        "vent_l": "16 mm",
+        "head_clear": "0.3 mm",
+        "shank_clear": "0.2 mm"
+      },
+      "body": "Board Carrier",
+      "volume_mm3": 20346.751,
+      "bbox_min": [
+        -39.85,
+        23.15,
+        0
+      ],
+      "bbox_max": [
+        39.85,
+        34.25,
+        99.85
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    },
+    {
+      "case": {
+        "in_w": "80 mm",
+        "in_d": "48 mm",
+        "in_h": "100 mm",
+        "en_wall": "2 mm",
+        "mount_clear": "0.15 mm",
+        "tongue_w": "20 mm",
+        "tongue_h": "20 mm",
+        "carrier_clear": "0.15 mm",
+        "board_clear": "0.2 mm",
+        "door_clear": "0.15 mm",
+        "holder_clear": "0.3 mm",
+        "win_w": "10 mm",
+        "win_h": "10 mm",
+        "vent_w": "1.5 mm",
+        "vent_l": "16 mm",
+        "head_clear": "0.3 mm",
+        "shank_clear": "0.2 mm"
+      },
+      "body": "Battery Door",
+      "volume_mm3": 23737.601,
+      "bbox_min": [
+        -42.0,
+        18.15,
+        -5
+      ],
+      "bbox_max": [
+        42.0,
+        68.15,
+        5
+      ],
+      "note": "Same formulas: every parameter at its minimum"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 3,
+      "role": "One in the tongue's underside, one in each door pad"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 3,
+      "role": "Heel screw into the tongue, two door screws into the pads"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Wall screws for the keyholes, in wall plugs suited to the wall (plugs not in the inventory)"
+    }
+  ],
+  "sources": [
+    "Espressif, ESP32-DevKitC V4 Getting Started Guide, Board Dimensions image: 48.2 mm along the headers, 54.4 mm overall with the module, 27.9 mm wide (https://docs.espressif.com/projects/esp-idf/en/v5.2.1/esp32/hw-reference/esp32/get-started-devkitc.html)",
+    "Scaled from the same image: header rows 25.4 mm apart. Assumed (not given by Espressif): 1.6 mm board, 2.5 mm header bodies, 6 mm pins below them, 3 mm room above the board's front for pin ends",
+    "Adafruit 4194, 2 x AA Open Battery Holder with JST PH Connector: 58.2 x 32 x 13.6 mm (https://www.adafruit.com/product/4194)",
+    "Keyhole from library/wall-hook-keyhole; M3 head 5.5 x 3 mm (ISO 4762), insert hole 4 mm and wall 1.6 mm from hardware/INVENTORY.md",
+    "Clearances from library/fit-test-coupon; enclosure size, window and vents are proposed defaults"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}
