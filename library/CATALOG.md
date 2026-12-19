@@ -67,6 +67,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | --- | --- | --- |
 | [Arduino UNO R3 bumper](arduino-uno-bumper/) | Take every hole from the board maker's dimensioned drawing, name what you had to scale, cover it with a clearance parameter, and check the board, its connectors and the screw heads against the part with reference bodies. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
@@ -94,6 +95,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | --- | --- | --- |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desk cable grommet](desk-cable-grommet/) | For any part that lines a round hole, revolve one closed half-section about Z with the mounting surface at Z = 0, size the outside as hole minus clearance, and seat any lid in a counterbore sized from the fit test coupon so it sits flush. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
@@ -192,6 +194,7 @@ Air-quality, environment and data-logging devices with a swappable sensor module
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Compact bench scale](compact-bench-scale/) | Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test. | validated_cad |
 | [Desktop air-quality monitor](desktop-air-quality-monitor/) | Put a swappable bought module on its own tray: size its cradle from the module's three envelope parameters, fix the tray's position from the largest module in the range, keep the module's centreline and the vents independent of those parameters, add air-path keep-out boxes so interference proves the path is clear, and give the cover a notch open to its edge so the cable stays plugged in when it comes off. | validated_cad |
 
 ### Freeform product shell
@@ -295,6 +298,20 @@ A C-shaped ring on a flat foot that snaps over a cable bundle, held down by one 
 - **Related:** fit-test-coupon, snap-fit-latch, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [cable-clip/](cable-clip/)
+
+### Compact bench scale
+
+Folder and id: `compact-bench-scale`
+
+A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.
+
+- **Teaches:** Routing force through a sensor instead of around it: the platform touches only the load cell (boss on its free end), the cell touches only the pedestal, and every other gap (shell wall, stop posts, tray) is a named clearance, so the platform can be resized without moving the mounting pattern or letting it rub the shell.
+- **Use for:** sensor-product, electronics-enclosure, multi-part-printed-assembly
+- **Parameters:** `plat_w`, `plat_d`, `plat_t`, `rim_gap`, `stop_gap`, `wall`, `loc_clear`, `tray_clear`, `cab_w`, `cab_h`
+- **SolidCraft features:** sketch.rectangle.two_point, sketch.circle.center, solid.extrude join and cut, parts.insert M4, M3 and M2.5 socket head screws, solid.move (exploded build), inspect.interference, inspect.clearance, document.inspect
+- **Related:** smart-sensor-node, desktop-air-quality-monitor, screw-and-insert-bosses, fit-test-coupon, desktop-label-dispenser
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [compact-bench-scale/](compact-bench-scale/)
 
 ### Desk cable grommet
 
