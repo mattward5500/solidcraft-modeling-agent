@@ -233,6 +233,76 @@
       ]
     },
     {
+      "id": "compact-bench-scale",
+      "name": "Compact bench scale",
+      "summary": "A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.",
+      "teaches": "Routing force through a sensor instead of around it: the platform touches only the load cell (boss on its free end), the cell touches only the pedestal, and every other gap (shell wall, stop posts, tray) is a named clearance, so the platform can be resized without moving the mounting pattern or letting it rub the shell.",
+      "use_for": [
+        "sensor-product",
+        "electronics-enclosure",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Fix the sensor's two mounting patterns first, hang the fixed side from the base and the moving side from the platform, derive every shell dimension from the platform size plus a rim gap, keep the load path to one sensor and check it by measuring the gap from the platform to everything else in a before/after resize test.",
+      "related": [
+        "smart-sensor-node",
+        "desktop-air-quality-monitor",
+        "screw-and-insert-bosses",
+        "fit-test-coupon",
+        "desktop-label-dispenser"
+      ],
+      "tags": [
+        "scale",
+        "load cell",
+        "bar load cell",
+        "nau7802",
+        "strain gauge",
+        "platform",
+        "overload stop",
+        "float",
+        "force path",
+        "electronics tray",
+        "assembly",
+        "exploded",
+        "bench"
+      ],
+      "interfaces": [
+        "Load cell fixed end in a pocket on the base's pedestal (location, loc_clear per side), two M4 x 16 from underneath through the base into the cell's tapped holes (retention)",
+        "Platform's boss on the cell's free end in a pocket (location), two M4 x 16 from above through the platform and boss (retention)",
+        "Platform floats rim_gap inside the shell wall; four stop posts stop_gap under its underside (overload)",
+        "Electronics tray in a 1 mm pocket in the base floor (location, tray_clear per side), two M3 x 6 into M3 inserts in the floor (retention)",
+        "NAU7802 board on two standoffs of the tray: two M2.5 x 6 into M2.5 x 4 inserts",
+        "Cable slot in the +Y wall for the USB or STEMMA QT cable"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.rectangle.two_point",
+        "sketch.circle.center",
+        "solid.extrude join and cut",
+        "parts.insert M4, M3 and M2.5 socket head screws",
+        "solid.move (exploded build)",
+        "inspect.interference",
+        "inspect.clearance",
+        "document.inspect"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/compact-bench-scale",
+      "parameters": [
+        "plat_w",
+        "plat_d",
+        "plat_t",
+        "rim_gap",
+        "stop_gap",
+        "wall",
+        "loc_clear",
+        "tray_clear",
+        "cab_w",
+        "cab_h"
+      ]
+    },
+    {
       "id": "desk-cable-grommet",
       "name": "Desk cable grommet",
       "summary": "A two-part desk cable grommet for 60 mm and 80 mm desk holes: a sleeve that lines the hole with a flange on the desk top, and a cap that drops flush into the flange with a slot for the cables.",
