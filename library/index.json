@@ -3166,6 +3166,78 @@
       ]
     },
     {
+      "id": "modular-benchtop-instrument-rack",
+      "name": "Modular benchtop instrument rack",
+      "summary": "A benchtop rack of 2 to 6 bays, 60 mm apart, in a 2020 extrusion frame: printed rack mounts (one rail pair per bay, screwed to the posts' inner faces) carry swappable trays on ledges; the left rails from the second bay up each carry one storey of a shared cable channel at the rear; a removable power module for a Mean Well LRS-50 sits behind the bottom tray and slides out of the back without removing any tray. Eight printed corner brackets join the posts to the top and bottom cross beams.",
+      "teaches": "Making a modular stack parametric in its count: one rail, one duct rail and one tray are patterned by n_b, so every bay is the same part and any tray fits any bay, and only the posts' height and the top brackets follow the count. Also: giving a removable module its own path out (behind the stops, on the bottom bay's ledges, under the cable channel's lowest storey, between the rear posts and over the rear cross beam) and checking that path with every tray in place; building a shared channel from a storey on each rail.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "organizer-system",
+        "cable-management"
+      ],
+      "take_from_it": "Pattern one identical module part by the count parameter and derive only the frame from it; put a stop between the front and rear zones so both the trays and the rear module locate on it; route a removable part's exit through the frame's open side and keep every fixed part out of its sweep.",
+      "related": [
+        "extrusion-corner-bracket",
+        "motorized-camera-slider",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "rack",
+        "instrument rack",
+        "benchtop",
+        "bays",
+        "trays",
+        "drawer",
+        "swappable",
+        "power supply",
+        "psu",
+        "mean well",
+        "cable channel",
+        "cable duct",
+        "cable gland",
+        "2020 extrusion",
+        "corner bracket",
+        "modular",
+        "pattern",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Frame: four 2020 posts h_p = n_b x 60 + 40 mm tall, four 2020 cross beams 190 mm long between the posts, eight corner brackets with one M3 x 8 into a slot nut on each leg",
+        "Rails: four M3 x 6 each in counterbores into slot nuts in the front and rear posts' inner-face slots, 8 and 24 mm over the ledge",
+        "Trays: 177 x 200 mm floor on two 8 mm ledges, 0.5 mm gap to the rails each side; the front panel stops on the rails' front ends; cable notch at the left rear",
+        "Shared cable channel: 27.5 x 17.5 mm inside, at the rear left between the rear post's plane and the trays, from the top bay down to the module's lid",
+        "Power module: on the bottom bay's ledges behind the stops; two M3 x 8 through its rear tabs into slot nuts in the rear posts' rear faces; M16 cable gland in its rear wall; lid on four M3 x 8 into corner inserts; a Mean Well LRS-50 (99 x 82 x 30 mm) located by a rib and the corner posts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "solid.pattern.rectangular of bodies by a parameter count with body name templates",
+        "sketch.line closed (corner bracket L and gussets)",
+        "solid.hole simple and counterbore, in any direction",
+        "solid.move translate by parameter expressions",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/modular-benchtop-instrument-rack",
+      "parameters": [
+        "n_b",
+        "mod_out",
+        "tc",
+        "mc",
+        "cb_depth"
+      ]
+    },
+    {
       "id": "modular-drawer-unit",
       "name": "Modular drawer unit",
       "summary": "A stackable three-drawer unit for FDM printing: a frame with a slide rail on each side of each bay, three open-tray drawers that ride on the rails, a pull-out stop bump under each bay ceiling, bolt-on D-handles, and stacking keys that register one unit on the next.",

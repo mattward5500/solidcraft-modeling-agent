@@ -1,0 +1,2353 @@
+{
+  "id": "modular-benchtop-instrument-rack",
+  "name": "Modular benchtop instrument rack",
+  "summary": "A benchtop rack of 2 to 6 bays, 60 mm apart, in a 2020 extrusion frame: printed rack mounts (one rail pair per bay, screwed to the posts' inner faces) carry swappable trays on ledges; the left rails from the second bay up each carry one storey of a shared cable channel at the rear; a removable power module for a Mean Well LRS-50 sits behind the bottom tray and slides out of the back without removing any tray. Eight printed corner brackets join the posts to the top and bottom cross beams.",
+  "teaches": "Making a modular stack parametric in its count: one rail, one duct rail and one tray are patterned by n_b, so every bay is the same part and any tray fits any bay, and only the posts' height and the top brackets follow the count. Also: giving a removable module its own path out (behind the stops, on the bottom bay's ledges, under the cable channel's lowest storey, between the rear posts and over the rear cross beam) and checking that path with every tray in place; building a shared channel from a storey on each rail.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "organizer-system",
+    "cable-management"
+  ],
+  "take_from_it": "Pattern one identical module part by the count parameter and derive only the frame from it; put a stop between the front and rear zones so both the trays and the rear module locate on it; route a removable part's exit through the frame's open side and keep every fixed part out of its sweep.",
+  "related": [
+    "extrusion-corner-bracket",
+    "motorized-camera-slider",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "rack",
+    "instrument rack",
+    "benchtop",
+    "bays",
+    "trays",
+    "drawer",
+    "swappable",
+    "power supply",
+    "psu",
+    "mean well",
+    "cable channel",
+    "cable duct",
+    "cable gland",
+    "2020 extrusion",
+    "corner bracket",
+    "modular",
+    "pattern",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Frame: four 2020 posts h_p = n_b x 60 + 40 mm tall, four 2020 cross beams 190 mm long between the posts, eight corner brackets with one M3 x 8 into a slot nut on each leg",
+    "Rails: four M3 x 6 each in counterbores into slot nuts in the front and rear posts' inner-face slots, 8 and 24 mm over the ledge",
+    "Trays: 177 x 200 mm floor on two 8 mm ledges, 0.5 mm gap to the rails each side; the front panel stops on the rails' front ends; cable notch at the left rear",
+    "Shared cable channel: 27.5 x 17.5 mm inside, at the rear left between the rear post's plane and the trays, from the top bay down to the module's lid",
+    "Power module: on the bottom bay's ledges behind the stops; two M3 x 8 through its rear tabs into slot nuts in the rear posts' rear faces; M16 cable gland in its rear wall; lid on four M3 x 8 into corner inserts; a Mean Well LRS-50 (99 x 82 x 30 mm) located by a rib and the corner posts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "solid.pattern.rectangular of bodies by a parameter count with body name templates",
+    "sketch.line closed (corner bracket L and gussets)",
+    "solid.hole simple and counterbore, in any direction",
+    "solid.move translate by parameter expressions",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "n_b",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 6.0,
+      "unit": "",
+      "purpose": "Bays.",
+      "source": "Bay test runs 3 and 5"
+    },
+    {
+      "name": "mod_out",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Power module slid out of the back, 0 in place to 1 clear.",
+      "source": "Removal checked at 0, 0.5 and 1"
+    },
+    {
+      "name": "tc",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap each side between a tray and its rails.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "mc",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap round the power module.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "cb_depth",
+      "default": 3.3,
+      "min": 3.3,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Counterbore depth for the rail screws.",
+      "source": "As motorized-camera-slider"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Right Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        60.0
+      ],
+      "note": "Defaults: three bays, power module in place. Right Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Left Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        34.0,
+        296.0,
+        60.0
+      ],
+      "note": "Defaults: three bays, power module in place. Left Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Tray 1",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        21.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        79.0
+      ],
+      "note": "Defaults: three bays, power module in place. Tray 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Right Rail 2",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        120.0
+      ],
+      "note": "Defaults: three bays, power module in place. Right Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Left Rail 2",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        140.0
+      ],
+      "note": "Defaults: three bays, power module in place. Left Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Tray 2",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        81.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        139.0
+      ],
+      "note": "Defaults: three bays, power module in place. Tray 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Right Rail 3",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        180.0
+      ],
+      "note": "Defaults: three bays, power module in place. Right Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Left Rail 3",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        200.0
+      ],
+      "note": "Defaults: three bays, power module in place. Left Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Tray 3",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        141.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        199.0
+      ],
+      "note": "Defaults: three bays, power module in place. Tray 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Power Module",
+      "volume_mm3": 108918.96,
+      "bbox_min": [
+        2.0,
+        206.0,
+        30.0
+      ],
+      "bbox_max": [
+        228.0,
+        300.0,
+        75.0
+      ],
+      "note": "Defaults: three bays, power module in place. Power Module: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Module Lid",
+      "volume_mm3": 49698.3,
+      "bbox_min": [
+        26.5,
+        206.0,
+        63.5
+      ],
+      "bbox_max": [
+        203.5,
+        296.0,
+        78.0
+      ],
+      "note": "Defaults: three bays, power module in place. Module Lid: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        20.0
+      ],
+      "note": "Defaults: three bays, power module in place. Bottom Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        20.0
+      ],
+      "note": "Defaults: three bays, power module in place. Bottom Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        20.0
+      ],
+      "note": "Defaults: three bays, power module in place. Bottom Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        20.0
+      ],
+      "note": "Defaults: three bays, power module in place. Bottom Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Top Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        200.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        220.0
+      ],
+      "note": "Defaults: three bays, power module in place. Top Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Top Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        200.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        220.0
+      ],
+      "note": "Defaults: three bays, power module in place. Top Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Top Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        200.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        220.0
+      ],
+      "note": "Defaults: three bays, power module in place. Top Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {},
+      "body": "Top Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        200.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        220.0
+      ],
+      "note": "Defaults: three bays, power module in place. Top Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Right Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        60.0
+      ],
+      "note": "Bay test, after: five bays. Right Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Left Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        34.0,
+        296.0,
+        60.0
+      ],
+      "note": "Bay test, after: five bays. Left Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Tray 1",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        21.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        79.0
+      ],
+      "note": "Bay test, after: five bays. Tray 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Right Rail 2",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        120.0
+      ],
+      "note": "Bay test, after: five bays. Right Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Left Rail 2",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        140.0
+      ],
+      "note": "Bay test, after: five bays. Left Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Tray 2",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        81.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        139.0
+      ],
+      "note": "Bay test, after: five bays. Tray 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Right Rail 3",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        180.0
+      ],
+      "note": "Bay test, after: five bays. Right Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Left Rail 3",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        200.0
+      ],
+      "note": "Bay test, after: five bays. Left Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Tray 3",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        141.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        199.0
+      ],
+      "note": "Bay test, after: five bays. Tray 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Right Rail 4",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        240.0
+      ],
+      "note": "Bay test, after: five bays. Right Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Left Rail 4",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        260.0
+      ],
+      "note": "Bay test, after: five bays. Left Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Tray 4",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        201.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        259.0
+      ],
+      "note": "Bay test, after: five bays. Tray 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Right Rail 5",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        300.0
+      ],
+      "note": "Bay test, after: five bays. Right Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Left Rail 5",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        320.0
+      ],
+      "note": "Bay test, after: five bays. Left Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Tray 5",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        261.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        319.0
+      ],
+      "note": "Bay test, after: five bays. Tray 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Power Module",
+      "volume_mm3": 108918.96,
+      "bbox_min": [
+        2.0,
+        206.0,
+        30.0
+      ],
+      "bbox_max": [
+        228.0,
+        300.0,
+        75.0
+      ],
+      "note": "Bay test, after: five bays. Power Module: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Module Lid",
+      "volume_mm3": 49698.3,
+      "bbox_min": [
+        26.5,
+        206.0,
+        63.5
+      ],
+      "bbox_max": [
+        203.5,
+        296.0,
+        78.0
+      ],
+      "note": "Bay test, after: five bays. Module Lid: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Bottom Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        20.0
+      ],
+      "note": "Bay test, after: five bays. Bottom Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Bottom Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        20.0
+      ],
+      "note": "Bay test, after: five bays. Bottom Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Bottom Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        20.0
+      ],
+      "note": "Bay test, after: five bays. Bottom Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Bottom Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        20.0
+      ],
+      "note": "Bay test, after: five bays. Bottom Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Top Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        320.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        340.0
+      ],
+      "note": "Bay test, after: five bays. Top Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Top Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        320.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        340.0
+      ],
+      "note": "Bay test, after: five bays. Top Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Top Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        320.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        340.0
+      ],
+      "note": "Bay test, after: five bays. Top Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5"
+      },
+      "body": "Top Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        320.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        340.0
+      ],
+      "note": "Bay test, after: five bays. Top Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Right Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        60.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Right Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Left Rail 1",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        34.0,
+        296.0,
+        60.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Left Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Tray 1",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        21.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        79.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Tray 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Right Rail 2",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        120.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Right Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Left Rail 2",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        140.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Left Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Tray 2",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        81.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        139.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Tray 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Right Rail 3",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        180.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Right Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Left Rail 3",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        200.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Left Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Tray 3",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        141.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        199.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Tray 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Right Rail 4",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        240.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Right Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Left Rail 4",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        260.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Left Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Tray 4",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        201.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        259.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Tray 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Right Rail 5",
+      "volume_mm3": 80268.179,
+      "bbox_min": [
+        196.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        210.0,
+        296.0,
+        300.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Right Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Left Rail 5",
+      "volume_mm3": 89153.179,
+      "bbox_min": [
+        20.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        56.0,
+        296.0,
+        320.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Left Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Tray 5",
+      "volume_mm3": 198701.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        261.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        319.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Tray 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Power Module",
+      "volume_mm3": 108918.96,
+      "bbox_min": [
+        2.0,
+        310.0,
+        30.0
+      ],
+      "bbox_max": [
+        228.0,
+        404.0,
+        75.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Power Module: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Module Lid",
+      "volume_mm3": 49698.3,
+      "bbox_min": [
+        26.5,
+        310.0,
+        63.5
+      ],
+      "bbox_max": [
+        203.5,
+        400.0,
+        78.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Module Lid: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Bottom Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        20.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Bottom Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Bottom Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        20.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Bottom Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Bottom Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        20.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Bottom Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Bottom Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        20.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Bottom Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Top Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        320.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        340.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Top Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Top Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        320.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        340.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Top Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Top Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        251.0,
+        320.0
+      ],
+      "bbox_max": [
+        45.0,
+        276.0,
+        340.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Top Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "5",
+        "mod_out": "1"
+      },
+      "body": "Top Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        251.0,
+        320.0
+      ],
+      "bbox_max": [
+        210.0,
+        276.0,
+        340.0
+      ],
+      "note": "Bay test: five bays with the power module slid out of the back, every tray in place. Top Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 1",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        60.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 1",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        34.0,
+        297.0,
+        60.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 1",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        21.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        79.0
+      ],
+      "note": "Every parameter at its maximum. Tray 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 2",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        120.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 2",
+      "volume_mm3": 89368.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        56.0,
+        297.0,
+        140.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 2",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        81.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        139.0
+      ],
+      "note": "Every parameter at its maximum. Tray 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 3",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        180.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 3",
+      "volume_mm3": 89368.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        140.0
+      ],
+      "bbox_max": [
+        56.0,
+        297.0,
+        200.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 3",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        141.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        199.0
+      ],
+      "note": "Every parameter at its maximum. Tray 3: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 4",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        240.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 4",
+      "volume_mm3": 89368.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        200.0
+      ],
+      "bbox_max": [
+        56.0,
+        297.0,
+        260.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 4",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        201.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        259.0
+      ],
+      "note": "Every parameter at its maximum. Tray 4: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 5",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        300.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 5",
+      "volume_mm3": 89368.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        260.0
+      ],
+      "bbox_max": [
+        56.0,
+        297.0,
+        320.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 5",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        261.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        319.0
+      ],
+      "note": "Every parameter at its maximum. Tray 5: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Rail 6",
+      "volume_mm3": 80483.772,
+      "bbox_min": [
+        196.0,
+        0.0,
+        320.0
+      ],
+      "bbox_max": [
+        210.0,
+        297.0,
+        360.0
+      ],
+      "note": "Every parameter at its maximum. Right Rail 6: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Rail 6",
+      "volume_mm3": 89368.772,
+      "bbox_min": [
+        20.0,
+        0.0,
+        320.0
+      ],
+      "bbox_max": [
+        56.0,
+        297.0,
+        380.0
+      ],
+      "note": "Every parameter at its maximum. Left Rail 6: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Tray 6",
+      "volume_mm3": 198008.5,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        321.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        379.0
+      ],
+      "note": "Every parameter at its maximum. Tray 6: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Power Module",
+      "volume_mm3": 108481.46,
+      "bbox_min": [
+        2.5,
+        311.0,
+        30.0
+      ],
+      "bbox_max": [
+        227.5,
+        405.0,
+        75.0
+      ],
+      "note": "Every parameter at its maximum. Power Module: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Module Lid",
+      "volume_mm3": 49438.05,
+      "bbox_min": [
+        27.0,
+        311.0,
+        63.5
+      ],
+      "bbox_max": [
+        203.0,
+        401.0,
+        78.0
+      ],
+      "note": "Every parameter at its maximum. Module Lid: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Bottom Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Bottom Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Bottom Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Bottom Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Bottom Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        252.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        277.0,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Bottom Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Bottom Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        252.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        277.0,
+        20.0
+      ],
+      "note": "Every parameter at its maximum. Bottom Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Top Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        380.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        400.0
+      ],
+      "note": "Every parameter at its maximum. Top Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Top Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        380.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        400.0
+      ],
+      "note": "Every parameter at its maximum. Top Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Top Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        252.0,
+        380.0
+      ],
+      "bbox_max": [
+        45.0,
+        277.0,
+        400.0
+      ],
+      "note": "Every parameter at its maximum. Top Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "6",
+        "mod_out": "1",
+        "tc": "1 mm",
+        "mc": "1 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Top Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        252.0,
+        380.0
+      ],
+      "bbox_max": [
+        210.0,
+        277.0,
+        400.0
+      ],
+      "note": "Every parameter at its maximum. Top Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Rail 1",
+      "volume_mm3": 80159.379,
+      "bbox_min": [
+        196.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        210.0,
+        295.6,
+        60.0
+      ],
+      "note": "Every parameter at its minimum. Right Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Rail 1",
+      "volume_mm3": 80159.379,
+      "bbox_min": [
+        20.0,
+        0.0,
+        20.0
+      ],
+      "bbox_max": [
+        34.0,
+        295.6,
+        60.0
+      ],
+      "note": "Every parameter at its minimum. Left Rail 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Tray 1",
+      "volume_mm3": 198978.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        21.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        79.0
+      ],
+      "note": "Every parameter at its minimum. Tray 1: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Rail 2",
+      "volume_mm3": 80159.379,
+      "bbox_min": [
+        196.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        210.0,
+        295.6,
+        120.0
+      ],
+      "note": "Every parameter at its minimum. Right Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Rail 2",
+      "volume_mm3": 89044.379,
+      "bbox_min": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "bbox_max": [
+        56.0,
+        295.6,
+        140.0
+      ],
+      "note": "Every parameter at its minimum. Left Rail 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Tray 2",
+      "volume_mm3": 198978.0,
+      "bbox_min": [
+        21.0,
+        -4.0,
+        81.0
+      ],
+      "bbox_max": [
+        209.0,
+        200.0,
+        139.0
+      ],
+      "note": "Every parameter at its minimum. Tray 2: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Power Module",
+      "volume_mm3": 109093.96,
+      "bbox_min": [
+        1.8,
+        205.6,
+        30.0
+      ],
+      "bbox_max": [
+        228.2,
+        299.6,
+        75.0
+      ],
+      "note": "Every parameter at its minimum. Power Module: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Module Lid",
+      "volume_mm3": 49802.4,
+      "bbox_min": [
+        26.3,
+        205.6,
+        63.5
+      ],
+      "bbox_max": [
+        203.7,
+        295.6,
+        78.0
+      ],
+      "note": "Every parameter at its minimum. Module Lid: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Bottom Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Bottom Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Bottom Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Bottom Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Bottom Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        250.6,
+        0.0
+      ],
+      "bbox_max": [
+        45.0,
+        275.6,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Bottom Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Bottom Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        250.6,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        275.6,
+        20.0
+      ],
+      "note": "Every parameter at its minimum. Bottom Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Top Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        20.0,
+        140.0
+      ],
+      "bbox_max": [
+        45.0,
+        45.0,
+        160.0
+      ],
+      "note": "Every parameter at its minimum. Top Front Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Top Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        20.0,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        45.0,
+        160.0
+      ],
+      "note": "Every parameter at its minimum. Top Front Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Top Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        20.0,
+        250.6,
+        140.0
+      ],
+      "bbox_max": [
+        45.0,
+        275.6,
+        160.0
+      ],
+      "note": "Every parameter at its minimum. Top Rear Left Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    },
+    {
+      "case": {
+        "n_b": "2",
+        "mod_out": "0",
+        "tc": "0.3 mm",
+        "mc": "0.3 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Top Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        185.0,
+        250.6,
+        140.0
+      ],
+      "bbox_max": [
+        210.0,
+        275.6,
+        160.0
+      ],
+      "note": "Every parameter at its minimum. Top Rear Right Bracket: volume and box worked by hand (hand.py: sums of boxes less holes and cuts)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 24,
+      "role": "Four per rail at 3 bays (8 per bay)"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 22,
+      "role": "16 corner bracket, 2 module tab, 4 lid"
+    },
+    {
+      "part": "m3-slot-nut-2020",
+      "quantity": 42,
+      "role": "24 rail, 16 bracket, 2 module tab (at 3 bays)"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "Lid posts"
+    },
+    {
+      "part": "m16-cable-gland-skintop-st-m",
+      "quantity": 1,
+      "role": "Mains lead through the module's rear wall"
+    },
+    {
+      "part": "m16-gland-lock-nut",
+      "quantity": 1,
+      "role": "Gland nut inside the module"
+    }
+  ],
+  "sources": [
+    "2020 extrusion: MISUMI HFS5-2020, 5 series, 6 mm slot (https://cz.misumi-ec.com/vona2/detail/110302684010); slot, slot nut and screw-length rules and the corner bracket from extrusion-corner-bracket",
+    "Mean Well LRS-50: case 99 x 82 x 30 mm (case 239A), from the LRS-50 data sheet (https://www.meanwellaustralia.com.au/sites/default/files/2025-05/MEAN%20WELL%20LRS-50%20DATA%20SHEET.pdf)",
+    "M16 cable gland (16.3 mm hole, 19 mm hex, 34 mm long) and its lock nut (22 mm hex) from hardware/INVENTORY.md",
+    "M3 screws, inserts and slot nuts from hardware/INVENTORY.md; fits from fit-test-coupon",
+    "Assumed: the bay pitch, tray size, rack width and every printed part's size are original; the gland's nut 5 mm thick (inventory)",
+    "Untested: the trays' load and sag on 8 mm ledges, the rack's racking stiffness with corner brackets only at top and bottom, the supply's heat in a closed box (no vents), mains wiring and its strain relief beyond the gland; not printed"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
