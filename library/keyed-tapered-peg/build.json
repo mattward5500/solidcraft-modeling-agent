@@ -1,0 +1,407 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sep",
+    "expression": "0",
+    "comment": "Part A lifted along +Z: 0 seated, 1 clear of the socket. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1",
+    "expression": "7 mm",
+    "comment": "Peg diameter at the shoulder. Range 6 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2",
+    "expression": "5 mm",
+    "comment": "Peg diameter at the tip. Range 4.5 to 6 mm, under d1 and over 2 x fa."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tl",
+    "expression": "10 mm",
+    "comment": "Peg length below the shoulder. Range 8 to 14 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fa",
+    "expression": "2 mm",
+    "comment": "Key flat's distance from the peg's axis. Range 1.5 to 2.2 mm (inside the tip's radius)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tc",
+    "expression": "0.2 mm",
+    "comment": "Diametral gap round the taper, and twice the gap at the flat. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Parts' length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Wd",
+    "expression": "30 mm",
+    "comment": "Fixed constant: Parts' width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bh",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Part B's height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pt",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Part A's plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh_d",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Seating shoulder diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh_h",
+    "expression": "1.5 mm",
+    "comment": "Fixed constant: Seating shoulder height: the gap it leaves between the plate and Part B."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bot",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Socket depth past the peg's tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "po_d",
+    "expression": "3.5 mm",
+    "comment": "Fixed constant: Push-out hole diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lift",
+    "expression": "tl + 5 mm",
+    "comment": "Derived: Part A's travel at sep 1."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ds_bot",
+    "expression": "d2 + tc - (d1 - d2)*bot/tl",
+    "comment": "Derived: socket diameter at its bottom, on the same taper."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part A Plate",
+    "offset": "sh_h"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-Wd/2"
+    ],
+    "p1": [
+     "L/2",
+     "Wd/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part A Plate",
+    "distance": "pt",
+    "name": "Part A Plate",
+    "body_name": "Part A"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "sh_d",
+    "height": "sh_h",
+    "name": "Part A Shoulder",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "d1",
+    "top_diameter": "d2",
+    "height": "tl",
+    "name": "Part A Peg",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part A Key Flat",
+    "offset": "-tl"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "fa",
+     "-d1/2 - 1 mm"
+    ],
+    "p1": [
+     "d1/2 + 1 mm",
+     "d1/2 + 1 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part A Key Flat",
+    "distance": "tl",
+    "operation": "cut",
+    "targets": [
+     "Part A"
+    ],
+    "name": "Part A Key Flat"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Part A",
+    "point": [
+     0,
+     0,
+     5.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part B Block",
+    "offset": "-bh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-Wd/2"
+    ],
+    "p1": [
+     "L/2",
+     "Wd/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part B Block",
+    "distance": "bh",
+    "name": "Part B Block",
+    "body_name": "Part B"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "d1 + tc",
+    "top_diameter": "ds_bot",
+    "height": "tl + bot",
+    "name": "Part B Socket",
+    "operation": "cut",
+    "targets": [
+     "Part B"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part B Key Flat",
+    "offset": "-tl - bot"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "fa + tc/2",
+     "-d1/2 - 2 mm"
+    ],
+    "p1": [
+     "d1/2 + 2 mm",
+     "d1/2 + 2 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part B Key Flat",
+    "distance": "tl + bot",
+    "operation": "join",
+    "targets": [
+     "Part B"
+    ],
+    "name": "Part B Key Flat"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "-bh"
+    ],
+    "diameter": "po_d",
+    "depth": "bh - tl - bot",
+    "type": "simple",
+    "name": "Push-out Hole",
+    "targets": [
+     "Part B"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Part B",
+    "point": [
+     -15.0,
+     0,
+     -16
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Part A"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "sep*lift"
+    ],
+    "name": "Part A lifted"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
