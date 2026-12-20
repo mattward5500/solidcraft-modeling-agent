@@ -1,0 +1,601 @@
+{
+  "id": "clevis-with-captive-printed-pin",
+  "name": "Clevis with captive printed pin",
+  "summary": "A printed clevis on a host plate, a link between its cheeks, and a printed snap pin with a head, a split tip and two barbs that spring out past the far cheek, so the pin is held in but can be squeezed and pushed out to replace it.",
+  "teaches": "Pin insertion, retention and pivot clearance as separate, driven numbers: a split pin whose prong bend while the barbs pass the holes, its strain, and the barbs' hold on the far cheek are all derived parameters; the split's width follows the bend; the eye sits swing_c over the base so the link turns through 180 deg; and the pin prints on its side on a flat so its length is in the layers.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "replacement-part",
+    "hinged-box",
+    "test-fixture"
+  ],
+  "take_from_it": "Copy the split snap pin (revolved head and shank, a flat to print on, a split from the near cheek's inner face to the tip, barbs on a sketch extruded across the split) with insert_deflection, slot_w, insert_strain_pct and engagement as derived parameters, and the eye height zp = base + eye_r + gap so the link clears the base at every angle.",
+  "related": [
+    "snap-fit-latch",
+    "hinged-box-with-latch",
+    "fit-test-coupon",
+    "screw-and-insert-bosses"
+  ],
+  "tags": [
+    "clevis",
+    "pin joint",
+    "pivot",
+    "snap pin",
+    "split pin",
+    "barb",
+    "captive pin",
+    "replaceable pin",
+    "printed pin",
+    "joinery",
+    "print orientation",
+    "heat-set insert"
+  ],
+  "interfaces": [
+    "printed snap pin through a clevis and link",
+    "link turning on the pin",
+    "clevis base screwed to a host part with M3 into inserts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.revolve about world X",
+    "solid.extrude symmetric join (barbs across the split)",
+    "solid.extrude cut (print flat, split)",
+    "solid.cylinder join and cut along X",
+    "solid.move about an axis with an angle expression",
+    "derived check parameters",
+    "body.print_face on a flat",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "pin_d",
+      "default": 5,
+      "min": 4,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Pin diameter; the holes, eyes and cheek tops follow",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pin_c",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.45,
+      "unit": "mm",
+      "purpose": "Radial gap round the pin in every hole",
+      "source": "Prusa's starting gap for moving parts (0.3 mm); set from the fit-test plate on the user's printer"
+    },
+    {
+      "name": "tongue_t",
+      "default": 6,
+      "min": 4,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Link thickness along the pin; cheeks, base and pin length follow",
+      "source": "Proposed default"
+    },
+    {
+      "name": "side_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Axial gap each side of the link",
+      "source": "Prusa's starting gap for moving parts"
+    },
+    {
+      "name": "cheek_t",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Cheek thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "barb_h",
+      "default": 0.7,
+      "min": 0.5,
+      "max": 0.9,
+      "unit": "mm",
+      "purpose": "Barb height; holds by barb_h - pin_c",
+      "source": "Proposed default; check engagement and insert_strain_pct"
+    },
+    {
+      "name": "barb_w",
+      "default": 2,
+      "min": 1.5,
+      "max": 3,
+      "unit": "mm",
+      "purpose": "Barb width; a wider barb bends the prongs further going in",
+      "source": "Proposed default; check insert_deflection"
+    },
+    {
+      "name": "lead_a",
+      "default": 30,
+      "min": 20,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Barb lead-in ramp angle",
+      "source": "Proposed default, as snap-fit-latch"
+    },
+    {
+      "name": "pin_play",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Axial play, barb face to far cheek",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pin_flat",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Print flat depth",
+      "source": "Proposed default"
+    },
+    {
+      "name": "link_l",
+      "default": 30,
+      "min": 20,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Link length eye to eye",
+      "source": "Proposed default"
+    },
+    {
+      "name": "swing",
+      "default": 0,
+      "min": -90,
+      "max": 90,
+      "unit": "deg",
+      "purpose": "Link angle about the pin",
+      "source": "Checked at -90, -45, 0 and 90"
+    },
+    {
+      "name": "pin_out",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "purpose": "Pin drawn back along -X, 0 home, 1 clear",
+      "source": "Pose for the insertion cutaway"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Host Plate",
+      "volume_mm3": 10303.6708,
+      "bbox_min": [
+        -12.3,
+        -21.3,
+        -10
+      ],
+      "bbox_max": [
+        12.3,
+        21.3,
+        0
+      ],
+      "note": "Defaults. Host Plate: worked by hand (hand.py): Box less two insert holes (pi r^2 x 7)."
+    },
+    {
+      "case": {},
+      "body": "Clevis",
+      "volume_mm3": 3153.3177,
+      "bbox_min": [
+        -7.3,
+        -16.3,
+        0
+      ],
+      "bbox_max": [
+        7.3,
+        16.3,
+        18.1
+      ],
+      "note": "Defaults. Clevis: worked by hand (hand.py): Base box less two counterbores (6 x 3.2) and clearance holes (3.4 x 1.8); two cheeks, each cheek_t x (rectangle 2 ck_r x (zp - base_t) + half disc ck_r - hole hr)."
+    },
+    {
+      "case": {},
+      "body": "Link",
+      "volume_mm3": 2426.538,
+      "bbox_min": [
+        -3.0,
+        -5.8,
+        6.0
+      ],
+      "bbox_max": [
+        3.0,
+        5.8,
+        47.6
+      ],
+      "note": "Defaults. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {},
+      "body": "Pin",
+      "volume_mm3": 355.0382,
+      "bbox_min": [
+        -9.8,
+        -4.5,
+        9.6
+      ],
+      "bbox_max": [
+        9.2124,
+        4.5,
+        16.3
+      ],
+      "note": "Defaults. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    },
+    {
+      "case": {
+        "swing": "90 deg"
+      },
+      "body": "Link",
+      "volume_mm3": 2426.538,
+      "bbox_min": [
+        -3.0,
+        -35.8,
+        6.0
+      ],
+      "bbox_max": [
+        3.0,
+        5.8,
+        17.6
+      ],
+      "note": "Link swung to 90 deg, lying along -Y 1 mm over the base. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "swing": "-90 deg"
+      },
+      "body": "Link",
+      "volume_mm3": 2426.538,
+      "bbox_min": [
+        -3.0,
+        -5.8,
+        6.0
+      ],
+      "bbox_max": [
+        3.0,
+        35.8,
+        17.6
+      ],
+      "note": "Link swung to -90 deg. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "tongue_t": "10 mm"
+      },
+      "body": "Clevis",
+      "volume_mm3": 3805.3177,
+      "bbox_min": [
+        -9.3,
+        -16.3,
+        0
+      ],
+      "bbox_max": [
+        9.3,
+        16.3,
+        18.1
+      ],
+      "note": "Tongue test: tongue_t 10; cheeks out 2 mm each, pin 4 mm longer, holes and barbs unchanged. Clevis: worked by hand (hand.py): Base box less two counterbores (6 x 3.2) and clearance holes (3.4 x 1.8); two cheeks, each cheek_t x (rectangle 2 ck_r x (zp - base_t) + half disc ck_r - hole hr)."
+    },
+    {
+      "case": {
+        "tongue_t": "10 mm"
+      },
+      "body": "Link",
+      "volume_mm3": 4044.23,
+      "bbox_min": [
+        -5.0,
+        -5.8,
+        6.0
+      ],
+      "bbox_max": [
+        5.0,
+        5.8,
+        47.6
+      ],
+      "note": "Tongue test: tongue_t 10; cheeks out 2 mm each, pin 4 mm longer, holes and barbs unchanged. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "tongue_t": "10 mm"
+      },
+      "body": "Pin",
+      "volume_mm3": 402.4125,
+      "bbox_min": [
+        -11.8,
+        -4.5,
+        9.6
+      ],
+      "bbox_max": [
+        11.2124,
+        4.5,
+        16.3
+      ],
+      "note": "Tongue test: tongue_t 10; cheeks out 2 mm each, pin 4 mm longer, holes and barbs unchanged. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    },
+    {
+      "case": {
+        "pin_d": "6 mm",
+        "tongue_t": "10 mm"
+      },
+      "body": "Clevis",
+      "volume_mm3": 4012.7726,
+      "bbox_min": [
+        -9.3,
+        -16.8,
+        0
+      ],
+      "bbox_max": [
+        9.3,
+        16.8,
+        19.1
+      ],
+      "note": "pin_d 6 with tongue_t 10. Clevis: worked by hand (hand.py): Base box less two counterbores (6 x 3.2) and clearance holes (3.4 x 1.8); two cheeks, each cheek_t x (rectangle 2 ck_r x (zp - base_t) + half disc ck_r - hole hr)."
+    },
+    {
+      "case": {
+        "pin_d": "6 mm",
+        "tongue_t": "10 mm"
+      },
+      "body": "Link",
+      "volume_mm3": 4342.6592,
+      "bbox_min": [
+        -5.0,
+        -6.3,
+        6.0
+      ],
+      "bbox_max": [
+        5.0,
+        6.3,
+        48.6
+      ],
+      "note": "pin_d 6 with tongue_t 10. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "pin_d": "6 mm",
+        "tongue_t": "10 mm"
+      },
+      "body": "Pin",
+      "volume_mm3": 593.1938,
+      "bbox_min": [
+        -11.8,
+        -5.0,
+        9.6
+      ],
+      "bbox_max": [
+        11.2124,
+        5.0,
+        17.3
+      ],
+      "note": "pin_d 6 with tongue_t 10. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    },
+    {
+      "case": {
+        "pin_d": "8 mm",
+        "barb_w": "3 mm",
+        "barb_h": "0.9 mm",
+        "cheek_t": "6 mm"
+      },
+      "body": "Clevis",
+      "volume_mm3": 5100.6695,
+      "bbox_min": [
+        -9.3,
+        -17.8,
+        0
+      ],
+      "bbox_max": [
+        9.3,
+        17.8,
+        21.1
+      ],
+      "note": "Large pin: pin_d 8, barb_w 3, barb_h 0.9, cheek_t 6. Clevis: worked by hand (hand.py): Base box less two counterbores (6 x 3.2) and clearance holes (3.4 x 1.8); two cheeks, each cheek_t x (rectangle 2 ck_r x (zp - base_t) + half disc ck_r - hole hr)."
+    },
+    {
+      "case": {
+        "pin_d": "8 mm",
+        "barb_w": "3 mm",
+        "barb_h": "0.9 mm",
+        "cheek_t": "6 mm"
+      },
+      "body": "Link",
+      "volume_mm3": 2935.4363,
+      "bbox_min": [
+        -3.0,
+        -7.3,
+        6.0
+      ],
+      "bbox_max": [
+        3.0,
+        7.3,
+        50.6
+      ],
+      "note": "Large pin: pin_d 8, barb_w 3, barb_h 0.9, cheek_t 6. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "pin_d": "8 mm",
+        "barb_w": "3 mm",
+        "barb_h": "0.9 mm",
+        "cheek_t": "6 mm"
+      },
+      "body": "Pin",
+      "volume_mm3": 1044.728,
+      "bbox_min": [
+        -11.8,
+        -6.0,
+        9.6
+      ],
+      "bbox_max": [
+        11.5588,
+        6.0,
+        19.3
+      ],
+      "note": "Large pin: pin_d 8, barb_w 3, barb_h 0.9, cheek_t 6. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    },
+    {
+      "case": {
+        "pin_d": "4 mm",
+        "pin_c": "0.45 mm",
+        "barb_h": "0.5 mm",
+        "lead_a": "45 deg",
+        "link_l": "60 mm",
+        "swing": "-45 deg"
+      },
+      "body": "Clevis",
+      "volume_mm3": 3023.1208,
+      "bbox_min": [
+        -7.3,
+        -15.95,
+        0
+      ],
+      "bbox_max": [
+        7.3,
+        15.95,
+        17.4
+      ],
+      "note": "Small pin: pin_d 4, pin_c 0.45, barb_h 0.5, lead_a 45, link_l 60, swing -45. Clevis: worked by hand (hand.py): Base box less two counterbores (6 x 3.2) and clearance holes (3.4 x 1.8); two cheeks, each cheek_t x (rectangle 2 ck_r x (zp - base_t) + half disc ck_r - hole hr)."
+    },
+    {
+      "case": {
+        "pin_d": "4 mm",
+        "pin_c": "0.45 mm",
+        "barb_h": "0.5 mm",
+        "lead_a": "45 deg",
+        "link_l": "60 mm",
+        "swing": "-45 deg"
+      },
+      "body": "Link",
+      "volume_mm3": 4257.59,
+      "bbox_min": [
+        -3.0,
+        -5.45,
+        6.0
+      ],
+      "bbox_max": [
+        3.0,
+        47.8764,
+        59.3264
+      ],
+      "note": "Small pin: pin_d 4, pin_c 0.45, barb_h 0.5, lead_a 45, link_l 60, swing -45. Link: worked by hand (hand.py): tongue_t x (2 eye_r x link_l + pi eye_r^2 - 2 pi hr^2); box from the far eye turned by swing about X."
+    },
+    {
+      "case": {
+        "pin_d": "4 mm",
+        "pin_c": "0.45 mm",
+        "barb_h": "0.5 mm",
+        "lead_a": "45 deg",
+        "link_l": "60 mm",
+        "swing": "-45 deg"
+      },
+      "body": "Pin",
+      "volume_mm3": 248.9099,
+      "bbox_min": [
+        -9.8,
+        -4.0,
+        9.75
+      ],
+      "bbox_max": [
+        8.5,
+        4.0,
+        15.45
+      ],
+      "note": "Small pin: pin_d 4, pin_c 0.45, barb_h 0.5, lead_a 45, link_l 60, swing -45. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    },
+    {
+      "case": {
+        "pin_out": "1"
+      },
+      "body": "Pin",
+      "volume_mm3": 355.0382,
+      "bbox_min": [
+        -28.3124,
+        -4.5,
+        9.6
+      ],
+      "bbox_max": [
+        -9.3,
+        4.5,
+        16.3
+      ],
+      "note": "Pin drawn out by ins_len along -X, clear of the near cheek. Pin: worked by hand (hand.py): Head and shank cylinders less circular segments for the flat, less the split strip (|y| < slot_w/2, above the flat) over x_s0 to x_tip, plus two barbs (polygon x barb_w less the part inside the prong)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Clevis base to the Host Plate"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "In the Host Plate, under the clevis base"
+    }
+  ],
+  "sources": [
+    "Print-fit guidance: Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): about 0.3 mm gap to start for parts that move, no single value suits every printer, print a test",
+    "Prong strain for a constant rectangular cantilever, strain = 1.5 t y / L^2: Bayer MaterialScience, Snap-Fit Joints for Plastics, A Design Guide (as library/snap-fit-latch)",
+    "M3 x 5.7 insert hole 4.0 mm, 5.7 mm long: CNC Kitchen table via hardware/INVENTORY.md",
+    "M3 socket head 5.5 x 3 mm (ISO 4762) and 3.4 mm normal clearance (ISO 273), as hardware/INVENTORY.md"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG or PLA (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Pin": "on its side, on the 0.3 mm flat, so its length is in the layers; the split and barbs stand straight up off the bed",
+      "Clevis": "on its base; the pin holes print as horizontal holes",
+      "Link": "on one side face, so its eyes print as vertical holes",
+      "Host Plate": "on its bottom face"
+    },
+    "fit_log": [
+      {
+        "variant": "pin in by hand, pin_c 0.3 (default): slides in and snaps?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "barbs hold: pull the pin back by its head",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "pin out: squeeze the barbs and push, without cracking a prong",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "link swings -90 to 90 deg, side_c 0.3: free or binding?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "pin in and out 10 times: any prong cracked?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "pin_c 0.2 and 0.4 variants: which fit runs free without rattle?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

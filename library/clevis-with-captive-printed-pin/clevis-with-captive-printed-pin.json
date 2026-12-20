@@ -1,0 +1,2070 @@
+{
+  "format": "solidcraft/95",
+  "name": "clevis-with-captive-printed-pin",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pin_d",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Pin diameter. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap round the pin in every hole, per side (radial). Prusa's starting gap for moving parts; set it from the fit-test plate. Range 0.15 to 0.45 mm.",
+      "model": false
+    },
+    {
+      "name": "tongue_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Link (tongue) thickness along the pin. Range 4 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "side_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial gap each side between the link and a cheek. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "cheek_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Cheek thickness along the pin. Range 3 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "barb_h",
+      "expr": "0.7 mm",
+      "unit": "mm",
+      "comment": "How far each barb stands out of the pin. Holds by barb_h - pin_c. Range 0.5 to 0.9 mm.",
+      "model": false
+    },
+    {
+      "name": "barb_w",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Barb width across the split (along Z). Range 1.5 to 3 mm.",
+      "model": false
+    },
+    {
+      "name": "lead_a",
+      "expr": "30 deg",
+      "unit": "deg",
+      "comment": "Barb lead-in ramp angle from the pin axis. Range 20 to 45 deg.",
+      "model": false
+    },
+    {
+      "name": "pin_play",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Axial play between a barb's square face and the far cheek. Range 0.1 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_flat",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Depth of the flat the pin prints on. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "link_l",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Link length, eye to eye. Range 20 to 60 mm.",
+      "model": false
+    },
+    {
+      "name": "swing",
+      "expr": "0 deg",
+      "unit": "deg",
+      "comment": "Link angle from upright about the pin. Range -90 to 90 deg.",
+      "model": false
+    },
+    {
+      "name": "pin_out",
+      "expr": "0",
+      "unit": "",
+      "comment": "Pin drawn back along -X: 0 home, 1 clear of the near cheek. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "head_l",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pin head length.",
+      "model": false
+    },
+    {
+      "name": "head_dd",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pin head diameter over the pin.",
+      "model": false
+    },
+    {
+      "name": "land",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Flat land on each barb.",
+      "model": false
+    },
+    {
+      "name": "slot_m",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Room left in the split, each side, with the barbs squeezed in.",
+      "model": false
+    },
+    {
+      "name": "eye_w",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Link wall round its eyes.",
+      "model": false
+    },
+    {
+      "name": "ck_w",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Cheek wall round the pin hole.",
+      "model": false
+    },
+    {
+      "name": "swing_c",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap under the link's eye, over the base, at every swing.",
+      "model": false
+    },
+    {
+      "name": "base_t",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clevis base thickness.",
+      "model": false
+    },
+    {
+      "name": "sc_off",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Screw holes out from the cheeks' edge, and base end past them.",
+      "model": false
+    },
+    {
+      "name": "hp_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Host Plate thickness.",
+      "model": false
+    },
+    {
+      "name": "hp_m",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Host Plate margin round the clevis base.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md, CNC Kitchen table).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and room for the screw tip.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm, ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "cb_h",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore depth: 3 mm head (ISO 4762) and 0.2 mm.",
+      "model": false
+    },
+    {
+      "name": "pr",
+      "expr": "pin_d/2",
+      "unit": "mm",
+      "comment": "Derived: Pin radius.",
+      "model": false
+    },
+    {
+      "name": "hr",
+      "expr": "pin_c + pin_d/2",
+      "unit": "mm",
+      "comment": "Derived: Hole radius in the cheeks and the link.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "tongue_t + 2*side_c",
+      "unit": "mm",
+      "comment": "Derived: Room between the cheeks.",
+      "model": false
+    },
+    {
+      "name": "xo",
+      "expr": "gap/2 + cheek_t",
+      "unit": "mm",
+      "comment": "Derived: Cheeks' outer faces, either side of X 0.",
+      "model": false
+    },
+    {
+      "name": "eye_r",
+      "expr": "hr + eye_w",
+      "unit": "mm",
+      "comment": "Derived: Link eye radius.",
+      "model": false
+    },
+    {
+      "name": "ck_r",
+      "expr": "hr + ck_w",
+      "unit": "mm",
+      "comment": "Derived: Cheek top radius round the pin hole.",
+      "model": false
+    },
+    {
+      "name": "zp",
+      "expr": "base_t + eye_r + swing_c",
+      "unit": "mm",
+      "comment": "Derived: Pin axis height over the Host Plate.",
+      "model": false
+    },
+    {
+      "name": "ys",
+      "expr": "ck_r + sc_off",
+      "unit": "mm",
+      "comment": "Derived: Mounting screws either side of Y 0.",
+      "model": false
+    },
+    {
+      "name": "base_l",
+      "expr": "2*(ys + sc_off)",
+      "unit": "mm",
+      "comment": "Derived: Clevis base length along Y.",
+      "model": false
+    },
+    {
+      "name": "x_r",
+      "expr": "xo + pin_play",
+      "unit": "mm",
+      "comment": "Derived: Barbs' square faces, with the pin home.",
+      "model": false
+    },
+    {
+      "name": "rl",
+      "expr": "barb_h/tan(lead_a)",
+      "unit": "mm",
+      "comment": "Derived: Barb ramp length.",
+      "model": false
+    },
+    {
+      "name": "x_tip",
+      "expr": "x_r + land + rl",
+      "unit": "mm",
+      "comment": "Derived: Pin tip.",
+      "model": false
+    },
+    {
+      "name": "x_s0",
+      "expr": "-gap/2",
+      "unit": "mm",
+      "comment": "Derived: Split root: the near cheek's inner face.",
+      "model": false
+    },
+    {
+      "name": "y_in",
+      "expr": "pr - 1 mm",
+      "unit": "mm",
+      "comment": "Derived: Barbs' inner edge, inside the prong.",
+      "model": false
+    },
+    {
+      "name": "insert_deflection",
+      "expr": "pr + barb_h - sqrt(hr^2 - (barb_w/2)^2)",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: how far each prong bends in while a barb's corner passes through a hole.",
+      "model": false
+    },
+    {
+      "name": "slot_w",
+      "expr": "2*(insert_deflection + slot_m)",
+      "unit": "mm",
+      "comment": "Derived: Width of the split, so the prongs never meet while the barbs pass.",
+      "model": false
+    },
+    {
+      "name": "prong_t",
+      "expr": "pr - slot_w/2",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: prong thickness in the direction it bends.",
+      "model": false
+    },
+    {
+      "name": "prong_l",
+      "expr": "x_r - x_s0",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: free length of a prong, split root to barb.",
+      "model": false
+    },
+    {
+      "name": "insert_strain_pct",
+      "expr": "150 * prong_t * insert_deflection / prong_l^2",
+      "unit": "",
+      "comment": "Derived: Derived, for checking: peak strain at the prong root in percent, 1.5*t*y/L^2 for a straight cantilever.",
+      "model": false
+    },
+    {
+      "name": "engagement",
+      "expr": "barb_h - pin_c",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: how far each barb overlaps the far cheek when home.",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "x_tip + xo + 2 mm",
+      "unit": "mm",
+      "comment": "Derived: Pin travel from home to clear of the near cheek.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Host Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hp_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-12.3, -21.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-(xo + hp_m)",
+              "y": "-(base_l/2 + hp_m)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.3, -21.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [12.3, 21.3],
+            "fixed": true,
+            "exprs": {
+              "x": "xo + hp_m",
+              "y": "base_l/2 + hp_m"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.3, 21.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Host Plate",
+      "suppressed": false,
+      "body_names": [
+        "Host Plate"
+      ],
+      "requested_body_names": [
+        "Host Plate"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hp_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Host Plate Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "participants": [
+        "Host Plate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "ys",
+        "-ins_dp"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ins_dp + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 4,
+      "name": "Host Plate Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Host Plate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-ys",
+        "-ins_dp"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ins_dp + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 5,
+      "name": "Clevis Base",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-7.3, -16.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo",
+              "y": "-base_l/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.3, -16.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [7.3, 16.3],
+            "fixed": true,
+            "exprs": {
+              "x": "xo",
+              "y": "base_l/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.3, 16.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Clevis Base",
+      "suppressed": false,
+      "body_names": [
+        "Clevis"
+      ],
+      "requested_body_names": [
+        "Clevis"
+      ],
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 7,
+      "name": "Clevis Screw Counterbore 1",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "ys",
+        "base_t - cb_h"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "cb_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 8,
+      "name": "Clevis Screw Clearance 1",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "ys",
+        "-1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "base_t + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 9,
+      "name": "Clevis Screw Counterbore 2",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-ys",
+        "base_t - cb_h"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "cb_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "Clevis Screw Clearance 2",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-ys",
+        "-1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "base_t + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "Near Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "base_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-7.3, -6.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo",
+              "y": "-ck_r"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-3.3, -6.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-3.3, 6.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-gap/2",
+              "y": "ck_r"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.3, 6.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Near Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zp - base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Clevis"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Near Cheek Top",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-xo",
+        "0 mm",
+        "zp"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*ck_r) / 2",
+      "height": "cheek_t",
+      "operation": "join"
+    },
+    {
+      "id": 14,
+      "name": "Far Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "base_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.3, -6.3],
+            "fixed": true,
+            "exprs": {
+              "x": "gap/2",
+              "y": "-ck_r"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.3, -6.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [7.3, 6.3],
+            "fixed": true,
+            "exprs": {
+              "x": "xo",
+              "y": "ck_r"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.3, 6.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Far Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zp - base_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Clevis"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Far Cheek Top",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "gap/2",
+        "0 mm",
+        "zp"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*ck_r) / 2",
+      "height": "cheek_t",
+      "operation": "join"
+    },
+    {
+      "id": 17,
+      "name": "Clevis Pin Holes",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "participants": [
+        "Clevis"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-xo - 1 mm",
+        "0 mm",
+        "zp"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*hr) / 2",
+      "height": "2*xo + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 18,
+      "name": "Link Bar",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-tongue_t/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.8, 11.8],
+            "fixed": true,
+            "exprs": {
+              "x": "-eye_r",
+              "y": "zp"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.8, 11.8],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.8, 41.8],
+            "fixed": true,
+            "exprs": {
+              "x": "eye_r",
+              "y": "zp + link_l"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.8, 41.8],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Link Bar",
+      "suppressed": false,
+      "body_names": [
+        "Link"
+      ],
+      "requested_body_names": [
+        "Link"
+      ],
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tongue_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 20,
+      "name": "Link Pin Eye",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "Link"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-tongue_t/2",
+        "0 mm",
+        "zp"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*eye_r) / 2",
+      "height": "tongue_t",
+      "operation": "join"
+    },
+    {
+      "id": 21,
+      "name": "Link Far Eye",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32"
+      ],
+      "participants": [
+        "Link"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-tongue_t/2",
+        "0 mm",
+        "zp + link_l"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*eye_r) / 2",
+      "height": "tongue_t",
+      "operation": "join"
+    },
+    {
+      "id": 22,
+      "name": "Link Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34"
+      ],
+      "participants": [
+        "Link"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-tongue_t/2 - 1 mm",
+        "0 mm",
+        "zp"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*hr) / 2",
+      "height": "tongue_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 23,
+      "name": "Link Far Hole",
+      "suppressed": false,
+      "param_names": [
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "Link"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-tongue_t/2 - 1 mm",
+        "0 mm",
+        "zp + link_l"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(2*hr) / 2",
+      "height": "tongue_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 24,
+      "name": "Link to swing",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38",
+        "d39",
+        "d40"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [
+        "0 mm",
+        "0 mm",
+        "zp"
+      ],
+      "angle": "swing"
+    },
+    {
+      "id": 25,
+      "name": "Pin Profile",
+      "suppressed": false,
+      "param_names": [
+        "d41"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-9.8, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo - head_l"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [9.212435565298215, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [9.212435565298215, 2.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip",
+              "y": "pr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.3, 2.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo",
+              "y": "pr"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-7.3, 4.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo",
+              "y": "pr + head_dd/2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-9.8, 4.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo - head_l",
+              "y": "pr + head_dd/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Pin",
+      "suppressed": false,
+      "body_names": [
+        "Pin"
+      ],
+      "requested_body_names": [
+        "Pin"
+      ],
+      "param_names": [
+        "d42"
+      ],
+      "type": "revolve",
+      "sketch": 25,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "X"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 27,
+      "name": "Pin Print Flat",
+      "suppressed": false,
+      "param_names": [
+        "d43"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-(pr + head_dd/2 + 1 mm)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-10.8, -5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-xo - head_l - 1 mm",
+              "y": "-(pr + head_dd/2 + 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [10.212435565298215, -5.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [10.212435565298215, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip + 1 mm",
+              "y": "pr + head_dd/2 + 1 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-10.8, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Pin Print Flat",
+      "suppressed": false,
+      "param_names": [
+        "d44"
+      ],
+      "type": "extrude",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "head_dd/2 + 1 mm + pin_flat",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Pin"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Pin Split",
+      "suppressed": false,
+      "param_names": [
+        "d45"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-(pr + head_dd/2 + 1 mm)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.3, -0.7846606338755964],
+            "fixed": true,
+            "exprs": {
+              "x": "x_s0",
+              "y": "-slot_w/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [10.212435565298215, -0.7846606338755964],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [10.212435565298215, 0.7846606338755964],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip + 1 mm",
+              "y": "slot_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.3, 0.7846606338755964],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "Pin Split",
+      "suppressed": false,
+      "param_names": [
+        "d46"
+      ],
+      "type": "extrude",
+      "sketch": 29,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*pr + head_dd + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Pin"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Pin Barbs",
+      "suppressed": false,
+      "param_names": [
+        "d47"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [7.6, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r",
+              "y": "y_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.6, 3.2],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r",
+              "y": "(pr + barb_h)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [8.0, 3.2],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r + land",
+              "y": "(pr + barb_h)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [9.212435565298215, 2.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip",
+              "y": "pr"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [9.212435565298215, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip",
+              "y": "y_in"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [7.6, -1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r",
+              "y": "-y_in"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [7.6, -3.2],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r",
+              "y": "-(pr + barb_h)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [8.0, -3.2],
+            "fixed": true,
+            "exprs": {
+              "x": "x_r + land",
+              "y": "-(pr + barb_h)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [9.212435565298215, -2.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip",
+              "y": "-pr"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [9.212435565298215, -1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_tip",
+              "y": "-y_in"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 6,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 10,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 32,
+      "name": "Pin Barbs",
+      "suppressed": false,
+      "param_names": [
+        "d48"
+      ],
+      "type": "extrude",
+      "sketch": 31,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "barb_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join",
+      "targets": [
+        "Pin"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Pin home",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50",
+        "d51"
+      ],
+      "type": "move",
+      "bodies": [
+        "Pin"
+      ],
+      "translate": [
+        "-pin_out*ins_len",
+        "0 mm",
+        "zp"
+      ]
+    }
+  ],
+  "next_id": 34,
+  "next_component_color_index": 0,
+  "favorites": [
+    "barb_h",
+    "cheek_t",
+    "link_l",
+    "pin_c",
+    "pin_d",
+    "pin_out",
+    "side_c",
+    "swing",
+    "tongue_t"
+  ],
+  "print_faces": {
+    "Clevis": {
+      "body": "Clevis",
+      "origin_feature": 6,
+      "name": "F6:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 5,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Host Plate": {
+      "body": "Host Plate",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -10.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Link": {
+      "body": "Link",
+      "origin_feature": 19,
+      "name": "F19:top",
+      "point": [3.0, 17.69051723381767, 9.109482766182328],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Pin": {
+      "body": "Pin",
+      "origin_feature": 28,
+      "name": "F28:top",
+      "point": [12.750873417686291, -13.044655635037184, -2.1999999999999997],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
