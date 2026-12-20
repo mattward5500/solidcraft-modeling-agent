@@ -5044,6 +5044,75 @@
       ]
     },
     {
+      "id": "sectioned-instrument-housing",
+      "name": "Sectioned instrument housing",
+      "summary": "A long instrument housing printed as two sections that meet at a stepped lap seam, located by a round peg and a slotted peg, with a dovetail service panel that slides out of Section B's closed end and is held by one M3 screw. The length is one parameter: the seam stays at the middle, the panel stays at the end, and the length test checks that the pegs still align, the panel still comes out and the outline stays a clean box.",
+      "teaches": "Building a long part from joints that are each placed from the feature they serve, not from a fixed origin: the pegs are placed from the seam, the panel and its groove from the end, so changing the length moves each joint with its own reference and nothing drifts out of line. Also: a proof that the parametric change kept the joints working (alignment, a swept removal envelope and the outer outline at three lengths), and print faces marked in each section's own frame so they hold at any length.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Reference each joint to the face it serves; split long prints at a stepped seam with one round and one slotted peg so print error along the pegs' line is taken by the slot; sweep the service panel's section to the end and check that envelope at the shortest and longest lengths, not only the default.",
+      "related": [
+        "round-peg-and-slotted-locator",
+        "stepped-lap-seam",
+        "sliding-dovetail-with-removable-stop",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "joinery",
+        "housing",
+        "instrument housing",
+        "enclosure",
+        "sectioned",
+        "split print",
+        "long part",
+        "printed in sections",
+        "stepped seam",
+        "lap seam",
+        "pegs",
+        "locating pegs",
+        "dovetail",
+        "service panel",
+        "access panel",
+        "proof build",
+        "length test",
+        "fdm"
+      ],
+      "interfaces": [
+        "Seam at x = L/2: Section A's tongue (8 mm lap) in Section B's rebate, 0.2 mm gap to the rebate face; two 6 mm pegs on 18 mm bosses, one in a round hole (0.15 mm), one in a slot along Y (0.15 mm across, 1 mm each way)",
+        "Service Panel: 100 x 40 mm dovetail plate, 4 mm thick, 15 degree flanks with 0.2 mm gap, flush with the top; a tab into the end plate's pocket, one M3 x 10 into an insert, sliding out along +X"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed on the XZ and YZ planes (45 degree bosses, dovetail sections)",
+        "sketch.slot.center_to_center",
+        "solid.extrude join and cut",
+        "solid.cylinder and solid.cone (pegs)",
+        "solid.hole simple and counterbore, along X",
+        "solid.move translate",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/sectioned-instrument-housing",
+      "parameters": [
+        "L",
+        "sep",
+        "slide",
+        "sc",
+        "eg",
+        "loc_c",
+        "slot_c",
+        "dc"
+      ]
+    },
+    {
       "id": "self-centering-bench-gripper",
       "name": "Self-centering bench gripper",
       "summary": "A hand-turned self-centering gripper: a printed 20 tooth pinion between two opposed printed racks that slide on the floor of a screwed housing, each rack carrying a post up through a cover slot to a replaceable jaw pad, and a knob under the housing that turns the pinion through a hex.",
