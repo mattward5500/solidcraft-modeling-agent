@@ -1,0 +1,1122 @@
+{
+  "format": "solidcraft/95",
+  "name": "kinematic-magnetic-mount",
+  "units": "mm",
+  "params": [
+    {
+      "name": "plate_d",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Both plates' diameter. Range 60 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "gap",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Gap between the mating faces when seated, which is the magnets' gap. Range 1 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "ball_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each ball in its pocket, for glue (fit-test-coupon slip fit). Range 0.05 to 0.2 mm.",
+      "model": false
+    },
+    {
+      "name": "mag_clear",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each magnet in its pocket, for glue. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "ball_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Steel ball: McMaster-Carr 9292K45, 8 mm 52100, -0.0025 to 0.0025 mm.",
+      "model": false
+    },
+    {
+      "name": "gd",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Groove depth. With 45 degree flanks each ball touches its groove 0.67 mm below the base's face, 0.67 mm in from the groove's edge.",
+      "model": false
+    },
+    {
+      "name": "lg",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Groove length along its radius.",
+      "model": false
+    },
+    {
+      "name": "edge",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Ball circle inset from the plates' edge: the groove's outer end stays 5 mm in.",
+      "model": false
+    },
+    {
+      "name": "tb",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base Plate thickness.",
+      "model": false
+    },
+    {
+      "name": "tt",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Top Plate thickness.",
+      "model": false
+    },
+    {
+      "name": "mag_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Magnet: JC Magnetics JCN52-DSC6-2, 6 mm (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "mag_t",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Magnet thickness, so its face sits flush.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "cb_dp",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore depth: the 3 mm head sits 0.5 mm under the face.",
+      "model": false
+    },
+    {
+      "name": "R_b",
+      "expr": "plate_d/2 - edge",
+      "unit": "mm",
+      "comment": "Derived: Ball circle radius, and the magnets' circle.",
+      "model": false
+    },
+    {
+      "name": "R_m",
+      "expr": "R_b/2",
+      "unit": "mm",
+      "comment": "Derived: Mounting screws' circle.",
+      "model": false
+    },
+    {
+      "name": "Hc",
+      "expr": "ball_d/2*sqrt(2) - gd",
+      "unit": "mm",
+      "comment": "Derived: Each ball's centre above the base's face: a 90 degree groove holds a ball's centre r*sqrt(2) above its root.",
+      "model": false
+    },
+    {
+      "name": "pb",
+      "expr": "gap + ball_d/2 - Hc",
+      "unit": "mm",
+      "comment": "Derived: How far each ball stands out of the Top Plate's underside.",
+      "model": false
+    },
+    {
+      "name": "pd",
+      "expr": "ball_d - pb",
+      "unit": "mm",
+      "comment": "Derived: Ball pocket depth: the ball's top meets the pocket's floor.",
+      "model": false
+    },
+    {
+      "name": "zt",
+      "expr": "tb + gap",
+      "unit": "mm",
+      "comment": "Derived: Top Plate's underside.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "plate_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d24",
+      "expr": "plate_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Plate",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 40.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 80.0,
+            "param": "d1"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Plate",
+      "suppressed": false,
+      "body_names": [
+        "Base Plate"
+      ],
+      "requested_body_names": [
+        "Base Plate"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Groove 1",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "placed",
+        "origin": [
+          "(R_b - lg/2)*(1)",
+          "(R_b - lg/2)*(0)",
+          "tb"
+        ],
+        "x_dir": [0.0, 1.0, 0.0],
+        "y_dir": [0.0, 0.0, 1.0]
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(gd + 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "gd + 1 mm"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, -3.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-gd"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Groove 1",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Plate"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Groove 2",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "placed",
+        "origin": [
+          "(R_b - lg/2)*(-0.5)",
+          "(R_b - lg/2)*(0.8660254037844386)",
+          "tb"
+        ],
+        "x_dir": [-0.8660254037844387, -0.5000000000000001, 0.0],
+        "y_dir": [0.0, 0.0, 1.0]
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(gd + 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "gd + 1 mm"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, -3.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-gd"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Groove 2",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Plate"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Groove 3",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "placed",
+        "origin": [
+          "(R_b - lg/2)*(-0.5)",
+          "(R_b - lg/2)*(-0.8660254037844386)",
+          "tb"
+        ],
+        "x_dir": [0.8660254037844387, -0.5000000000000001, 0.0],
+        "y_dir": [0.0, 0.0, 1.0]
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(gd + 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.5, 1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "gd + 1 mm"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, -3.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-gd"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 3
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Groove 3",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Plate"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Base Magnet Pocket 1",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [14.0, 24.24871130596428, 8.0],
+      "at": [
+        "(R_b)*(0.5)",
+        "(R_b)*(0.8660254037844386)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Base Mounting Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9",
+        "d10",
+        "d11"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [7.0, 12.12435565298214, 8.0],
+      "at": [
+        "(R_m)*(0.5)",
+        "(R_m)*(0.8660254037844386)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_dp"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Base Magnet Pocket 2",
+      "suppressed": false,
+      "param_names": [
+        "d12",
+        "d13"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [-28.0, 0.0, 8.0],
+      "at": [
+        "(R_b)*(-1)",
+        "(R_b)*(0)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Base Mounting Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d14",
+        "d15",
+        "d16",
+        "d17"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [-14.0, 0.0, 8.0],
+      "at": [
+        "(R_m)*(-1)",
+        "(R_m)*(0)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_dp"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Base Magnet Pocket 3",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [14.0, -24.24871130596428, 8.0],
+      "at": [
+        "(R_b)*(0.5)",
+        "(R_b)*(-0.8660254037844386)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Base Mounting Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base Plate"
+      ],
+      "type": "hole",
+      "position": [7.0, -12.12435565298214, 8.0],
+      "at": [
+        "(R_m)*(0.5)",
+        "(R_m)*(-0.8660254037844386)",
+        "tb"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "cb_dp"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Top Plate",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 40.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 80.0,
+            "param": "d24"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Top Plate",
+      "suppressed": false,
+      "body_names": [
+        "Top Plate"
+      ],
+      "requested_body_names": [
+        "Top Plate"
+      ],
+      "param_names": [
+        "d25"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 17,
+      "name": "Ball Pocket 1",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [28.0, 0.0, 0.0],
+      "at": [
+        "(R_b)*(1)",
+        "(R_b)*(0)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ball_d + ball_clear",
+      "depth": "pd",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Ball Pocket 2",
+      "suppressed": false,
+      "param_names": [
+        "d28",
+        "d29"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [-14.0, 24.24871130596428, 0.0],
+      "at": [
+        "(R_b)*(-0.5)",
+        "(R_b)*(0.8660254037844386)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ball_d + ball_clear",
+      "depth": "pd",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Ball Pocket 3",
+      "suppressed": false,
+      "param_names": [
+        "d30",
+        "d31"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [-14.0, -24.24871130596428, 0.0],
+      "at": [
+        "(R_b)*(-0.5)",
+        "(R_b)*(-0.8660254037844386)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ball_d + ball_clear",
+      "depth": "pd",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Top Magnet Pocket 1",
+      "suppressed": false,
+      "param_names": [
+        "d32",
+        "d33"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [14.0, 24.24871130596428, 0.0],
+      "at": [
+        "(R_b)*(0.5)",
+        "(R_b)*(0.8660254037844386)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Payload Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [7.0, 12.12435565298214, 8.0],
+      "at": [
+        "(R_m)*(0.5)",
+        "(R_m)*(0.8660254037844386)",
+        "tt"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Top Magnet Pocket 2",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [-28.0, 0.0, 0.0],
+      "at": [
+        "(R_b)*(-1)",
+        "(R_b)*(0)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Payload Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [-14.0, 0.0, 8.0],
+      "at": [
+        "(R_m)*(-1)",
+        "(R_m)*(0)",
+        "tt"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Top Magnet Pocket 3",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41"
+      ],
+      "face_names": [
+        "F16:start"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [14.0, -24.24871130596428, 0.0],
+      "at": [
+        "(R_b)*(0.5)",
+        "(R_b)*(-0.8660254037844386)",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "mag_d + mag_clear",
+      "depth": "mag_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Payload Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43"
+      ],
+      "face_names": [
+        "F16:top"
+      ],
+      "participants": [
+        "Top Plate"
+      ],
+      "type": "hole",
+      "position": [7.0, -12.12435565298214, 8.0],
+      "at": [
+        "(R_m)*(0.5)",
+        "(R_m)*(-0.8660254037844386)",
+        "tt"
+      ],
+      "direction": [2.14103517093242e-17, -0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Top Plate onto the balls",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45",
+        "d46"
+      ],
+      "type": "move",
+      "bodies": [
+        "Top Plate"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "zt"
+      ]
+    }
+  ],
+  "next_id": 27,
+  "next_component_color_index": 0,
+  "favorites": [
+    "gap",
+    "plate_d"
+  ],
+  "print_faces": {
+    "Base Plate": {
+      "body": "Base Plate",
+      "origin_feature": 2,
+      "name": "F2:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Top Plate": {
+      "body": "Top Plate",
+      "origin_feature": 16,
+      "name": "F16:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 15,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

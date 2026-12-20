@@ -1,0 +1,760 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_d",
+    "expression": "80 mm",
+    "comment": "Both plates' diameter. Range 60 to 120 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap",
+    "expression": "1.5 mm",
+    "comment": "Gap between the mating faces when seated, which is the magnets' gap. Range 1 to 2 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ball_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral gap round each ball in its pocket, for glue (fit-test-coupon slip fit). Range 0.05 to 0.2 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_clear",
+    "expression": "0.2 mm",
+    "comment": "Diametral gap round each magnet in its pocket, for glue. Range 0.1 to 0.3 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ball_d",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Steel ball: McMaster-Carr 9292K45, 8 mm 52100, -0.0025 to 0.0025 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gd",
+    "expression": "3.5 mm",
+    "comment": "Fixed constant: Groove depth. With 45 degree flanks each ball touches its groove 0.67 mm below the base's face, 0.67 mm in from the groove's edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lg",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Groove length along its radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "edge",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Ball circle inset from the plates' edge: the groove's outer end stays 5 mm in."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tb",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Base Plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Top Plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Magnet: JC Magnetics JCN52-DSC6-2, 6 mm (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag_t",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Magnet thickness, so its face sits flush."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_dp",
+    "expression": "3.5 mm",
+    "comment": "Fixed constant: Counterbore depth: the 3 mm head sits 0.5 mm under the face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "R_b",
+    "expression": "plate_d/2 - edge",
+    "comment": "Derived: Ball circle radius, and the magnets' circle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "R_m",
+    "expression": "R_b/2",
+    "comment": "Derived: Mounting screws' circle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Hc",
+    "expression": "ball_d/2*sqrt(2) - gd",
+    "comment": "Derived: Each ball's centre above the base's face: a 90 degree groove holds a ball's centre r*sqrt(2) above its root."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pb",
+    "expression": "gap + ball_d/2 - Hc",
+    "comment": "Derived: How far each ball stands out of the Top Plate's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pd",
+    "expression": "ball_d - pb",
+    "comment": "Derived: Ball pocket depth: the ball's top meets the pocket's floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zt",
+    "expression": "tb + gap",
+    "comment": "Derived: Top Plate's underside."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Plate"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": "plate_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Plate",
+    "distance": "tb",
+    "name": "Base Plate",
+    "body_name": "Base Plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "(R_b - lg/2)*(1)",
+      "(R_b - lg/2)*(0)",
+      "tb"
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Groove 1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(gd + 1 mm)",
+      "1 mm"
+     ],
+     [
+      "gd + 1 mm",
+      "1 mm"
+     ],
+     [
+      "0 mm",
+      "-gd"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groove 1",
+    "distance": "lg",
+    "operation": "cut",
+    "targets": [
+     "Base Plate"
+    ],
+    "name": "Groove 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "(R_b - lg/2)*(-0.5)",
+      "(R_b - lg/2)*(0.8660254037844386)",
+      "tb"
+     ],
+     "x_dir": [
+      -0.8660254037844386,
+      -0.5,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Groove 2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(gd + 1 mm)",
+      "1 mm"
+     ],
+     [
+      "gd + 1 mm",
+      "1 mm"
+     ],
+     [
+      "0 mm",
+      "-gd"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groove 2",
+    "distance": "lg",
+    "operation": "cut",
+    "targets": [
+     "Base Plate"
+    ],
+    "name": "Groove 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "(R_b - lg/2)*(-0.5)",
+      "(R_b - lg/2)*(-0.8660254037844386)",
+      "tb"
+     ],
+     "x_dir": [
+      0.8660254037844386,
+      -0.5,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Groove 3"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(gd + 1 mm)",
+      "1 mm"
+     ],
+     [
+      "gd + 1 mm",
+      "1 mm"
+     ],
+     [
+      "0 mm",
+      "-gd"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groove 3",
+    "distance": "lg",
+    "operation": "cut",
+    "targets": [
+     "Base Plate"
+    ],
+    "name": "Groove 3"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(0.5)",
+     "(R_b)*(0.8660254037844386)",
+     "tb"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Base Magnet Pocket 1",
+    "targets": [
+     "Base Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(0.5)",
+     "(R_m)*(0.8660254037844386)",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 1",
+    "targets": [
+     "Base Plate"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "cb_dp"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(-1)",
+     "(R_b)*(0)",
+     "tb"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Base Magnet Pocket 2",
+    "targets": [
+     "Base Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(-1)",
+     "(R_m)*(0)",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 2",
+    "targets": [
+     "Base Plate"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "cb_dp"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(0.5)",
+     "(R_b)*(-0.8660254037844386)",
+     "tb"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Base Magnet Pocket 3",
+    "targets": [
+     "Base Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(0.5)",
+     "(R_m)*(-0.8660254037844386)",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 3",
+    "targets": [
+     "Base Plate"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "cb_dp"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base Plate",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Top Plate"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "diameter": "plate_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Top Plate",
+    "distance": "tt",
+    "name": "Top Plate",
+    "body_name": "Top Plate"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(1)",
+     "(R_b)*(0)",
+     "0 mm"
+    ],
+    "diameter": "ball_d + ball_clear",
+    "depth": "pd",
+    "type": "simple",
+    "name": "Ball Pocket 1",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(-0.5)",
+     "(R_b)*(0.8660254037844386)",
+     "0 mm"
+    ],
+    "diameter": "ball_d + ball_clear",
+    "depth": "pd",
+    "type": "simple",
+    "name": "Ball Pocket 2",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(-0.5)",
+     "(R_b)*(-0.8660254037844386)",
+     "0 mm"
+    ],
+    "diameter": "ball_d + ball_clear",
+    "depth": "pd",
+    "type": "simple",
+    "name": "Ball Pocket 3",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(0.5)",
+     "(R_b)*(0.8660254037844386)",
+     "0 mm"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Top Magnet Pocket 1",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(0.5)",
+     "(R_m)*(0.8660254037844386)",
+     "tt"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Payload Insert Hole 1",
+    "targets": [
+     "Top Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(-1)",
+     "(R_b)*(0)",
+     "0 mm"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Top Magnet Pocket 2",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(-1)",
+     "(R_m)*(0)",
+     "tt"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Payload Insert Hole 2",
+    "targets": [
+     "Top Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_b)*(0.5)",
+     "(R_b)*(-0.8660254037844386)",
+     "0 mm"
+    ],
+    "diameter": "mag_d + mag_clear",
+    "depth": "mag_t",
+    "type": "simple",
+    "name": "Top Magnet Pocket 3",
+    "targets": [
+     "Top Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(R_m)*(0.5)",
+     "(R_m)*(-0.8660254037844386)",
+     "tt"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Payload Insert Hole 3",
+    "targets": [
+     "Top Plate"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Top Plate",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top Plate"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "zt"
+    ],
+    "name": "Top Plate onto the balls"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
