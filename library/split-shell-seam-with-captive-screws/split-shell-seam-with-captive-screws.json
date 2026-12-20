@@ -1,0 +1,3257 @@
+{
+  "format": "solidcraft/95",
+  "name": "split-shell-seam-with-captive-screws",
+  "units": "mm",
+  "params": [
+    {
+      "name": "seam_z",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Seam height above the bench: where the Base Shell ends and the Top Shell starts. Range 24 to 41 mm (the screw head must stay under the Top Shell's top face).",
+      "model": false
+    },
+    {
+      "name": "sep",
+      "expr": "0",
+      "unit": "",
+      "comment": "Opening the joint: 0 closed; 0 to 0.25 the four screws back off out of their inserts; 0.25 to 1 the Top Shell lifts clear with them. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "lip_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap each side between the Base Shell's lip and the Top Shell's inside wall. Range 0.1 to 0.3 mm; set from fit-test-coupon. Above 0.2 mm the screws, not the lip, set the position (their holes give 0.2 mm each side).",
+      "model": false
+    },
+    {
+      "name": "reach",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "How far each M3 screw reaches below the seam into its insert: at least 1.5 d, at most the 5.7 mm insert. Range 4.5 to 5.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wfloat",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Washer pocket's height over the washer: more than one M3 thread pitch (0.5 mm). Range 0.5 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "washer_id",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Captive washer's bore, under the M3 thread so the screw cuts its way through. Range 2.3 to 2.7 mm; tune with a test print.",
+      "model": false
+    },
+    {
+      "name": "L",
+      "expr": "122 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Box length.",
+      "model": false
+    },
+    {
+      "name": "W",
+      "expr": "74 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Box width.",
+      "model": false
+    },
+    {
+      "name": "H",
+      "expr": "56 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Box height.",
+      "model": false
+    },
+    {
+      "name": "wall",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base Shell wall.",
+      "model": false
+    },
+    {
+      "name": "floor_t",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base Shell floor.",
+      "model": false
+    },
+    {
+      "name": "roof_t",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Top Shell roof.",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "1.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Locating lip thickness.",
+      "model": false
+    },
+    {
+      "name": "lip_h",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Locating lip height above the seam.",
+      "model": false
+    },
+    {
+      "name": "boss_od",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Seam boss diameter: the 6.1 mm counterbore with 1.45 mm wall.",
+      "model": false
+    },
+    {
+      "name": "scr_len",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 16 socket head screw length (DIN 912, hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "head_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 socket head height (ISO 4762 / DIN 912).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore: M3 head 5.5 mm + 0.3 mm each side (screw-and-insert-bosses).",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "ins_d",
+      "expr": "4.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert outer diameter D1 (CNC Kitchen M3 Standard table).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length L.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole D3.",
+      "model": false
+    },
+    {
+      "name": "tip_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Space below the screw tip and past the insert.",
+      "model": false
+    },
+    {
+      "name": "washer_od",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Captive washer outer diameter.",
+      "model": false
+    },
+    {
+      "name": "washer_t",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Captive washer thickness: three M3 thread pitches.",
+      "model": false
+    },
+    {
+      "name": "pocket_d",
+      "expr": "6.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Washer pocket diameter: 0.3 mm round the washer.",
+      "model": false
+    },
+    {
+      "name": "bl",
+      "expr": "85 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Raspberry Pi 4 board length (mechanical drawing RP-008343-DS-1).",
+      "model": false
+    },
+    {
+      "name": "bw",
+      "expr": "56 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Raspberry Pi 4 board width.",
+      "model": false
+    },
+    {
+      "name": "bt",
+      "expr": "1.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board thickness (assumed, as electronics-enclosure).",
+      "model": false
+    },
+    {
+      "name": "h_in",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board mounting holes in from the edges.",
+      "model": false
+    },
+    {
+      "name": "h_px",
+      "expr": "58 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board mounting holes' pitch along X.",
+      "model": false
+    },
+    {
+      "name": "h_py",
+      "expr": "49 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board mounting holes' pitch along Y.",
+      "model": false
+    },
+    {
+      "name": "so_h",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board standoff height.",
+      "model": false
+    },
+    {
+      "name": "so_od",
+      "expr": "7.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Board standoff diameter: M2.5 insert hole 4.0 mm + 1.6 mm wall each side.",
+      "model": false
+    },
+    {
+      "name": "i25_d",
+      "expr": "4.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2.5 x 4 insert outer diameter D1 (CNC Kitchen M2.5 Standard table).",
+      "model": false
+    },
+    {
+      "name": "i25_len",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2.5 insert length L.",
+      "model": false
+    },
+    {
+      "name": "so_hd",
+      "expr": "5.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Standoff hole depth: M2.5 x 6 screw less the 1.4 mm board, plus 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "Li",
+      "expr": "L/2 - wall",
+      "unit": "mm",
+      "comment": "Derived: Half the Base Shell's inside length.",
+      "model": false
+    },
+    {
+      "name": "Wi",
+      "expr": "W/2 - wall",
+      "unit": "mm",
+      "comment": "Derived: Half the Base Shell's inside width.",
+      "model": false
+    },
+    {
+      "name": "bx",
+      "expr": "Li - lip_t - 1 mm - boss_od/2",
+      "unit": "mm",
+      "comment": "Derived: Seam bosses' X: 1 mm inside the lip.",
+      "model": false
+    },
+    {
+      "name": "by",
+      "expr": "Wi - lip_t - 1 mm - boss_od/2",
+      "unit": "mm",
+      "comment": "Derived: Seam bosses' Y.",
+      "model": false
+    },
+    {
+      "name": "ihd",
+      "expr": "max(ins_len + 0.5 mm, reach + tip_gap)",
+      "unit": "mm",
+      "comment": "Derived: M3 insert hole depth below the seam.",
+      "model": false
+    },
+    {
+      "name": "pocket_h",
+      "expr": "washer_t + wfloat",
+      "unit": "mm",
+      "comment": "Derived: Washer pocket height above the seam.",
+      "model": false
+    },
+    {
+      "name": "z_hs",
+      "expr": "seam_z + scr_len - reach",
+      "unit": "mm",
+      "comment": "Derived: Head seat: the counterbore's floor, where each screw head lands.",
+      "model": false
+    },
+    {
+      "name": "lift",
+      "expr": "lip_h + 20 mm",
+      "unit": "mm",
+      "comment": "Derived: Top Shell's travel at sep 1.",
+      "model": false
+    },
+    {
+      "name": "back",
+      "expr": "reach + tip_gap",
+      "unit": "mm",
+      "comment": "Derived: How far each screw backs off: its tip ends 0.5 mm above the insert.",
+      "model": false
+    },
+    {
+      "name": "hx0",
+      "expr": "-bl/2 + h_in",
+      "unit": "mm",
+      "comment": "Derived: Board's first hole column, X.",
+      "model": false
+    },
+    {
+      "name": "hy",
+      "expr": "bw/2 - h_in",
+      "unit": "mm",
+      "comment": "Derived: Board's hole rows, Y (plus and minus).",
+      "model": false
+    },
+    {
+      "name": "z_so",
+      "expr": "floor_t + so_h",
+      "unit": "mm",
+      "comment": "Derived: Standoff tops: the board's underside.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Block",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-61.0, -37.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-W/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [61.0, -37.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [61.0, 37.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "W/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-61.0, 37.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Block",
+      "suppressed": false,
+      "body_names": [
+        "Base Shell"
+      ],
+      "requested_body_names": [
+        "Base Shell"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "seam_z",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Base Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "floor_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-58.0, -34.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-Li",
+              "y": "-Wi"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [58.0, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [58.0, 34.0],
+            "fixed": true,
+            "exprs": {
+              "x": "Li",
+              "y": "Wi"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-58.0, 34.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Base Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "seam_z - floor_t + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Shell"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Locating Lip",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seam_z - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-58.0, -34.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-Li",
+              "y": "-Wi"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [58.0, -34.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [58.0, 34.0],
+            "fixed": true,
+            "exprs": {
+              "x": "Li",
+              "y": "Wi"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-58.0, 34.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Locating Lip",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lip_h + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base Shell"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Locating Lip Inside",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seam_z - 2 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-56.6, -32.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-Li + lip_t",
+              "y": "-Wi + lip_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [56.6, -32.6],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [56.6, 32.6],
+            "fixed": true,
+            "exprs": {
+              "x": "Li - lip_t",
+              "y": "Wi - lip_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-56.6, 32.6],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Locating Lip Inside",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lip_h + 3 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Shell"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Base Boss Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "seam_z - floor_t",
+      "operation": "join"
+    },
+    {
+      "id": 10,
+      "name": "Insert Hole Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - ihd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ihd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "Base Boss Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "seam_z - floor_t",
+      "operation": "join"
+    },
+    {
+      "id": 12,
+      "name": "Insert Hole Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - ihd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ihd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 13,
+      "name": "Base Boss Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "seam_z - floor_t",
+      "operation": "join"
+    },
+    {
+      "id": 14,
+      "name": "Insert Hole Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - ihd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ihd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 15,
+      "name": "Base Boss Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "seam_z - floor_t",
+      "operation": "join"
+    },
+    {
+      "id": 16,
+      "name": "Insert Hole Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - ihd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ihd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 17,
+      "name": "Standoff Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "-hy",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(so_od) / 2",
+      "height": "so_h",
+      "operation": "join"
+    },
+    {
+      "id": 18,
+      "name": "Standoff Hole Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "-hy",
+        "z_so - so_hd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "so_hd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 19,
+      "name": "Standoff Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "-hy",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(so_od) / 2",
+      "height": "so_h",
+      "operation": "join"
+    },
+    {
+      "id": 20,
+      "name": "Standoff Hole Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "-hy",
+        "z_so - so_hd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "so_hd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 21,
+      "name": "Standoff Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "hy",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(so_od) / 2",
+      "height": "so_h",
+      "operation": "join"
+    },
+    {
+      "id": 22,
+      "name": "Standoff Hole Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "hy",
+        "z_so - so_hd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "so_hd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 23,
+      "name": "Standoff Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "hy",
+        "floor_t"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(so_od) / 2",
+      "height": "so_h",
+      "operation": "join"
+    },
+    {
+      "id": 24,
+      "name": "Standoff Hole Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d39",
+        "d40"
+      ],
+      "participants": [
+        "Base Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "hy",
+        "z_so - so_hd"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "so_hd + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 25,
+      "name": "M3 Insert Front Left",
+      "suppressed": false,
+      "body_names": [
+        "M3 Insert Front Left"
+      ],
+      "requested_body_names": [
+        "M3 Insert Front Left"
+      ],
+      "param_names": [
+        "d41",
+        "d42"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - ins_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_d) / 2",
+      "height": "ins_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 26,
+      "name": "M3 Insert Bore Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "participants": [
+        "M3 Insert Front Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - ins_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3 mm) / 2",
+      "height": "ins_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 27,
+      "name": "M3 Insert Front Right",
+      "suppressed": false,
+      "body_names": [
+        "M3 Insert Front Right"
+      ],
+      "requested_body_names": [
+        "M3 Insert Front Right"
+      ],
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - ins_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_d) / 2",
+      "height": "ins_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 28,
+      "name": "M3 Insert Bore Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "participants": [
+        "M3 Insert Front Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - ins_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3 mm) / 2",
+      "height": "ins_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 29,
+      "name": "M3 Insert Rear Left",
+      "suppressed": false,
+      "body_names": [
+        "M3 Insert Rear Left"
+      ],
+      "requested_body_names": [
+        "M3 Insert Rear Left"
+      ],
+      "param_names": [
+        "d49",
+        "d50"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - ins_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_d) / 2",
+      "height": "ins_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 30,
+      "name": "M3 Insert Bore Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d51",
+        "d52"
+      ],
+      "participants": [
+        "M3 Insert Rear Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - ins_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3 mm) / 2",
+      "height": "ins_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 31,
+      "name": "M3 Insert Rear Right",
+      "suppressed": false,
+      "body_names": [
+        "M3 Insert Rear Right"
+      ],
+      "requested_body_names": [
+        "M3 Insert Rear Right"
+      ],
+      "param_names": [
+        "d53",
+        "d54"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - ins_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_d) / 2",
+      "height": "ins_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 32,
+      "name": "M3 Insert Bore Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56"
+      ],
+      "participants": [
+        "M3 Insert Rear Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - ins_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3 mm) / 2",
+      "height": "ins_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 33,
+      "name": "M2.5 Insert Front Left",
+      "suppressed": false,
+      "body_names": [
+        "M2.5 Insert Front Left"
+      ],
+      "requested_body_names": [
+        "M2.5 Insert Front Left"
+      ],
+      "param_names": [
+        "d57",
+        "d58"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "-hy",
+        "z_so - i25_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(i25_d) / 2",
+      "height": "i25_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 34,
+      "name": "M2.5 Insert Bore Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d59",
+        "d60"
+      ],
+      "participants": [
+        "M2.5 Insert Front Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "-hy",
+        "z_so - i25_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2.5 mm) / 2",
+      "height": "i25_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 35,
+      "name": "M2.5 Insert Front Right",
+      "suppressed": false,
+      "body_names": [
+        "M2.5 Insert Front Right"
+      ],
+      "requested_body_names": [
+        "M2.5 Insert Front Right"
+      ],
+      "param_names": [
+        "d61",
+        "d62"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "-hy",
+        "z_so - i25_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(i25_d) / 2",
+      "height": "i25_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 36,
+      "name": "M2.5 Insert Bore Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d63",
+        "d64"
+      ],
+      "participants": [
+        "M2.5 Insert Front Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "-hy",
+        "z_so - i25_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2.5 mm) / 2",
+      "height": "i25_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 37,
+      "name": "M2.5 Insert Rear Left",
+      "suppressed": false,
+      "body_names": [
+        "M2.5 Insert Rear Left"
+      ],
+      "requested_body_names": [
+        "M2.5 Insert Rear Left"
+      ],
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "hy",
+        "z_so - i25_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(i25_d) / 2",
+      "height": "i25_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 38,
+      "name": "M2.5 Insert Bore Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "participants": [
+        "M2.5 Insert Rear Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0",
+        "hy",
+        "z_so - i25_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2.5 mm) / 2",
+      "height": "i25_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 39,
+      "name": "M2.5 Insert Rear Right",
+      "suppressed": false,
+      "body_names": [
+        "M2.5 Insert Rear Right"
+      ],
+      "requested_body_names": [
+        "M2.5 Insert Rear Right"
+      ],
+      "param_names": [
+        "d69",
+        "d70"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "hy",
+        "z_so - i25_len"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(i25_d) / 2",
+      "height": "i25_len",
+      "operation": "new_body"
+    },
+    {
+      "id": 40,
+      "name": "M2.5 Insert Bore Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72"
+      ],
+      "participants": [
+        "M2.5 Insert Rear Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "hx0 + h_px",
+        "hy",
+        "z_so - i25_len - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2.5 mm) / 2",
+      "height": "i25_len + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 41,
+      "name": "Top Block",
+      "suppressed": false,
+      "param_names": [
+        "d73"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seam_z"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-61.0, -37.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-W/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [61.0, -37.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [61.0, 37.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "W/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-61.0, 37.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 42,
+      "name": "Top Block",
+      "suppressed": false,
+      "body_names": [
+        "Top Shell"
+      ],
+      "requested_body_names": [
+        "Top Shell"
+      ],
+      "param_names": [
+        "d74"
+      ],
+      "type": "extrude",
+      "sketch": 41,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "H - seam_z",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 43,
+      "name": "Top Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d75"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "seam_z - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-58.2, -34.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-Li - lip_c",
+              "y": "-Wi - lip_c"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [58.2, -34.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [58.2, 34.2],
+            "fixed": true,
+            "exprs": {
+              "x": "Li + lip_c",
+              "y": "Wi + lip_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-58.2, 34.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 44,
+      "name": "Top Cavity",
+      "suppressed": false,
+      "param_names": [
+        "d76"
+      ],
+      "type": "extrude",
+      "sketch": 43,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "H - roof_t - seam_z + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Top Shell"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Top Boss Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "H - roof_t - seam_z",
+      "operation": "join"
+    },
+    {
+      "id": 46,
+      "name": "Counterbore Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "z_hs"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "H - z_hs + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 47,
+      "name": "Clearance Hole Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "z_hs - seam_z + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 48,
+      "name": "Washer Pocket Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d83",
+        "d84"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(pocket_d) / 2",
+      "height": "pocket_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 49,
+      "name": "Top Boss Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d85",
+        "d86"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "H - roof_t - seam_z",
+      "operation": "join"
+    },
+    {
+      "id": 50,
+      "name": "Counterbore Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d87",
+        "d88"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "z_hs"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "H - z_hs + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 51,
+      "name": "Clearance Hole Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d89",
+        "d90"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "z_hs - seam_z + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 52,
+      "name": "Washer Pocket Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d91",
+        "d92"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(pocket_d) / 2",
+      "height": "pocket_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 53,
+      "name": "Top Boss Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d93",
+        "d94"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "H - roof_t - seam_z",
+      "operation": "join"
+    },
+    {
+      "id": 54,
+      "name": "Counterbore Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d95",
+        "d96"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "z_hs"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "H - z_hs + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 55,
+      "name": "Clearance Hole Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d97",
+        "d98"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "z_hs - seam_z + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 56,
+      "name": "Washer Pocket Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d99",
+        "d100"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(pocket_d) / 2",
+      "height": "pocket_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 57,
+      "name": "Top Boss Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d101",
+        "d102"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_od) / 2",
+      "height": "H - roof_t - seam_z",
+      "operation": "join"
+    },
+    {
+      "id": 58,
+      "name": "Counterbore Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d103",
+        "d104"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "z_hs"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(cb_d) / 2",
+      "height": "H - z_hs + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 59,
+      "name": "Clearance Hole Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d105",
+        "d106"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(clear_d) / 2",
+      "height": "z_hs - seam_z + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 60,
+      "name": "Washer Pocket Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d107",
+        "d108"
+      ],
+      "participants": [
+        "Top Shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(pocket_d) / 2",
+      "height": "pocket_h + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 61,
+      "name": "Captive Washer Front Left",
+      "suppressed": false,
+      "body_names": [
+        "Captive Washer Front Left"
+      ],
+      "requested_body_names": [
+        "Captive Washer Front Left"
+      ],
+      "param_names": [
+        "d109",
+        "d110"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_od) / 2",
+      "height": "washer_t",
+      "operation": "new_body"
+    },
+    {
+      "id": 62,
+      "name": "Captive Washer Bore Front Left",
+      "suppressed": false,
+      "param_names": [
+        "d111",
+        "d112"
+      ],
+      "participants": [
+        "Captive Washer Front Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_id) / 2",
+      "height": "washer_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 63,
+      "name": "Captive Washer Front Right",
+      "suppressed": false,
+      "body_names": [
+        "Captive Washer Front Right"
+      ],
+      "requested_body_names": [
+        "Captive Washer Front Right"
+      ],
+      "param_names": [
+        "d113",
+        "d114"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_od) / 2",
+      "height": "washer_t",
+      "operation": "new_body"
+    },
+    {
+      "id": 64,
+      "name": "Captive Washer Bore Front Right",
+      "suppressed": false,
+      "param_names": [
+        "d115",
+        "d116"
+      ],
+      "participants": [
+        "Captive Washer Front Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "-by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_id) / 2",
+      "height": "washer_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 65,
+      "name": "Captive Washer Rear Left",
+      "suppressed": false,
+      "body_names": [
+        "Captive Washer Rear Left"
+      ],
+      "requested_body_names": [
+        "Captive Washer Rear Left"
+      ],
+      "param_names": [
+        "d117",
+        "d118"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_od) / 2",
+      "height": "washer_t",
+      "operation": "new_body"
+    },
+    {
+      "id": 66,
+      "name": "Captive Washer Bore Rear Left",
+      "suppressed": false,
+      "param_names": [
+        "d119",
+        "d120"
+      ],
+      "participants": [
+        "Captive Washer Rear Left"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_id) / 2",
+      "height": "washer_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 67,
+      "name": "Captive Washer Rear Right",
+      "suppressed": false,
+      "body_names": [
+        "Captive Washer Rear Right"
+      ],
+      "requested_body_names": [
+        "Captive Washer Rear Right"
+      ],
+      "param_names": [
+        "d121",
+        "d122"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_od) / 2",
+      "height": "washer_t",
+      "operation": "new_body"
+    },
+    {
+      "id": 68,
+      "name": "Captive Washer Bore Rear Right",
+      "suppressed": false,
+      "param_names": [
+        "d123",
+        "d124"
+      ],
+      "participants": [
+        "Captive Washer Rear Right"
+      ],
+      "type": "cylinder",
+      "base": [
+        "bx",
+        "by",
+        "seam_z - 1 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(washer_id) / 2",
+      "height": "washer_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 71,
+      "name": "Sketch1",
+      "suppressed": false,
+      "component": 69,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 16.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [1.19, 16.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [1.5, 15.69],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [1.5, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [2.75, -0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [2.75, -2.7],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [2.4500000000000073, -2.7000000000000117],
+            "fixed": false
+          },
+          {
+            "id": "a1.start",
+            "pos": [2.45, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 7,
+            "a": 8,
+            "b": 6,
+            "construction": false,
+            "reversed": true,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 9,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k2",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k3",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k4",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k5",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k6",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k7",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k8",
+            "type": "fix",
+            "p": 8
+          },
+          {
+            "id": "k9",
+            "type": "fix",
+            "p": 9
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 9,
+          "l": 7
+        }
+      }
+    },
+    {
+      "id": 72,
+      "name": "Revolve1",
+      "suppressed": false,
+      "body_names": [
+        "M3 Screw"
+      ],
+      "requested_body_names": [
+        "M3 Screw"
+      ],
+      "param_names": [
+        "d125"
+      ],
+      "component": 69,
+      "type": "revolve",
+      "sketch": 71,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "sketch_axis",
+        "axis": "y"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    },
+    {
+      "id": 73,
+      "name": "Sketch2",
+      "suppressed": false,
+      "param_names": [
+        "d126"
+      ],
+      "component": 69,
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "3 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.7216878364870318, 1.25],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-1.4433756729740643, 1.7676253978748447e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.7216878364870328, -1.2499999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.7216878364870312, -1.2500000000000004],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [1.4433756729740643, -3.5352507957496894e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [0.7216878364870317, 1.2500000000000002],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 1.25,
+            "construction": true,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 1.4433756729740643,
+            "construction": true,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          },
+          {
+            "id": "k16",
+            "type": "fix",
+            "p": 1
+          },
+          {
+            "id": "k17",
+            "type": "fix",
+            "p": 2
+          },
+          {
+            "id": "k18",
+            "type": "fix",
+            "p": 3
+          },
+          {
+            "id": "k19",
+            "type": "fix",
+            "p": 4
+          },
+          {
+            "id": "k20",
+            "type": "fix",
+            "p": 5
+          },
+          {
+            "id": "k21",
+            "type": "fix",
+            "p": 6
+          },
+          {
+            "id": "k22",
+            "type": "fix",
+            "p": 7
+          },
+          {
+            "id": "k23",
+            "type": "fix",
+            "p": 8
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 23,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 74,
+      "name": "Extrude1",
+      "suppressed": false,
+      "param_names": [
+        "d127"
+      ],
+      "component": 69,
+      "type": "extrude",
+      "sketch": 73,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "1.3 mm",
+        "convention": "total_distance",
+        "direction": "negative"
+      },
+      "operation": "cut"
+    },
+    {
+      "id": 75,
+      "name": "Thread1",
+      "suppressed": false,
+      "component": 69,
+      "face_names": [
+        "F72:side:l3"
+      ],
+      "type": "thread",
+      "face": [1.5, 0.0, -8.0],
+      "designation": "M3",
+      "continuous_flanks": true,
+      "cone_tip": true
+    },
+    {
+      "id": 83,
+      "name": "Top Shell lifted",
+      "suppressed": false,
+      "param_names": [
+        "d128",
+        "d129",
+        "d130"
+      ],
+      "type": "move",
+      "bodies": [
+        "Top Shell",
+        "Captive Washer Front Left",
+        "Captive Washer Front Right",
+        "Captive Washer Rear Left",
+        "Captive Washer Rear Right"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "lift*max(0, sep - 0.25)/0.75"
+      ]
+    }
+  ],
+  "next_id": 84,
+  "reserved_body_names": [
+    "Body1"
+  ],
+  "components": [
+    {
+      "id": 69,
+      "identification_color_index": 0,
+      "name": "M3 Screw",
+      "parent": 0,
+      "metadata": {
+        "description": "Socket head cap screw M3x16",
+        "part_number": "ISO 4762 M3x16"
+      }
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 70,
+      "component": 69,
+      "parent": 0,
+      "name": "M3 Screw:1",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [-51.1, -27.1, 41.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 76,
+      "component": 69,
+      "parent": 0,
+      "name": "M3 Screw:2",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [51.1, -27.1, 41.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 77,
+      "component": 69,
+      "parent": 0,
+      "name": "M3 Screw:3",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [-51.1, 27.100000000000005, 41.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 78,
+      "component": 69,
+      "parent": 0,
+      "name": "M3 Screw:4",
+      "transform": [
+        [1.0, -1.2246467991473532e-16, 0.0, 0.0],
+        [1.2246467991473532e-16, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [51.1, 27.100000000000005, 41.0, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 79,
+        "name": "M3 Screw seat",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-49.4, -27.1, 40.5],
+            "face": "F47:side",
+            "end": "F46:bottom",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 70,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793,
+        "exprs": {
+          "offset": "back*min(1, 4*sep)"
+        }
+      },
+      {
+        "id": 80,
+        "name": "M3 Screw seat 2",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [52.800000000000004, -27.1, 40.5],
+            "face": "F51:side",
+            "end": "F50:bottom",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 76,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793,
+        "exprs": {
+          "offset": "back*min(1, 4*sep)"
+        }
+      },
+      {
+        "id": 81,
+        "name": "M3 Screw seat 3",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [-49.400000000000006, 27.1, 40.5],
+            "face": "F55:side",
+            "end": "F54:bottom",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 77,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793,
+        "exprs": {
+          "offset": "back*min(1, 4*sep)"
+        }
+      },
+      {
+        "id": 82,
+        "name": "M3 Screw seat 4",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 0,
+          "snap": {
+            "type": "circle_center",
+            "pick": [52.8, 27.1, 40.5],
+            "face": "F59:side",
+            "end": "F58:bottom",
+            "x": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 78,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 0.0],
+            "z": [0.0, 0.0, -1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 3.141592653589793,
+        "exprs": {
+          "offset": "back*min(1, 4*sep)"
+        }
+      }
+    ]
+  },
+  "parts": {
+    "69": {
+      "family": "socket_head_cap_screw",
+      "size": "M3",
+      "length": 16.0
+    }
+  },
+  "favorites": [
+    "seam_z",
+    "sep"
+  ],
+  "materials": {
+    "M3 Screw": "Steel"
+  },
+  "print_faces": {
+    "Base Shell": {
+      "body": "Base Shell",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Captive Washer Front Left": {
+      "body": "Captive Washer Front Left",
+      "origin_feature": 61,
+      "name": "F61:bottom",
+      "point": [-51.1, -27.1, 30.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    },
+    "Captive Washer Front Right": {
+      "body": "Captive Washer Front Right",
+      "origin_feature": 63,
+      "name": "F63:bottom",
+      "point": [51.1, -27.1, 30.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    },
+    "Captive Washer Rear Left": {
+      "body": "Captive Washer Rear Left",
+      "origin_feature": 65,
+      "name": "F65:bottom",
+      "point": [-51.1, 27.1, 30.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    },
+    "Captive Washer Rear Right": {
+      "body": "Captive Washer Rear Right",
+      "origin_feature": 67,
+      "name": "F67:bottom",
+      "point": [51.1, 27.1, 30.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    },
+    "Top Shell": {
+      "body": "Top Shell",
+      "origin_feature": 42,
+      "name": "F42:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 56.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 41,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
