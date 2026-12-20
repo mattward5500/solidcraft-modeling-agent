@@ -1,0 +1,299 @@
+{
+  "id": "stepped-lap-seam",
+  "name": "Stepped lap seam",
+  "summary": "A rectangular housing printed in two sections joins at a stepped lap: an inner lip on one section's wall slides under a rebate in the other's, so the outside stays flush and the seam shows only as a line. The wall thickness is measured inwards from a fixed outer size, so changing it never moves the outside.",
+  "teaches": "Splitting a housing that's too long for the bed without a visible step: half the wall continues past the seam as a tongue and the other section's wall is thinned to take it, each half less half the gap. Also: driving the outside from its own dimensions and the wall inwards from them, so a thickness change leaves the exterior silhouette alone.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "freeform-product-shell"
+  ],
+  "take_from_it": "Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately.",
+  "related": [
+    "round-peg-and-slotted-locator",
+    "keyed-tapered-peg",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "joinery",
+    "joint",
+    "lap joint",
+    "rebate",
+    "rabbet",
+    "tongue",
+    "seam",
+    "split housing",
+    "flush",
+    "shell",
+    "wall thickness",
+    "print bed too small",
+    "fdm"
+  ],
+  "interfaces": [
+    "Section A's tongue (t/2 - sc/2 thick, lap - eg long) under Section B's rebate (lap deep, skin t/2 - sc/2); gap sc between them; outer size 60 x 40 mm whatever t is; assembly along X"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut with inset expressions",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "t",
+      "default": 2.5,
+      "min": 1.6,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Wall thickness, inwards from the outer size.",
+      "source": "Wall test runs 2.5 and 4"
+    },
+    {
+      "name": "sep",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Section B pulled off along +X, 0 seated to 1 clear.",
+      "source": "Checked at 0, 0.25, 0.5 and 1"
+    },
+    {
+      "name": "lap",
+      "default": 8.0,
+      "min": 4.0,
+      "max": 15.0,
+      "unit": "mm",
+      "purpose": "Overlap of tongue and rebate.",
+      "source": "Proposed"
+    },
+    {
+      "name": "sc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap between the tongue and the rebate's face.",
+      "source": "fit-test-coupon; Prusa: test first"
+    },
+    {
+      "name": "eg",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Gap at the tongue's end.",
+      "source": "Proposed, so the faces meet first"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Section A",
+      "volume_mm3": 25384.633,
+      "bbox_min": [
+        -50.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        7.7,
+        30.0,
+        40.0
+      ],
+      "note": "Defaults: 2.5 mm wall, seated. Section A: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {},
+      "body": "Section B",
+      "volume_mm3": 21747.68,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        30.0,
+        40.0
+      ],
+      "note": "Defaults: 2.5 mm wall, seated. Section B: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "4 mm"
+      },
+      "body": "Section A",
+      "volume_mm3": 39369.028,
+      "bbox_min": [
+        -50.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        7.7,
+        30.0,
+        40.0
+      ],
+      "note": "Wall test, after: 4 mm wall, seated; the outside is unchanged. Section A: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "4 mm"
+      },
+      "body": "Section B",
+      "volume_mm3": 33836.48,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        30.0,
+        40.0
+      ],
+      "note": "Wall test, after: 4 mm wall, seated; the outside is unchanged. Section B: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "4 mm",
+        "sep": "1",
+        "lap": "15 mm",
+        "sc": "0.4 mm",
+        "eg": "0.6 mm"
+      },
+      "body": "Section A",
+      "volume_mm3": 41341.184,
+      "bbox_min": [
+        -50.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        14.4,
+        30.0,
+        40.0
+      ],
+      "note": "Every parameter at its maximum. Section A: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "4 mm",
+        "sep": "1",
+        "lap": "15 mm",
+        "sc": "0.4 mm",
+        "eg": "0.6 mm"
+      },
+      "body": "Section B",
+      "volume_mm3": 30965.6,
+      "bbox_min": [
+        20.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        70.0,
+        30.0,
+        40.0
+      ],
+      "note": "Every parameter at its maximum. Section B: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "1.6 mm",
+        "sep": "0",
+        "lap": "4 mm",
+        "sc": "0.1 mm",
+        "eg": "0.2 mm"
+      },
+      "body": "Section A",
+      "volume_mm3": 16030.07,
+      "bbox_min": [
+        -50.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        3.8,
+        30.0,
+        40.0
+      ],
+      "note": "Every parameter at its minimum. Section A: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    },
+    {
+      "case": {
+        "t": "1.6 mm",
+        "sep": "0",
+        "lap": "4 mm",
+        "sc": "0.1 mm",
+        "eg": "0.2 mm"
+      },
+      "body": "Section B",
+      "volume_mm3": 14839.96,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        30.0,
+        40.0
+      ],
+      "note": "Every parameter at its minimum. Section B: volume and box worked by hand (hand.py: rectangular tube rings, the tongue ring and the rebate ring)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Clearances: library/fit-test-coupon",
+    "Untested: the lap's gap and the seam line on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Section A": "standing on its far end face, tongue up",
+      "Section B": "standing on its far end face, rebate up"
+    },
+    "fit_log": [
+      {
+        "variant": "t 2.5, sc 0.1",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "t 2.5, sc 0.2 (default)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "t 2.5, sc 0.3",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "t 1.6, sc 0.2 (thin skin over the tongue)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "t 4, sc 0.2",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

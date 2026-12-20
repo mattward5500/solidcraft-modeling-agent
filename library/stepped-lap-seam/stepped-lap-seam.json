@@ -1,0 +1,934 @@
+{
+  "format": "solidcraft/95",
+  "name": "stepped-lap-seam",
+  "units": "mm",
+  "params": [
+    {
+      "name": "t",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Wall thickness, measured inwards from the outer size. Range 1.6 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "sep",
+      "expr": "0",
+      "unit": "",
+      "comment": "Section B pulled off along +X: 0 seated, 1 clear of the tongue. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "lap",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Overlap of tongue and rebate. Range 4 to 15 mm.",
+      "model": false
+    },
+    {
+      "name": "sc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap between the tongue and the rebate's face. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "eg",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap at the tongue's end. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "Wo",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Outer width.",
+      "model": false
+    },
+    {
+      "name": "Ho",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Outer height.",
+      "model": false
+    },
+    {
+      "name": "ls",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Each section's length.",
+      "model": false
+    },
+    {
+      "name": "s_t",
+      "expr": "t/2 + sc/2",
+      "unit": "mm",
+      "comment": "Derived: the tongue's outer face, in from the outside.",
+      "model": false
+    },
+    {
+      "name": "s_r",
+      "expr": "t/2 - sc/2",
+      "unit": "mm",
+      "comment": "Derived: the rebate's face, in from the outside: Section B's skin over the tongue.",
+      "model": false
+    },
+    {
+      "name": "travel",
+      "expr": "lap + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Section B's travel at sep 1.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Section A Wall",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ls",
+              "y": "-Wo/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "y": "Wo/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Section A Wall",
+      "suppressed": false,
+      "body_names": [
+        "Section A"
+      ],
+      "requested_body_names": [
+        "Section A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Section A Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "s_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -28.65],
+            "fixed": true,
+            "exprs": {
+              "y": "-Wo/2 + s_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.7, -28.65],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [7.7, 28.65],
+            "fixed": true,
+            "exprs": {
+              "x": "lap - eg",
+              "y": "Wo/2 - s_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 28.65],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Section A Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*s_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Section A Hollow",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.0, -27.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-ls",
+              "y": "-Wo/2 + t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.700000000000003, -27.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [7.7, 27.5],
+            "fixed": true,
+            "exprs": {
+              "x": "lap - eg",
+              "y": "Wo/2 - t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.0, 27.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Section A Hollow",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Section B Wall",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-Wo/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [50.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [50.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ls",
+              "y": "Wo/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Section B Wall",
+      "suppressed": false,
+      "body_names": [
+        "Section B"
+      ],
+      "requested_body_names": [
+        "Section B"
+      ],
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "Section B Hollow",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -27.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-Wo/2 + t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [50.0, -27.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [50.0, 27.5],
+            "fixed": true,
+            "exprs": {
+              "x": "ls",
+              "y": "Wo/2 - t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 27.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Section B Hollow",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Section B Rebate",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "s_r"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -28.85],
+            "fixed": true,
+            "exprs": {
+              "y": "-Wo/2 + s_r"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [8.0, -28.85],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [8.0, 28.85],
+            "fixed": true,
+            "exprs": {
+              "x": "lap",
+              "y": "Wo/2 - s_r"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 28.85],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Section B Rebate",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*s_r",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Section B pulled off",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "move",
+      "bodies": [
+        "Section B"
+      ],
+      "translate": [
+        "sep*travel",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 14,
+  "next_component_color_index": 0,
+  "favorites": [
+    "sep",
+    "t"
+  ],
+  "print_faces": {
+    "Section A": {
+      "body": "Section A",
+      "origin_feature": 2,
+      "name": "F2:side:l4",
+      "point": [-50.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l4"
+      }
+    },
+    "Section B": {
+      "body": "Section B",
+      "origin_feature": 8,
+      "name": "F8:side:l2",
+      "point": [50.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 7,
+        "curve": "l2"
+      }
+    }
+  }
+}
