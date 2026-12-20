@@ -6028,6 +6028,93 @@
       ]
     },
     {
+      "id": "twisted-ribbon-desk-light",
+      "name": "Twisted ribbon desk light",
+      "summary": "A desk light whose arm is one ribbon: lofted through twelve elliptical sections that change width and thickness, it rises from a printed base, bends over on a 90 deg arc and runs out as a head that twists along its length; under the head a helical T-slot holds a 10 mm LED strip and a printed translucent diffuser that screws out of the tip, and a wire bore runs up inside the riser and bend.",
+      "teaches": "Bending, tapering and twisting one body with a loft through changing sections kept square to a line-arc-line spine (the centerline option), and making a removable part follow a twisted body: sweep the slot and the part along a straight line with one twist rate, so the slot is a helicoid and the part leaves it by a screw motion that a single solid.move (turn plus slide) drives and an interference sweep can check.",
+      "use_for": [
+        "freeform-product-shell",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Put a sliding part's channel on a straight stretch and sweep channel and part with the same twist rate, so the part comes out by a screw motion at any twist; keep the twist off the riser so the base interface never moves; route wires in an untwisted round bore along the spine; check the insertion path by stepping the screw motion with inspect.clearance and include a translate-only control that must clash.",
+      "related": [
+        "lofted-freeform-shell",
+        "desk-lamp-with-hinged-arm",
+        "ergonomic-tool-handle",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "lamp",
+        "desk light",
+        "led",
+        "led strip",
+        "neopixel",
+        "ribbon",
+        "twist",
+        "helix",
+        "helicoid",
+        "loft",
+        "centerline",
+        "spine",
+        "taper",
+        "bend",
+        "freeform",
+        "surfacing",
+        "diffuser",
+        "t-slot",
+        "screw motion",
+        "insertion path",
+        "wire bore",
+        "cable",
+        "base",
+        "tenon",
+        "heat-set insert"
+      ],
+      "interfaces": [
+        "Base to ribbon: the Back's 24 x 10 x 10 mm tenon in a 24.4 x 10.4 mm socket; two M3 x 10 from under the base into M3 x 5.7 inserts in the tenon, at x = -55, y = +-7",
+        "Diffuser: T-section (stem 10.6 x 2.3, flange 13.6 x 1.4) in the slot with 0.2 mm all round; leaves through the tip by turning twist/L_h per mm while sliding along the head",
+        "LED strip: Adafruit 2541 with its sleeve removed, 10 mm wide, on the slot's roof; its leads come up the 5 mm bore from the base and enter the slot's closed end",
+        "Cable: 6 mm hole through the socket floor, then a 5 x 5 mm groove under the base to its back edge"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.loft through sketch.ellipse sections with a centerline (line, arc, line)",
+        "solid.sweep with twist (cut and new body)",
+        "solid.sweep along a line-arc-line path (wire bore)",
+        "solid.move with axis, angle and translate (screw motion)",
+        "solid.extrude join and cut",
+        "solid.fillet",
+        "body.print_face",
+        "inspect.clearance",
+        "inspect.thickness (ball)",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/twisted-ribbon-desk-light",
+      "parameters": [
+        "twist",
+        "dif_out",
+        "L_r",
+        "R_b",
+        "L_h",
+        "w0",
+        "t0",
+        "w_m",
+        "t_m",
+        "w1",
+        "t1",
+        "w2",
+        "t2",
+        "w3",
+        "t3"
+      ]
+    },
+    {
       "id": "undulating-catchall-tray",
       "name": "Undulating catchall tray",
       "summary": "A printed catchall tray with a lobed, nonplanar rim: three high points and three low points, each its own height parameter, on a revolved wall that leaves a flat upright foot band curvature-continuously, with three seats for clear stick-on bumpers.",
