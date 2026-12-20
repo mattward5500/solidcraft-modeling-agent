@@ -1,0 +1,536 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slide",
+    "expression": "0",
+    "comment": "Panel slid out along -X: 0 seated, 1 clear of the groove. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stop_out",
+    "expression": "0",
+    "comment": "Stop lifted out along +Z: 0 in place, 1 clear. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ang",
+    "expression": "15 deg",
+    "comment": "Dovetail flank angle from vertical. Range 10 to 20 deg."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dd",
+    "expression": "6 mm",
+    "comment": "Dovetail depth. Range 4 to 8 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dc",
+    "expression": "0.2 mm",
+    "comment": "Gap between the tongue and the groove, across each flank and at the bottom. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc",
+    "expression": "0.2 mm",
+    "comment": "Gap round the Stop in its pocket and the groove's mouth. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bl",
+    "expression": "80 mm",
+    "comment": "Fixed constant: Base length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bw",
+    "expression": "50 mm",
+    "comment": "Fixed constant: Base and Panel width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bh",
+    "expression": "18 mm",
+    "comment": "Fixed constant: Base height: room under the deepest groove for the Stop's insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gl",
+    "expression": "75 mm",
+    "comment": "Fixed constant: Groove length, to its blind end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wt",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Groove width at its mouth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pt",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Panel plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fl",
+    "expression": "0.3 mm",
+    "comment": "Fixed constant: Panel plate's float over the Base."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sx0",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Stop's upstream face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sx1",
+    "expression": "9 mm",
+    "comment": "Fixed constant: Stop's downstream face: 8 mm long round a 6 mm counterbore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg",
+    "expression": "0.3 mm",
+    "comment": "Fixed constant: End gaps: tongue to Stop and to the groove's blind end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_d",
+    "expression": "5.5 mm",
+    "comment": "Fixed constant: M3 socket head diameter (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ta",
+    "expression": "sin(ang)/cos(ang)",
+    "comment": "Derived: Flank slope."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wb",
+    "expression": "wt + 2*dd*ta",
+    "comment": "Derived: Groove width at its floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "px0",
+    "expression": "sx1 + eg",
+    "comment": "Derived: Panel's upstream end, seated."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "px1",
+    "expression": "gl - eg",
+    "comment": "Derived: Panel's downstream end, seated."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "trav",
+    "expression": "gl",
+    "comment": "Derived: Panel's travel at slide 1."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Block",
+    "offset": "-bh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-bw/2"
+    ],
+    "p1": [
+     "bl",
+     "bw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Block",
+    "distance": "bh",
+    "name": "Base Block",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Base Groove",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-wt/2",
+      "0 mm"
+     ],
+     [
+      "wt/2",
+      "0 mm"
+     ],
+     [
+      "wb/2",
+      "-dd"
+     ],
+     [
+      "-wb/2",
+      "-dd"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Groove",
+    "distance": "gl",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Groove"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Stop Pocket",
+    "offset": "-dd - 2 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "sx0 - sc",
+     "-wt/2"
+    ],
+    "p1": [
+     "sx1 + sc",
+     "wt/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Stop Pocket",
+    "distance": "2 mm",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Stop Pocket"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(sx0 + sx1)/2",
+     "0 mm",
+     "-dd - 2 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "6.5 mm",
+    "type": "simple",
+    "name": "Base Stop Insert",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base",
+    "point": [
+     40.0,
+     20.0,
+     -18
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel Plate",
+    "offset": "fl"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "px0",
+     "-bw/2"
+    ],
+    "p1": [
+     "px1",
+     "bw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel Plate",
+    "distance": "pt",
+    "name": "Panel Plate",
+    "body_name": "Panel"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Panel Tongue",
+    "offset": "px0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-(wt/2 - dc - fl*ta)",
+      "fl"
+     ],
+     [
+      "wt/2 - dc - fl*ta",
+      "fl"
+     ],
+     [
+      "wt/2 - dc + (dd - dc)*ta",
+      "-dd + dc"
+     ],
+     [
+      "-(wt/2 - dc + (dd - dc)*ta)",
+      "-dd + dc"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel Tongue",
+    "distance": "px1 - px0",
+    "operation": "join",
+    "targets": [
+     "Panel"
+    ],
+    "name": "Panel Tongue"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Panel",
+    "point": [
+     42.0,
+     0,
+     4.3
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Stop Block",
+    "offset": "-dd - 2 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "sx0",
+     "-wt/2 + sc"
+    ],
+    "p1": [
+     "sx1",
+     "wt/2 - sc"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Stop Block",
+    "distance": "dd + 4 mm",
+    "name": "Stop Block",
+    "body_name": "Stop"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "(sx0 + sx1)/2",
+     "0 mm",
+     "2 mm"
+    ],
+    "diameter": "clear_d",
+    "depth": "dd + 4 mm",
+    "type": "counterbore",
+    "name": "Stop Screw Hole",
+    "targets": [
+     "Stop"
+    ],
+    "cb_diameter": "head_d + 0.5 mm",
+    "cb_depth": "dd - 1 mm"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Stop",
+    "point": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Panel"
+    ],
+    "translate": [
+     "-slide*trav",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Panel slid out"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Stop"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "stop_out*(dd + 8 mm)"
+    ],
+    "name": "Stop lifted out"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
