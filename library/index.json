@@ -4719,6 +4719,74 @@
       ]
     },
     {
+      "id": "replaceable-snap-clip",
+      "name": "Replaceable snap clip",
+      "summary": "Two printed shell walls joined at a seam by a separate printed clip that straddles a rib split across the seam, snaps into a notch in each half, and comes off when a small screwdriver is pushed through a slot in each wall; the clip is the part that wears and gets replaced.",
+      "teaches": "Making the snap fit a separate, sacrificial part: the clip's legs do all the bending, its bridge rests on the rib as the stop, square hooks under the notch ceilings keep it on, the rib halves pressing on its legs keep the seam shut, and a tool slot through each wall opens under a hook's ramp so a flat blade pushed in from outside bends the leg out; leg strain is a derived parameter.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "storage-box",
+        "replacement-part"
+      ],
+      "take_from_it": "Copy the clip as one closed YZ profile with expression points (bridge, legs, hooks), the notch sized hook_d + fit_c deep and n_h = hook top + snap_g high, the bridge resting on the rib as the stop, and a tool slot through the wall spanning exactly from the leg's inner face to the notch's end so a blade meets the hook's ramp; keep insert_strain_pct in view and make rib_h tall enough for it.",
+      "related": [
+        "snap-fit-latch",
+        "fit-test-coupon",
+        "screw-and-insert-bosses",
+        "clevis-with-captive-printed-pin"
+      ],
+      "tags": [
+        "snap fit",
+        "clip",
+        "sacrificial clip",
+        "replaceable",
+        "tool release",
+        "release slot",
+        "cantilever",
+        "hook",
+        "seam",
+        "split shell",
+        "joinery",
+        "print bed too small",
+        "print orientation"
+      ],
+      "interfaces": [
+        "printed clip over a rib split across a seam",
+        "hooks in notches at the rib's foot",
+        "tool slot through the wall under each hook"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line closed polyline with expression points",
+        "solid.extrude symmetric",
+        "solid.extrude cut (notch, tool slot)",
+        "solid.move translate",
+        "derived check parameters",
+        "body.print_face on a side face",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/replaceable-snap-clip",
+      "parameters": [
+        "rib_h",
+        "rib_t",
+        "leg_t",
+        "clip_w",
+        "hook_d",
+        "lead_a",
+        "fit_c",
+        "snap_g",
+        "bridge_t",
+        "wall_t",
+        "tool_w",
+        "clip_up"
+      ]
+    },
+    {
       "id": "round-peg-and-slotted-locator",
       "name": "Round peg and slotted locator",
       "summary": "Two printed parts meet at a flat seam and are located by two round pegs on one part: the other part has a round hole for the first peg, which sets its position, and a slot for the second, which stops rotation but lets that peg sit up to 1 mm either side of its nominal place, so a spacing error in the print doesn't make the pegs bind.",
