@@ -1,0 +1,2035 @@
+{
+  "format": "solidcraft/95",
+  "name": "lead-screw-z-axis",
+  "units": "mm",
+  "params": [
+    {
+      "name": "travel",
+      "expr": "150 mm",
+      "unit": "mm",
+      "comment": "Carriage travel between its end stops. Range 100 to 300 mm.",
+      "model": false
+    },
+    {
+      "name": "pos",
+      "expr": "0.5",
+      "unit": "",
+      "comment": "Carriage position: 0 at the lower end stop, 1 at the upper. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "lm_c",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each LM8UU in its bore, for glue. Range 0 to 0.15 mm.",
+      "model": false
+    },
+    {
+      "name": "rod_c",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each rod in its sockets (0 is a press fit, fit-test-coupon). Range -0.05 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "rx",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rods' distance either side of the screw (fixed: the rod spacing is 60 mm).",
+      "model": false
+    },
+    {
+      "name": "rod_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rod: PBC Linear NIM08, 8 mm hardened carbon steel.",
+      "model": false
+    },
+    {
+      "name": "lm_d",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: LM8UU outer diameter (Adafruit 1181: 24 x 15 x 8 mm).",
+      "model": false
+    },
+    {
+      "name": "lm_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: LM8UU length.",
+      "model": false
+    },
+    {
+      "name": "ms",
+      "expr": "42.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "mh",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 screw square (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "pil_d",
+      "expr": "22.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hole for the 22 mm pilot (HT17-275), 0.2 mm each side.",
+      "model": false
+    },
+    {
+      "name": "cp_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Coupler: Adafruit 1176, 18 mm across, 25 mm long, 5 and 8 mm bores.",
+      "model": false
+    },
+    {
+      "name": "cp_l",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Coupler length.",
+      "model": false
+    },
+    {
+      "name": "sh_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Motor shaft length from its face (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "nf_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Anti-backlash nut flange: ZYLtech small Delrin, 22 mm across, M3 threaded holes 16 mm apart.",
+      "model": false
+    },
+    {
+      "name": "nf_p",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Nut's hole spacing.",
+      "model": false
+    },
+    {
+      "name": "nf_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Nut flange thickness (assumed).",
+      "model": false
+    },
+    {
+      "name": "nb_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Nut body, spring and rear nut envelope diameter (assumed).",
+      "model": false
+    },
+    {
+      "name": "nb_l",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Their length under the flange (assumed).",
+      "model": false
+    },
+    {
+      "name": "tpl",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bottom Mount plate.",
+      "model": false
+    },
+    {
+      "name": "twr",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rod towers' top.",
+      "model": false
+    },
+    {
+      "name": "sock",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rod socket depth.",
+      "model": false
+    },
+    {
+      "name": "hcar",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Carriage height: two LM8UU per rod, 48 mm, and 1 mm each end.",
+      "model": false
+    },
+    {
+      "name": "tbr",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Carriage bridge thickness, under which the nut hangs.",
+      "model": false
+    },
+    {
+      "name": "cy",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Carriage and Top Block half depth (Y): the payload inserts in the front face stop 2 mm short of the bearing bores.",
+      "model": false
+    },
+    {
+      "name": "hw",
+      "expr": "41 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Carriage and Top Block half width (X).",
+      "model": false
+    },
+    {
+      "name": "htop",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Top Block height.",
+      "model": false
+    },
+    {
+      "name": "gap_e",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clearance at each end stop.",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 seat: as bearing-pillow-block.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "z_lo",
+      "expr": "twr + gap_e",
+      "unit": "mm",
+      "comment": "Derived: Carriage's lowest underside.",
+      "model": false
+    },
+    {
+      "name": "z_car",
+      "expr": "z_lo + pos*travel",
+      "unit": "mm",
+      "comment": "Derived: Carriage's underside now.",
+      "model": false
+    },
+    {
+      "name": "z_tb",
+      "expr": "z_lo + hcar + travel + gap_e",
+      "unit": "mm",
+      "comment": "Derived: Top Block's underside.",
+      "model": false
+    },
+    {
+      "name": "cp_z",
+      "expr": "sh_l - cp_l/2",
+      "unit": "mm",
+      "comment": "Derived: Coupler's bottom: the joint between shaft and screw at its middle.",
+      "model": false
+    },
+    {
+      "name": "sc_z",
+      "expr": "sh_l + 1 mm",
+      "unit": "mm",
+      "comment": "Derived: Lead screw's bottom end, 1 mm over the motor shaft.",
+      "model": false
+    },
+    {
+      "name": "rod_len",
+      "expr": "z_tb + sock - (twr - sock)",
+      "unit": "mm",
+      "comment": "Derived: Rod length: socket to socket.",
+      "model": false
+    },
+    {
+      "name": "screw_len",
+      "expr": "z_tb + brg_w - sc_z",
+      "unit": "mm",
+      "comment": "Derived: Lead screw length: coupler to the top of the 608.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Bottom Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [41.0, -25.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [41.0, 25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-41.0, 25.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Bottom Plate",
+      "suppressed": false,
+      "body_names": [
+        "Bottom Mount"
+      ],
+      "requested_body_names": [
+        "Bottom Mount"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tpl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Rod Tower 1",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tpl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-38.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(rx + 8 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-22.0, -8.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-22.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(rx - 8 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-38.0, 8.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Rod Tower 1",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "twr - tpl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bottom Mount"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bottom Rod Socket 1",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "face_names": [
+        "F4:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [-30.0, 0.0, 40.0],
+      "at": [
+        "-1*rx",
+        "0 mm",
+        "twr"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "rod_d + rod_c",
+      "depth": "sock",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Rod Tower 2",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tpl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [22.0, -8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(rx - 8 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [38.0, -8.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [38.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(rx + 8 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [22.0, 8.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Rod Tower 2",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "twr - tpl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bottom Mount"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bottom Rod Socket 2",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F7:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 40.0],
+      "at": [
+        "1*rx",
+        "0 mm",
+        "twr"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "rod_d + rod_c",
+      "depth": "sock",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Pilot Hole",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 6.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "pil_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Motor Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [-15.5, -15.5, 6.0],
+      "at": [
+        "-1*mh/2",
+        "-1*mh/2",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Mounting Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [-35.0, -19.0, 6.0],
+      "at": [
+        "-1*35 mm",
+        "-1*19 mm",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Motor Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [-15.5, 15.5, 6.0],
+      "at": [
+        "-1*mh/2",
+        "1*mh/2",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Mounting Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [-35.0, 19.0, 6.0],
+      "at": [
+        "-1*35 mm",
+        "1*19 mm",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Motor Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [15.5, -15.5, 6.0],
+      "at": [
+        "1*mh/2",
+        "-1*mh/2",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Mounting Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28",
+        "d29",
+        "d30"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [35.0, -19.0, 6.0],
+      "at": [
+        "1*35 mm",
+        "-1*19 mm",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Motor Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [15.5, 15.5, 6.0],
+      "at": [
+        "1*mh/2",
+        "1*mh/2",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Mounting Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Bottom Mount"
+      ],
+      "type": "hole",
+      "position": [35.0, 19.0, 6.0],
+      "at": [
+        "1*35 mm",
+        "1*19 mm",
+        "tpl"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tpl",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Bearing Housing 1",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*hw",
+              "y": "-cy"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-19.5, -16.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-19.5, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(rx - lm_d/2 - 3 mm)",
+              "y": "cy"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-41.0, 16.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Bearing Housing 1",
+      "suppressed": false,
+      "body_names": [
+        "Carriage"
+      ],
+      "requested_body_names": [
+        "Carriage"
+      ],
+      "param_names": [
+        "d37"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hcar",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 20,
+      "name": "Carriage Bridge",
+      "suppressed": false,
+      "param_names": [
+        "d38"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "hcar - tbr"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-19.5, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(rx - lm_d/2 - 3 mm)",
+              "y": "-cy"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [19.5, -16.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [19.5, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rx - lm_d/2 - 3 mm",
+              "y": "cy"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-19.5, 16.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Carriage Bridge",
+      "suppressed": false,
+      "param_names": [
+        "d39"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tbr",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Carriage"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Bearing Housing 2",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [19.5, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(rx - lm_d/2 - 3 mm)",
+              "y": "-cy"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [41.0, -16.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [41.0, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*hw",
+              "y": "cy"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [19.5, 16.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Bearing Housing 2",
+      "suppressed": false,
+      "param_names": [
+        "d40"
+      ],
+      "type": "extrude",
+      "sketch": 22,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hcar",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Carriage"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Bearing Bore 1",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42"
+      ],
+      "face_names": [
+        "F19:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [-30.0, 0.0, 50.0],
+      "at": [
+        "-1*rx",
+        "0 mm",
+        "hcar"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "lm_d + lm_c",
+      "depth": "hcar",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Payload Insert 11",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "face_names": [
+        "F19:side:l1"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [-34.0, -16.0, 12.0],
+      "at": [
+        "-1*(rx + 4 mm)",
+        "-cy",
+        "12 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Payload Insert 12",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "face_names": [
+        "F19:side:l1"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [-34.0, -16.0, 38.0],
+      "at": [
+        "-1*(rx + 4 mm)",
+        "-cy",
+        "38 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Bearing Bore 2",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "face_names": [
+        "F19:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 50.0],
+      "at": [
+        "1*rx",
+        "0 mm",
+        "hcar"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "lm_d + lm_c",
+      "depth": "hcar",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 28,
+      "name": "Payload Insert 21",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50"
+      ],
+      "face_names": [
+        "F19:side:l1"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [34.0, -16.0, 12.0],
+      "at": [
+        "1*(rx + 4 mm)",
+        "-cy",
+        "12 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Payload Insert 22",
+      "suppressed": false,
+      "param_names": [
+        "d51",
+        "d52"
+      ],
+      "face_names": [
+        "F19:side:l1"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [34.0, -16.0, 38.0],
+      "at": [
+        "1*(rx + 4 mm)",
+        "-cy",
+        "38 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 30,
+      "name": "Screw Clearance",
+      "suppressed": false,
+      "param_names": [
+        "d53",
+        "d54"
+      ],
+      "face_names": [
+        "F19:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 50.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "hcar"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "10 mm",
+      "depth": "tbr",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 31,
+      "name": "Nut Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56",
+        "d57",
+        "d58"
+      ],
+      "face_names": [
+        "F19:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [-8.0, 0.0, 50.0],
+      "at": [
+        "-1*nf_p/2",
+        "0 mm",
+        "hcar"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tbr",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 32,
+      "name": "Nut Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d59",
+        "d60",
+        "d61",
+        "d62"
+      ],
+      "face_names": [
+        "F19:top"
+      ],
+      "participants": [
+        "Carriage"
+      ],
+      "type": "hole",
+      "position": [8.0, 0.0, 50.0],
+      "at": [
+        "1*nf_p/2",
+        "0 mm",
+        "hcar"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tbr",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 33,
+      "name": "Carriage to pos",
+      "suppressed": false,
+      "param_names": [
+        "d63",
+        "d64",
+        "d65"
+      ],
+      "type": "move",
+      "bodies": [
+        "Carriage"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "z_car"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Top Block",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hw",
+              "y": "-cy"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [41.0, -16.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [41.0, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hw",
+              "y": "cy"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-41.0, 16.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 35,
+      "name": "Top Block",
+      "suppressed": false,
+      "body_names": [
+        "Top Block"
+      ],
+      "requested_body_names": [
+        "Top Block"
+      ],
+      "param_names": [
+        "d66"
+      ],
+      "type": "extrude",
+      "sketch": 34,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "htop",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 36,
+      "name": "Top Rod Socket 1",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "face_names": [
+        "F35:start"
+      ],
+      "participants": [
+        "Top Block"
+      ],
+      "type": "hole",
+      "position": [-30.0, 0.0, 0.0],
+      "at": [
+        "-1*rx",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "rod_d + rod_c",
+      "depth": "sock",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 37,
+      "name": "Top Rod Socket 2",
+      "suppressed": false,
+      "param_names": [
+        "d69",
+        "d70"
+      ],
+      "face_names": [
+        "F35:start"
+      ],
+      "participants": [
+        "Top Block"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 0.0],
+      "at": [
+        "1*rx",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "rod_d + rod_c",
+      "depth": "sock",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 38,
+      "name": "Top Bearing Seat",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72",
+        "d73",
+        "d74"
+      ],
+      "face_names": [
+        "F35:start"
+      ],
+      "participants": [
+        "Top Block"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 0.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "16 mm",
+      "depth": "htop",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "brg_od + brg_clear",
+        "cb_depth": "brg_w"
+      }
+    },
+    {
+      "id": 39,
+      "name": "Top Mounting Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "face_names": [
+        "F35:side:l1"
+      ],
+      "participants": [
+        "Top Block"
+      ],
+      "type": "hole",
+      "position": [-35.0, -16.0, 8.0],
+      "at": [
+        "-1*(rx + 5 mm)",
+        "-cy",
+        "htop/2"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 40,
+      "name": "Top Mounting Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "face_names": [
+        "F35:side:l1"
+      ],
+      "participants": [
+        "Top Block"
+      ],
+      "type": "hole",
+      "position": [35.0, -16.0, 8.0],
+      "at": [
+        "1*(rx + 5 mm)",
+        "-cy",
+        "htop/2"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 41,
+      "name": "Top Block to its place",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80",
+        "d81"
+      ],
+      "type": "move",
+      "bodies": [
+        "Top Block"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "z_tb"
+      ]
+    }
+  ],
+  "next_id": 42,
+  "next_component_color_index": 0,
+  "favorites": [
+    "pos",
+    "travel"
+  ],
+  "print_faces": {
+    "Bottom Mount": {
+      "body": "Bottom Mount",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Carriage": {
+      "body": "Carriage",
+      "origin_feature": 19,
+      "name": "F19:top",
+      "point": [-9.046447821178642, -21.203552178821358, 50.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Top Block": {
+      "body": "Top Block",
+      "origin_feature": 35,
+      "name": "F35:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 16.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 34,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

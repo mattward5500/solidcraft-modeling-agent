@@ -2745,6 +2745,78 @@
       ]
     },
     {
+      "id": "lead-screw-z-axis",
+      "name": "Lead screw Z axis",
+      "summary": "A vertical lead screw axis: a NEMA 17 under the Bottom Mount turns a TR8x8 lead screw through a 5 to 8 mm flexible coupler, the screw's top runs in a 608 in the Top Block, and a Carriage on four LM8UU bearings rides two 8 mm rods, driven by a small Delrin anti-backlash nut hung under its bridge.",
+      "teaches": "Making a linear axis parametric in its travel: the rods, the screw and the Top Block's height all follow travel, while the rod spacing, the nut's place on the carriage and the motor interface stay fixed; the carriage's end stops sit a set clearance short of each block, and pos (0 to 1) puts it anywhere between them for clash checks at both ends.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly",
+        "test-fixture"
+      ],
+      "take_from_it": "Derive every travel-dependent length (rods, screw, top block) from one travel parameter and keep the interfaces fixed; hang the nut under a bridge so its screws are reachable from the top; carry two linear bearings per rod in a housing deep enough for inserts in front; check both end stops with reference bodies for every bought part.",
+      "related": [
+        "nema17-planetary-gearbox",
+        "motorized-camera-slider",
+        "bearing-pillow-block",
+        "worm-drive-turntable",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "lead screw",
+        "z axis",
+        "linear axis",
+        "tr8x8",
+        "t8",
+        "anti-backlash nut",
+        "lm8uu",
+        "linear bearing",
+        "8 mm rod",
+        "nema 17",
+        "stepper",
+        "coupler",
+        "608 bearing",
+        "3d printer",
+        "cnc",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Motor: NEMA 17 under the Bottom Mount's 6 mm plate, pilot in a 22.4 mm hole, four M3 x 10 on a 31 mm square",
+        "Coupler: 5 to 8 mm flexible coupler (Adafruit 1176) between the motor shaft and the screw, the joint at its middle, 24 mm above the motor face",
+        "Lead screw: TR8x8 (8 mm per turn), travel + 76 mm long, its top in a 608 seated in the Top Block (as bearing-pillow-block)",
+        "Rods: two 8 mm rods 60 mm apart, travel + 78 mm long, pressed 12 mm into the Bottom Mount's towers and the Top Block",
+        "Carriage: four LM8UU (two per rod) in 15.05 mm bores; the nut's 22 mm flange under its bridge on two M3 x 8 into the flange's threads; four M3 inserts in its front face for the payload",
+        "Mounting: four counterbored M3 holes in the Bottom Mount's plate; two M3 inserts in the Top Block's front face"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions (lengths and heights from travel and pos)",
+        "solid.extrude join",
+        "solid.hole simple and counterbore (bores, sockets, 608 seat)",
+        "solid.move translate by a parameter expression (carriage at pos, top block at travel)",
+        "body.print_face before a move",
+        "solid.cylinder join and cut (reference parts in the fit check)",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/lead-screw-z-axis",
+      "parameters": [
+        "travel",
+        "pos",
+        "lm_c",
+        "rod_c"
+      ]
+    },
+    {
       "id": "living-hinge-flip-top-cap",
       "name": "Living-hinge flip-top cap",
       "summary": "A one-piece flip-top cap printed open: base upright, lid upside down beside it, joined by a thin hinge web whose length is pi x its thickness / 2, so it folds 180 deg with no inner radius and puts the lid's rim exactly on the base's seat; a bead on the lid's skirt rides over the crest of a bead on the base's collar and holds the lid shut, and a plug closes the orifice. Hinge fatigue is untested.",
