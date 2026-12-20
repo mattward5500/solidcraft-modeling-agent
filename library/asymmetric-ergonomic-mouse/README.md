@@ -1,7 +1,7 @@
 # Asymmetric ergonomic mouse
 
-**Teaches:** driving a freeform shell from sections whose points are parameter expressions, so a palm hump and a thumb scoop can each be shaped on their own while everything inside stays put. The shell is lofted through YZ sections that close into a pinpoint at the nose and tail and hollowed by a second loft. It splits into a top shell, two buttons and a base, sized round cited internals. Also shows:
-- a Gaussian weight in each palm section's height, so `hump_x` moves the hump's peak between fixed section stations rather than moving the sections;
+**Teaches:** driving a freeform shell from sections whose points are parameter expressions, so a palm crest, a heel and a thumb scoop can each be shaped on their own while everything inside stays put. The silhouette is drawn first, as two named curves (the side crest and the top egg outline), and every section reads its crown height and half-widths from them. The shell is lofted through those sections, which close into a pinpoint at the nose and tail, and hollowed by a second loft. It splits into a top shell, two buttons and a base, sized round cited internals. Also shows:
+- a side profile and a top outline written as expressions of named controls (`palm_peak_x`, `palm_peak_z`, `heel_full_z`, `heel_full_w`, `palm_width`, `shoulder`), so moving the crest reshapes the heel and palm between fixed section stations rather than moving the sections;
 - bosses, button webs and switch posts drawn tall, then trimmed to the inside skin by intersecting them with the inner loft, so they follow any shape;
 - surface quality measured (minimum radius, curvature combs, continuity, control net) rather than judged by eye.
 
@@ -36,10 +36,10 @@ The test moves the hump and deepens the scoop, then checks that the wheel axis, 
 
 | Shape | Hump | Scoop | Mouse height | Clashes | Holes, wheel, opening |
 | --- | --- | --- | --- | --- | --- |
-| Default | 38 mm at −12, crown 4 to the thumb | 4 mm at −4 | 38.2 mm | none | reference |
-| Big hump, deep scoop | 44 mm at −24, crown 8 | 7 mm at +8 | 43.1 mm | none | identical |
-| Low hump, shallow scoop | 34 mm at 0, crown 0 | 1 mm at −16 | 35.2 mm | none | identical |
-| Hump forward, scoop back | 44 mm at 0 | 7 mm at −16 | 43.5 mm | none | identical |
+| Default | 38 mm at −8, crown 1.5 to the thumb | 2.5 mm at −4 | 38.1 mm | none | reference |
+| Big hump, deep scoop | 44 mm at −24, crown 8 | 7 mm at +8 | 44.0 mm | none | identical |
+| Low hump, shallow scoop | 34 mm at 0, crown 0 | 1 mm at −16 | 34.7 mm | none | identical |
+| Hump forward, scoop back | 44 mm at 0 | 7 mm at −16 | 44.7 mm | none | identical |
 
 At every shape:
 - `inspect.holes` gives the same seven holes in the base: the PCB inserts at (−30, 0) and (42, ±13) at z 9.8, the wheel bracket bore at (24, 8, 17.9), and the three shell screws.
@@ -51,18 +51,17 @@ The buttons are not quite untouched: a loft's surface depends on all its section
 
 ## Surface and wall, measured
 
-The radius and wall rows were measured on the first version, whose ends were flat caps, and have not been re-measured since the ends were closed: treat them as unchecked. The wall is drawn 2.4 mm along every section and the cavity stops where the outer skin is thinner than 12.8 mm, which leaves 2.7 mm of solid at the tail and 3.7 mm at the nose along the axis.
+The radius, crease and wall rows were measured on the first version, whose ends were flat caps, and have not been re-measured since: treat them as unchecked. The wall is drawn 2.4 mm along every section and the cavity stops where the outer skin is thinner than 12.8 mm.
 
 | Measure | Default | Big hump, deep scoop | Low hump, shallow scoop | Hump forward, scoop back |
 | --- | --- | --- | --- | --- |
 | Smallest radius on the outer skin (`inspect.minimum_radius`) | not re-measured | not re-measured | not re-measured | not re-measured |
 | Smallest radius along the curvature combs (6 iso curves each way) | not re-measured | not re-measured | not re-measured | not re-measured |
-| Nose tip (`inspect.continuity`) | no cap edge: the skin closes to a point | same | same | same |
-| Tail tip: crease at the 1 mm cap edge | 6.8° | 6.8° | 6.8° | 6.8° |
+| Nose and tail tip creases (`inspect.continuity`) | not re-measured | not re-measured | not re-measured | not re-measured |
 | Thinnest wall, sampled (see below) | not re-measured | not re-measured | not re-measured | not re-measured |
 
-- The outer skin is one bicubic B-spline face through all of its sections (seven full sections plus six closing stations at each end, 19 in all), so it has no seams of its own. `inspect.control_net_check` finds no control points out of place beyond its 0.2 mm print tolerance.
-- The nose and tail close to a pinpoint, as measured above (before this change both ended in flat caps with 30° to 52° creases). Every other sharp edge is a cut: the button gaps, the base split and the bosses.
+- The outer skin is one bicubic B-spline face through all of its sections (22 stations along the silhouette curves, densest at the two ends), so it has no seams of its own. `inspect.control_net_check` finds no control points out of place beyond its 0.2 mm print tolerance.
+- The nose and tail close to a pinpoint (see the renders; the crease angles were not re-measured on this version, and the version before it ended in flat caps with 30° to 52° creases). Every other sharp edge is a cut: the button gaps, the base split and the bosses.
 - The wall is sampled along 17 rays in each of 13 sections, 0.2 mm apart along each ray, from inside the cavity. Each run of material is corrected to square to the skin using the neighbouring rays. `inspect.thickness` could only reach a few points on these faces, so the sampled figures are the ones to rely on, to within about 0.2 mm. The wall is drawn 2.4 mm along each section, and comes out thinner where the skin leans.
 - No zebra picture is shipped: this build's renderer can't draw surface analysis colours. A zebra check would be visual only anyway; the numbers above are the measured ones.
 
@@ -78,10 +77,14 @@ The radius and wall rows were measured on the first version, whose ends were fla
 
 | Name | Default | Range | Unit | What it drives |
 | --- | --- | --- | --- | --- |
-| `hump_h` | 38 | 34 to 44 | mm | Palm hump height |
-| `hump_x` | −12 | −24 to 0 | mm | Where the hump peaks along the mouse |
-| `hump_y` | 4 | 0 to 8 | mm | How far the crown leans to the thumb |
-| `scoop_d` | 4 | 1 to 7 | mm | Thumb scoop depth |
+| `palm_peak_z` | 38 | 34 to 44 | mm | Crown height at the palm crest |
+| `palm_peak_x` | −8 | −24 to 0 | mm | Where the crest sits along the mouse |
+| `heel_full_z` | 2.2 | 1.8 to 3 | | How full the rear of the side profile is (2 is a plain ellipse) |
+| `heel_full_w` | 2.0 | 1.8 to 3 | | How full the rear of the top outline is (2 is a plain ellipse) |
+| `palm_width` | 70 | 66 to 72 | mm | Full width across the palm, at x = −11 |
+| `shoulder` | 0.62 | 0.6 to 0.75 | | Shoulder fullness of each section |
+| `hump_y` | 1.5 | 0 to 8 | mm | How far the crown leans to the thumb |
+| `scoop_d` | 2.5 | 1 to 7 | mm | Thumb scoop depth |
 | `scoop_x` | −4 | −16 to 8 | mm | Where the scoop sits |
 | `bgap` | 0.5 | 0.3 to 0.8 | mm | Gap round each button; pick it from the [joinery fit-test plate](../joinery-fit-test-plate/)'s flat row |
 | `open` | 0 | 0 to 1 | | Top and buttons lifted off |
@@ -106,7 +109,7 @@ Recorded in `entry.json` under `print_record`. Fill in the printer, material and
 | Top shell seats on the base and the three M2 screws pull it down | untested, awaiting print |
 | Wheel turns in the bracket and drives the encoder | untested, awaiting print |
 | Sensor tracks with the lens at 2.4 mm | untested, awaiting print |
-| `hump_h` 44, `scoop_d` 7 build: all of the above | untested, awaiting print |
+| `palm_peak_z` 44, `scoop_d` 7 build: all of the above | untested, awaiting print |
 
 ## Hardware
 
@@ -140,3 +143,7 @@ M2 throughout, because the loads are a fingertip's and the bosses sit in a 2.4 m
 - [Seeed Studio XIAO nRF52840](https://wiki.seeedstudio.com/XIAO_BLE/): 21 x 17.8 mm.
 - [Prusa Knowledge Base, Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): there's no universal clearance, so test the button gap; overhangs past 45 to 60 degrees need support.
 - The shape is original. A vertical-grip mouse was only a cue that hand posture drives the form; nothing was copied.
+
+## Silhouette
+
+The side profile is one crest at `palm_peak_x` that falls through a fixed front ramp into a rounded nose, and rises from the heel as a superellipse (`heel_full_z`). The top outline is one egg, widest at x = −11, with no waist (`heel_full_w`, `palm_width`). Both close to a point at each end. The front stays fixed because the wheel, switches and PCB sit under it: the crown is 29.5 mm at the wheel (x = 28), so the wheel top (29.9 mm) is about flush with the skin. Limits of the controls were tested one at a time and in the four shapes above. At every control at its limit there are no clashes and the seven base holes are identical; the one exception is all four new controls pushed to their narrowest at once, which leaves a 0.02 mm³ sliver touching the right switch.

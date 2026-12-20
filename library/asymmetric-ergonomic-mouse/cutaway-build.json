@@ -3,26 +3,64 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "hump_h",
+    "name": "palm_peak_z",
     "expression": "38 mm",
-    "comment": "Palm hump height above the desk. Range 34 to 44 mm.",
+    "comment": "Crown height at the palm crest, the highest point of the side profile. Range 34 to 44 mm.",
     "favorite": true
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "hump_x",
-    "expression": "-12 mm",
-    "comment": "Palm hump's peak along X (front +). Range -24 to 0 mm.",
+    "name": "palm_peak_x",
+    "expression": "-8 mm",
+    "comment": "Where the palm crest sits along X (front +). Range -24 to 0 mm.",
     "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "heel_full_z",
+    "expression": "2.2",
+    "comment": "How full the rear of the side profile is: 2 is a plain ellipse, higher squares the heel up. Range 1.8 to 3.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "heel_full_w",
+    "expression": "2.0",
+    "comment": "How full the rear of the top outline is: 2 is a plain ellipse, higher squares the heel up. Range 1.8 to 3.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "palm_width",
+    "expression": "70 mm",
+    "comment": "Full width across the palm in the top view, at x = -11. Range 66 to 72 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder",
+    "expression": "0.62",
+    "comment": "Shoulder fullness: how far out the upper shoulder sits as a fraction of the half-width, set apart from the crown height and the outline. Range 0.6 to 0.75.",
+    "unit": ""
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "hump_y",
-    "expression": "4 mm",
+    "expression": "1.5 mm",
     "comment": "Crown's offset towards the thumb (+Y) over the palm. Range 0 to 8 mm.",
     "favorite": true
    }
@@ -31,7 +69,7 @@
    "command": "parameters.add",
    "params": {
     "name": "scoop_d",
-    "expression": "4 mm",
+    "expression": "2.5 mm",
     "comment": "Thumb scoop depth into the left side. Range 1 to 7 mm.",
     "favorite": true
    }
@@ -60,6 +98,41 @@
     "comment": "Top and buttons lifted off the base along +Z: 0 closed, 1 clear. Range 0 to 1.",
     "unit": "",
     "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "heel_slope",
+    "expression": "0.55",
+    "comment": "Fixed constant: Slope of the crown at the heel station, mm of height per mm along X.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "front_slope",
+    "expression": "-0.31",
+    "comment": "Fixed constant: Slope of the crown at x = 10 where the crest meets the fixed front profile.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w_heel_slope",
+    "expression": "0.3",
+    "comment": "Fixed constant: Slope of the half-width at the heel station.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thumb_bias",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: How much wider the thumb (left) outline is than the right, each side of the centre line."
    }
   },
   {
@@ -250,8 +323,536 @@
    "command": "parameters.add",
    "params": {
     "name": "lift",
-    "expression": "hump_h + 10 mm",
+    "expression": "palm_peak_z + 10 mm",
     "comment": "Derived: Top and buttons' travel at open 1."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_0",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -61 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-61 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -61 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_0",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -61 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-61 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -61 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-61 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -61 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_0",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -61 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-61 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -61 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-61 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -61 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_1",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -60.1 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-60.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -60.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_1",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -60.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-60.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -60.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-60.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -60.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_1",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -60.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-60.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -60.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-60.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -60.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_2",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -58.1 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-58.1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -58.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_2",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -58.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-58.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -58.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-58.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -58.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_2",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -58.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-58.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -58.1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-58.1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -58.1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_3",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -54.8 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-54.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -54.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_3",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -54.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-54.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -54.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-54.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -54.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_3",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -54.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-54.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -54.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-54.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -54.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_4",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -49.8 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-49.8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -49.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_4",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -49.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-49.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -49.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-49.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -49.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_4",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -49.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-49.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -49.8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-49.8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -49.8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_5",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -43.5 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-43.5 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -43.5 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_5",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -43.5 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-43.5 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -43.5 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-43.5 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -43.5 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_5",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -43.5 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-43.5 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -43.5 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-43.5 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -43.5 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_6",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -35 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-35 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_6",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_6",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_7",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -26 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-26 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -26 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_7",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -26 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-26 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -26 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-26 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -26 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_7",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -26 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-26 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -26 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-26 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -26 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_8",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -17 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-17 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -17 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_8",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -17 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-17 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -17 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-17 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -17 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_8",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -17 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-17 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -17 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-17 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -17 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_9",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - -8 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((-8 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = -8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_9",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = -8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_9",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - -8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - -8 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((-8 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = -8 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_10",
+    "expression": "max(palm_peak_z*(1 - (min(max((palm_peak_x - 1 mm)/(palm_peak_x - -61 mm), 0), 0.9975))^heel_full_z)^(1/heel_full_z) + ((palm_peak_z)*(2*(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-3*(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+1) + (34.5 mm)*(-2*(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3+3*(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2) + (0 mm)*((min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-2*(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2+(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))) + (-0.2639*(10 mm - palm_peak_x))*((min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^3-(min(max((1 mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1))^2)) - palm_peak_z, 1.5 mm)",
+    "comment": "Derived: crown height at station x = 1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_10",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_10",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 1 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((1 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 1 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_11",
+    "expression": "(34.5000 mm*1.0000)",
+    "comment": "Derived: crown height at station x = 10 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_11",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 10 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((10 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 10 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((10 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 10 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_11",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 10 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((10 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 10 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((10 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 10 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_12",
+    "expression": "(32.0624 mm*1.0000)",
+    "comment": "Derived: crown height at station x = 19 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_12",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 19 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((19 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 19 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((19 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 19 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_12",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 19 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((19 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 19 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((19 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 19 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_13",
+    "expression": "(29.4997 mm*1.0000)",
+    "comment": "Derived: crown height at station x = 28 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_13",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 28 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((28 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 28 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((28 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 28 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_13",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 28 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((28 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 28 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((28 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 28 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_14",
+    "expression": "(27.4200 mm*1.0000)",
+    "comment": "Derived: crown height at station x = 35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_14",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_14",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 35 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((35 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 35 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_15",
+    "expression": "(25.5772 mm*0.9960)",
+    "comment": "Derived: crown height at station x = 41 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_15",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 41 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((41 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 41 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((41 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 41 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_15",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 41 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((41 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 41 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((41 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 41 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_16",
+    "expression": "(23.9991 mm*0.9671)",
+    "comment": "Derived: crown height at station x = 46 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_16",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 46 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((46 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 46 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((46 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 46 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_16",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 46 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((46 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 46 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((46 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 46 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_17",
+    "expression": "(22.7088 mm*0.9027)",
+    "comment": "Derived: crown height at station x = 50 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_17",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 50 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((50 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 50 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((50 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 50 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_17",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 50 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((50 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 50 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((50 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 50 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_18",
+    "expression": "(21.7249 mm*0.8040)",
+    "comment": "Derived: crown height at station x = 53 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_18",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 53 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((53 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 53 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((53 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 53 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_18",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 53 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((53 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 53 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((53 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 53 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_19",
+    "expression": "(21.0612 mm*0.6812)",
+    "comment": "Derived: crown height at station x = 55 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_19",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 55 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((55 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 55 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((55 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 55 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_19",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 55 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((55 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 55 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((55 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 55 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_20",
+    "expression": "(20.6265 mm*0.5239)",
+    "comment": "Derived: crown height at station x = 56.3 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_20",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 56.3 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((56.3 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 56.3 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((56.3 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 56.3 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_20",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 56.3 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((56.3 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 56.3 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((56.3 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 56.3 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc_21",
+    "expression": "(20.3914 mm*0.2921)",
+    "comment": "Derived: crown height at station x = 57 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl_21",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 57 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((57 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) + thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 57 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((57 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: left half-width at station x = 57 mm, read off the silhouette curves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr_21",
+    "expression": "((palm_width/2*(1 - (min(max((-11 mm - 57 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((57 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8)) - thumb_bias*min(1, (palm_width/2*(1 - (min(max((-11 mm - 57 mm)/(-11 mm - -61 mm), 0), 0.9975))^heel_full_w)^(1/heel_full_w)*(1 - (min(max((57 mm - -11 mm)/(57 mm - -11 mm), 0), 0.9975))^2.8)^(1/2.8))/20 mm))",
+    "comment": "Derived: right half-width at station x = 57 mm, read off the silhouette curves."
    }
   },
   {
@@ -259,7 +860,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 1",
-    "offset": "-61.0 mm"
+    "offset": "-61 mm"
    }
   },
   {
@@ -267,31 +868,31 @@
    "params": {
     "points": [
      [
-      "(2.817 mm - 0 mm)",
+      "(wl_0 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(2.817 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(4.041 mm - 0 mm)"
+      "(wl_0 - 0 mm) - 1 mm - min(1, (wl_0)/15 mm)*scoop_d*exp(-((-61 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_0 - 0 mm)"
      ],
      [
-      "0.62*(2.817 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(4.041 mm - 0 mm)"
+      "shoulder*(wl_0 - 0 mm) + (1 - shoulder)*min(1, (wl_0)/15 mm)*hump_y*exp(-((-61 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_0 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(4.041 mm - 0 mm)"
+      "min(1, (wl_0)/15 mm)*hump_y*exp(-((-61 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_0 - 0 mm)"
      ],
      [
-      "-0.6*(2.535 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(4.041 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_0 - 0 mm) + (1.02 - shoulder)*min(1, (wl_0)/15 mm)*hump_y*exp(-((-61 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_0 - 0 mm)"
      ],
      [
-      "-(2.535 mm - 0 mm) - 0.5 mm",
-      "0.35*(4.041 mm - 0 mm)"
+      "-(wr_0 - 0 mm) - 0.5 mm",
+      "0.35*(zc_0 - 0 mm)"
      ],
      [
-      "-(2.535 mm - 0 mm)",
+      "-(wr_0 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -302,11 +903,11 @@
    "params": {
     "points": [
      [
-      "-(2.535 mm - 0 mm)",
+      "-(wr_0 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(2.817 mm - 0 mm)",
+      "(wl_0 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -331,7 +932,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 2",
-    "offset": "-60.745 mm"
+    "offset": "-60.1 mm"
    }
   },
   {
@@ -339,31 +940,31 @@
    "params": {
     "points": [
      [
-      "(6.338 mm - 0 mm)",
+      "(wl_1 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(6.338 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(5.755 mm - 0 mm)"
+      "(wl_1 - 0 mm) - 1 mm - min(1, (wl_1)/15 mm)*scoop_d*exp(-((-60.1 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_1 - 0 mm)"
      ],
      [
-      "0.62*(6.338 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(5.755 mm - 0 mm)"
+      "shoulder*(wl_1 - 0 mm) + (1 - shoulder)*min(1, (wl_1)/15 mm)*hump_y*exp(-((-60.1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_1 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(5.755 mm - 0 mm)"
+      "min(1, (wl_1)/15 mm)*hump_y*exp(-((-60.1 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_1 - 0 mm)"
      ],
      [
-      "-0.6*(5.704 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(5.755 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_1 - 0 mm) + (1.02 - shoulder)*min(1, (wl_1)/15 mm)*hump_y*exp(-((-60.1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_1 - 0 mm)"
      ],
      [
-      "-(5.704 mm - 0 mm) - 0.5 mm",
-      "0.35*(5.755 mm - 0 mm)"
+      "-(wr_1 - 0 mm) - 0.5 mm",
+      "0.35*(zc_1 - 0 mm)"
      ],
      [
-      "-(5.704 mm - 0 mm)",
+      "-(wr_1 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -374,11 +975,11 @@
    "params": {
     "points": [
      [
-      "-(5.704 mm - 0 mm)",
+      "-(wr_1 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(6.338 mm - 0 mm)",
+      "(wl_1 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -403,7 +1004,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 3",
-    "offset": "-59.98 mm"
+    "offset": "-58.1 mm"
    }
   },
   {
@@ -411,31 +1012,31 @@
    "params": {
     "points": [
      [
-      "(11.754 mm - 0 mm)",
+      "(wl_2 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(11.754 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(9.02 mm - 0 mm)"
+      "(wl_2 - 0 mm) - 1 mm - min(1, (wl_2)/15 mm)*scoop_d*exp(-((-58.1 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_2 - 0 mm)"
      ],
      [
-      "0.62*(11.754 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(9.02 mm - 0 mm)"
+      "shoulder*(wl_2 - 0 mm) + (1 - shoulder)*min(1, (wl_2)/15 mm)*hump_y*exp(-((-58.1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_2 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(9.02 mm - 0 mm)"
+      "min(1, (wl_2)/15 mm)*hump_y*exp(-((-58.1 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_2 - 0 mm)"
      ],
      [
-      "-0.6*(10.578 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(9.02 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_2 - 0 mm) + (1.02 - shoulder)*min(1, (wl_2)/15 mm)*hump_y*exp(-((-58.1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_2 - 0 mm)"
      ],
      [
-      "-(10.578 mm - 0 mm) - 0.5 mm",
-      "0.35*(9.02 mm - 0 mm)"
+      "-(wr_2 - 0 mm) - 0.5 mm",
+      "0.35*(zc_2 - 0 mm)"
      ],
      [
-      "-(10.578 mm - 0 mm)",
+      "-(wr_2 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -446,11 +1047,11 @@
    "params": {
     "points": [
      [
-      "-(10.578 mm - 0 mm)",
+      "-(wr_2 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(11.754 mm - 0 mm)",
+      "(wl_2 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -475,7 +1076,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 4",
-    "offset": "-58.28 mm"
+    "offset": "-54.8 mm"
    }
   },
   {
@@ -483,31 +1084,31 @@
    "params": {
     "points": [
      [
-      "(17.837 mm - 0 mm)",
+      "(wl_3 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(17.837 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(13.397 mm - 0 mm)"
+      "(wl_3 - 0 mm) - 1 mm - min(1, (wl_3)/15 mm)*scoop_d*exp(-((-54.8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_3 - 0 mm)"
      ],
      [
-      "0.62*(17.837 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(13.397 mm - 0 mm)"
+      "shoulder*(wl_3 - 0 mm) + (1 - shoulder)*min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_3 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(13.397 mm - 0 mm)"
+      "min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_3 - 0 mm)"
      ],
      [
-      "-0.6*(16.053 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(13.397 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_3 - 0 mm) + (1.02 - shoulder)*min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_3 - 0 mm)"
      ],
      [
-      "-(16.053 mm - 0 mm) - 0.5 mm",
-      "0.35*(13.397 mm - 0 mm)"
+      "-(wr_3 - 0 mm) - 0.5 mm",
+      "0.35*(zc_3 - 0 mm)"
      ],
      [
-      "-(16.053 mm - 0 mm)",
+      "-(wr_3 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -518,11 +1119,11 @@
    "params": {
     "points": [
      [
-      "-(16.053 mm - 0 mm)",
+      "-(wr_3 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(17.837 mm - 0 mm)",
+      "(wl_3 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -547,7 +1148,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 5",
-    "offset": "-55.22 mm"
+    "offset": "-49.8 mm"
    }
   },
   {
@@ -555,31 +1156,31 @@
    "params": {
     "points": [
      [
-      "(23.768 mm - 0 mm)",
+      "(wl_4 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(23.768 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(18.456 mm - 0 mm)"
+      "(wl_4 - 0 mm) - 1 mm - min(1, (wl_4)/15 mm)*scoop_d*exp(-((-49.8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_4 - 0 mm)"
      ],
      [
-      "0.62*(23.768 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(18.456 mm - 0 mm)"
+      "shoulder*(wl_4 - 0 mm) + (1 - shoulder)*min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_4 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(18.456 mm - 0 mm)"
+      "min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_4 - 0 mm)"
      ],
      [
-      "-0.6*(21.391 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(18.456 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_4 - 0 mm) + (1.02 - shoulder)*min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_4 - 0 mm)"
      ],
      [
-      "-(21.391 mm - 0 mm) - 0.5 mm",
-      "0.35*(18.456 mm - 0 mm)"
+      "-(wr_4 - 0 mm) - 0.5 mm",
+      "0.35*(zc_4 - 0 mm)"
      ],
      [
-      "-(21.391 mm - 0 mm)",
+      "-(wr_4 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -590,11 +1191,11 @@
    "params": {
     "points": [
      [
-      "-(21.391 mm - 0 mm)",
+      "-(wr_4 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(23.768 mm - 0 mm)",
+      "(wl_4 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -619,7 +1220,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 6",
-    "offset": "-50.46 mm"
+    "offset": "-43.5 mm"
    }
   },
   {
@@ -627,31 +1228,31 @@
    "params": {
     "points": [
      [
-      "(28.321 mm - 0 mm)",
+      "(wl_5 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(28.321 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(23.288 mm - 0 mm)"
+      "(wl_5 - 0 mm) - 1 mm - min(1, (wl_5)/15 mm)*scoop_d*exp(-((-43.5 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_5 - 0 mm)"
      ],
      [
-      "0.62*(28.321 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(23.288 mm - 0 mm)"
+      "shoulder*(wl_5 - 0 mm) + (1 - shoulder)*min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_5 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(23.288 mm - 0 mm)"
+      "min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_5 - 0 mm)"
      ],
      [
-      "-0.6*(25.489 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(23.288 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_5 - 0 mm) + (1.02 - shoulder)*min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_5 - 0 mm)"
      ],
      [
-      "-(25.489 mm - 0 mm) - 0.5 mm",
-      "0.35*(23.288 mm - 0 mm)"
+      "-(wr_5 - 0 mm) - 0.5 mm",
+      "0.35*(zc_5 - 0 mm)"
      ],
      [
-      "-(25.489 mm - 0 mm)",
+      "-(wr_5 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -662,11 +1263,11 @@
    "params": {
     "points": [
      [
-      "-(25.489 mm - 0 mm)",
+      "-(wr_5 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(28.321 mm - 0 mm)",
+      "(wl_5 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -691,7 +1292,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 7",
-    "offset": "-44 mm"
+    "offset": "-35 mm"
    }
   },
   {
@@ -699,31 +1300,31 @@
    "params": {
     "points": [
      [
-      "(30 mm - 0 mm)",
+      "(wl_6 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(30 mm - 0 mm) - 1 mm - scoop_d*exp(-((-44 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "(wl_6 - 0 mm) - 1 mm - min(1, (wl_6)/15 mm)*scoop_d*exp(-((-35 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_6 - 0 mm)"
      ],
      [
-      "0.62*(30 mm - 0 mm) + 0.38*hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "0.84*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "shoulder*(wl_6 - 0 mm) + (1 - shoulder)*min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_6 - 0 mm)"
      ],
      [
-      "hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_6 - 0 mm)"
      ],
      [
-      "-0.6*(27 mm - 0 mm) + 0.4*hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "0.8*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(shoulder - 0.02)*(wr_6 - 0 mm) + (1.02 - shoulder)*min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_6 - 0 mm)"
      ],
      [
-      "-(27 mm - 0 mm) - 0.5 mm",
-      "0.35*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(wr_6 - 0 mm) - 0.5 mm",
+      "0.35*(zc_6 - 0 mm)"
      ],
      [
-      "-(27 mm - 0 mm)",
+      "-(wr_6 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -734,11 +1335,11 @@
    "params": {
     "points": [
      [
-      "-(27 mm - 0 mm)",
+      "-(wr_6 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(30 mm - 0 mm)",
+      "(wl_6 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -763,7 +1364,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 8",
-    "offset": "-35 mm"
+    "offset": "-26 mm"
    }
   },
   {
@@ -771,31 +1372,31 @@
    "params": {
     "points": [
      [
-      "(33.5 mm - 0 mm)",
+      "(wl_7 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(33.5 mm - 0 mm) - 1 mm - scoop_d*exp(-((-35 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "(wl_7 - 0 mm) - 1 mm - min(1, (wl_7)/15 mm)*scoop_d*exp(-((-26 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_7 - 0 mm)"
      ],
      [
-      "0.62*(33.5 mm - 0 mm) + 0.38*hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "0.84*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "shoulder*(wl_7 - 0 mm) + (1 - shoulder)*min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_7 - 0 mm)"
      ],
      [
-      "hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_7 - 0 mm)"
      ],
      [
-      "-0.6*(29.5 mm - 0 mm) + 0.4*hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "0.8*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(shoulder - 0.02)*(wr_7 - 0 mm) + (1.02 - shoulder)*min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_7 - 0 mm)"
      ],
      [
-      "-(29.5 mm - 0 mm) - 0.5 mm",
-      "0.35*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(wr_7 - 0 mm) - 0.5 mm",
+      "0.35*(zc_7 - 0 mm)"
      ],
      [
-      "-(29.5 mm - 0 mm)",
+      "-(wr_7 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -806,11 +1407,11 @@
    "params": {
     "points": [
      [
-      "-(29.5 mm - 0 mm)",
+      "-(wr_7 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(33.5 mm - 0 mm)",
+      "(wl_7 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -835,7 +1436,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 9",
-    "offset": "-26 mm"
+    "offset": "-17 mm"
    }
   },
   {
@@ -843,31 +1444,31 @@
    "params": {
     "points": [
      [
-      "(36 mm - 0 mm)",
+      "(wl_8 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(36 mm - 0 mm) - 1 mm - scoop_d*exp(-((-26 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "(wl_8 - 0 mm) - 1 mm - min(1, (wl_8)/15 mm)*scoop_d*exp(-((-17 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_8 - 0 mm)"
      ],
      [
-      "0.62*(36 mm - 0 mm) + 0.38*hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "0.84*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "shoulder*(wl_8 - 0 mm) + (1 - shoulder)*min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_8 - 0 mm)"
      ],
      [
-      "hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_8 - 0 mm)"
      ],
      [
-      "-0.6*(32 mm - 0 mm) + 0.4*hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "0.8*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(shoulder - 0.02)*(wr_8 - 0 mm) + (1.02 - shoulder)*min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_8 - 0 mm)"
      ],
      [
-      "-(32 mm - 0 mm) - 0.5 mm",
-      "0.35*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(wr_8 - 0 mm) - 0.5 mm",
+      "0.35*(zc_8 - 0 mm)"
      ],
      [
-      "-(32 mm - 0 mm)",
+      "-(wr_8 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -878,11 +1479,11 @@
    "params": {
     "points": [
      [
-      "-(32 mm - 0 mm)",
+      "-(wr_8 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(36 mm - 0 mm)",
+      "(wl_8 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -915,31 +1516,31 @@
    "params": {
     "points": [
      [
-      "(37 mm - 0 mm)",
+      "(wl_9 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(37 mm - 0 mm) - 1 mm - scoop_d*exp(-((-8 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "(wl_9 - 0 mm) - 1 mm - min(1, (wl_9)/15 mm)*scoop_d*exp(-((-8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_9 - 0 mm)"
      ],
      [
-      "0.62*(37 mm - 0 mm) + 0.38*hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "0.84*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "shoulder*(wl_9 - 0 mm) + (1 - shoulder)*min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_9 - 0 mm)"
      ],
      [
-      "hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_9 - 0 mm)"
      ],
      [
-      "-0.6*(32 mm - 0 mm) + 0.4*hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "0.8*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(shoulder - 0.02)*(wr_9 - 0 mm) + (1.02 - shoulder)*min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_9 - 0 mm)"
      ],
      [
-      "-(32 mm - 0 mm) - 0.5 mm",
-      "0.35*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - 0 mm)"
+      "-(wr_9 - 0 mm) - 0.5 mm",
+      "0.35*(zc_9 - 0 mm)"
      ],
      [
-      "-(32 mm - 0 mm)",
+      "-(wr_9 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -950,11 +1551,11 @@
    "params": {
     "points": [
      [
-      "-(32 mm - 0 mm)",
+      "-(wr_9 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(37 mm - 0 mm)",
+      "(wl_9 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -979,7 +1580,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 11",
-    "offset": "10 mm"
+    "offset": "1 mm"
    }
   },
   {
@@ -987,31 +1588,31 @@
    "params": {
     "points": [
      [
-      "(36 mm - 0 mm)",
+      "(wl_10 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(36 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(32.5 mm - 0 mm)"
+      "(wl_10 - 0 mm) - 1 mm - min(1, (wl_10)/15 mm)*scoop_d*exp(-((1 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_10 - 0 mm)"
      ],
      [
-      "0.62*(36 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(32.5 mm - 0 mm)"
+      "shoulder*(wl_10 - 0 mm) + (1 - shoulder)*min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_10 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(32.5 mm - 0 mm)"
+      "min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_10 - 0 mm)"
      ],
      [
-      "-0.6*(31 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(32.5 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_10 - 0 mm) + (1.02 - shoulder)*min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_10 - 0 mm)"
      ],
      [
-      "-(31 mm - 0 mm) - 0.5 mm",
-      "0.35*(32.5 mm - 0 mm)"
+      "-(wr_10 - 0 mm) - 0.5 mm",
+      "0.35*(zc_10 - 0 mm)"
      ],
      [
-      "-(31 mm - 0 mm)",
+      "-(wr_10 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1022,11 +1623,11 @@
    "params": {
     "points": [
      [
-      "-(31 mm - 0 mm)",
+      "-(wr_10 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(36 mm - 0 mm)",
+      "(wl_10 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1051,7 +1652,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 12",
-    "offset": "28 mm"
+    "offset": "10 mm"
    }
   },
   {
@@ -1059,31 +1660,31 @@
    "params": {
     "points": [
      [
-      "(33 mm - 0 mm)",
+      "(wl_11 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(33 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(26.5 mm - 0 mm)"
+      "(wl_11 - 0 mm) - 1 mm - min(1, (wl_11)/15 mm)*scoop_d*exp(-((10 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_11 - 0 mm)"
      ],
      [
-      "0.62*(33 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(26.5 mm - 0 mm)"
+      "shoulder*(wl_11 - 0 mm) + (1 - shoulder)*min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_11 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(26.5 mm - 0 mm)"
+      "min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_11 - 0 mm)"
      ],
      [
-      "-0.6*(29 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(26.5 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_11 - 0 mm) + (1.02 - shoulder)*min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_11 - 0 mm)"
      ],
      [
-      "-(29 mm - 0 mm) - 0.5 mm",
-      "0.35*(26.5 mm - 0 mm)"
+      "-(wr_11 - 0 mm) - 0.5 mm",
+      "0.35*(zc_11 - 0 mm)"
      ],
      [
-      "-(29 mm - 0 mm)",
+      "-(wr_11 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1094,11 +1695,11 @@
    "params": {
     "points": [
      [
-      "-(29 mm - 0 mm)",
+      "-(wr_11 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(33 mm - 0 mm)",
+      "(wl_11 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1123,7 +1724,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 13",
-    "offset": "46 mm"
+    "offset": "19 mm"
    }
   },
   {
@@ -1131,31 +1732,31 @@
    "params": {
     "points": [
      [
-      "(28.5 mm - 0 mm)",
+      "(wl_12 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(28.5 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(23 mm - 0 mm)"
+      "(wl_12 - 0 mm) - 1 mm - min(1, (wl_12)/15 mm)*scoop_d*exp(-((19 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_12 - 0 mm)"
      ],
      [
-      "0.62*(28.5 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(23 mm - 0 mm)"
+      "shoulder*(wl_12 - 0 mm) + (1 - shoulder)*min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_12 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(23 mm - 0 mm)"
+      "min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_12 - 0 mm)"
      ],
      [
-      "-0.6*(26 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(23 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_12 - 0 mm) + (1.02 - shoulder)*min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_12 - 0 mm)"
      ],
      [
-      "-(26 mm - 0 mm) - 0.5 mm",
-      "0.35*(23 mm - 0 mm)"
+      "-(wr_12 - 0 mm) - 0.5 mm",
+      "0.35*(zc_12 - 0 mm)"
      ],
      [
-      "-(26 mm - 0 mm)",
+      "-(wr_12 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1166,11 +1767,11 @@
    "params": {
     "points": [
      [
-      "-(26 mm - 0 mm)",
+      "-(wr_12 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(28.5 mm - 0 mm)",
+      "(wl_12 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1195,7 +1796,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 14",
-    "offset": "50.18 mm"
+    "offset": "28 mm"
    }
   },
   {
@@ -1203,31 +1804,31 @@
    "params": {
     "points": [
      [
-      "(26.905 mm - 0 mm)",
+      "(wl_13 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(26.905 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(20.601 mm - 0 mm)"
+      "(wl_13 - 0 mm) - 1 mm - min(1, (wl_13)/15 mm)*scoop_d*exp(-((28 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_13 - 0 mm)"
      ],
      [
-      "0.62*(26.905 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(20.601 mm - 0 mm)"
+      "shoulder*(wl_13 - 0 mm) + (1 - shoulder)*min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_13 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(20.601 mm - 0 mm)"
+      "min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_13 - 0 mm)"
      ],
      [
-      "-0.6*(24.545 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(20.601 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_13 - 0 mm) + (1.02 - shoulder)*min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_13 - 0 mm)"
      ],
      [
-      "-(24.545 mm - 0 mm) - 0.5 mm",
-      "0.35*(20.601 mm - 0 mm)"
+      "-(wr_13 - 0 mm) - 0.5 mm",
+      "0.35*(zc_13 - 0 mm)"
      ],
      [
-      "-(24.545 mm - 0 mm)",
+      "-(wr_13 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1238,11 +1839,11 @@
    "params": {
     "points": [
      [
-      "-(24.545 mm - 0 mm)",
+      "-(wr_13 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(26.905 mm - 0 mm)",
+      "(wl_13 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1267,7 +1868,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 15",
-    "offset": "53.26 mm"
+    "offset": "35 mm"
    }
   },
   {
@@ -1275,31 +1876,31 @@
    "params": {
     "points": [
      [
-      "(22.58 mm - 0 mm)",
+      "(wl_14 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(22.58 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(16.327 mm - 0 mm)"
+      "(wl_14 - 0 mm) - 1 mm - min(1, (wl_14)/15 mm)*scoop_d*exp(-((35 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_14 - 0 mm)"
      ],
      [
-      "0.62*(22.58 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(16.327 mm - 0 mm)"
+      "shoulder*(wl_14 - 0 mm) + (1 - shoulder)*min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_14 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(16.327 mm - 0 mm)"
+      "min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_14 - 0 mm)"
      ],
      [
-      "-0.6*(20.599 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(16.327 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_14 - 0 mm) + (1.02 - shoulder)*min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_14 - 0 mm)"
      ],
      [
-      "-(20.599 mm - 0 mm) - 0.5 mm",
-      "0.35*(16.327 mm - 0 mm)"
+      "-(wr_14 - 0 mm) - 0.5 mm",
+      "0.35*(zc_14 - 0 mm)"
      ],
      [
-      "-(20.599 mm - 0 mm)",
+      "-(wr_14 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1310,11 +1911,11 @@
    "params": {
     "points": [
      [
-      "-(20.599 mm - 0 mm)",
+      "-(wr_14 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(22.58 mm - 0 mm)",
+      "(wl_14 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1339,7 +1940,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 16",
-    "offset": "55.24 mm"
+    "offset": "41 mm"
    }
   },
   {
@@ -1347,31 +1948,31 @@
    "params": {
     "points": [
      [
-      "(16.945 mm - 0 mm)",
+      "(wl_15 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(16.945 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(11.851 mm - 0 mm)"
+      "(wl_15 - 0 mm) - 1 mm - min(1, (wl_15)/15 mm)*scoop_d*exp(-((41 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_15 - 0 mm)"
      ],
      [
-      "0.62*(16.945 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(11.851 mm - 0 mm)"
+      "shoulder*(wl_15 - 0 mm) + (1 - shoulder)*min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_15 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(11.851 mm - 0 mm)"
+      "min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_15 - 0 mm)"
      ],
      [
-      "-0.6*(15.458 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(11.851 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_15 - 0 mm) + (1.02 - shoulder)*min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_15 - 0 mm)"
      ],
      [
-      "-(15.458 mm - 0 mm) - 0.5 mm",
-      "0.35*(11.851 mm - 0 mm)"
+      "-(wr_15 - 0 mm) - 0.5 mm",
+      "0.35*(zc_15 - 0 mm)"
      ],
      [
-      "-(15.458 mm - 0 mm)",
+      "-(wr_15 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1382,11 +1983,11 @@
    "params": {
     "points": [
      [
-      "-(15.458 mm - 0 mm)",
+      "-(wr_15 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(16.945 mm - 0 mm)",
+      "(wl_15 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1411,7 +2012,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 17",
-    "offset": "56.34 mm"
+    "offset": "46 mm"
    }
   },
   {
@@ -1419,31 +2020,31 @@
    "params": {
     "points": [
      [
-      "(11.166 mm - 0 mm)",
+      "(wl_16 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(11.166 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(7.979 mm - 0 mm)"
+      "(wl_16 - 0 mm) - 1 mm - min(1, (wl_16)/15 mm)*scoop_d*exp(-((46 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_16 - 0 mm)"
      ],
      [
-      "0.62*(11.166 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(7.979 mm - 0 mm)"
+      "shoulder*(wl_16 - 0 mm) + (1 - shoulder)*min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_16 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(7.979 mm - 0 mm)"
+      "min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_16 - 0 mm)"
      ],
      [
-      "-0.6*(10.187 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(7.979 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_16 - 0 mm) + (1.02 - shoulder)*min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_16 - 0 mm)"
      ],
      [
-      "-(10.187 mm - 0 mm) - 0.5 mm",
-      "0.35*(7.979 mm - 0 mm)"
+      "-(wr_16 - 0 mm) - 0.5 mm",
+      "0.35*(zc_16 - 0 mm)"
      ],
      [
-      "-(10.187 mm - 0 mm)",
+      "-(wr_16 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1454,11 +2055,11 @@
    "params": {
     "points": [
      [
-      "-(10.187 mm - 0 mm)",
+      "-(wr_16 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(11.166 mm - 0 mm)",
+      "(wl_16 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1483,7 +2084,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 18",
-    "offset": "56.835 mm"
+    "offset": "50 mm"
    }
   },
   {
@@ -1491,31 +2092,31 @@
    "params": {
     "points": [
      [
-      "(6.021 mm - 0 mm)",
+      "(wl_17 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(6.021 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(5.091 mm - 0 mm)"
+      "(wl_17 - 0 mm) - 1 mm - min(1, (wl_17)/15 mm)*scoop_d*exp(-((50 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_17 - 0 mm)"
      ],
      [
-      "0.62*(6.021 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(5.091 mm - 0 mm)"
+      "shoulder*(wl_17 - 0 mm) + (1 - shoulder)*min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_17 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(5.091 mm - 0 mm)"
+      "min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_17 - 0 mm)"
      ],
      [
-      "-0.6*(5.493 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(5.091 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_17 - 0 mm) + (1.02 - shoulder)*min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_17 - 0 mm)"
      ],
      [
-      "-(5.493 mm - 0 mm) - 0.5 mm",
-      "0.35*(5.091 mm - 0 mm)"
+      "-(wr_17 - 0 mm) - 0.5 mm",
+      "0.35*(zc_17 - 0 mm)"
      ],
      [
-      "-(5.493 mm - 0 mm)",
+      "-(wr_17 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1526,11 +2127,11 @@
    "params": {
     "points": [
      [
-      "-(5.493 mm - 0 mm)",
+      "-(wr_17 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(6.021 mm - 0 mm)",
+      "(wl_17 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1555,7 +2156,7 @@
    "params": {
     "plane": "YZ",
     "name": "Outer Section 19",
-    "offset": "57.0 mm"
+    "offset": "53 mm"
    }
   },
   {
@@ -1563,31 +2164,31 @@
    "params": {
     "points": [
      [
-      "(2.676 mm - 0 mm)",
+      "(wl_18 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(2.676 mm - 0 mm) - 1 mm - 0 mm",
-      "0.4*(3.575 mm - 0 mm)"
+      "(wl_18 - 0 mm) - 1 mm - min(1, (wl_18)/15 mm)*scoop_d*exp(-((53 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_18 - 0 mm)"
      ],
      [
-      "0.62*(2.676 mm - 0 mm) + 0.38*0 mm",
-      "0.84*(3.575 mm - 0 mm)"
+      "shoulder*(wl_18 - 0 mm) + (1 - shoulder)*min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_18 - 0 mm)"
      ],
      [
-      "0 mm",
-      "(3.575 mm - 0 mm)"
+      "min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_18 - 0 mm)"
      ],
      [
-      "-0.6*(2.441 mm - 0 mm) + 0.4*0 mm",
-      "0.8*(3.575 mm - 0 mm)"
+      "-(shoulder - 0.02)*(wr_18 - 0 mm) + (1.02 - shoulder)*min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_18 - 0 mm)"
      ],
      [
-      "-(2.441 mm - 0 mm) - 0.5 mm",
-      "0.35*(3.575 mm - 0 mm)"
+      "-(wr_18 - 0 mm) - 0.5 mm",
+      "0.35*(zc_18 - 0 mm)"
      ],
      [
-      "-(2.441 mm - 0 mm)",
+      "-(wr_18 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1598,11 +2199,227 @@
    "params": {
     "points": [
      [
-      "-(2.441 mm - 0 mm)",
+      "-(wr_18 - 0 mm)",
       "-zdrop"
      ],
      [
-      "(2.676 mm - 0 mm)",
+      "(wl_18 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Outer Section 20",
+    "offset": "55 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_19 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_19 - 0 mm) - 1 mm - min(1, (wl_19)/15 mm)*scoop_d*exp(-((55 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_19 - 0 mm)"
+     ],
+     [
+      "shoulder*(wl_19 - 0 mm) + (1 - shoulder)*min(1, (wl_19)/15 mm)*hump_y*exp(-((55 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_19 - 0 mm)"
+     ],
+     [
+      "min(1, (wl_19)/15 mm)*hump_y*exp(-((55 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_19 - 0 mm)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_19 - 0 mm) + (1.02 - shoulder)*min(1, (wl_19)/15 mm)*hump_y*exp(-((55 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_19 - 0 mm)"
+     ],
+     [
+      "-(wr_19 - 0 mm) - 0.5 mm",
+      "0.35*(zc_19 - 0 mm)"
+     ],
+     [
+      "-(wr_19 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_19 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_19 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Outer Section 21",
+    "offset": "56.3 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_20 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_20 - 0 mm) - 1 mm - min(1, (wl_20)/15 mm)*scoop_d*exp(-((56.3 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_20 - 0 mm)"
+     ],
+     [
+      "shoulder*(wl_20 - 0 mm) + (1 - shoulder)*min(1, (wl_20)/15 mm)*hump_y*exp(-((56.3 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_20 - 0 mm)"
+     ],
+     [
+      "min(1, (wl_20)/15 mm)*hump_y*exp(-((56.3 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_20 - 0 mm)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_20 - 0 mm) + (1.02 - shoulder)*min(1, (wl_20)/15 mm)*hump_y*exp(-((56.3 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_20 - 0 mm)"
+     ],
+     [
+      "-(wr_20 - 0 mm) - 0.5 mm",
+      "0.35*(zc_20 - 0 mm)"
+     ],
+     [
+      "-(wr_20 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_20 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_20 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Outer Section 22",
+    "offset": "57 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_21 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_21 - 0 mm) - 1 mm - min(1, (wl_21)/15 mm)*scoop_d*exp(-((57 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_21 - 0 mm)"
+     ],
+     [
+      "shoulder*(wl_21 - 0 mm) + (1 - shoulder)*min(1, (wl_21)/15 mm)*hump_y*exp(-((57 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_21 - 0 mm)"
+     ],
+     [
+      "min(1, (wl_21)/15 mm)*hump_y*exp(-((57 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_21 - 0 mm)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_21 - 0 mm) + (1.02 - shoulder)*min(1, (wl_21)/15 mm)*hump_y*exp(-((57 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_21 - 0 mm)"
+     ],
+     [
+      "-(wr_21 - 0 mm) - 0.5 mm",
+      "0.35*(zc_21 - 0 mm)"
+     ],
+     [
+      "-(wr_21 - 0 mm)",
+      "-zdrop"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_21 - 0 mm)",
+      "-zdrop"
+     ],
+     [
+      "(wl_21 - 0 mm)",
       "-zdrop"
      ]
     ]
@@ -1682,6 +2499,15 @@
      },
      {
       "sketch": "Outer Section 19"
+     },
+     {
+      "sketch": "Outer Section 20"
+     },
+     {
+      "sketch": "Outer Section 21"
+     },
+     {
+      "sketch": "Outer Section 22"
      }
     ],
     "name": "Outer Loft",
@@ -1730,7 +2556,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 1",
-    "offset": "-58.28 mm"
+    "offset": "-54.8 mm"
    }
   },
   {
@@ -1738,31 +2564,31 @@
    "params": {
     "points": [
      [
-      "(17.837 mm - wt)",
+      "(wl_3 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(17.837 mm - wt) - 1 mm - 0 mm",
-      "0.4*(13.397 mm - wt)"
+      "(wl_3 - wt) - 1 mm - min(1, (wl_3)/15 mm)*scoop_d*exp(-((-54.8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_3 - wt)"
      ],
      [
-      "0.62*(17.837 mm - wt) + 0.38*0 mm",
-      "0.84*(13.397 mm - wt)"
+      "shoulder*(wl_3 - wt) + (1 - shoulder)*min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_3 - wt)"
      ],
      [
-      "0 mm",
-      "(13.397 mm - wt)"
+      "min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_3 - wt)"
      ],
      [
-      "-0.6*(16.053 mm - wt) + 0.4*0 mm",
-      "0.8*(13.397 mm - wt)"
+      "-(shoulder - 0.02)*(wr_3 - wt) + (1.02 - shoulder)*min(1, (wl_3)/15 mm)*hump_y*exp(-((-54.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_3 - wt)"
      ],
      [
-      "-(16.053 mm - wt) - 0.5 mm",
-      "0.35*(13.397 mm - wt)"
+      "-(wr_3 - wt) - 0.5 mm",
+      "0.35*(zc_3 - wt)"
      ],
      [
-      "-(16.053 mm - wt)",
+      "-(wr_3 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1773,11 +2599,11 @@
    "params": {
     "points": [
      [
-      "-(16.053 mm - wt)",
+      "-(wr_3 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(17.837 mm - wt)",
+      "(wl_3 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1802,7 +2628,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 2",
-    "offset": "-55.22 mm"
+    "offset": "-49.8 mm"
    }
   },
   {
@@ -1810,31 +2636,31 @@
    "params": {
     "points": [
      [
-      "(23.768 mm - wt)",
+      "(wl_4 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(23.768 mm - wt) - 1 mm - 0 mm",
-      "0.4*(18.456 mm - wt)"
+      "(wl_4 - wt) - 1 mm - min(1, (wl_4)/15 mm)*scoop_d*exp(-((-49.8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_4 - wt)"
      ],
      [
-      "0.62*(23.768 mm - wt) + 0.38*0 mm",
-      "0.84*(18.456 mm - wt)"
+      "shoulder*(wl_4 - wt) + (1 - shoulder)*min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_4 - wt)"
      ],
      [
-      "0 mm",
-      "(18.456 mm - wt)"
+      "min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_4 - wt)"
      ],
      [
-      "-0.6*(21.391 mm - wt) + 0.4*0 mm",
-      "0.8*(18.456 mm - wt)"
+      "-(shoulder - 0.02)*(wr_4 - wt) + (1.02 - shoulder)*min(1, (wl_4)/15 mm)*hump_y*exp(-((-49.8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_4 - wt)"
      ],
      [
-      "-(21.391 mm - wt) - 0.5 mm",
-      "0.35*(18.456 mm - wt)"
+      "-(wr_4 - wt) - 0.5 mm",
+      "0.35*(zc_4 - wt)"
      ],
      [
-      "-(21.391 mm - wt)",
+      "-(wr_4 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1845,11 +2671,11 @@
    "params": {
     "points": [
      [
-      "-(21.391 mm - wt)",
+      "-(wr_4 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(23.768 mm - wt)",
+      "(wl_4 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1874,7 +2700,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 3",
-    "offset": "-50.46 mm"
+    "offset": "-43.5 mm"
    }
   },
   {
@@ -1882,31 +2708,31 @@
    "params": {
     "points": [
      [
-      "(28.321 mm - wt)",
+      "(wl_5 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(28.321 mm - wt) - 1 mm - 0 mm",
-      "0.4*(23.288 mm - wt)"
+      "(wl_5 - wt) - 1 mm - min(1, (wl_5)/15 mm)*scoop_d*exp(-((-43.5 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_5 - wt)"
      ],
      [
-      "0.62*(28.321 mm - wt) + 0.38*0 mm",
-      "0.84*(23.288 mm - wt)"
+      "shoulder*(wl_5 - wt) + (1 - shoulder)*min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_5 - wt)"
      ],
      [
-      "0 mm",
-      "(23.288 mm - wt)"
+      "min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_5 - wt)"
      ],
      [
-      "-0.6*(25.489 mm - wt) + 0.4*0 mm",
-      "0.8*(23.288 mm - wt)"
+      "-(shoulder - 0.02)*(wr_5 - wt) + (1.02 - shoulder)*min(1, (wl_5)/15 mm)*hump_y*exp(-((-43.5 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_5 - wt)"
      ],
      [
-      "-(25.489 mm - wt) - 0.5 mm",
-      "0.35*(23.288 mm - wt)"
+      "-(wr_5 - wt) - 0.5 mm",
+      "0.35*(zc_5 - wt)"
      ],
      [
-      "-(25.489 mm - wt)",
+      "-(wr_5 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1917,11 +2743,11 @@
    "params": {
     "points": [
      [
-      "-(25.489 mm - wt)",
+      "-(wr_5 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(28.321 mm - wt)",
+      "(wl_5 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1946,7 +2772,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 4",
-    "offset": "-44 mm"
+    "offset": "-35 mm"
    }
   },
   {
@@ -1954,31 +2780,31 @@
    "params": {
     "points": [
      [
-      "(30 mm - wt)",
+      "(wl_6 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(30 mm - wt) - 1 mm - scoop_d*exp(-((-44 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - wt)"
+      "(wl_6 - wt) - 1 mm - min(1, (wl_6)/15 mm)*scoop_d*exp(-((-35 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_6 - wt)"
      ],
      [
-      "0.62*(30 mm - wt) + 0.38*hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "0.84*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - wt)"
+      "shoulder*(wl_6 - wt) + (1 - shoulder)*min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_6 - wt)"
      ],
      [
-      "hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - wt)"
+      "min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_6 - wt)"
      ],
      [
-      "-0.6*(27 mm - wt) + 0.4*hump_y*exp(-((-44 mm - hump_x)/(30 mm))^2)",
-      "0.8*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(shoulder - 0.02)*(wr_6 - wt) + (1.02 - shoulder)*min(1, (wl_6)/15 mm)*hump_y*exp(-((-35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_6 - wt)"
      ],
      [
-      "-(27 mm - wt) - 0.5 mm",
-      "0.35*((26 mm + (hump_h - 38 mm)*exp(-((-44 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(wr_6 - wt) - 0.5 mm",
+      "0.35*(zc_6 - wt)"
      ],
      [
-      "-(27 mm - wt)",
+      "-(wr_6 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -1989,11 +2815,11 @@
    "params": {
     "points": [
      [
-      "-(27 mm - wt)",
+      "-(wr_6 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(30 mm - wt)",
+      "(wl_6 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2018,7 +2844,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 5",
-    "offset": "-35 mm"
+    "offset": "-26 mm"
    }
   },
   {
@@ -2026,31 +2852,31 @@
    "params": {
     "points": [
      [
-      "(33.5 mm - wt)",
+      "(wl_7 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(33.5 mm - wt) - 1 mm - scoop_d*exp(-((-35 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - wt)"
+      "(wl_7 - wt) - 1 mm - min(1, (wl_7)/15 mm)*scoop_d*exp(-((-26 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_7 - wt)"
      ],
      [
-      "0.62*(33.5 mm - wt) + 0.38*hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "0.84*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - wt)"
+      "shoulder*(wl_7 - wt) + (1 - shoulder)*min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_7 - wt)"
      ],
      [
-      "hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - wt)"
+      "min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_7 - wt)"
      ],
      [
-      "-0.6*(29.5 mm - wt) + 0.4*hump_y*exp(-((-35 mm - hump_x)/(30 mm))^2)",
-      "0.8*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(shoulder - 0.02)*(wr_7 - wt) + (1.02 - shoulder)*min(1, (wl_7)/15 mm)*hump_y*exp(-((-26 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_7 - wt)"
      ],
      [
-      "-(29.5 mm - wt) - 0.5 mm",
-      "0.35*((30.5 mm + (hump_h - 38 mm)*exp(-((-35 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(wr_7 - wt) - 0.5 mm",
+      "0.35*(zc_7 - wt)"
      ],
      [
-      "-(29.5 mm - wt)",
+      "-(wr_7 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2061,11 +2887,11 @@
    "params": {
     "points": [
      [
-      "-(29.5 mm - wt)",
+      "-(wr_7 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(33.5 mm - wt)",
+      "(wl_7 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2090,7 +2916,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 6",
-    "offset": "-26 mm"
+    "offset": "-17 mm"
    }
   },
   {
@@ -2098,31 +2924,31 @@
    "params": {
     "points": [
      [
-      "(36 mm - wt)",
+      "(wl_8 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(36 mm - wt) - 1 mm - scoop_d*exp(-((-26 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - wt)"
+      "(wl_8 - wt) - 1 mm - min(1, (wl_8)/15 mm)*scoop_d*exp(-((-17 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_8 - wt)"
      ],
      [
-      "0.62*(36 mm - wt) + 0.38*hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "0.84*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - wt)"
+      "shoulder*(wl_8 - wt) + (1 - shoulder)*min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_8 - wt)"
      ],
      [
-      "hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - wt)"
+      "min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_8 - wt)"
      ],
      [
-      "-0.6*(32 mm - wt) + 0.4*hump_y*exp(-((-26 mm - hump_x)/(30 mm))^2)",
-      "0.8*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(shoulder - 0.02)*(wr_8 - wt) + (1.02 - shoulder)*min(1, (wl_8)/15 mm)*hump_y*exp(-((-17 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_8 - wt)"
      ],
      [
-      "-(32 mm - wt) - 0.5 mm",
-      "0.35*((35 mm + (hump_h - 38 mm)*exp(-((-26 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(wr_8 - wt) - 0.5 mm",
+      "0.35*(zc_8 - wt)"
      ],
      [
-      "-(32 mm - wt)",
+      "-(wr_8 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2133,11 +2959,11 @@
    "params": {
     "points": [
      [
-      "-(32 mm - wt)",
+      "-(wr_8 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(36 mm - wt)",
+      "(wl_8 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2170,31 +2996,31 @@
    "params": {
     "points": [
      [
-      "(37 mm - wt)",
+      "(wl_9 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(37 mm - wt) - 1 mm - scoop_d*exp(-((-8 mm - scoop_x)/(16 mm))^2)",
-      "0.4*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - wt)"
+      "(wl_9 - wt) - 1 mm - min(1, (wl_9)/15 mm)*scoop_d*exp(-((-8 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_9 - wt)"
      ],
      [
-      "0.62*(37 mm - wt) + 0.38*hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "0.84*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - wt)"
+      "shoulder*(wl_9 - wt) + (1 - shoulder)*min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_9 - wt)"
      ],
      [
-      "hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - wt)"
+      "min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_9 - wt)"
      ],
      [
-      "-0.6*(32 mm - wt) + 0.4*hump_y*exp(-((-8 mm - hump_x)/(30 mm))^2)",
-      "0.8*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(shoulder - 0.02)*(wr_9 - wt) + (1.02 - shoulder)*min(1, (wl_9)/15 mm)*hump_y*exp(-((-8 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_9 - wt)"
      ],
      [
-      "-(32 mm - wt) - 0.5 mm",
-      "0.35*((38 mm + (hump_h - 38 mm)*exp(-((-8 mm - hump_x)/(22 mm))^2)) - wt)"
+      "-(wr_9 - wt) - 0.5 mm",
+      "0.35*(zc_9 - wt)"
      ],
      [
-      "-(32 mm - wt)",
+      "-(wr_9 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2205,11 +3031,11 @@
    "params": {
     "points": [
      [
-      "-(32 mm - wt)",
+      "-(wr_9 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(37 mm - wt)",
+      "(wl_9 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2234,7 +3060,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 8",
-    "offset": "10 mm"
+    "offset": "1 mm"
    }
   },
   {
@@ -2242,31 +3068,31 @@
    "params": {
     "points": [
      [
-      "(36 mm - wt)",
+      "(wl_10 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(36 mm - wt) - 1 mm - 0 mm",
-      "0.4*(32.5 mm - wt)"
+      "(wl_10 - wt) - 1 mm - min(1, (wl_10)/15 mm)*scoop_d*exp(-((1 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_10 - wt)"
      ],
      [
-      "0.62*(36 mm - wt) + 0.38*0 mm",
-      "0.84*(32.5 mm - wt)"
+      "shoulder*(wl_10 - wt) + (1 - shoulder)*min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_10 - wt)"
      ],
      [
-      "0 mm",
-      "(32.5 mm - wt)"
+      "min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_10 - wt)"
      ],
      [
-      "-0.6*(31 mm - wt) + 0.4*0 mm",
-      "0.8*(32.5 mm - wt)"
+      "-(shoulder - 0.02)*(wr_10 - wt) + (1.02 - shoulder)*min(1, (wl_10)/15 mm)*hump_y*exp(-((1 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_10 - wt)"
      ],
      [
-      "-(31 mm - wt) - 0.5 mm",
-      "0.35*(32.5 mm - wt)"
+      "-(wr_10 - wt) - 0.5 mm",
+      "0.35*(zc_10 - wt)"
      ],
      [
-      "-(31 mm - wt)",
+      "-(wr_10 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2277,11 +3103,11 @@
    "params": {
     "points": [
      [
-      "-(31 mm - wt)",
+      "-(wr_10 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(36 mm - wt)",
+      "(wl_10 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2306,7 +3132,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 9",
-    "offset": "28 mm"
+    "offset": "10 mm"
    }
   },
   {
@@ -2314,31 +3140,31 @@
    "params": {
     "points": [
      [
-      "(33 mm - wt)",
+      "(wl_11 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(33 mm - wt) - 1 mm - 0 mm",
-      "0.4*(26.5 mm - wt)"
+      "(wl_11 - wt) - 1 mm - min(1, (wl_11)/15 mm)*scoop_d*exp(-((10 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_11 - wt)"
      ],
      [
-      "0.62*(33 mm - wt) + 0.38*0 mm",
-      "0.84*(26.5 mm - wt)"
+      "shoulder*(wl_11 - wt) + (1 - shoulder)*min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_11 - wt)"
      ],
      [
-      "0 mm",
-      "(26.5 mm - wt)"
+      "min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_11 - wt)"
      ],
      [
-      "-0.6*(29 mm - wt) + 0.4*0 mm",
-      "0.8*(26.5 mm - wt)"
+      "-(shoulder - 0.02)*(wr_11 - wt) + (1.02 - shoulder)*min(1, (wl_11)/15 mm)*hump_y*exp(-((10 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_11 - wt)"
      ],
      [
-      "-(29 mm - wt) - 0.5 mm",
-      "0.35*(26.5 mm - wt)"
+      "-(wr_11 - wt) - 0.5 mm",
+      "0.35*(zc_11 - wt)"
      ],
      [
-      "-(29 mm - wt)",
+      "-(wr_11 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2349,11 +3175,11 @@
    "params": {
     "points": [
      [
-      "-(29 mm - wt)",
+      "-(wr_11 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(33 mm - wt)",
+      "(wl_11 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2378,7 +3204,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 10",
-    "offset": "46 mm"
+    "offset": "19 mm"
    }
   },
   {
@@ -2386,31 +3212,31 @@
    "params": {
     "points": [
      [
-      "(28.5 mm - wt)",
+      "(wl_12 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(28.5 mm - wt) - 1 mm - 0 mm",
-      "0.4*(23 mm - wt)"
+      "(wl_12 - wt) - 1 mm - min(1, (wl_12)/15 mm)*scoop_d*exp(-((19 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_12 - wt)"
      ],
      [
-      "0.62*(28.5 mm - wt) + 0.38*0 mm",
-      "0.84*(23 mm - wt)"
+      "shoulder*(wl_12 - wt) + (1 - shoulder)*min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_12 - wt)"
      ],
      [
-      "0 mm",
-      "(23 mm - wt)"
+      "min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_12 - wt)"
      ],
      [
-      "-0.6*(26 mm - wt) + 0.4*0 mm",
-      "0.8*(23 mm - wt)"
+      "-(shoulder - 0.02)*(wr_12 - wt) + (1.02 - shoulder)*min(1, (wl_12)/15 mm)*hump_y*exp(-((19 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_12 - wt)"
      ],
      [
-      "-(26 mm - wt) - 0.5 mm",
-      "0.35*(23 mm - wt)"
+      "-(wr_12 - wt) - 0.5 mm",
+      "0.35*(zc_12 - wt)"
      ],
      [
-      "-(26 mm - wt)",
+      "-(wr_12 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2421,11 +3247,11 @@
    "params": {
     "points": [
      [
-      "-(26 mm - wt)",
+      "-(wr_12 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(28.5 mm - wt)",
+      "(wl_12 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2450,7 +3276,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 11",
-    "offset": "50.18 mm"
+    "offset": "28 mm"
    }
   },
   {
@@ -2458,31 +3284,31 @@
    "params": {
     "points": [
      [
-      "(26.905 mm - wt)",
+      "(wl_13 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(26.905 mm - wt) - 1 mm - 0 mm",
-      "0.4*(20.601 mm - wt)"
+      "(wl_13 - wt) - 1 mm - min(1, (wl_13)/15 mm)*scoop_d*exp(-((28 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_13 - wt)"
      ],
      [
-      "0.62*(26.905 mm - wt) + 0.38*0 mm",
-      "0.84*(20.601 mm - wt)"
+      "shoulder*(wl_13 - wt) + (1 - shoulder)*min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_13 - wt)"
      ],
      [
-      "0 mm",
-      "(20.601 mm - wt)"
+      "min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_13 - wt)"
      ],
      [
-      "-0.6*(24.545 mm - wt) + 0.4*0 mm",
-      "0.8*(20.601 mm - wt)"
+      "-(shoulder - 0.02)*(wr_13 - wt) + (1.02 - shoulder)*min(1, (wl_13)/15 mm)*hump_y*exp(-((28 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_13 - wt)"
      ],
      [
-      "-(24.545 mm - wt) - 0.5 mm",
-      "0.35*(20.601 mm - wt)"
+      "-(wr_13 - wt) - 0.5 mm",
+      "0.35*(zc_13 - wt)"
      ],
      [
-      "-(24.545 mm - wt)",
+      "-(wr_13 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2493,11 +3319,11 @@
    "params": {
     "points": [
      [
-      "-(24.545 mm - wt)",
+      "-(wr_13 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(26.905 mm - wt)",
+      "(wl_13 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2522,7 +3348,7 @@
    "params": {
     "plane": "YZ",
     "name": "Inner Section 12",
-    "offset": "53.26 mm"
+    "offset": "35 mm"
    }
   },
   {
@@ -2530,31 +3356,31 @@
    "params": {
     "points": [
      [
-      "(22.58 mm - wt)",
+      "(wl_14 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(22.58 mm - wt) - 1 mm - 0 mm",
-      "0.4*(16.327 mm - wt)"
+      "(wl_14 - wt) - 1 mm - min(1, (wl_14)/15 mm)*scoop_d*exp(-((35 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_14 - wt)"
      ],
      [
-      "0.62*(22.58 mm - wt) + 0.38*0 mm",
-      "0.84*(16.327 mm - wt)"
+      "shoulder*(wl_14 - wt) + (1 - shoulder)*min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_14 - wt)"
      ],
      [
-      "0 mm",
-      "(16.327 mm - wt)"
+      "min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_14 - wt)"
      ],
      [
-      "-0.6*(20.599 mm - wt) + 0.4*0 mm",
-      "0.8*(16.327 mm - wt)"
+      "-(shoulder - 0.02)*(wr_14 - wt) + (1.02 - shoulder)*min(1, (wl_14)/15 mm)*hump_y*exp(-((35 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_14 - wt)"
      ],
      [
-      "-(20.599 mm - wt) - 0.5 mm",
-      "0.35*(16.327 mm - wt)"
+      "-(wr_14 - wt) - 0.5 mm",
+      "0.35*(zc_14 - wt)"
      ],
      [
-      "-(20.599 mm - wt)",
+      "-(wr_14 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2565,11 +3391,299 @@
    "params": {
     "points": [
      [
-      "-(20.599 mm - wt)",
+      "-(wr_14 - wt)",
       "zs - 0.5 mm"
      ],
      [
-      "(22.58 mm - wt)",
+      "(wl_14 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Inner Section 13",
+    "offset": "41 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_15 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_15 - wt) - 1 mm - min(1, (wl_15)/15 mm)*scoop_d*exp(-((41 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_15 - wt)"
+     ],
+     [
+      "shoulder*(wl_15 - wt) + (1 - shoulder)*min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_15 - wt)"
+     ],
+     [
+      "min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_15 - wt)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_15 - wt) + (1.02 - shoulder)*min(1, (wl_15)/15 mm)*hump_y*exp(-((41 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_15 - wt)"
+     ],
+     [
+      "-(wr_15 - wt) - 0.5 mm",
+      "0.35*(zc_15 - wt)"
+     ],
+     [
+      "-(wr_15 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_15 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_15 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Inner Section 14",
+    "offset": "46 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_16 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_16 - wt) - 1 mm - min(1, (wl_16)/15 mm)*scoop_d*exp(-((46 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_16 - wt)"
+     ],
+     [
+      "shoulder*(wl_16 - wt) + (1 - shoulder)*min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_16 - wt)"
+     ],
+     [
+      "min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_16 - wt)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_16 - wt) + (1.02 - shoulder)*min(1, (wl_16)/15 mm)*hump_y*exp(-((46 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_16 - wt)"
+     ],
+     [
+      "-(wr_16 - wt) - 0.5 mm",
+      "0.35*(zc_16 - wt)"
+     ],
+     [
+      "-(wr_16 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_16 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_16 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Inner Section 15",
+    "offset": "50 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_17 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_17 - wt) - 1 mm - min(1, (wl_17)/15 mm)*scoop_d*exp(-((50 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_17 - wt)"
+     ],
+     [
+      "shoulder*(wl_17 - wt) + (1 - shoulder)*min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_17 - wt)"
+     ],
+     [
+      "min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_17 - wt)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_17 - wt) + (1.02 - shoulder)*min(1, (wl_17)/15 mm)*hump_y*exp(-((50 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_17 - wt)"
+     ],
+     [
+      "-(wr_17 - wt) - 0.5 mm",
+      "0.35*(zc_17 - wt)"
+     ],
+     [
+      "-(wr_17 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_17 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_17 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Inner Section 16",
+    "offset": "53 mm"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "(wl_18 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_18 - wt) - 1 mm - min(1, (wl_18)/15 mm)*scoop_d*exp(-((53 mm - scoop_x)/(14 mm))^2)",
+      "0.4*(zc_18 - wt)"
+     ],
+     [
+      "shoulder*(wl_18 - wt) + (1 - shoulder)*min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "0.84*(zc_18 - wt)"
+     ],
+     [
+      "min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "(zc_18 - wt)"
+     ],
+     [
+      "-(shoulder - 0.02)*(wr_18 - wt) + (1.02 - shoulder)*min(1, (wl_18)/15 mm)*hump_y*exp(-((53 mm - palm_peak_x)/(18 mm))^2)",
+      "0.8*(zc_18 - wt)"
+     ],
+     [
+      "-(wr_18 - wt) - 0.5 mm",
+      "0.35*(zc_18 - wt)"
+     ],
+     [
+      "-(wr_18 - wt)",
+      "zs - 0.5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(wr_18 - wt)",
+      "zs - 0.5 mm"
+     ],
+     [
+      "(wl_18 - wt)",
       "zs - 0.5 mm"
      ]
     ]
@@ -2628,6 +3742,18 @@
      },
      {
       "sketch": "Inner Section 12"
+     },
+     {
+      "sketch": "Inner Section 13"
+     },
+     {
+      "sketch": "Inner Section 14"
+     },
+     {
+      "sketch": "Inner Section 15"
+     },
+     {
+      "sketch": "Inner Section 16"
      }
     ],
     "name": "Inner Loft",
@@ -2727,7 +3853,7 @@
     "keep_name_at": [
      28,
      0,
-     25.5
+     28.3
     ],
     "name": "Split Button Back"
    }
@@ -2768,8 +3894,8 @@
     },
     "keep_name_at": [
      28,
-     23.6,
-     19.4
+     3,
+     28.3
     ],
     "name": "Split Buttons"
    }
@@ -4823,6 +5949,9 @@
      "Outer Section 17",
      "Outer Section 18",
      "Outer Section 19",
+     "Outer Section 20",
+     "Outer Section 21",
+     "Outer Section 22",
      "Inner Section 1",
      "Inner Section 2",
      "Inner Section 3",
@@ -4834,7 +5963,11 @@
      "Inner Section 9",
      "Inner Section 10",
      "Inner Section 11",
-     "Inner Section 12"
+     "Inner Section 12",
+     "Inner Section 13",
+     "Inner Section 14",
+     "Inner Section 15",
+     "Inner Section 16"
     ]
    }
   },

@@ -14,6 +14,17 @@ How to close an end in SolidCraft:
 
 A flat end cap, a kink or crease where the end meets the skin, or a bulge counts as a failed check. Measure the crease with `inspect.continuity`.
 
+## Silhouette first, then sections
+
+Design the silhouette before any surface, then build sections that follow it. Don't scale one section to change one feature.
+
+1. **Draw the profiles first.** Draw the side profile and the top outline as curves, each a function of named controls. For a mouse, draw one dominant palm crest and a continuous taper into the heel in the side view, and shape the heel width and the thumb waist independently in the top view. Name the controls (for example `palm_peak_x`, `palm_peak_z`, `heel_full_z`, `heel_full_w`, `palm_width`). Don't scale the whole shell to change one feature.
+2. **Make each section obey the profiles.** At each station, take the crown height from the side curve and the left and right extents from the top outline, and control the shoulder with its own parameter instead of stacking scaled ellipses. Use low-degree curves with zero slope at a crest so there is one crest and no second bump. Add a station only where it controls a named feature, and keep stations denser where the curve turns fastest, such as the ends. Leave an end by carrying the last station's slope on, then closing with a superellipse factor, so the end is tangent and not a step.
+3. **Don't ask one loft to solve every feature.** Build the clean outer skin first, with no seams, openings or splits. Add the button seams, the wheel opening and the split lines only after the skin passes. If a rail scales sections, check what it also does to the other direction. If a local feature such as the thumb scoop or heel return distorts the main form, fade it out by its own weight and give it its own transition, rather than switching it off at a station.
+4. **Make the silhouette a pass/fail check.** Compare orthographic top and side views with the approved profiles, and look between the loft stations, not only at them. Reject a second rear bump, a local dip followed by a swell, a kink where the front ramp meets the nose, or width that drifts outside the outline. Run a curvature comb and zebra stripes where the build supports them, to catch pinching and ripples, and rerun everything after each parameter edit. A continuous stripe across a seam doesn't prove the overall silhouette is right.
+
+Fixed internals set limits on the silhouette (a wheel top, a switch top, a PCB corner). Draw those limits on the profile first and fit the curve through them, because a fluid curve that ignores them clashes with the parts or leaves a step where it has to dodge them.
+
 ## Build
 
 1. **Capture design intent.** From the sketch or reference geometry, identify the top outline, side profile and defining sections. Record what can change and what must stay fixed. Flag missing views and inferred dimensions. Treat imported STEP, meshes and sculpted forms as reference geometry, not editable feature history.

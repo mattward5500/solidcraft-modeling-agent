@@ -33,9 +33,9 @@ def mv(bodies, t, name): add("solid.move", bodies=bodies, translate=t, name=name
 def num(e):
     P = {}
     for k in PARAMS:
-        ex = re.sub(r"(\d) ?deg", r"\1*pi/180", k["params"]["expression"]).replace(" mm", "")
+        ex = re.sub(r"(\d) ?deg", r"\1*pi/180", k["params"]["expression"]).replace(" mm", "").replace("^", "**")
         P[k["params"]["name"]] = eval(ex, {"pi": math.pi, "sqrt": math.sqrt, "sin": math.sin, "cos": math.cos, "tan": math.tan, "atan": math.atan, "max": max, "min": min}, P)
-    return round(eval(str(e).replace(" mm", ""), {"pi": math.pi, "sqrt": math.sqrt, "tan": math.tan, "max": max, "min": min}, P), 4)
+    return round(eval(str(e).replace(" mm", "").replace("^", "**"), {"pi": math.pi, "sqrt": math.sqrt, "tan": math.tan, "max": max, "min": min}, P), 4)
 def pf(body, pt): add("body.print_face", body=body, point=[num(v) for v in pt])
 
 def write(exploded_moves, cut_box, arrow):
@@ -61,15 +61,22 @@ def write(exploded_moves, cut_box, arrow):
 
 # ---------------------------------------------------------------- parameters
 for n, e, cm, ul, fav in [
- ("hump_h", "38 mm", "Palm hump height above the desk. Range 34 to 44 mm.", False, True),
- ("hump_x", "-12 mm", "Palm hump's peak along X (front +). Range -24 to 0 mm.", False, True),
- ("hump_y", "4 mm", "Crown's offset towards the thumb (+Y) over the palm. Range 0 to 8 mm.", False, True),
- ("scoop_d", "4 mm", "Thumb scoop depth into the left side. Range 1 to 7 mm.", False, True),
+ ("palm_peak_z", "38 mm", "Crown height at the palm crest, the highest point of the side profile. Range 34 to 44 mm.", False, True),
+ ("palm_peak_x", "-8 mm", "Where the palm crest sits along X (front +). Range -24 to 0 mm.", False, True),
+ ("heel_full_z", "2.2", "How full the rear of the side profile is: 2 is a plain ellipse, higher squares the heel up. Range 1.8 to 3.", True, True),
+ ("heel_full_w", "2.0", "How full the rear of the top outline is: 2 is a plain ellipse, higher squares the heel up. Range 1.8 to 3.", True, True),
+ ("palm_width", "70 mm", "Full width across the palm in the top view, at x = -11. Range 66 to 72 mm.", False, True),
+ ("shoulder", "0.62", "Shoulder fullness: how far out the upper shoulder sits as a fraction of the half-width, set apart from the crown height and the outline. Range 0.6 to 0.75.", True, False),
+ ("hump_y", "1.5 mm", "Crown's offset towards the thumb (+Y) over the palm. Range 0 to 8 mm.", False, True),
+ ("scoop_d", "2.5 mm", "Thumb scoop depth into the left side. Range 1 to 7 mm.", False, True),
  ("scoop_x", "-4 mm", "Thumb scoop's centre along X. Range -16 to 8 mm.", False, False),
  ("bgap", "0.5 mm", "Gap round each button. Range 0.3 to 0.8 mm.", False, False),
  ("open", "0", "Top and buttons lifted off the base along +Z: 0 closed, 1 clear. Range 0 to 1.", True, True),
 ]:
     par(n, e, cm, ul, fav)
+for n, e, cm in [("heel_slope", "0.55", "Slope of the crown at the heel station, mm of height per mm along X."), ("front_slope", "-0.31", "Slope of the crown at x = 10 where the crest meets the fixed front profile."),
+                 ("w_heel_slope", "0.3", "Slope of the half-width at the heel station."), ("thumb_bias", "2.5 mm", "How much wider the thumb (left) outline is than the right, each side of the centre line.")]:
+    par(n, e, "Fixed constant: " + cm, unitless=(n != "thumb_bias"))
 for n, e, cm in [
  ("wt", "2.4 mm", "Shell wall: the inner sections are drawn this far inside the outer ones; sampled square to the skin the wall comes out thinner, see the README."), ("tb", "4 mm", "Base thickness; the shell splits from the base here."),
  ("zlens", "2.4 mm", "PMW3360 lens reference plane to the desk (datasheet Table 3: 2.2 min, 2.4 typ, 2.6 max)."),
@@ -84,48 +91,64 @@ for n, e, cm in [
     par(n, e, "Fixed constant: " + cm)
 for n, e, cm in [("zs", "tb", "Shell to base split."), ("zpt", "zpcb + tpcb", "PCB top."), ("zw", "zpt + zwo", "Wheel axis height."),
                  ("zbtn", "zpt + plunger + pgap", "Buttons' lower edge = button posts' feet, so buttons print standing on it."),
-                 ("lift", "hump_h + 10 mm", "Top and buttons' travel at open 1.")]:
+                 ("lift", "palm_peak_z + 10 mm", "Top and buttons' travel at open 1.")]:
     par(n, e, "Derived: " + cm)
 
 # ---------------------------------------------------------------- sections
-# x, left width, right width, base height, palm terms?  (sections at x <= -8 take the hump and scoop terms)
-SEC_MID = [(-44, 30, 27, 26, 1), (-35, 33.5, 29.5, 30.5, 1), (-26, 36, 32, 35, 1), (-8, 37, 32, 38, 1), (10, 36, 31, 32.5, 0), (28, 33, 29, 26.5, 0), (46, 28.5, 26, 23, 0)]
-# The nose and tail close as one continuous curve instead of ending in a flat cap: from the last full section the
-# width follows a superellipse (exponent PW) to a pinpoint at the tip, and the height falls off more slowly (exponent PH),
-# so the shell reads as a rounded dome in plan and in profile. Every closing station is one scaled copy of its base section.
-X_TAIL, X_NOSE = -61, 57
-PW, PH = 2.2, 1.7
-CLOSE_U = [0.38, 0.66, 0.84, 0.94, 0.985, 1.0]
-def closing(base, xend):
-    x0, wl, wr, hb, palm = base
-    out = []
-    for u in CLOSE_U:
-        fw = (1 - min(u, 0.9975)**PW)**(1/PW)
-        fh = max((1 - min(u, 0.9975)**PH)**(1/PH), 0.0)
-        fh = 0.12 + 0.88*fh
-        out.append((round(x0 + (xend - x0)*u, 3), round(wl*fw, 3), round(wr*fw, 3), round(hb*fh, 3), 0))
-    return out
-TAIL = closing(SEC_MID[0], X_TAIL)[::-1]
-NOSE = closing(SEC_MID[-1], X_NOSE)
-SEC = TAIL + SEC_MID + NOSE
-def shape(x, wl, wr, hb, palm, inner=False):
+# The silhouette is drawn first, as two curves, and every section reads its numbers from them:
+#   side profile: the crown height z(x) along the centre line, one dominant crest at palm_peak_x that tapers into the heel and
+#                 runs down the fixed front profile (cubic Hermite pieces with zero slope at the crest, so there is one crest and no second bump);
+#   top outline:  the half-width h(x), from heel_width through palm_width to the fixed front profile, with the thumb side
+#                 thumb_bias wider than the right.
+# Each station is then a section built from z(x) and h(x); the shoulder and the thumb scoop are separate terms in the section.
+STATIONS = [-61, -60.1, -58.1, -54.8, -49.8, -43.5, -35, -26, -17, -8, 1, 10, 19, 28, 35, 41, 46, 50, 53, 55, 56.3, 57]
+X_TAIL, X_NOSE, XW = -61, 57, -11
+# Traced from the reference views: the crest sits a little behind the middle, the side profile is a flattened dome whose ends rise
+# steeply from the desk, and the top outline is one egg, widest behind the middle, with no waist. Both ends are superellipses that
+# reach the tip with a vertical tangent, so the shell closes as one curve with no flat cut. The front stays within the fixed wheel and
+# PCB: its crown passes z 26.8 at x = 22, so the wheel (top 29.9) stands proud as before.
+def clampu(v): return f"min(max({v}, 0), 0.9975)"
+def herm(t, p0, p1, m0, m1):
+    return f"(({p0})*(2*({t})^3-3*({t})^2+1) + ({p1})*(-2*({t})^3+3*({t})^2) + ({m0})*(({t})^3-2*({t})^2+({t})) + ({m1})*(({t})^3-({t})^2))"
+def station(x):
+    """(crown z, left half-width, right half-width) as expressions of the named controls"""
+    qd = lambda t: 34.5 - 0.2639*(t - 10) - 0.000772*(t - 10)**2
+    if x >= 10:   # the fixed front: one ramp, rolling over into the nose as a single fluid curve (the ramp's own height times a superellipse factor from x = 36)
+        un = min(max((x - 36)/21, 0), 0.9975)
+        z = f"({qd(x):.4f} mm*{0.12 + 0.88*(1 - un**3.0)**(1/3.0):.4f})"
+    else:
+        ur = clampu(f"(palm_peak_x - {x} mm)/(palm_peak_x - {X_TAIL} mm)")
+        zr = f"palm_peak_z*(1 - ({ur})^heel_full_z)^(1/heel_full_z)"
+        tf = f"min(max(({x} mm - palm_peak_x)/(10 mm - palm_peak_x), 0), 1)"
+        zf = herm(tf, "palm_peak_z", "34.5 mm", "0 mm", "-0.2639*(10 mm - palm_peak_x)")
+        z = f"max({zr} + {zf} - palm_peak_z, 1.5 mm)"
+    wr_ = clampu(f"({XW} mm - {x} mm)/({XW} mm - {X_TAIL} mm)")
+    wf = clampu(f"({x} mm - {XW} mm)/({X_NOSE} mm - {XW} mm)")
+    h = f"(palm_width/2*(1 - ({wr_})^heel_full_w)^(1/heel_full_w)*(1 - ({wf})^2.8)^(1/2.8))"
+    return z, f"({h} + thumb_bias*min(1, {h}/20 mm))", f"({h} - thumb_bias*min(1, {h}/20 mm))"
+for i, x in enumerate(STATIONS):
+    z, wl, wr = station(x)
+    for tag, e in (("zc", z), ("wl", wl), ("wr", wr)):
+        par(f"{tag}_{i}", e, "Derived: " + {"zc": "crown height", "wl": "left half-width", "wr": "right half-width"}[tag] + f" at station x = {x} mm, read off the silhouette curves.")
+SEC = [(x, f"wl_{i}", f"wr_{i}", f"zc_{i}") for i, x in enumerate(STATIONS)]
+def shape(x, wl, wr, hz, inner=False):
     g = lambda c, w: f"exp(-(({x} mm - {c})/({w} mm))^2)"
-    H = f"({hb} mm + (hump_h - 38 mm)*{g('hump_x', 22)})" if palm else f"{hb} mm"
-    cy = f"hump_y*{g('hump_x', 30)}" if palm else "0 mm"
-    s = f"scoop_d*{g('scoop_x', 16)}" if palm else "0 mm"
+    fade = f"min(1, ({wl})/15 mm)"
+    cy = f"{fade}*hump_y*{g('palm_peak_x', 18)}"
+    s = f"{fade}*scoop_d*{g('scoop_x', 14)}"
     o = "wt" if inner else "0 mm"; z0 = "zs - 0.5 mm" if inner else "-zdrop"
-    WL, WR = f"({wl} mm - {o})", f"({wr} mm - {o})"
-    Hh = f"({H} - {o})"
-    return [[WL, z0], [f"{WL} - 1 mm - {s}", f"0.4*{Hh}"], [f"0.62*{WL} + 0.38*{cy}", f"0.84*{Hh}"], [cy, Hh],
-            [f"-0.6*{WR} + 0.4*{cy}", f"0.8*{Hh}"], [f"-{WR} - 0.5 mm", f"0.35*{Hh}"], [f"-{WR}", z0]]
+    WL, WR = f"({wl} - {o})", f"({wr} - {o})"
+    Hh = f"({hz} - {o})"
+    return [[WL, z0], [f"{WL} - 1 mm - {s}", f"0.4*{Hh}"], [f"shoulder*{WL} + (1 - shoulder)*{cy}", f"0.84*{Hh}"], [cy, Hh],
+            [f"-(shoulder - 0.02)*{WR} + (1.02 - shoulder)*{cy}", f"0.8*{Hh}"], [f"-{WR} - 0.5 mm", f"0.35*{Hh}"], [f"-{WR}", z0]]
 SKN = []
 def loft(tag, secs, body, inner=False):
     names = []
 
-    for i, (x, wl, wr, hb, palm) in enumerate(secs):
+    for i, (x, wl, wr, hz) in enumerate(secs):
         nm = f"{tag} Section {i + 1}"; names.append(nm); SKN.append(nm)
         sk(nm, f"{x} mm", "YZ")
-        pts = shape(x, wl, wr, hb, palm, inner)
+        pts = shape(x, wl, wr, hz, inner)
         add("sketch.spline.fit_point", points=pts)
         add("sketch.line", points=[pts[-1], pts[0]])
         add("sketch.constraint.fix", entities=["s1", "l1"], fixed=True)
@@ -136,14 +159,14 @@ TS, BS, LB, RB, WH = "Top Shell", "Base", "Left Button", "Right Button", "Scroll
 loft("Outer", SEC, TS)
 box("Flat Bottom", "-big - 10 mm", "big + 10 mm", "-big", "big", "-zdrop - 1 mm", "zdrop + 1 mm", op="cut", target=TS)
 # the cavity follows the same closing stations, stopping where the outer skin is thinner than twice the wall plus 8 mm
-INNER = [q for q in SEC if min(q[1], q[2], q[3]) > 2*2.4 + 8]
+INNER = [q for q in SEC if min(num(q[1]), num(q[2]), num(q[3])) > 2*2.4 + 8]
 loft("Inner", INNER, "Cavity", inner=True)
 add("solid.split_body", body=TS, plane={"origin": [0, 0, "zs"], "normal": [0, 0, 1]}, keep_name_at=[0, 0, 30], name="Split Base")
 add("body.rename", body=TS + " (1)", name=BS)
 add("solid.combine", target=TS, tools=["Cavity"], operation="cut", keep_tools=True, name="Hollow")
 
 # ---------------------------------------------------------------- buttons: the shell above zbtn and ahead of xb
-KB, KL = [28, 0, 25.5], [28, 23.6, 19.4]   # points in the button wall's fixed front region (checked at every shape extreme)
+KB, KL = [28, 0, 28.3], [28, 3, 28.3]   # points in the top skin of the fixed front region (x = 28: its crown does not follow the shape controls)
 add("solid.split_body", body=TS, plane={"origin": [0, 0, "zbtn"], "normal": [0, 0, 1]}, keep_name_at=[-59, 0, 5], name="Split Button Line")
 add("body.rename", body=TS + " (1)", name="Upper")
 add("solid.split_body", body="Upper", plane={"origin": ["xb", 0, 0], "normal": [1, 0, 0]}, keep_name_at=KB, name="Split Button Back")
