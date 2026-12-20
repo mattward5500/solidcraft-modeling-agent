@@ -24,6 +24,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Sliding dovetail with removable stop](sliding-dovetail-with-removable-stop/) | Sweep the moving part's section along its whole travel and check that envelope, not just the end pose; give the stop its own pocket so the screw only holds; leave the stop a few millimetres proud so it can be lifted out. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Tabbed corner with wedge key](tabbed-corner-with-wedge-key/) | Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out. | validated_cad |
 
 ### Hinged box or case
 
@@ -66,6 +67,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Modular drawer unit](modular-drawer-unit/) | Size the moving part from the opening it slides in (bay less gap parameters), keep alignment (rail in groove, keys in sockets) separate from retention (stop bump, screws), and drive every repeated part from one level-spacing expression. | validated_cad |
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Tabbed corner with wedge key](tabbed-corner-with-wedge-key/) | Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out. | validated_cad |
 
 ### Electronics enclosure
 
@@ -181,6 +183,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 | [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
+| [Tabbed corner with wedge key](tabbed-corner-with-wedge-key/) | Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out. | validated_cad |
 | [Universal joint coupling](universal-joint-coupling/) | Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range. | validated_cad |
 | [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 | [Worm drive turntable](worm-drive-turntable/) | Coil a trapezoid section for a worm and sweep a patterned involute outline with the lead angle as twist for its wheel; set the centre distance from the two pitch radii and move the worm, its bearings and its motor with it; carry axial load on rollers at the rim and locate radially at the centre; give the worm its own bearings when the motor would foul the wheel; keep the lead angle under the friction angle for self-locking, and test it. | validated_cad |
@@ -1454,6 +1457,20 @@ A rectangular housing printed in two sections joins at a stepped lap: an inner l
 - **Related:** round-peg-and-slotted-locator, keyed-tapered-peg, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [stepped-lap-seam/](stepped-lap-seam/)
+
+### Tabbed corner with wedge key
+
+Folder and id: `tabbed-corner-with-wedge-key`
+
+A flat-pack 90 degree corner: Panel B's two tabs pass through slots in upright Panel A and stand out past its outside face, and a 1 in 6 tapered Wedge dropped through a slot in each tab bears on A's outside face and the slot's sloped outer face, so driving it down pulls B's shoulder tight against A (a tusk tenon). No glue or screws; knock the Wedges up to take it apart.
+
+- **Teaches:** Locating with tabs and pulling tight with a taper: the tabs and slots set position, and the Wedge turns a downward tap into a pull along the tab, about 1/6 of its travel. Also: setting the tab slot's inner face inside the other panel's outside face so the Wedge can only bear where it pulls, and sizing the Wedge so its home position is exact contact.
+- **Use for:** multi-part-printed-assembly, organizer-system, storage-box
+- **Parameters:** `drive`, `tc`, `wc`, `ext`, `w0`
+- **SolidCraft features:** sketch.line closed on the XZ plane (Wedge and sloped slot), solid.extrude join and cut, solid.move translate, body.print_face, inspect.interference, inspect.clearance
+- **Related:** double-ended-spline-key, stepped-lap-seam, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [tabbed-corner-with-wedge-key/](tabbed-corner-with-wedge-key/)
 
 ### Universal joint coupling
 
