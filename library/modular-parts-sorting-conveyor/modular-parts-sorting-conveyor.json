@@ -1,0 +1,8017 @@
+{
+  "format": "solidcraft/95",
+  "name": "modular-parts-sorting-conveyor",
+  "units": "mm",
+  "params": [
+    {
+      "name": "n_s",
+      "expr": "3",
+      "unit": "",
+      "comment": "Bed sections. Range 2 to 6.",
+      "model": false
+    },
+    {
+      "name": "g_pos",
+      "expr": "0.5",
+      "unit": "",
+      "comment": "Sensor Gate along the bed sections: 0 at the upstream end, 1 at the downstream end. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "swing",
+      "expr": "0",
+      "unit": "",
+      "comment": "Diverter swing: 0 parked along the right edge, 1 at sw_max across the belt. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "tens",
+      "expr": "0.5",
+      "unit": "",
+      "comment": "Idler shaft in its slot: 0 fully upstream, 1 fully downstream (belt tension). Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "brg_c",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each 608 in its seat. Range 0 to 0.2 mm.",
+      "model": false
+    },
+    {
+      "name": "sl_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap round the idler shaft in its slots. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "gate_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap between the Sensor Gate's cheeks and a fence. Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "spl_c",
+      "expr": "0.05 mm",
+      "unit": "mm",
+      "comment": "Radial gap round the servo spline in the Paddle. Range 0 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "sv_c",
+      "expr": "0.25 mm",
+      "unit": "mm",
+      "comment": "Gap round the servo case in the bracket. Range 0.15 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "ls",
+      "expr": "150 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bed section length.",
+      "model": false
+    },
+    {
+      "name": "bw",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Belt width (assumed flat PVC belt).",
+      "model": false
+    },
+    {
+      "name": "bt",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Belt thickness (assumed).",
+      "model": false
+    },
+    {
+      "name": "rd",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Roller diameter at the crown.",
+      "model": false
+    },
+    {
+      "name": "crown",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Roller crown: radius drop from the middle to each end.",
+      "model": false
+    },
+    {
+      "name": "rl",
+      "expr": "64 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Roller length: 2 mm past each belt edge.",
+      "model": false
+    },
+    {
+      "name": "w_in",
+      "expr": "33 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Walls' inner faces from the belt's centreline: 3 mm past each belt edge.",
+      "model": false
+    },
+    {
+      "name": "wt",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wall thickness: room for an insert.",
+      "model": false
+    },
+    {
+      "name": "f_h",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Fence top over the bed.",
+      "model": false
+    },
+    {
+      "name": "bed_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bed thickness.",
+      "model": false
+    },
+    {
+      "name": "z_t",
+      "expr": "-40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Table under the bed's top face.",
+      "model": false
+    },
+    {
+      "name": "lug_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lug length each side of a joint.",
+      "model": false
+    },
+    {
+      "name": "lug_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lug thickness.",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "sh_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 8 mm shaft (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "cp_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 5 to 8 mm coupler: Adafruit 1176, 18 mm across, 25 mm long (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "cp_l",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Coupler length.",
+      "model": false
+    },
+    {
+      "name": "motor_s",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 (Adafruit 324: 42 mm square).",
+      "model": false
+    },
+    {
+      "name": "motor_hole_p",
+      "expr": "31 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 M3 square.",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 boss (assumed, as motorized-camera-slider).",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 body length (assumed).",
+      "model": false
+    },
+    {
+      "name": "shaft_l",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: NEMA 17 shaft length (Adafruit 324).",
+      "model": false
+    },
+    {
+      "name": "x_d",
+      "expr": "-30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Drive Roller's axis: 15 mm of gap to the first section.",
+      "model": false
+    },
+    {
+      "name": "d_x0",
+      "expr": "-50 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Drive Module's upstream face.",
+      "model": false
+    },
+    {
+      "name": "l_d",
+      "expr": "90 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Exit deck length.",
+      "model": false
+    },
+    {
+      "name": "i_off",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Idler slot's middle past the deck's end.",
+      "model": false
+    },
+    {
+      "name": "i_tr",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Idler shaft travel each side of the slot's middle.",
+      "model": false
+    },
+    {
+      "name": "pe",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Diverter pivot past the Exit Module's upstream end.",
+      "model": false
+    },
+    {
+      "name": "y_pv",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Diverter pivot right of the centreline.",
+      "model": false
+    },
+    {
+      "name": "l_p",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Paddle length.",
+      "model": false
+    },
+    {
+      "name": "sw_max",
+      "expr": "45 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Diverter's full swing: the tip stays 4.5 mm inside the belt's left edge.",
+      "model": false
+    },
+    {
+      "name": "p_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Paddle blade thickness.",
+      "model": false
+    },
+    {
+      "name": "p_z0",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Paddle blade's underside: 1.5 mm over the belt.",
+      "model": false
+    },
+    {
+      "name": "hub_d",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Paddle hub diameter.",
+      "model": false
+    },
+    {
+      "name": "hub_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Paddle hub height.",
+      "model": false
+    },
+    {
+      "name": "sv_l",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 case length (Hitec drawing).",
+      "model": false
+    },
+    {
+      "name": "sv_w",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 case width.",
+      "model": false
+    },
+    {
+      "name": "sv_h",
+      "expr": "36.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 case height, base to case top.",
+      "model": false
+    },
+    {
+      "name": "sv_tz",
+      "expr": "26.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 tab underside above the base.",
+      "model": false
+    },
+    {
+      "name": "sv_tt",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 tab thickness.",
+      "model": false
+    },
+    {
+      "name": "sv_horn",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 spline top over the tab top.",
+      "model": false
+    },
+    {
+      "name": "sv_hx0",
+      "expr": "33.9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 far tab holes to the output axis.",
+      "model": false
+    },
+    {
+      "name": "sv_hx1",
+      "expr": "13.9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 output axis to the near tab holes.",
+      "model": false
+    },
+    {
+      "name": "sv_hy",
+      "expr": "10.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 tab holes across.",
+      "model": false
+    },
+    {
+      "name": "spl_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: HS-311 spline (Hitec spec).",
+      "model": false
+    },
+    {
+      "name": "sb_t",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Servo plate thickness: room for the tab inserts.",
+      "model": false
+    },
+    {
+      "name": "bb_l",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: IR break-beam housing length (Adafruit 2167: 20 x 10 x 8 mm).",
+      "model": false
+    },
+    {
+      "name": "bb_h",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Break-beam housing height.",
+      "model": false
+    },
+    {
+      "name": "bb_w",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Break-beam housing depth.",
+      "model": false
+    },
+    {
+      "name": "g_w",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Sensor Gate's width along the belt.",
+      "model": false
+    },
+    {
+      "name": "g_h",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Sensor Gate's bridge underside over the bed: 38 mm over the belt, more than the 32.5 mm that pass under the Servo Bracket.",
+      "model": false
+    },
+    {
+      "name": "ch_s",
+      "expr": "35 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Chute drop over its 80 mm run.",
+      "model": false
+    },
+    {
+      "name": "ch_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Chute floor and walls.",
+      "model": false
+    },
+    {
+      "name": "ch_wh",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Chute walls over the floor.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_len",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 socket head diameter (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "head_h",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 socket head height (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "w_o",
+      "expr": "w_in + wt",
+      "unit": "mm",
+      "comment": "Derived: Walls' outer faces.",
+      "model": false
+    },
+    {
+      "name": "z_r",
+      "expr": "-rd/2",
+      "unit": "mm",
+      "comment": "Derived: Rollers' axis height: the crown at the bed's top.",
+      "model": false
+    },
+    {
+      "name": "x_e",
+      "expr": "n_s*ls",
+      "unit": "mm",
+      "comment": "Derived: Exit Module's upstream end.",
+      "model": false
+    },
+    {
+      "name": "x_e0",
+      "expr": "3*ls",
+      "unit": "mm",
+      "comment": "Derived: Exit Module's upstream end at n_s 3, where it is built.",
+      "model": false
+    },
+    {
+      "name": "x_i0",
+      "expr": "x_e0 + l_d + i_off",
+      "unit": "mm",
+      "comment": "Derived: Idler slot's middle at n_s 3.",
+      "model": false
+    },
+    {
+      "name": "x_i",
+      "expr": "x_e + l_d + i_off + (2*tens - 1)*i_tr",
+      "unit": "mm",
+      "comment": "Derived: Idler Roller's axis now.",
+      "model": false
+    },
+    {
+      "name": "x_w1",
+      "expr": "x_e0 + l_d + i_off + 2*i_tr + sh_d/2 + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Exit Module walls' downstream end at n_s 3.",
+      "model": false
+    },
+    {
+      "name": "x_g",
+      "expr": "lug_l + 10 mm + g_pos*(n_s*ls - 2*lug_l - 20 mm)",
+      "unit": "mm",
+      "comment": "Derived: Sensor Gate's middle: clear of the joints' lugs at each end of the bed.",
+      "model": false
+    },
+    {
+      "name": "x_g0",
+      "expr": "lug_l + 10 mm + 0.5*(3*ls - 2*lug_l - 20 mm)",
+      "unit": "mm",
+      "comment": "Derived: Sensor Gate's middle at n_s 3, g_pos 0.5.",
+      "model": false
+    },
+    {
+      "name": "x_pv0",
+      "expr": "x_e0 + pe",
+      "unit": "mm",
+      "comment": "Derived: Diverter pivot X at n_s 3.",
+      "model": false
+    },
+    {
+      "name": "s_hb",
+      "expr": "sv_h + 2.5 mm",
+      "unit": "mm",
+      "comment": "Derived: Paddle hub's top below the servo base: 0.5 mm under the output boss (2 mm, scaled), as servo-parallel-jaw-gripper.",
+      "model": false
+    },
+    {
+      "name": "z_hb",
+      "expr": "p_z0 + 28 mm - hub_t",
+      "unit": "mm",
+      "comment": "Derived: Paddle hub's underside.",
+      "model": false
+    },
+    {
+      "name": "z_sb",
+      "expr": "z_hb + hub_t + s_hb",
+      "unit": "mm",
+      "comment": "Derived: Servo base (top, the servo hangs output down).",
+      "model": false
+    },
+    {
+      "name": "z_tab",
+      "expr": "z_sb - sv_tz - sv_tt",
+      "unit": "mm",
+      "comment": "Derived: Servo tabs' output-side face: the bracket plate's top.",
+      "model": false
+    },
+    {
+      "name": "sock_dp",
+      "expr": "sv_tz + sv_tt + sv_horn - s_hb",
+      "unit": "mm",
+      "comment": "Derived: Spline socket depth.",
+      "model": false
+    },
+    {
+      "name": "y_m",
+      "expr": "w_o + 1 mm + cp_l + shaft_l - cp_l/2",
+      "unit": "mm",
+      "comment": "Derived: Drive motor's face: the motor shaft in the coupler's far half.",
+      "model": false
+    },
+    {
+      "name": "belt_l",
+      "expr": "2*(x_i - x_d) + pi*(rd + bt)",
+      "unit": "mm",
+      "comment": "Derived: Belt loop length on its mid-thickness line.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Drive Base",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "d_x0",
+              "y": "-w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "y": "w_o"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Drive Base",
+      "suppressed": false,
+      "body_names": [
+        "Drive Module"
+      ],
+      "requested_body_names": [
+        "Drive Module"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Drive Plate Right",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "d_x0",
+              "y": "1*(w_in)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Drive Plate Right",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h - z_t - 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Module"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Drive Bearing Seat Right",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "1*(w_o)",
+        "z_r"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(brg_od + brg_c) / 2",
+      "height": "brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 6,
+      "name": "Drive Shaft Hole Right",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "1*(w_in)",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(12 mm) / 2",
+      "height": "wt - brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 7,
+      "name": "Drive Plate Left",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "d_x0",
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-1*(w_in)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.0, -33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Drive Plate Left",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h - z_t - 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Module"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Drive Bearing Seat Left",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "-1*(w_o)",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(brg_od + brg_c) / 2",
+      "height": "brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "Drive Shaft Hole Left",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "-1*(w_in)",
+        "z_r"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(12 mm) / 2",
+      "height": "wt - brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "Motor Bottom Wall",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-51.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d - motor_s/2",
+              "y": "w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-9.0, 41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-9.0, 78.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d + motor_s/2",
+              "y": "y_m"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-51.0, 78.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Motor Bottom Wall",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Module"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Motor Plate",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-51.0, 74.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d - motor_s/2",
+              "y": "y_m - 4 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-9.0, 74.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-9.0, 78.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d + motor_s/2",
+              "y": "y_m"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-51.0, 78.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Motor Plate",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h + 4 mm - z_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Module"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Motor Top Wall",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-51.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d - motor_s/2",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-9.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-9.0, 78.5],
+            "fixed": true,
+            "exprs": {
+              "x": "x_d + motor_s/2",
+              "y": "y_m"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-51.0, 78.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Motor Top Wall",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Module"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Motor Boss Hole",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "y_m - 4 mm",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(boss_d + 0.4 mm) / 2",
+      "height": "4 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 18,
+      "name": "Motor Screw Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F12:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-45.5, 78.5, -30.5],
+      "at": [
+        "x_d - motor_hole_p/2",
+        "y_m",
+        "z_r - motor_hole_p/2"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Motor Screw Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F12:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-45.5, 78.5, 0.5],
+      "at": [
+        "x_d - motor_hole_p/2",
+        "y_m",
+        "z_r + motor_hole_p/2"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Motor Screw Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28"
+      ],
+      "face_names": [
+        "F12:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-14.5, 78.5, -30.5],
+      "at": [
+        "x_d + motor_hole_p/2",
+        "y_m",
+        "z_r - motor_hole_p/2"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Motor Screw Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "face_names": [
+        "F12:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-14.5, 78.5, 0.5],
+      "at": [
+        "x_d + motor_hole_p/2",
+        "y_m",
+        "z_r + motor_hole_p/2"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Drive Module Joint Insert Right 1",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32"
+      ],
+      "face_names": [
+        "F2:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-6.0, 41.0, -13.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "1*(w_o)",
+        "-13 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Drive Module Joint Insert Right 2",
+      "suppressed": false,
+      "param_names": [
+        "d33",
+        "d34"
+      ],
+      "face_names": [
+        "F2:side:l3"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-6.0, 41.0, -7.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "1*(w_o)",
+        "-7 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Drive Module Joint Insert Left 1",
+      "suppressed": false,
+      "param_names": [
+        "d35",
+        "d36"
+      ],
+      "face_names": [
+        "F2:side:l1"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-6.0, -41.0, -13.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "-1*(w_o)",
+        "-13 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Drive Module Joint Insert Left 2",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38"
+      ],
+      "face_names": [
+        "F2:side:l1"
+      ],
+      "participants": [
+        "Drive Module"
+      ],
+      "type": "hole",
+      "position": [-6.0, -41.0, -7.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "-1*(w_o)",
+        "-7 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Drive Roller Taper Left",
+      "suppressed": false,
+      "body_names": [
+        "Drive Roller"
+      ],
+      "requested_body_names": [
+        "Drive Roller"
+      ],
+      "param_names": [
+        "d39",
+        "d40",
+        "d41"
+      ],
+      "type": "cone",
+      "base": [
+        "x_d",
+        "-rl/2",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(rd - 2*crown) / 2",
+      "top_radius": "(rd) / 2",
+      "height": "rl/2",
+      "operation": "new_body"
+    },
+    {
+      "id": 27,
+      "name": "Drive Roller Taper Right",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43",
+        "d44"
+      ],
+      "participants": [
+        "Drive Roller"
+      ],
+      "type": "cone",
+      "base": [
+        "x_d",
+        "0 mm",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(rd) / 2",
+      "top_radius": "(rd - 2*crown) / 2",
+      "height": "rl/2",
+      "operation": "join"
+    },
+    {
+      "id": 28,
+      "name": "Drive Roller Bore",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "participants": [
+        "Drive Roller"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_d",
+        "-rl/2",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(sh_d + 0.05 mm) / 2",
+      "height": "rl",
+      "operation": "cut"
+    },
+    {
+      "id": 29,
+      "name": "Drive Roller Set Screw Insert",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "face_names": [
+        "F26:side"
+      ],
+      "participants": [
+        "Drive Roller"
+      ],
+      "type": "hole",
+      "position": [-30.0, 0.0, 0.0],
+      "at": [
+        "x_d",
+        "0 mm",
+        "z_r + rd/2"
+      ],
+      "direction": [-2.36818671821665e-16, 0.015623093000542005, -0.9998779520346953],
+      "diameter": "ins_hole",
+      "depth": "rd/2 - sh_d/2 + 1 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 30,
+      "name": "Section Bed",
+      "suppressed": false,
+      "param_names": [
+        "d49"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-bed_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [150.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [150.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ls",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 31,
+      "name": "Section Bed",
+      "suppressed": false,
+      "body_names": [
+        "Bed Section 1"
+      ],
+      "requested_body_names": [
+        "Bed Section 1"
+      ],
+      "param_names": [
+        "d50"
+      ],
+      "type": "extrude",
+      "sketch": 30,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bed_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 32,
+      "name": "Section Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d51"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "y": "1*(w_in)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [150.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [150.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ls",
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 33,
+      "name": "Section Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d52"
+      ],
+      "type": "extrude",
+      "sketch": 32,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h - z_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bed Section 1"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Section Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [150.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [150.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ls",
+              "y": "-1*(w_in)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, -33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 35,
+      "name": "Section Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d54"
+      ],
+      "type": "extrude",
+      "sketch": 34,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h - z_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bed Section 1"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Bed Section 1 Lug Right",
+      "suppressed": false,
+      "param_names": [
+        "d55"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-18 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-12.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - lug_l",
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.0, 41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [12.0, 45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + lug_l",
+              "y": "1*(w_o + lug_t)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.0, 45.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 37,
+      "name": "Bed Section 1 Lug Right",
+      "suppressed": false,
+      "param_names": [
+        "d56"
+      ],
+      "type": "extrude",
+      "sketch": 36,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "16 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bed Section 1"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Bed Section 1 Lug Hole Right 1",
+      "suppressed": false,
+      "param_names": [
+        "d57",
+        "d58"
+      ],
+      "face_names": [
+        "F37:side:l3"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [-6.0, 45.0, -13.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "1*(w_o + lug_t)",
+        "-13 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 39,
+      "name": "Bed Section 1 Lug Hole Right 2",
+      "suppressed": false,
+      "param_names": [
+        "d59",
+        "d60"
+      ],
+      "face_names": [
+        "F37:side:l3"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [-6.0, 45.0, -7.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "1*(w_o + lug_t)",
+        "-7 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 40,
+      "name": "Bed Section 1 Lug Left",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-18 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-12.0, -45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - lug_l",
+              "y": "-1*(w_o + lug_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.0, -45.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [12.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + lug_l",
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.0, -41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 41,
+      "name": "Bed Section 1 Lug Left",
+      "suppressed": false,
+      "param_names": [
+        "d62"
+      ],
+      "type": "extrude",
+      "sketch": 40,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "16 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Bed Section 1"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Bed Section 1 Lug Hole Left 1",
+      "suppressed": false,
+      "param_names": [
+        "d63",
+        "d64"
+      ],
+      "face_names": [
+        "F41:side:l1"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [-6.0, -45.0, -13.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "-1*(w_o + lug_t)",
+        "-13 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 43,
+      "name": "Bed Section 1 Lug Hole Left 2",
+      "suppressed": false,
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "face_names": [
+        "F41:side:l1"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [-6.0, -45.0, -7.0],
+      "at": [
+        "0 mm - lug_l/2",
+        "-1*(w_o + lug_t)",
+        "-7 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 44,
+      "name": "Bed Section 1 Joint Insert Right 1",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "face_names": [
+        "F33:side:l3"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [144.0, 41.0, -13.0],
+      "at": [
+        "ls - lug_l/2",
+        "1*(w_o)",
+        "-13 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 45,
+      "name": "Bed Section 1 Joint Insert Right 2",
+      "suppressed": false,
+      "param_names": [
+        "d69",
+        "d70"
+      ],
+      "face_names": [
+        "F33:side:l3"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [144.0, 41.0, -7.0],
+      "at": [
+        "ls - lug_l/2",
+        "1*(w_o)",
+        "-7 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 46,
+      "name": "Bed Section 1 Joint Insert Left 1",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72"
+      ],
+      "face_names": [
+        "F35:side:l1"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [144.0, -41.0, -13.0],
+      "at": [
+        "ls - lug_l/2",
+        "-1*(w_o)",
+        "-13 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 47,
+      "name": "Bed Section 1 Joint Insert Left 2",
+      "suppressed": false,
+      "param_names": [
+        "d73",
+        "d74"
+      ],
+      "face_names": [
+        "F35:side:l1"
+      ],
+      "participants": [
+        "Bed Section 1"
+      ],
+      "type": "hole",
+      "position": [144.0, -41.0, -7.0],
+      "at": [
+        "ls - lug_l/2",
+        "-1*(w_o)",
+        "-7 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 48,
+      "name": "Bed Sections",
+      "suppressed": false,
+      "body_names": [
+        "Bed Section 2",
+        "Bed Section 3"
+      ],
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "type": "pattern",
+      "body_name_template": "Bed Section {i}",
+      "body_name_start": 2,
+      "features": [],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "n_s",
+        "spacing1": "ls"
+      },
+      "bodies": [
+        "Bed Section 1"
+      ],
+      "blend_copies_together": true
+    },
+    {
+      "id": 49,
+      "name": "Exit Deck",
+      "suppressed": false,
+      "param_names": [
+        "d77"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-bed_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [450.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0",
+              "y": "-w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [540.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [540.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0 + l_d",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [450.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 50,
+      "name": "Exit Deck",
+      "suppressed": false,
+      "body_names": [
+        "Exit Module"
+      ],
+      "requested_body_names": [
+        "Exit Module"
+      ],
+      "param_names": [
+        "d78"
+      ],
+      "type": "extrude",
+      "sketch": 49,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bed_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 51,
+      "name": "Exit Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d79"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [450.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [582.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [582.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1",
+              "y": "w_o"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [450.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 52,
+      "name": "Exit Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d80"
+      ],
+      "type": "extrude",
+      "sketch": 51,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h - z_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Exit Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d81"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [450.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0",
+              "y": "-w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [582.0, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [582.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1",
+              "y": "-w_in"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [450.0, -33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 54,
+      "name": "Exit Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d82"
+      ],
+      "type": "extrude",
+      "sketch": 53,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "-z_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Exit Module Lug Right",
+      "suppressed": false,
+      "param_names": [
+        "d83"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-18 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [438.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0 - lug_l",
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [462.0, 41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [462.0, 45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0 + lug_l",
+              "y": "1*(w_o + lug_t)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [438.0, 45.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 56,
+      "name": "Exit Module Lug Right",
+      "suppressed": false,
+      "param_names": [
+        "d84"
+      ],
+      "type": "extrude",
+      "sketch": 55,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "16 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Exit Module Lug Hole Right 1",
+      "suppressed": false,
+      "param_names": [
+        "d85",
+        "d86"
+      ],
+      "face_names": [
+        "F56:side:l3"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [444.0, 45.0, -13.0],
+      "at": [
+        "x_e0 - lug_l/2",
+        "1*(w_o + lug_t)",
+        "-13 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 58,
+      "name": "Exit Module Lug Hole Right 2",
+      "suppressed": false,
+      "param_names": [
+        "d87",
+        "d88"
+      ],
+      "face_names": [
+        "F56:side:l3"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [444.0, 45.0, -7.0],
+      "at": [
+        "x_e0 - lug_l/2",
+        "1*(w_o + lug_t)",
+        "-7 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 59,
+      "name": "Exit Module Lug Left",
+      "suppressed": false,
+      "param_names": [
+        "d89"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-18 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [438.0, -45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0 - lug_l",
+              "y": "-1*(w_o + lug_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [462.0, -45.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [462.0, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_e0 + lug_l",
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [438.0, -41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 60,
+      "name": "Exit Module Lug Left",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "type": "extrude",
+      "sketch": 59,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "16 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Exit Module Lug Hole Left 1",
+      "suppressed": false,
+      "param_names": [
+        "d91",
+        "d92"
+      ],
+      "face_names": [
+        "F60:side:l1"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [444.0, -45.0, -13.0],
+      "at": [
+        "x_e0 - lug_l/2",
+        "-1*(w_o + lug_t)",
+        "-13 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 62,
+      "name": "Exit Module Lug Hole Left 2",
+      "suppressed": false,
+      "param_names": [
+        "d93",
+        "d94"
+      ],
+      "face_names": [
+        "F60:side:l1"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [444.0, -45.0, -7.0],
+      "at": [
+        "x_e0 - lug_l/2",
+        "-1*(w_o + lug_t)",
+        "-7 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "lug_t",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 63,
+      "name": "Idler Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d95"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_r - sh_d/2 - sl_c"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [556.8, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - i_tr - sh_d/2 - sl_c",
+              "y": "1*(w_in)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [573.2, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [573.2, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 + i_tr + sh_d/2 + sl_c",
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [556.8, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 64,
+      "name": "Idler Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d96"
+      ],
+      "type": "extrude",
+      "sketch": 63,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "sh_d + 2*sl_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Tension Boss Right",
+      "suppressed": false,
+      "param_names": [
+        "d97"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_r - 6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [549.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - 16 mm",
+              "y": "1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [555.5, 41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [555.5, 49.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - i_tr - sh_d/2 - 1.5 mm",
+              "y": "1*(w_o + 8 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [549.0, 49.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 66,
+      "name": "Tension Boss Right",
+      "suppressed": false,
+      "param_names": [
+        "d98"
+      ],
+      "type": "extrude",
+      "sketch": 65,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "12 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Tension Insert Hole Right",
+      "suppressed": false,
+      "param_names": [
+        "d99",
+        "d100"
+      ],
+      "face_names": [
+        "F66:side:l4"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [549.0, 44.0, -15.0],
+      "at": [
+        "x_i0 - 16 mm",
+        "1*(w_o + 3 mm)",
+        "z_r"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "16 mm - i_tr - sh_d/2 - 1.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 68,
+      "name": "End Chute Insert Hole Right",
+      "suppressed": false,
+      "param_names": [
+        "d101",
+        "d102"
+      ],
+      "face_names": [
+        "F52:side:l2"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [582.0, 37.0, -24.0],
+      "at": [
+        "x_w1",
+        "1*(w_in + wt/2)",
+        "z_r - 9 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 3 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 69,
+      "name": "Idler Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d103"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_r - sh_d/2 - sl_c"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [556.8, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - i_tr - sh_d/2 - sl_c",
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [573.2, -41.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [573.2, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 + i_tr + sh_d/2 + sl_c",
+              "y": "-1*(w_in)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [556.8, -33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 70,
+      "name": "Idler Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d104"
+      ],
+      "type": "extrude",
+      "sketch": 69,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "sh_d + 2*sl_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Tension Boss Left",
+      "suppressed": false,
+      "param_names": [
+        "d105"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_r - 6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [549.0, -49.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - 16 mm",
+              "y": "-1*(w_o + 8 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [555.5, -49.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [555.5, -41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_i0 - i_tr - sh_d/2 - 1.5 mm",
+              "y": "-1*(w_o)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [549.0, -41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 72,
+      "name": "Tension Boss Left",
+      "suppressed": false,
+      "param_names": [
+        "d106"
+      ],
+      "type": "extrude",
+      "sketch": 71,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "12 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Exit Module"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Tension Insert Hole Left",
+      "suppressed": false,
+      "param_names": [
+        "d107",
+        "d108"
+      ],
+      "face_names": [
+        "F72:side:l4"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [549.0, -44.0, -15.0],
+      "at": [
+        "x_i0 - 16 mm",
+        "-1*(w_o + 3 mm)",
+        "z_r"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "16 mm - i_tr - sh_d/2 - 1.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 74,
+      "name": "End Chute Insert Hole Left",
+      "suppressed": false,
+      "param_names": [
+        "d109",
+        "d110"
+      ],
+      "face_names": [
+        "F54:side:l2"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [582.0, -37.0, -24.0],
+      "at": [
+        "x_w1",
+        "-1*(w_in + wt/2)",
+        "z_r - 9 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 3 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 75,
+      "name": "Side Chute Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d111",
+        "d112"
+      ],
+      "face_names": [
+        "F54:side:l1"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [480.0, -41.0, -20.0],
+      "at": [
+        "x_e0 + 30 mm",
+        "-w_o",
+        "-20 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 76,
+      "name": "Side Chute Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d113",
+        "d114"
+      ],
+      "face_names": [
+        "F54:side:l1"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [522.0, -41.0, -20.0],
+      "at": [
+        "x_e0 + 72 mm",
+        "-w_o",
+        "-20 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 77,
+      "name": "Bracket Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d115",
+        "d116"
+      ],
+      "face_names": [
+        "F52:top"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [473.0, 37.0, 6.0],
+      "at": [
+        "x_pv0 + 8 mm",
+        "w_in + wt/2",
+        "f_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 78,
+      "name": "Bracket Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d117",
+        "d118"
+      ],
+      "face_names": [
+        "F52:top"
+      ],
+      "participants": [
+        "Exit Module"
+      ],
+      "type": "hole",
+      "position": [491.0, 37.0, 6.0],
+      "at": [
+        "x_pv0 + 26 mm",
+        "w_in + wt/2",
+        "f_h"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 79,
+      "name": "Idler Roller Taper Left",
+      "suppressed": false,
+      "body_names": [
+        "Idler Roller"
+      ],
+      "requested_body_names": [
+        "Idler Roller"
+      ],
+      "param_names": [
+        "d119",
+        "d120",
+        "d121"
+      ],
+      "type": "cone",
+      "base": [
+        "x_i0",
+        "-rl/2",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(rd - 2*crown) / 2",
+      "top_radius": "(rd) / 2",
+      "height": "rl/2",
+      "operation": "new_body"
+    },
+    {
+      "id": 80,
+      "name": "Idler Roller Taper Right",
+      "suppressed": false,
+      "param_names": [
+        "d122",
+        "d123",
+        "d124"
+      ],
+      "participants": [
+        "Idler Roller"
+      ],
+      "type": "cone",
+      "base": [
+        "x_i0",
+        "0 mm",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(rd) / 2",
+      "top_radius": "(rd - 2*crown) / 2",
+      "height": "rl/2",
+      "operation": "join"
+    },
+    {
+      "id": 81,
+      "name": "Idler Roller Bearing Seat Right",
+      "suppressed": false,
+      "param_names": [
+        "d125",
+        "d126"
+      ],
+      "participants": [
+        "Idler Roller"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_i0",
+        "1*(rl/2)",
+        "z_r"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(brg_od + brg_c) / 2",
+      "height": "brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 82,
+      "name": "Idler Roller Bearing Seat Left",
+      "suppressed": false,
+      "param_names": [
+        "d127",
+        "d128"
+      ],
+      "participants": [
+        "Idler Roller"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_i0",
+        "-1*(rl/2)",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(brg_od + brg_c) / 2",
+      "height": "brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 83,
+      "name": "Idler Roller Bore",
+      "suppressed": false,
+      "param_names": [
+        "d129",
+        "d130"
+      ],
+      "participants": [
+        "Idler Roller"
+      ],
+      "type": "cylinder",
+      "base": [
+        "x_i0",
+        "-rl/2 + brg_w",
+        "z_r"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(sh_d + 2 mm) / 2",
+      "height": "rl - 2*brg_w",
+      "operation": "cut"
+    },
+    {
+      "id": 84,
+      "name": "Side Chute Floor",
+      "suppressed": false,
+      "param_names": [
+        "d131"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "x_e0 + 14 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-121.0, -36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-121.0, -39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s - ch_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-45.0, -5.75],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 4 mm",
+              "y": "-1 mm - ch_t - 4 mm*ch_s/80 mm"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-45.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 4 mm"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-41.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 85,
+      "name": "Side Chute Floor",
+      "suppressed": false,
+      "body_names": [
+        "Side Chute"
+      ],
+      "requested_body_names": [
+        "Side Chute"
+      ],
+      "param_names": [
+        "d132"
+      ],
+      "type": "extrude",
+      "sketch": 84,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "x_e0 + 88 mm - (x_e0 + 14 mm)",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 86,
+      "name": "Side Chute Wall 1",
+      "suppressed": false,
+      "param_names": [
+        "d133"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "x_e0 + 14 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-41.0, 19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o",
+              "y": "-1 mm + ch_wh"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-121.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s + ch_wh"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-121.0, -36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 87,
+      "name": "Side Chute Wall 1",
+      "suppressed": false,
+      "param_names": [
+        "d134"
+      ],
+      "type": "extrude",
+      "sketch": 86,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Side Chute"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Side Chute Wall 2",
+      "suppressed": false,
+      "param_names": [
+        "d135"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "x_e0 + 88 mm - ch_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-41.0, -1.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-41.0, 19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o",
+              "y": "-1 mm + ch_wh"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-121.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s + ch_wh"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-121.0, -36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-w_o - 80 mm",
+              "y": "-1 mm - ch_s"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 89,
+      "name": "Side Chute Wall 2",
+      "suppressed": false,
+      "param_names": [
+        "d136"
+      ],
+      "type": "extrude",
+      "sketch": 88,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Side Chute"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Side Chute Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d137",
+        "d138"
+      ],
+      "face_names": [
+        "F85:side:l4"
+      ],
+      "participants": [
+        "Side Chute"
+      ],
+      "type": "hole",
+      "position": [480.0, -45.0, -20.0],
+      "at": [
+        "x_e0 + 30 mm",
+        "-w_o - 4 mm",
+        "-20 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 91,
+      "name": "Side Chute Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d139",
+        "d140"
+      ],
+      "face_names": [
+        "F85:side:l4"
+      ],
+      "participants": [
+        "Side Chute"
+      ],
+      "type": "hole",
+      "position": [522.0, -45.0, -20.0],
+      "at": [
+        "x_e0 + 72 mm",
+        "-w_o - 4 mm",
+        "-20 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 92,
+      "name": "End Chute Floor",
+      "suppressed": false,
+      "param_names": [
+        "d141"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-w_o"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [591.0, 3.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [671.0, 36.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "3 mm + ch_s - 2 mm"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [671.0, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "3 mm + ch_s - 2 mm + ch_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [591.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm",
+              "y": "3 mm + ch_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 93,
+      "name": "End Chute Floor",
+      "suppressed": false,
+      "body_names": [
+        "End Chute"
+      ],
+      "requested_body_names": [
+        "End Chute"
+      ],
+      "param_names": [
+        "d142"
+      ],
+      "type": "extrude",
+      "sketch": 92,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*w_o",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 94,
+      "name": "End Chute Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d143"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "w_in + wt/2 - 2 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [582.0, 35.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [582.0, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [591.0, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [671.0, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "-17 mm + ch_s - 2 mm"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [671.0, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "3 mm + ch_s - 2 mm + ch_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [591.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm",
+              "y": "3 mm + ch_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [591.0, 35.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 7,
+          "p": 7
+        }
+      }
+    },
+    {
+      "id": 95,
+      "name": "End Chute Wall Right",
+      "suppressed": false,
+      "param_names": [
+        "d144"
+      ],
+      "type": "extrude",
+      "sketch": 94,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "w_o - (w_in + wt/2 - 2 mm)",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "End Chute"
+      ]
+    },
+    {
+      "id": 96,
+      "name": "End Chute Hole Right",
+      "suppressed": false,
+      "param_names": [
+        "d145",
+        "d146"
+      ],
+      "face_names": [
+        "F95:side:l6"
+      ],
+      "participants": [
+        "End Chute"
+      ],
+      "type": "hole",
+      "position": [591.0, 37.0, -24.0],
+      "at": [
+        "x_w1 + 9 mm",
+        "1*(w_in + wt/2)",
+        "z_r - 9 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "9 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 97,
+      "name": "End Chute Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d147"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-w_o"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [582.0, 35.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [582.0, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [591.0, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [671.0, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "-17 mm + ch_s - 2 mm"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [671.0, 39.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm + 80 mm",
+              "y": "3 mm + ch_s - 2 mm + ch_t"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [591.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm",
+              "y": "3 mm + ch_t"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [591.0, 35.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_w1 + 9 mm"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 7,
+          "p": 7
+        }
+      }
+    },
+    {
+      "id": 98,
+      "name": "End Chute Wall Left",
+      "suppressed": false,
+      "param_names": [
+        "d148"
+      ],
+      "type": "extrude",
+      "sketch": 97,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "w_o - (w_in + wt/2 - 2 mm)",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "End Chute"
+      ]
+    },
+    {
+      "id": 99,
+      "name": "End Chute Hole Left",
+      "suppressed": false,
+      "param_names": [
+        "d149",
+        "d150"
+      ],
+      "face_names": [
+        "F98:side:l6"
+      ],
+      "participants": [
+        "End Chute"
+      ],
+      "type": "hole",
+      "position": [591.0, -37.0, -24.0],
+      "at": [
+        "x_w1 + 9 mm",
+        "-1*(w_in + wt/2)",
+        "z_r - 9 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "9 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 100,
+      "name": "Bracket Foot",
+      "suppressed": false,
+      "param_names": [
+        "d151"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [469.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + 4 mm",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [495.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [495.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + 30 mm",
+              "y": "w_o"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [469.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 101,
+      "name": "Bracket Foot",
+      "suppressed": false,
+      "body_names": [
+        "Servo Bracket"
+      ],
+      "requested_body_names": [
+        "Servo Bracket"
+      ],
+      "param_names": [
+        "d152"
+      ],
+      "type": "extrude",
+      "sketch": 100,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 102,
+      "name": "Bracket Post",
+      "suppressed": false,
+      "param_names": [
+        "d153"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [477.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + 12 mm",
+              "y": "w_in"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [487.0, 33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [487.0, 41.0],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + 22 mm",
+              "y": "w_o"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [477.0, 41.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 103,
+      "name": "Bracket Post",
+      "suppressed": false,
+      "param_names": [
+        "d154"
+      ],
+      "type": "extrude",
+      "sketch": 102,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_tab - sb_t - f_h - 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Servo Bracket"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Bracket Plate",
+      "suppressed": false,
+      "param_names": [
+        "d155"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_tab - sb_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [453.0, 5.6],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 - 12 mm",
+              "y": "y_pv - sv_hx1 - 4.5 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [487.0, 5.6],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [487.0, 62.4],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + 22 mm",
+              "y": "y_pv + sv_hx0 + 4.5 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [453.0, 62.4],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 105,
+      "name": "Bracket Plate",
+      "suppressed": false,
+      "param_names": [
+        "d156"
+      ],
+      "type": "extrude",
+      "sketch": 104,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "sb_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Servo Bracket"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Bracket Servo Opening",
+      "suppressed": false,
+      "param_names": [
+        "d157"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z_tab - sb_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [454.75, 13.749999999999998],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 - sv_w/2 - sv_c",
+              "y": "y_pv - (sv_hx1 - (sv_hx0 + sv_hx1 - sv_l)/2) - sv_c"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [475.25, 13.749999999999998],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [475.25, 54.25],
+            "fixed": true,
+            "exprs": {
+              "x": "x_pv0 + sv_w/2 + sv_c",
+              "y": "y_pv + sv_hx0 - (sv_hx0 + sv_hx1 - sv_l)/2 + sv_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [454.75, 54.25],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 107,
+      "name": "Bracket Servo Opening",
+      "suppressed": false,
+      "param_names": [
+        "d158"
+      ],
+      "type": "extrude",
+      "sketch": 106,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "sb_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Servo Bracket"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Bracket Tab Insert Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d159",
+        "d160"
+      ],
+      "face_names": [
+        "F105:top"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [459.9, 10.1, 41.0],
+      "at": [
+        "x_pv0 - sv_hy/2",
+        "y_pv - sv_hx1",
+        "z_tab"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 109,
+      "name": "Bracket Tab Insert Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d161",
+        "d162"
+      ],
+      "face_names": [
+        "F105:top"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [470.1, 10.1, 41.0],
+      "at": [
+        "x_pv0 + sv_hy/2",
+        "y_pv - sv_hx1",
+        "z_tab"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 110,
+      "name": "Bracket Tab Insert Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d163",
+        "d164"
+      ],
+      "face_names": [
+        "F105:top"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [459.9, 57.9, 41.0],
+      "at": [
+        "x_pv0 - sv_hy/2",
+        "y_pv + sv_hx0",
+        "z_tab"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 111,
+      "name": "Bracket Tab Insert Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d165",
+        "d166"
+      ],
+      "face_names": [
+        "F105:top"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [470.1, 57.9, 41.0],
+      "at": [
+        "x_pv0 + sv_hy/2",
+        "y_pv + sv_hx0",
+        "z_tab"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_len + 0.8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 112,
+      "name": "Bracket Foot Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d167",
+        "d168"
+      ],
+      "face_names": [
+        "F101:top#[F101:side:l4,F103:side:l4]"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [473.0, 37.0, 10.0],
+      "at": [
+        "x_pv0 + 8 mm",
+        "w_in + wt/2",
+        "f_h + 4 mm"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 113,
+      "name": "Bracket Foot Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d169",
+        "d170"
+      ],
+      "face_names": [
+        "F101:top#[F101:side:l2,F103:side:l2]"
+      ],
+      "participants": [
+        "Servo Bracket"
+      ],
+      "type": "hole",
+      "position": [491.0, 37.0, 10.0],
+      "at": [
+        "x_pv0 + 26 mm",
+        "w_in + wt/2",
+        "f_h + 4 mm"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "4 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 114,
+      "name": "Paddle Hub",
+      "suppressed": false,
+      "body_names": [
+        "Paddle"
+      ],
+      "requested_body_names": [
+        "Paddle"
+      ],
+      "param_names": [
+        "d171",
+        "d172"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "z_hb"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(hub_d) / 2",
+      "height": "hub_t",
+      "operation": "new_body"
+    },
+    {
+      "id": 115,
+      "name": "Paddle Blade",
+      "suppressed": false,
+      "param_names": [
+        "d173"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "p_z0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [4.0, -1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "hub_d/2 - 2 mm",
+              "y": "-p_t/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [70.0, -1.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [70.0, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "l_p",
+              "y": "p_t/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [4.0, 1.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 116,
+      "name": "Paddle Blade",
+      "suppressed": false,
+      "param_names": [
+        "d174"
+      ],
+      "type": "extrude",
+      "sketch": 115,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "z_hb + hub_t - p_z0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Paddle"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Paddle Spline Socket",
+      "suppressed": false,
+      "param_names": [
+        "d175",
+        "d176"
+      ],
+      "face_names": [
+        "F114:top"
+      ],
+      "participants": [
+        "Paddle"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 31.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_hb + hub_t"
+      ],
+      "direction": [-0.0, 2.731900028208709e-16, -1.0],
+      "diameter": "spl_d + 2*spl_c",
+      "depth": "sock_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 118,
+      "name": "Paddle Horn Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d177",
+        "d178",
+        "d179",
+        "d180"
+      ],
+      "face_names": [
+        "F114:bottom"
+      ],
+      "participants": [
+        "Paddle"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 23.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "z_hb"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "clear_d",
+      "depth": "hub_t - sock_dp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.5 mm",
+        "cb_depth": "head_h"
+      }
+    },
+    {
+      "id": 119,
+      "name": "Paddle to its swing",
+      "suppressed": false,
+      "param_names": [
+        "d181",
+        "d182",
+        "d183",
+        "d184"
+      ],
+      "type": "move",
+      "bodies": [
+        "Paddle"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 0.0, -1.0],
+      "origin": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "angle": "swing*sw_max"
+    },
+    {
+      "id": 120,
+      "name": "Paddle to its pivot",
+      "suppressed": false,
+      "param_names": [
+        "d185",
+        "d186",
+        "d187"
+      ],
+      "type": "move",
+      "bodies": [
+        "Paddle"
+      ],
+      "translate": [
+        "x_pv0 + (n_s - 3)*ls",
+        "y_pv",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Gate Bridge",
+      "suppressed": false,
+      "param_names": [
+        "d188"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "g_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -45.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-(w_o + 4 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -45.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 45.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "w_o + 4 mm + gate_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 45.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 122,
+      "name": "Gate Bridge",
+      "suppressed": false,
+      "body_names": [
+        "Sensor Gate"
+      ],
+      "requested_body_names": [
+        "Sensor Gate"
+      ],
+      "param_names": [
+        "d189"
+      ],
+      "type": "extrude",
+      "sketch": 121,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "6 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 123,
+      "name": "Gate Upright Right",
+      "suppressed": false,
+      "param_names": [
+        "d190"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 45.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "1*(w_o + 4 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 45.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 124,
+      "name": "Gate Upright Right",
+      "suppressed": false,
+      "param_names": [
+        "d191"
+      ],
+      "type": "extrude",
+      "sketch": 123,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "g_h - f_h - 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 125,
+      "name": "Gate Top Right",
+      "suppressed": false,
+      "param_names": [
+        "d192"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 48.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "1*(w_o + 7 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 48.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 126,
+      "name": "Gate Top Right",
+      "suppressed": false,
+      "param_names": [
+        "d193"
+      ],
+      "type": "extrude",
+      "sketch": 125,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 127,
+      "name": "Gate Inner Cheek Right",
+      "suppressed": false,
+      "param_names": [
+        "d194"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h - 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 32.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "1*(w_in - gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 32.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 128,
+      "name": "Gate Inner Cheek Right",
+      "suppressed": false,
+      "param_names": [
+        "d195"
+      ],
+      "type": "extrude",
+      "sketch": 127,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Gate Outer Cheek Right",
+      "suppressed": false,
+      "param_names": [
+        "d196"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, 41.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "1*(w_o + gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, 41.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 48.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "1*(w_o + 7 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 48.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 130,
+      "name": "Gate Outer Cheek Right",
+      "suppressed": false,
+      "param_names": [
+        "d197"
+      ],
+      "type": "extrude",
+      "sketch": 129,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 131,
+      "name": "Gate Sensor Pocket Right",
+      "suppressed": false,
+      "param_names": [
+        "d198"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, 30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, 30.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, 38.900000000000006],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "1*(w_in - 2 mm - gate_c + bb_w + 0.2 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, 38.900000000000006],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 132,
+      "name": "Gate Sensor Pocket Right",
+      "suppressed": false,
+      "param_names": [
+        "d199"
+      ],
+      "type": "extrude",
+      "sketch": 131,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bb_h + 0.2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 133,
+      "name": "Gate Set Screw Insert Right",
+      "suppressed": false,
+      "param_names": [
+        "d200",
+        "d201"
+      ],
+      "face_names": [
+        "F126:side:l3"
+      ],
+      "participants": [
+        "Sensor Gate"
+      ],
+      "type": "hole",
+      "position": [225.0, 48.3, 2.5],
+      "at": [
+        "x_g0",
+        "1*(w_o + 7 mm + gate_c)",
+        "f_h/2 - 0.5 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "7 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 134,
+      "name": "Gate Upright Left",
+      "suppressed": false,
+      "param_names": [
+        "d202"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -45.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-1*(w_o + 4 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -45.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "-1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, -30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 135,
+      "name": "Gate Upright Left",
+      "suppressed": false,
+      "param_names": [
+        "d203"
+      ],
+      "type": "extrude",
+      "sketch": 134,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "g_h - f_h - 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 136,
+      "name": "Gate Top Left",
+      "suppressed": false,
+      "param_names": [
+        "d204"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -48.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-1*(w_o + 7 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -48.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "-1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, -30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 137,
+      "name": "Gate Top Left",
+      "suppressed": false,
+      "param_names": [
+        "d205"
+      ],
+      "type": "extrude",
+      "sketch": 136,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 138,
+      "name": "Gate Inner Cheek Left",
+      "suppressed": false,
+      "param_names": [
+        "d206"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h - 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -32.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-1*(w_in - gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -32.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "-1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, -30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 139,
+      "name": "Gate Inner Cheek Left",
+      "suppressed": false,
+      "param_names": [
+        "d207"
+      ],
+      "type": "extrude",
+      "sketch": 138,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "Gate Outer Cheek Left",
+      "suppressed": false,
+      "param_names": [
+        "d208"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -48.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-1*(w_o + 7 mm + gate_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -48.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, -41.3],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "-1*(w_o + gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, -41.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 141,
+      "name": "Gate Outer Cheek Left",
+      "suppressed": false,
+      "param_names": [
+        "d209"
+      ],
+      "type": "extrude",
+      "sketch": 140,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "f_h + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Gate Sensor Pocket Left",
+      "suppressed": false,
+      "param_names": [
+        "d210"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "f_h + 4 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [215.0, -38.900000000000006],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 - g_w/2",
+              "y": "-1*(w_in - 2 mm - gate_c + bb_w + 0.2 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [235.0, -38.900000000000006],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [235.0, -30.7],
+            "fixed": true,
+            "exprs": {
+              "x": "x_g0 + g_w/2",
+              "y": "-1*(w_in - 2 mm - gate_c)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [215.0, -30.7],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 143,
+      "name": "Gate Sensor Pocket Left",
+      "suppressed": false,
+      "param_names": [
+        "d211"
+      ],
+      "type": "extrude",
+      "sketch": 142,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bb_h + 0.2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Sensor Gate"
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Gate Set Screw Insert Left",
+      "suppressed": false,
+      "param_names": [
+        "d212",
+        "d213"
+      ],
+      "face_names": [
+        "F137:side:l1"
+      ],
+      "participants": [
+        "Sensor Gate"
+      ],
+      "type": "hole",
+      "position": [225.0, -48.3, 2.5],
+      "at": [
+        "x_g0",
+        "-1*(w_o + 7 mm + gate_c)",
+        "f_h/2 - 0.5 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "7 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 145,
+      "name": "Exit parts to the last section",
+      "suppressed": false,
+      "param_names": [
+        "d214",
+        "d215",
+        "d216"
+      ],
+      "type": "move",
+      "bodies": [
+        "Exit Module",
+        "Side Chute",
+        "End Chute",
+        "Servo Bracket"
+      ],
+      "translate": [
+        "(n_s - 3)*ls",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Idler Roller to its slot position",
+      "suppressed": false,
+      "param_names": [
+        "d217",
+        "d218",
+        "d219"
+      ],
+      "type": "move",
+      "bodies": [
+        "Idler Roller"
+      ],
+      "translate": [
+        "x_i - x_i0",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 147,
+      "name": "Sensor Gate to g_pos",
+      "suppressed": false,
+      "param_names": [
+        "d220",
+        "d221",
+        "d222"
+      ],
+      "type": "move",
+      "bodies": [
+        "Sensor Gate"
+      ],
+      "translate": [
+        "x_g - x_g0",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 148,
+  "next_component_color_index": 0,
+  "favorites": [
+    "g_pos",
+    "n_s",
+    "swing",
+    "tens"
+  ],
+  "print_faces": {
+    "Bed Section 1": {
+      "body": "Bed Section 1",
+      "origin_feature": 33,
+      "name": "F33:start",
+      "point": [157.61725001475176, -45.61725001475176, -40.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Drive Module": {
+      "body": "Drive Module",
+      "origin_feature": 2,
+      "name": "F2:start",
+      "point": [27.82291169558907, -52.82291169558907, -40.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Drive Roller": {
+      "body": "Drive Roller",
+      "origin_feature": 26,
+      "name": "F26:bottom",
+      "point": [-7.443293680149129, -32.0, -37.55670631985087],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "End Chute": {
+      "body": "End Chute",
+      "origin_feature": 93,
+      "name": "F93:start",
+      "point": [679.2497668388149, -41.0, 27.249766838814885],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Exit Module": {
+      "body": "Exit Module",
+      "origin_feature": 52,
+      "name": "F52:start",
+      "point": [588.7332111211928, -35.73321112119278, -40.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Idler Roller": {
+      "body": "Idler Roller",
+      "origin_feature": 79,
+      "name": "F79:bottom",
+      "point": [587.5567063198508, -32.0, -37.55670631985087],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Paddle": {
+      "body": "Paddle",
+      "origin_feature": 114,
+      "name": "F114:top",
+      "point": [13.004552297362046, -13.004552297362046, 30.999999999999996],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Sensor Gate": {
+      "body": "Sensor Gate",
+      "origin_feature": 122,
+      "name": "F122:side:l4",
+      "point": [215.0, 45.3, 40.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Servo Bracket": {
+      "body": "Servo Bracket",
+      "origin_feature": 105,
+      "name": "F105:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 41.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 104,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Side Chute": {
+      "body": "Side Chute",
+      "origin_feature": 85,
+      "name": "F85:start",
+      "point": [464.0, -27.604658442894085, -61.895341557105915],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
