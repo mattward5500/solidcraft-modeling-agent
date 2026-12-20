@@ -785,7 +785,7 @@ Landscape handheld game console with a lofted bean-shaped two-part shell, D-pad 
 
 - **Teaches:** Lofting a grip-lobed handheld from parameter-driven cross sections, hollowing it with a second inset loft, and splitting it on a parting plane.
 - **Use for:** electronics-enclosure, freeform-product-shell
-- **Parameters:** `half_w`, `x_mid`, `x_lobe`, `x_side`, `tip_ry`, `tip_rz`, `face_z`, `top_c`, `bot_c`, `bot_lobe`, `back_c`, `back_lobe`, `r_face`, `wall`, `ctl_x`, `ctl_y`, `scr_y`, `bez_w`, `bez_h`, `bez_d`, `dwell_d`, `ring_d`, `dpad_s`, `dpad_w`, `ab_pitch`, `ab_d`, `clear`, `spk_y`, `spk_pitch`, `spk_d`, `ss_x`, `ss_y`, `ss_d`, `sh_x`
+- **Parameters:** `half_w`, `x_mid`, `x_lobe`, `x_side`, `tip_r`, `face_z`, `top_c`, `bot_c`, `bot_lobe`, `back_c`, `back_lobe`, `r_face`, `wall`, `ctl_x`, `ctl_y`, `scr_y`, `bez_w`, `bez_h`, `bez_d`, `dwell_d`, `ring_d`, `dpad_s`, `dpad_w`, `ab_pitch`, `ab_d`, `clear`, `spk_y`, `spk_pitch`, `spk_d`, `ss_x`, `ss_y`, `ss_d`, `sh_x`
 - **SolidCraft features:** loft, split_body, extrude, cylinder, box, combine, standard parts, exploded view
 - **Related:** lofted-freeform-shell, handheld-drawing-toy, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
