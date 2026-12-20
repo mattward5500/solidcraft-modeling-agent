@@ -821,6 +821,75 @@
       ]
     },
     {
+      "id": "clevis-with-captive-printed-pin",
+      "name": "Clevis with captive printed pin",
+      "summary": "A printed clevis on a host plate, a link between its cheeks, and a printed snap pin with a head, a split tip and two barbs that spring out past the far cheek, so the pin is held in but can be squeezed and pushed out to replace it.",
+      "teaches": "Pin insertion, retention and pivot clearance as separate, driven numbers: a split pin whose prong bend while the barbs pass the holes, its strain, and the barbs' hold on the far cheek are all derived parameters; the split's width follows the bend; the eye sits swing_c over the base so the link turns through 180 deg; and the pin prints on its side on a flat so its length is in the layers.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "replacement-part",
+        "hinged-box",
+        "test-fixture"
+      ],
+      "take_from_it": "Copy the split snap pin (revolved head and shank, a flat to print on, a split from the near cheek's inner face to the tip, barbs on a sketch extruded across the split) with insert_deflection, slot_w, insert_strain_pct and engagement as derived parameters, and the eye height zp = base + eye_r + gap so the link clears the base at every angle.",
+      "related": [
+        "snap-fit-latch",
+        "hinged-box-with-latch",
+        "fit-test-coupon",
+        "screw-and-insert-bosses"
+      ],
+      "tags": [
+        "clevis",
+        "pin joint",
+        "pivot",
+        "snap pin",
+        "split pin",
+        "barb",
+        "captive pin",
+        "replaceable pin",
+        "printed pin",
+        "joinery",
+        "print orientation",
+        "heat-set insert"
+      ],
+      "interfaces": [
+        "printed snap pin through a clevis and link",
+        "link turning on the pin",
+        "clevis base screwed to a host part with M3 into inserts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.revolve about world X",
+        "solid.extrude symmetric join (barbs across the split)",
+        "solid.extrude cut (print flat, split)",
+        "solid.cylinder join and cut along X",
+        "solid.move about an axis with an angle expression",
+        "derived check parameters",
+        "body.print_face on a flat",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/clevis-with-captive-printed-pin",
+      "parameters": [
+        "pin_d",
+        "pin_c",
+        "tongue_t",
+        "side_c",
+        "cheek_t",
+        "barb_h",
+        "barb_w",
+        "lead_a",
+        "pin_play",
+        "pin_flat",
+        "link_l",
+        "swing",
+        "pin_out"
+      ]
+    },
+    {
       "id": "compact-bench-scale",
       "name": "Compact bench scale",
       "summary": "A compact bench scale in four printed parts around a bar load cell: a base with a shell wall, a pedestal for the cell's fixed end, four overload stop posts and a pocket for the electronics tray; a floating platform with a boss on the cell's free end; a tray for an Adafruit NAU7802 board; the 20 kg Adafruit bar load cell and the NAU7802 are reference bodies.",
