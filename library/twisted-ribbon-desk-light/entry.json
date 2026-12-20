@@ -1,0 +1,583 @@
+{
+  "id": "twisted-ribbon-desk-light",
+  "name": "Twisted ribbon desk light",
+  "summary": "A desk light whose arm is one ribbon: lofted through twelve elliptical sections that change width and thickness, it rises from a printed base, bends over on a 90 deg arc and runs out as a head that twists along its length; under the head a helical T-slot holds a 10 mm LED strip and a printed translucent diffuser that screws out of the tip, and a wire bore runs up inside the riser and bend.",
+  "teaches": "Bending, tapering and twisting one body with a loft through changing sections kept square to a line-arc-line spine (the centerline option), and making a removable part follow a twisted body: sweep the slot and the part along a straight line with one twist rate, so the slot is a helicoid and the part leaves it by a screw motion that a single solid.move (turn plus slide) drives and an interference sweep can check.",
+  "use_for": [
+    "freeform-product-shell",
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Put a sliding part's channel on a straight stretch and sweep channel and part with the same twist rate, so the part comes out by a screw motion at any twist; keep the twist off the riser so the base interface never moves; route wires in an untwisted round bore along the spine; check the insertion path by stepping the screw motion with inspect.clearance and include a translate-only control that must clash.",
+  "related": [
+    "lofted-freeform-shell",
+    "desk-lamp-with-hinged-arm",
+    "ergonomic-tool-handle",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "lamp",
+    "desk light",
+    "led",
+    "led strip",
+    "neopixel",
+    "ribbon",
+    "twist",
+    "helix",
+    "helicoid",
+    "loft",
+    "centerline",
+    "spine",
+    "taper",
+    "bend",
+    "freeform",
+    "surfacing",
+    "diffuser",
+    "t-slot",
+    "screw motion",
+    "insertion path",
+    "wire bore",
+    "cable",
+    "base",
+    "tenon",
+    "heat-set insert"
+  ],
+  "interfaces": [
+    "Base to ribbon: the Back's 24 x 10 x 10 mm tenon in a 24.4 x 10.4 mm socket; two M3 x 10 from under the base into M3 x 5.7 inserts in the tenon, at x = -55, y = +-7",
+    "Diffuser: T-section (stem 10.6 x 2.3, flange 13.6 x 1.4) in the slot with 0.2 mm all round; leaves through the tip by turning twist/L_h per mm while sliding along the head",
+    "LED strip: Adafruit 2541 with its sleeve removed, 10 mm wide, on the slot's roof; its leads come up the 5 mm bore from the base and enter the slot's closed end",
+    "Cable: 6 mm hole through the socket floor, then a 5 x 5 mm groove under the base to its back edge"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.loft through sketch.ellipse sections with a centerline (line, arc, line)",
+    "solid.sweep with twist (cut and new body)",
+    "solid.sweep along a line-arc-line path (wire bore)",
+    "solid.move with axis, angle and translate (screw motion)",
+    "solid.extrude join and cut",
+    "solid.fillet",
+    "body.print_face",
+    "inspect.clearance",
+    "inspect.thickness (ball)",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "twist",
+      "default": 45,
+      "min": 0,
+      "max": 90,
+      "unit": "deg",
+      "purpose": "Head twist from the head's start to its tip.",
+      "source": "Twist test runs 0, 45 and 90"
+    },
+    {
+      "name": "dif_out",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "purpose": "Diffuser screwed out along its helical path: 0 seated, 1 clear of the tip.",
+      "source": "Checked at 11 to 21 positions per twist"
+    },
+    {
+      "name": "L_r",
+      "default": 170,
+      "min": 140,
+      "max": 200,
+      "unit": "mm",
+      "purpose": "Riser length.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "R_b",
+      "default": 50,
+      "min": 40,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Bend radius.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "L_h",
+      "default": 150,
+      "min": 120,
+      "max": 180,
+      "unit": "mm",
+      "purpose": "Head length.",
+      "source": "Proposed default: about nine 17 mm LED segments"
+    },
+    {
+      "name": "w0",
+      "default": 40,
+      "min": 36,
+      "max": 44,
+      "unit": "mm",
+      "purpose": "Width at the foot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "t0",
+      "default": 16,
+      "min": 14,
+      "max": 18,
+      "unit": "mm",
+      "purpose": "Thickness at the foot.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "w_m",
+      "default": 30,
+      "min": 28,
+      "max": 34,
+      "unit": "mm",
+      "purpose": "Width at the riser's waist.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "t_m",
+      "default": 10,
+      "min": 9,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Thickness at the waist.",
+      "source": "2 mm walls round the 5 mm bore at 9"
+    },
+    {
+      "name": "w1",
+      "default": 32,
+      "min": 30,
+      "max": 36,
+      "unit": "mm",
+      "purpose": "Width at the top of the riser.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "t1",
+      "default": 11,
+      "min": 10,
+      "max": 13,
+      "unit": "mm",
+      "purpose": "Thickness at the top of the riser.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "w2",
+      "default": 32,
+      "min": 30,
+      "max": 36,
+      "unit": "mm",
+      "purpose": "Width at the head's start.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "t2",
+      "default": 13,
+      "min": 12.5,
+      "max": 15,
+      "unit": "mm",
+      "purpose": "Thickness at the head's start.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "w3",
+      "default": 26,
+      "min": 25,
+      "max": 30,
+      "unit": "mm",
+      "purpose": "Width at the tip.",
+      "source": "Above the slot's 14 mm groove"
+    },
+    {
+      "name": "t3",
+      "default": 12,
+      "min": 12,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Thickness at the tip.",
+      "source": "Keeps 2 mm under the groove"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Back",
+      "volume_mm3": 97882.114,
+      "bbox_min": [
+        -63.0,
+        -20.0,
+        6.0
+      ],
+      "bbox_max": [
+        145.0,
+        20.0,
+        246.124
+      ],
+      "note": "Defaults (twist 45 deg). Reviewed build: the ribbon is a loft through twelve sections; its tenon box -63..-47 is hand (x_r +- 5, foot ellipse 16 thick), z 6 = base_h - ten_d."
+    },
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 247007.207,
+      "bbox_min": [
+        -80,
+        -50,
+        0
+      ],
+      "bbox_max": [
+        80,
+        50,
+        16
+      ],
+      "note": "Hand (hand.py): 160 x 100 x 16 block less 20 mm corner rounds, less the 10.4 x 24.4 x 10 socket, two 6 x 3.2 counterbores, the 3.4 mm screw holes under the socket, the 6 mm cable hole under the socket and the 25 x 5 x 5 groove, plus their shared strip."
+    },
+    {
+      "case": {},
+      "body": "Diffuser",
+      "volume_mm3": 6326.294,
+      "bbox_min": [
+        -0.7,
+        -6.769,
+        228.717
+      ],
+      "bbox_max": [
+        145.0,
+        7.316,
+        239.889
+      ],
+      "note": "Hand: profile 10.6 x 2.3 + 13.6 x 1.4 = 43.42 mm2 times 145.7 mm (a twisted straight sweep keeps its area). Box from the build (turned 45 deg at the tip)."
+    },
+    {
+      "case": {},
+      "body": "LED Strip",
+      "volume_mm3": 4350,
+      "bbox_min": [
+        -1.0,
+        -5.423,
+        231.843
+      ],
+      "bbox_max": [
+        144.0,
+        5.08,
+        241.01
+      ],
+      "note": "Hand: 10 x 3 mm envelope times 145 mm. Box from the build."
+    },
+    {
+      "case": {
+        "twist": "0 deg"
+      },
+      "body": "Back",
+      "volume_mm3": 97880.638,
+      "bbox_min": [
+        -63.0,
+        -20.0,
+        6.0
+      ],
+      "bbox_max": [
+        145.0,
+        20.0,
+        242.516
+      ],
+      "note": "No twist. Reviewed build; top of box 242.5 = z_h + t2/2 at the head's start."
+    },
+    {
+      "case": {
+        "twist": "0 deg"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 6326.294,
+      "bbox_min": [
+        -0.7,
+        -6.8,
+        231.0
+      ],
+      "bbox_max": [
+        145,
+        6.8,
+        234.7
+      ],
+      "note": "No twist: a straight prism. Hand: volume as at the defaults; box x -0.7 (x_h0 + 4.3) to 145, y +-6.8, z 236 - 5 to 236 - 1.3."
+    },
+    {
+      "case": {
+        "twist": "0 deg"
+      },
+      "body": "LED Strip",
+      "volume_mm3": 4350,
+      "bbox_min": [
+        -1,
+        -5,
+        235.1
+      ],
+      "bbox_max": [
+        144,
+        5,
+        238.1
+      ],
+      "note": "No twist. Hand: box x -1 to 144, y +-5, z 236 - 0.9 to 236 + 2.1."
+    },
+    {
+      "case": {
+        "twist": "90 deg"
+      },
+      "body": "Back",
+      "volume_mm3": 97886.451,
+      "bbox_min": [
+        -63.0,
+        -20.0,
+        6.0
+      ],
+      "bbox_max": [
+        145.0,
+        20.0,
+        249.176
+      ],
+      "note": "Twist test, after: 90 deg. Reviewed build."
+    },
+    {
+      "case": {
+        "twist": "90 deg"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 6326.294,
+      "bbox_min": [
+        -0.7,
+        -6.735,
+        228.684
+      ],
+      "bbox_max": [
+        145.0,
+        7.316,
+        242.8
+      ],
+      "note": "Twist 90 deg. Hand volume; box from the build."
+    },
+    {
+      "case": {
+        "twist": "90 deg"
+      },
+      "body": "Base",
+      "volume_mm3": 247007.207,
+      "bbox_min": [
+        -80,
+        -50,
+        0
+      ],
+      "bbox_max": [
+        80,
+        50,
+        16
+      ],
+      "note": "Twist 90 deg: the base is unchanged. Hand, as at the defaults."
+    },
+    {
+      "case": {
+        "dif_out": "1"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 6326.294,
+      "bbox_min": [
+        151.3,
+        -3.698,
+        228.684
+      ],
+      "bbox_max": [
+        297.0,
+        7.272,
+        242.828
+      ],
+      "note": "Diffuser screwed out 152 mm along its path (turned 45.6 deg more): clear of the tip. Hand volume and x range -0.7 + 152 to 145 + 152; y and z from the build."
+    },
+    {
+      "case": {
+        "twist": "90 deg",
+        "dif_out": "1",
+        "L_r": "200 mm",
+        "R_b": "70 mm",
+        "L_h": "180 mm",
+        "w0": "44 mm",
+        "t0": "18 mm",
+        "w_m": "34 mm",
+        "t_m": "12 mm",
+        "w1": "36 mm",
+        "t1": "13 mm",
+        "w2": "36 mm",
+        "t2": "15 mm",
+        "w3": "30 mm",
+        "t3": "14 mm"
+      },
+      "body": "Back",
+      "volume_mm3": 163534.431,
+      "bbox_min": [
+        -64.0,
+        -22.0,
+        6.0
+      ],
+      "bbox_max": [
+        195.0,
+        22.0,
+        301.155
+      ],
+      "note": "Every parameter at its maximum. Reviewed build."
+    },
+    {
+      "case": {
+        "twist": "90 deg",
+        "dif_out": "1",
+        "L_r": "200 mm",
+        "R_b": "70 mm",
+        "L_h": "180 mm",
+        "w0": "44 mm",
+        "t0": "18 mm",
+        "w_m": "34 mm",
+        "t_m": "12 mm",
+        "w1": "36 mm",
+        "t1": "13 mm",
+        "w2": "36 mm",
+        "t2": "15 mm",
+        "w3": "30 mm",
+        "t3": "14 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 7628.894,
+      "bbox_min": [
+        201.3,
+        -6.846,
+        279.282
+      ],
+      "bbox_max": [
+        377.0,
+        7.316,
+        293.316
+      ],
+      "note": "Every parameter at its maximum: 43.42 x 175.7 by hand."
+    },
+    {
+      "case": {
+        "twist": "90 deg",
+        "dif_out": "1",
+        "L_r": "200 mm",
+        "R_b": "70 mm",
+        "L_h": "180 mm",
+        "w0": "44 mm",
+        "t0": "18 mm",
+        "w_m": "34 mm",
+        "t_m": "12 mm",
+        "w1": "36 mm",
+        "t1": "13 mm",
+        "w2": "36 mm",
+        "t2": "15 mm",
+        "w3": "30 mm",
+        "t3": "14 mm"
+      },
+      "body": "LED Strip",
+      "volume_mm3": 5250,
+      "bbox_min": [
+        19.0,
+        -5.423,
+        280.92
+      ],
+      "bbox_max": [
+        194.0,
+        5.08,
+        291.423
+      ],
+      "note": "Every parameter at its maximum: 10 x 3 x 175 by hand."
+    },
+    {
+      "case": {
+        "twist": "0 deg",
+        "dif_out": "0",
+        "L_r": "140 mm",
+        "R_b": "40 mm",
+        "L_h": "120 mm",
+        "w0": "36 mm",
+        "t0": "14 mm",
+        "w_m": "28 mm",
+        "t_m": "9 mm",
+        "w1": "30 mm",
+        "t1": "10 mm",
+        "w2": "30 mm",
+        "t2": "12.5 mm",
+        "w3": "25 mm",
+        "t3": "12 mm"
+      },
+      "body": "Back",
+      "volume_mm3": 68452.913,
+      "bbox_min": [
+        -62.0,
+        -18.0,
+        6.0
+      ],
+      "bbox_max": [
+        105.0,
+        18.0,
+        202.272
+      ],
+      "note": "Every parameter at its minimum. Reviewed build."
+    },
+    {
+      "case": {
+        "twist": "0 deg",
+        "dif_out": "0",
+        "L_r": "140 mm",
+        "R_b": "40 mm",
+        "L_h": "120 mm",
+        "w0": "36 mm",
+        "t0": "14 mm",
+        "w_m": "28 mm",
+        "t_m": "9 mm",
+        "w1": "30 mm",
+        "t1": "10 mm",
+        "w2": "30 mm",
+        "t2": "12.5 mm",
+        "w3": "25 mm",
+        "t3": "12 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 5023.694,
+      "bbox_min": [
+        -10.7,
+        -6.8,
+        191
+      ],
+      "bbox_max": [
+        105,
+        6.8,
+        194.7
+      ],
+      "note": "Every parameter at its minimum, no twist: 43.42 x 115.7 by hand; box x_h0 = -55 + 40 = -15, so x -10.7 to 105; z_h = 16 + 140 + 40 = 196."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "adafruit-2541-neopixel-strip-60",
+      "quantity": 1,
+      "role": "LED strip in the slot's roof, sleeve removed, cut to 8 segments (136 mm) for the default 150 mm head"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 2,
+      "role": "Base to the ribbon's tenon, from underneath"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "In the tenon's bottom face"
+    }
+  ],
+  "sources": [
+    "LED strip: Adafruit 2541 product page (https://www.adafruit.com/product/2541): 12.5 x 4 mm in its sleeve, 10 mm wide with the casing removed, cut every 0.65 in (17 mm), 5 V, 60 mA per segment at full white; bare thickness not given, 3 mm envelope assumed",
+    "Screws and inserts: hardware inventory (M3 x 10 socket head, 5.5 mm head 3 mm tall; M3 x 5.7 insert in a 4.0 mm hole)",
+    "Socket and slot clearances 0.2 mm per side: library/fit-test-coupon range; untested on a print"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
