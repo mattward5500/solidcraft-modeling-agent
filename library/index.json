@@ -1802,6 +1802,82 @@
       ]
     },
     {
+      "id": "four-axis-desktop-robot-arm",
+      "name": "Four axis desktop robot arm",
+      "summary": "A four-axis desktop arm assembled from four library entries: the worm drive turntable as the base (J1), a NEMA 17 planetary gearbox at the shoulder (J2), a second one riding on the upper arm that drives the elbow (J3) through the GT2 belt tensioner, whose plates are the upper arm, and an HS-311 wrist roll (J4) carrying the servo parallel-jaw gripper. The arm adds a shoulder tower, hub, coupler, elbow mount, forearm with a cable duct, wrist bracket, an upper arm cover and cable clips: 55 parts in seven subassemblies.",
+      "teaches": "Building an assembly from whole library entries without copying them: each is brought in with its parameters, sketches, features and bodies renamed under a prefix, so it keeps working from its own parameters, then placed by a fixed move. Joints are moves driven by angle parameters, applied distal first about axes at their zero-pose positions, so each joint carries everything beyond it; the gear trains' internal parts turn by their ratios (planets spin about their pins and orbit with the carrier, the sun by 1 + z_r/z_s, the worm 40 times the platter) so every mesh stays true in every pose. Reach poses are checked with reference bodies for the motors and servos riding in their joint groups and a clearance check across groups.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Reuse whole entries as subassemblies by prefixing every name they define; place each with a fixed rotation and a parametric translation; drive joints with angle parameters, distal first, and turn gear internals by their ratios; carry reference envelopes for purchased motors and servos through the same moves; check every pair across joint groups at the limits and corners; keep the D-bore round section clear of a mating hub; make the joint ranges what the checks show clear and say which corner poses reach the table.",
+      "related": [
+        "worm-drive-turntable",
+        "nema17-planetary-gearbox",
+        "gt2-belt-pulley-tensioner",
+        "servo-parallel-jaw-gripper",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "robot arm",
+        "4 axis",
+        "assembly",
+        "subassemblies",
+        "joints",
+        "kinematics",
+        "reach",
+        "worm drive",
+        "planetary gearbox",
+        "gt2 belt",
+        "timing belt",
+        "nema 17",
+        "stepper",
+        "servo",
+        "hs-311",
+        "gripper",
+        "cable management",
+        "interference",
+        "exploded",
+        "fdm"
+      ],
+      "interfaces": [
+        "J1: worm-drive-turntable as its entry; the Shoulder Tower's flange on the platter by four M3 x 10 up through the platter into inserts",
+        "J2: nema17-planetary-gearbox (shoulder) on the Shoulder Tower by four M3 x 10 into inserts in its housing's motor face; its 8 mm D output stub in the Shoulder Hub's D bore (press fit, 0.05 mm), the hub on the upper arm's back plate by four M3 x 10 into inserts",
+        "Upper arm: gt2-belt-pulley-tensioner at a 84.5 mm centre distance for a 232 mm 6 mm GT2 belt (116 teeth), 20T on the shoulder axis and 40T at the elbow",
+        "J3: nema17-planetary-gearbox (elbow) on the Elbow Mount, which bolts to the upper arm's front plate; its stub drives the belt's 20T shaft through the Elbow Coupler (two D bores), so the elbow turns half the gearbox output",
+        "Forearm: D bore on the 40T driven shaft; HS-311 wrist servo through a window, tabs on four inserts",
+        "J4: Wrist Bracket on the wrist servo's spline (6.1 mm socket, horn screw); gripper palm on its ears by two M3 x 8 into inserts",
+        "Cables: two Cable Clips on the tower, a groove in the Upper Arm Cover's face, the Forearm Duct"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "whole entries brought in with every name prefixed (importer.py)",
+        "solid.move with a 3 x 3 rotation matrix and a parametric translate (placing)",
+        "solid.move about an axis by an angle expression (joints, gear internals)",
+        "solid.sweep along a straight path (Upper Arm Cover, Forearm Duct)",
+        "sketches on XY, XZ and YZ planes",
+        "sketch.arc.three_point (D bores)",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore, in imported parts",
+        "body.print_face before the moves",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/four-axis-desktop-robot-arm",
+      "parameters": [
+        "j1",
+        "j2",
+        "j3",
+        "j4"
+      ]
+    },
+    {
       "id": "gasketed-outdoor-sensor-hub",
       "name": "Gasketed outdoor sensor hub",
       "summary": "A printed sensor housing that seals its lid on a 3.53 mm silicone cord: a box with a flanged rim carrying the gasket channel, a lid located by a lip inside the cavity and screwed through ears outside the seal line, an M16 x 1.5 cable gland in one end wall, and a removable sensor tray on four floor pillars.",

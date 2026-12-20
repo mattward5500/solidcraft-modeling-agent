@@ -1,0 +1,730 @@
+{
+  "id": "four-axis-desktop-robot-arm",
+  "name": "Four axis desktop robot arm",
+  "summary": "A four-axis desktop arm assembled from four library entries: the worm drive turntable as the base (J1), a NEMA 17 planetary gearbox at the shoulder (J2), a second one riding on the upper arm that drives the elbow (J3) through the GT2 belt tensioner, whose plates are the upper arm, and an HS-311 wrist roll (J4) carrying the servo parallel-jaw gripper. The arm adds a shoulder tower, hub, coupler, elbow mount, forearm with a cable duct, wrist bracket, an upper arm cover and cable clips: 55 parts in seven subassemblies.",
+  "teaches": "Building an assembly from whole library entries without copying them: each is brought in with its parameters, sketches, features and bodies renamed under a prefix, so it keeps working from its own parameters, then placed by a fixed move. Joints are moves driven by angle parameters, applied distal first about axes at their zero-pose positions, so each joint carries everything beyond it; the gear trains' internal parts turn by their ratios (planets spin about their pins and orbit with the carrier, the sun by 1 + z_r/z_s, the worm 40 times the platter) so every mesh stays true in every pose. Reach poses are checked with reference bodies for the motors and servos riding in their joint groups and a clearance check across groups.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Reuse whole entries as subassemblies by prefixing every name they define; place each with a fixed rotation and a parametric translation; drive joints with angle parameters, distal first, and turn gear internals by their ratios; carry reference envelopes for purchased motors and servos through the same moves; check every pair across joint groups at the limits and corners; keep the D-bore round section clear of a mating hub; make the joint ranges what the checks show clear and say which corner poses reach the table.",
+  "related": [
+    "worm-drive-turntable",
+    "nema17-planetary-gearbox",
+    "gt2-belt-pulley-tensioner",
+    "servo-parallel-jaw-gripper",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "robot arm",
+    "4 axis",
+    "assembly",
+    "subassemblies",
+    "joints",
+    "kinematics",
+    "reach",
+    "worm drive",
+    "planetary gearbox",
+    "gt2 belt",
+    "timing belt",
+    "nema 17",
+    "stepper",
+    "servo",
+    "hs-311",
+    "gripper",
+    "cable management",
+    "interference",
+    "exploded",
+    "fdm"
+  ],
+  "interfaces": [
+    "J1: worm-drive-turntable as its entry; the Shoulder Tower's flange on the platter by four M3 x 10 up through the platter into inserts",
+    "J2: nema17-planetary-gearbox (shoulder) on the Shoulder Tower by four M3 x 10 into inserts in its housing's motor face; its 8 mm D output stub in the Shoulder Hub's D bore (press fit, 0.05 mm), the hub on the upper arm's back plate by four M3 x 10 into inserts",
+    "Upper arm: gt2-belt-pulley-tensioner at a 84.5 mm centre distance for a 232 mm 6 mm GT2 belt (116 teeth), 20T on the shoulder axis and 40T at the elbow",
+    "J3: nema17-planetary-gearbox (elbow) on the Elbow Mount, which bolts to the upper arm's front plate; its stub drives the belt's 20T shaft through the Elbow Coupler (two D bores), so the elbow turns half the gearbox output",
+    "Forearm: D bore on the 40T driven shaft; HS-311 wrist servo through a window, tabs on four inserts",
+    "J4: Wrist Bracket on the wrist servo's spline (6.1 mm socket, horn screw); gripper palm on its ears by two M3 x 8 into inserts",
+    "Cables: two Cable Clips on the tower, a groove in the Upper Arm Cover's face, the Forearm Duct"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "whole entries brought in with every name prefixed (importer.py)",
+    "solid.move with a 3 x 3 rotation matrix and a parametric translate (placing)",
+    "solid.move about an axis by an angle expression (joints, gear internals)",
+    "solid.sweep along a straight path (Upper Arm Cover, Forearm Duct)",
+    "sketches on XY, XZ and YZ planes",
+    "sketch.arc.three_point (D bores)",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore, in imported parts",
+    "body.print_face before the moves",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "j1",
+      "default": 0,
+      "min": -90,
+      "max": 90,
+      "unit": "deg",
+      "purpose": "Base yaw: the platter's turn about Z (the worm turns 40 times as far).",
+      "source": "Range chosen to keep the cable run from the base to the tower to a half turn either way; every angle is clear of the base"
+    },
+    {
+      "name": "j2",
+      "default": 0,
+      "min": -30,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Shoulder: the upper arm's tilt from vertical, positive forward.",
+      "source": "Reach-pose checks: clear across the range with the other joints at zero and at the grid's corners listed in the README"
+    },
+    {
+      "name": "j3",
+      "default": 0,
+      "min": -60,
+      "max": 60,
+      "unit": "deg",
+      "purpose": "Elbow: the forearm's turn from horizontal, positive down.",
+      "source": "Reach-pose checks: the Elbow Mount's foot clears the forearm to 66 deg down; 60 deg leaves margin"
+    },
+    {
+      "name": "j4",
+      "default": 0,
+      "min": -90,
+      "max": 90,
+      "unit": "deg",
+      "purpose": "Wrist roll: the gripper's turn about the forearm.",
+      "source": "HS-311 travel: Hitec gives 40 deg each side for a 400 us pulse change, ServoCity 202 deg maximum; 90 deg each side needs the wider pulse range"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Shoulder Tower",
+      "volume_mm3": 74180.843,
+      "bbox_min": [
+        -45.0,
+        -72.0,
+        56.0
+      ],
+      "bbox_max": [
+        45.0,
+        -18.0,
+        155.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Shoulder Tower: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Cable Clip 1",
+      "volume_mm3": 502.342,
+      "bbox_min": [
+        -39.0,
+        -72.0,
+        145.0
+      ],
+      "bbox_max": [
+        -22.0,
+        -66.0,
+        153.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Cable Clip 1: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Cable Clip 2",
+      "volume_mm3": 502.342,
+      "bbox_min": [
+        22.0,
+        -72.0,
+        145.0
+      ],
+      "bbox_max": [
+        39.0,
+        -66.0,
+        153.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Cable Clip 2: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Shoulder Hub",
+      "volume_mm3": 12295.321,
+      "bbox_min": [
+        -20.0,
+        -25.5,
+        95.0
+      ],
+      "bbox_max": [
+        20.0,
+        -14.5,
+        135.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Shoulder Hub: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Elbow Coupler",
+      "volume_mm3": 3595.153,
+      "bbox_min": [
+        -8.0,
+        15.0,
+        107.0
+      ],
+      "bbox_max": [
+        8.0,
+        38.5,
+        123.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Elbow Coupler: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Elbow Mount",
+      "volume_mm3": 47998.368,
+      "bbox_min": [
+        -40.0,
+        14.5,
+        75.0
+      ],
+      "bbox_max": [
+        40.0,
+        79.0,
+        175.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Elbow Mount: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Forearm",
+      "volume_mm3": 34621.142,
+      "bbox_min": [
+        -12.0,
+        4.75,
+        187.5
+      ],
+      "bbox_max": [
+        106.0,
+        36.75,
+        263.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Forearm: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Forearm Duct",
+      "volume_mm3": 2524.91,
+      "bbox_min": [
+        14.0,
+        26.5,
+        191.5
+      ],
+      "bbox_max": [
+        75.0,
+        32.5,
+        207.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Forearm Duct: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Wrist Bracket",
+      "volume_mm3": 14124.758,
+      "bbox_min": [
+        118.5,
+        -31.25,
+        211.5
+      ],
+      "bbox_max": [
+        140.5,
+        72.75,
+        231.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Wrist Bracket: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Upper Arm Cover",
+      "volume_mm3": 13930.819,
+      "bbox_min": [
+        21.232,
+        -16.5,
+        101.45
+      ],
+      "bbox_max": [
+        29.232,
+        14.5,
+        216.232
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Upper Arm Cover: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Turntable Platter",
+      "volume_mm3": 186958.995,
+      "bbox_min": [
+        -100.0,
+        -100.0,
+        50.0
+      ],
+      "bbox_max": [
+        100.0,
+        100.0,
+        56.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Turntable Platter: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Turntable Wheel",
+      "volume_mm3": 44058.835,
+      "bbox_min": [
+        -31.461,
+        -31.461,
+        22.0
+      ],
+      "bbox_max": [
+        31.461,
+        31.461,
+        52.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Turntable Wheel: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Turntable Base",
+      "volume_mm3": 180743.377,
+      "bbox_min": [
+        -85.0,
+        -85.0,
+        0.0
+      ],
+      "bbox_max": [
+        85.0,
+        109.044,
+        49.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Turntable Base: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Shoulder Ring Housing",
+      "volume_mm3": 60052.646,
+      "bbox_min": [
+        -34.25,
+        -60.0,
+        80.75
+      ],
+      "bbox_max": [
+        34.25,
+        -35.5,
+        149.25
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Shoulder Ring Housing: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Shoulder Carrier",
+      "volume_mm3": 12552.657,
+      "bbox_min": [
+        -27.5,
+        -41.0,
+        87.5
+      ],
+      "bbox_max": [
+        27.5,
+        -14.5,
+        142.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Shoulder Carrier: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Elbow Ring Housing",
+      "volume_mm3": 60052.646,
+      "bbox_min": [
+        -34.25,
+        48.5,
+        80.75
+      ],
+      "bbox_max": [
+        34.25,
+        73.0,
+        149.25
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Elbow Ring Housing: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Upper Arm Back Plate",
+      "volume_mm3": 56161.9,
+      "bbox_min": [
+        -35.098,
+        -14.5,
+        100.95
+      ],
+      "bbox_max": [
+        25.232,
+        5.5,
+        216.732
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Upper Arm Back Plate: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Upper Arm Front Plate",
+      "volume_mm3": 55956.435,
+      "bbox_min": [
+        -35.098,
+        5.5,
+        100.95
+      ],
+      "bbox_max": [
+        25.232,
+        14.5,
+        216.732
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Upper Arm Front Plate: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Upper Arm Driven Pulley",
+      "volume_mm3": 4051.308,
+      "bbox_min": [
+        -14.232,
+        -4.5,
+        185.268
+      ],
+      "bbox_max": [
+        14.232,
+        4.5,
+        213.732
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Upper Arm Driven Pulley: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Gripper Palm",
+      "volume_mm3": 41306.629,
+      "bbox_min": [
+        128.5,
+        -31.25,
+        231.5
+      ],
+      "bbox_max": [
+        162.5,
+        72.75,
+        251.0
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Gripper Palm: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {},
+      "body": "Gripper Right Jaw",
+      "volume_mm3": 3362.366,
+      "bbox_min": [
+        161.218,
+        -34.25,
+        246.0
+      ],
+      "bbox_max": [
+        208.218,
+        -4.25,
+        255.5
+      ],
+      "note": "Zero pose (upper arm up, forearm and gripper along +X). Gripper Right Jaw: its own entry's figures less the holes the arm adds, its box carried through the placing move (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "45 deg",
+        "j3": "-60 deg",
+        "j4": "90 deg"
+      },
+      "body": "Forearm",
+      "volume_mm3": 34621.142,
+      "bbox_min": [
+        4.75,
+        -164.727,
+        162.751
+      ],
+      "bbox_max": [
+        36.75,
+        -47.751,
+        264.005
+      ],
+      "note": "Reach pose: J1 -90, J2 45, J3 -60, J4 90 deg. Forearm: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "45 deg",
+        "j3": "-60 deg",
+        "j4": "90 deg"
+      },
+      "body": "Wrist Bracket",
+      "volume_mm3": 14124.758,
+      "bbox_min": [
+        10.75,
+        -203.228,
+        177.478
+      ],
+      "bbox_max": [
+        30.75,
+        -158.924,
+        282.593
+      ],
+      "note": "Reach pose: J1 -90, J2 45, J3 -60, J4 90 deg. Wrist Bracket: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "45 deg",
+        "j3": "-60 deg",
+        "j4": "90 deg"
+      },
+      "body": "Elbow Mount",
+      "volume_mm3": 47998.368,
+      "bbox_min": [
+        14.5,
+        -59.397,
+        58.431
+      ],
+      "bbox_max": [
+        79.0,
+        56.569,
+        181.468
+      ],
+      "note": "Reach pose: J1 -90, J2 45, J3 -60, J4 90 deg. Elbow Mount: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "45 deg",
+        "j3": "-60 deg",
+        "j4": "90 deg"
+      },
+      "body": "Shoulder Tower",
+      "volume_mm3": 74180.843,
+      "bbox_min": [
+        -72.0,
+        -45.0,
+        56.0
+      ],
+      "bbox_max": [
+        -18.0,
+        45.0,
+        155.0
+      ],
+      "note": "Reach pose: J1 -90, J2 45, J3 -60, J4 90 deg. Shoulder Tower: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j2": "-30 deg",
+        "j3": "60 deg",
+        "j4": "-90 deg"
+      },
+      "body": "Forearm Duct",
+      "volume_mm3": 2524.91,
+      "bbox_min": [
+        -34.126,
+        26.5,
+        143.751
+      ],
+      "bbox_max": [
+        26.702,
+        32.5,
+        188.107
+      ],
+      "note": "Fold pose: J2 -30, J3 60, J4 -90 deg. Forearm Duct: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j2": "-30 deg",
+        "j3": "60 deg",
+        "j4": "-90 deg"
+      },
+      "body": "Upper Arm Cover",
+      "volume_mm3": 13930.819,
+      "bbox_min": [
+        -32.228,
+        -16.5,
+        113.882
+      ],
+      "bbox_max": [
+        32.091,
+        14.5,
+        217.286
+      ],
+      "note": "Fold pose: J2 -30, J3 60, J4 -90 deg. Upper Arm Cover: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j2": "-30 deg",
+        "j3": "60 deg",
+        "j4": "-90 deg"
+      },
+      "body": "Wrist Bracket",
+      "volume_mm3": 14124.758,
+      "bbox_min": [
+        48.838,
+        10.75,
+        91.948
+      ],
+      "bbox_max": [
+        116.427,
+        30.75,
+        191.015
+      ],
+      "note": "Fold pose: J2 -30, J3 60, J4 -90 deg. Wrist Bracket: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "90 deg",
+        "j2": "45 deg",
+        "j4": "90 deg"
+      },
+      "body": "Shoulder Hub",
+      "volume_mm3": 12295.321,
+      "bbox_min": [
+        14.5,
+        -20.0,
+        95.0
+      ],
+      "bbox_max": [
+        25.5,
+        20.0,
+        135.0
+      ],
+      "note": "J1, J2 and J4 at their maximum, J3 at zero. Shoulder Hub: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "90 deg",
+        "j2": "45 deg",
+        "j4": "90 deg"
+      },
+      "body": "Elbow Coupler",
+      "volume_mm3": 3595.153,
+      "bbox_min": [
+        -38.5,
+        -8.0,
+        107.0
+      ],
+      "bbox_max": [
+        -15.0,
+        8.0,
+        123.0
+      ],
+      "note": "J1, J2 and J4 at their maximum, J3 at zero. Elbow Coupler: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "-30 deg",
+        "j3": "-60 deg",
+        "j4": "-90 deg"
+      },
+      "body": "Cable Clip 1",
+      "volume_mm3": 502.342,
+      "bbox_min": [
+        -72.0,
+        22.0,
+        145.0
+      ],
+      "bbox_max": [
+        -66.0,
+        39.0,
+        153.0
+      ],
+      "note": "Every joint at its minimum. Cable Clip 1: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    },
+    {
+      "case": {
+        "j1": "-90 deg",
+        "j2": "-30 deg",
+        "j3": "-60 deg",
+        "j4": "-90 deg"
+      },
+      "body": "Forearm",
+      "volume_mm3": 34621.142,
+      "bbox_min": [
+        4.75,
+        30.25,
+        176.179
+      ],
+      "bbox_max": [
+        36.75,
+        106.25,
+        294.179
+      ],
+      "note": "Every joint at its minimum. Forearm: volume from its sketches and holes, box from its corners turned through the joints (hand.py)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 10,
+      "role": "Three in the turntable, one in each gearbox's cover, five in the upper arm"
+    },
+    {
+      "part": "623-ball-bearing",
+      "quantity": 3,
+      "role": "Turntable rollers"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 7,
+      "role": "Turntable: four block caps, three roller axles"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 26,
+      "role": "Arm: two Elbow Mount foot, two Upper Arm Cover, four wrist servo tabs, two gripper palm to Wrist Bracket; the rest as each module's entry"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 58,
+      "role": "Arm: four tower flange, four in each gearbox housing's motor face, four back plate (hub) and two in its edge (cover), two front plate, four Forearm (servo) and two (duct), two gripper palm; the rest as each module's entry"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 10,
+      "role": "Arm: two Cable Clips; the rest as each module's entry"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 33,
+      "role": "Arm: four tower to platter, four shoulder housing to tower, four Shoulder Hub to back plate, four elbow housing to Elbow Mount, two Forearm Duct; the rest as each module's entry"
+    },
+    {
+      "part": "hitec-hs-311-servo",
+      "quantity": 2,
+      "role": "Gripper (as servo-parallel-jaw-gripper) and wrist roll (J4)"
+    },
+    {
+      "part": "m3x3.4-heat-set-insert-short",
+      "quantity": 6,
+      "role": "Arm: Cable Clips into the tower plate; the rest as each module's entry"
+    }
+  ],
+  "sources": [
+    "Adafruit 324 NEMA 17 (https://www.adafruit.com/product/324), three: 42 mm square, M3 holes on a 31 mm square, 5 mm shaft; pilot from the Applied Motion HT17-275 drawing (https://www.mouser.com/datasheet/3/229/1/HT17_275_RevJ.PDF)",
+    "Hitec HS-311 (https://hitecrcd.com/search/product_home/HS-311), two: case 40 x 20 x 36.5 mm, tabs 2.5 mm thick 26.5 mm above the base, holes 10.2 mm across and 33.9 / 13.9 mm from the output axis, 24 tooth 6 mm spline; travel from ServoCity (https://www.servocity.com/hs-311/)",
+    "GT2 belt, 2 mm pitch, 6 mm wide, 232 mm pitch length, 116 teeth: ServoCity (https://uk.robotshop.com/products/servocity-2mm-pitch-gt2-timing-belt-6mm-width-232mm-pitch-length-116-tooth) or Gates 232-2MGT-06 (https://www.zoro.com/gates-timing-belt-232-2mgt-06-232-2mgt-06/i/G516065200); profile from the naylamp GT2 sheet as gt2-belt-pulley-tensioner",
+    "608 and 623 bearings, M3 screws (ISO 4762) and heat-set inserts from hardware/INVENTORY.md",
+    "Module geometry, fits and their own sources: worm-drive-turntable, nema17-planetary-gearbox, gt2-belt-pulley-tensioner, servo-parallel-jaw-gripper",
+    "Assumed: a 48 mm NEMA 17 body as the motors' clearance envelope (the longest common body; Adafruit 324's length is not given on its page); the HS-311's output boss 13.6 mm across and 2 mm tall, as servo-parallel-jaw-gripper; the wrist servo's horn screw is M3, as the gripper",
+    "Untested (not measured): strength and stiffness of every printed part, backlash at each joint (gearbox, belt and worm backlash add up at the gripper), holding torque against the arm's weight, repeatability, the motion itself beyond the CAD poses, belt tension over time, the wrist servo's travel past 40 degrees each side"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-19"
+}

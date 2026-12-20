@@ -1,0 +1,4829 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "j1",
+    "expression": "0 deg",
+    "comment": "J1, base yaw: the platter's turn about Z. Range -90 to 90 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "j2",
+    "expression": "0 deg",
+    "comment": "J2, shoulder: the upper arm's tilt from vertical, positive forward (+X). Range -30 to 45 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "j3",
+    "expression": "0 deg",
+    "comment": "J3, elbow: the forearm's turn from horizontal, positive down. Range -60 to 60 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "j4",
+    "expression": "0 deg",
+    "comment": "J4, wrist roll: the gripper's turn about the forearm. Range -90 to 90 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Hs",
+    "expression": "115 mm",
+    "comment": "Fixed constant: Shoulder axis height: the elbow gearbox and its mount swing round the shoulder axis, their lowest corners 56.6 mm from it, so the axis stands 59 mm over the platter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yA",
+    "expression": "-60 mm",
+    "comment": "Fixed constant: Shoulder gearbox's motor face, along Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yU",
+    "expression": "-14.5 mm",
+    "comment": "Fixed constant: Upper arm's back plate outer face, along Y: the shoulder gearbox's stub end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yB",
+    "expression": "73 mm",
+    "comment": "Fixed constant: Elbow gearbox's motor face, along Y: its stub ends 1 mm short of the drive shaft's."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Lf",
+    "expression": "100 mm",
+    "comment": "Fixed constant: Elbow axis to the wrist servo's mounting plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yr",
+    "expression": "20.75 mm",
+    "comment": "Fixed constant: Forearm's mid-plane and the wrist roll axis, along Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zr_o",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Wrist roll axis above the elbow axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc",
+    "expression": "0.05 mm",
+    "comment": "Fixed constant: Radial gap round shafts in D bores (press fit, fit-test-coupon)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sv_c",
+    "expression": "0.25 mm",
+    "comment": "Fixed constant: Gap round the wrist servo's case, as servo-parallel-jaw-gripper."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spl_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: HS-311 spline, 24 teeth (Hitec spec)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "spl_c",
+    "expression": "0.05 mm",
+    "comment": "Fixed constant: Radial gap round the spline in its socket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ear_t",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Wrist Bracket ears under the palm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw_hw",
+    "expression": "45 mm",
+    "comment": "Fixed constant: Shoulder Tower flange half width: its inserts at x 25 mm clear the roller heads."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Shoulder Hub: covers the back plate screws on 15 mm radius with cb_d heads."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coup_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Elbow Coupler: 4 mm wall round the 8 mm shafts."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fh_d",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Forearm hub round the driven shaft."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "7 mm",
+    "comment": "Fixed constant: Forearm Duct screw bosses."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wh_d",
+    "expression": "11 mm",
+    "comment": "Fixed constant: Wrist Bracket hub round the spline socket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_w",
+    "expression": "40",
+    "comment": "Wheel teeth: sets the ratio z_w:1 and, with it, the centre distance. Range 30 to 50.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_platter_d",
+    "expression": "200 mm",
+    "comment": "Platter diameter: it must reach past the rollers. Range 170 to 260 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_bl",
+    "expression": "0.1 mm",
+    "comment": "Backlash: the worm's thread and the wheel's teeth are each thinned by this at the pitch line. Range 0.05 to 0.2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral clearance of every 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between the worm's stubs and the stub axle and their 608s' bores. Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_shaft_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap round each shaft in the coupler's D bores (a press fit). Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_spig_clear",
+    "expression": "0.15 mm",
+    "comment": "Radial gap round the wheel's spigot in the platter. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_gm",
+    "expression": "1.5 mm",
+    "comment": "Fixed constant: Module: the worm's axial module and the wheel's transverse module."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_r1",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Worm pitch radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_alpha",
+    "expression": "20 deg",
+    "comment": "Fixed constant: Pressure angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_b",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Wheel face width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_revs",
+    "expression": "6",
+    "comment": "Fixed constant: Worm thread turns.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_m",
+    "expression": "27 mm",
+    "comment": "Fixed constant: Worm axis and wheel mid-plane height: the motor body clears the floor by 2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_floor_t",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Floor thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_pl",
+    "expression": "50 mm",
+    "comment": "Fixed constant: Platter underside: over the motor and the worm's caps."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_platter_t",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Platter thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_R_r",
+    "expression": "69.5 mm",
+    "comment": "Fixed constant: Rollers' radius from the axis, to their middle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_ro",
+    "expression": "45 mm",
+    "comment": "Fixed constant: Rollers' axis height: their tops meet the platter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_motor_s",
+    "expression": "42 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_motor_hole_p",
+    "expression": "31 mm",
+    "comment": "Fixed constant: Motor screw square (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_motor_len",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_boss_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Pilot boss (HT17-275 drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_shaft_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Motor shaft (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_shaft_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_flat_d",
+    "expression": "4.5 mm",
+    "comment": "Fixed constant: Across the motor shaft's flat (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_shoulder_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Hole through each worm block's shoulder, as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_rol_od",
+    "expression": "10 mm",
+    "comment": "Fixed constant: 623 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_rol_w",
+    "expression": "4 mm",
+    "comment": "Fixed constant: 623 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_hub_d",
+    "expression": "36 mm",
+    "comment": "Fixed constant: Wheel hub riser diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_spig_d",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Spigot diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_col_d",
+    "expression": "30 mm",
+    "comment": "Fixed constant: Centre column diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_coup_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Coupler diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_rboss_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Roller boss, under the 623's inner ring."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_blk_hw",
+    "expression": "18 mm",
+    "comment": "Fixed constant: Worm blocks' half width along X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_blk_t",
+    "expression": "9 mm",
+    "comment": "Fixed constant: Worm blocks' thickness along Y: a 608 and a 2 mm shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_cap_h",
+    "expression": "15 mm",
+    "comment": "Fixed constant: Block caps' height over the worm's axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_p_ax",
+    "expression": "pi*tt_gm",
+    "comment": "Derived: Worm axial pitch and lead (single start)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_gamma",
+    "expression": "atan(tt_gm/(2*tt_r1))",
+    "comment": "Derived: Worm lead angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_rf1",
+    "expression": "tt_r1 - 1.25*tt_gm",
+    "comment": "Derived: Worm root radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_ra1",
+    "expression": "tt_r1 + tt_gm",
+    "comment": "Derived: Worm tip radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_s0",
+    "expression": "(pi*tt_gm/2 - tt_bl)/2",
+    "comment": "Derived: Half the thread's thickness at the pitch line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_tn",
+    "expression": "tan(tt_alpha)",
+    "comment": "Derived: Flank slope.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_r2",
+    "expression": "tt_gm*tt_z_w/2",
+    "comment": "Derived: Wheel pitch radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_ra2",
+    "expression": "tt_r2 + tt_gm",
+    "comment": "Derived: Wheel tip radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_a",
+    "expression": "tt_r1 + tt_r2",
+    "comment": "Derived: Centre distance: the worm's axis X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_tw",
+    "expression": "tt_b*tan(tt_gamma)/tt_r2*1 rad",
+    "comment": "Derived: Wheel teeth's twist over the face width: the worm's lead angle at the pitch circle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_invA",
+    "expression": "tan(tt_alpha) - tt_alpha/(1 rad)",
+    "comment": "Derived: Involute function of the pressure angle.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_g0",
+    "expression": "tt_z_m - tt_b/2",
+    "comment": "Derived: Wheel underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_z_g1",
+    "expression": "tt_z_m + tt_b/2",
+    "comment": "Derived: Wheel top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_y_blk",
+    "expression": "sqrt(tt_ra2^2 - (tt_a - 18 mm)^2) + 1.5 mm",
+    "comment": "Derived: Worm blocks' inner faces: 1.5 mm clear of the wheel's tips."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_y_c",
+    "expression": "tt_y_blk + tt_brg_w",
+    "comment": "Derived: Worm's centre in its own frame (its -Y end at 0)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_y_se",
+    "expression": "tt_y_blk + 21 mm",
+    "comment": "Derived: Worm's +Y stub end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_y_mf",
+    "expression": "tt_y_se + 25 mm",
+    "comment": "Derived: Motor face: the motor shaft's tip 1 mm short of the worm's stub."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_ax",
+    "expression": "tt_brg_id/2 - tt_axle_clear",
+    "comment": "Derived: Worm stub and stub axle radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_x0",
+    "expression": "-(tt_R_r + 15.5 mm)",
+    "comment": "Derived: Floor's -X and -Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_x1",
+    "expression": "max(tt_R_r + 15.5 mm, tt_a + 30 mm)",
+    "comment": "Derived: Floor's +X edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_y1",
+    "expression": "max(tt_R_r + 15.5 mm, tt_y_mf + tt_motor_len + 5 mm)",
+    "comment": "Derived: Floor's +Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_cr",
+    "expression": "tt_shaft_d/2 + tt_shaft_clear",
+    "comment": "Derived: Coupler's motor bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_cf",
+    "expression": "tt_flat_d - tt_shaft_d/2 + tt_shaft_clear",
+    "comment": "Derived: Coupler motor bore's flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_wr",
+    "expression": "tt_brg_id/2 + tt_shaft_clear",
+    "comment": "Derived: Coupler's worm bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tt_wf",
+    "expression": "3.5 mm + tt_shaft_clear",
+    "comment": "Derived: Coupler worm bore's flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_s",
+    "expression": "18",
+    "comment": "Sun gear teeth: sets the ratio 1 + z_r/z_s (18 gives 4.33:1, 24 gives 3.5:1, 30 gives 3:1). Range 18 to 30, in steps of 6.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_bl",
+    "expression": "0.1 mm",
+    "comment": "Backlash: each gear's teeth are thinned by this at the pitch circle, and the ring's spaces widened by it. Range 0.05 to 0.2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_planet_clear",
+    "expression": "0.15 mm",
+    "comment": "Radial gap between each planet's bore and its pin (a running fit). Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_pin_fit",
+    "expression": "0 mm",
+    "comment": "Radial gap round each planet pin in the carrier: 0 is a press fit. Range 0 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_shaft_clear",
+    "expression": "0.05 mm",
+    "comment": "Gap round the motor's D shaft in the sun (a press fit). Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_pilot_clear",
+    "expression": "0.2 mm",
+    "comment": "Radial gap round the motor's pilot boss in the housing's recess. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral clearance of the 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between the output stub and the 608's bore. Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_wall",
+    "expression": "3 mm",
+    "comment": "Housing wall outside the ring's root circle, at its thinnest. Range 3 to 6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_gm",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Gear module, all gears."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_r",
+    "expression": "60",
+    "comment": "Fixed constant: Ring gear teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_alpha",
+    "expression": "20 deg",
+    "comment": "Fixed constant: Pressure angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_gf",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Gear face width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_motor_s",
+    "expression": "42 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_motor_hole_p",
+    "expression": "31 mm",
+    "comment": "Fixed constant: Motor screw square (Adafruit 324; HT17-275 drawing 31 +-0.1 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_motor_len",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_boss_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Motor pilot boss diameter (HT17-275 drawing: 22 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_boss_h",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Pilot boss height (HT17-275 drawing: 2 +-0.2 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_shaft_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Motor shaft diameter (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_shaft_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length from its front face (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_flat_d",
+    "expression": "4.5 mm",
+    "comment": "Fixed constant: Across the shaft's flat (assumed: a 0.5 mm flat)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_shoulder_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Hole through the cover's shoulder, as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm head, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_hb",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Housing floor thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_clamp",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Floor left under the motor screws' heads: an M3 x 6 then goes 3.5 mm into the motor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_pin_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Planet pin diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_p",
+    "expression": "(sg_z_r - sg_z_s)/2",
+    "comment": "Derived: Planet teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ratio",
+    "expression": "1 + sg_z_r/sg_z_s",
+    "comment": "Derived: Reduction, sun in, carrier out, ring held.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_a_c",
+    "expression": "sg_gm*(sg_z_s + sg_z_p)/2",
+    "comment": "Derived: Planet orbit radius: the sun-planet centre distance."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ph_s",
+    "expression": "(1 - cos(sg_z_p*pi*1 rad))/2*pi/sg_z_s",
+    "comment": "Derived: Sun phase: a tooth faces each planet when z_p is even, a gap when it's odd.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ph_p",
+    "expression": "pi/sg_z_p",
+    "comment": "Derived: Planet phase: a gap faces the ring's tooth at +X.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ph_r",
+    "expression": "pi/sg_z_r",
+    "comment": "Derived: Ring phase: a tooth at +X, so a space at half a pitch.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_invA",
+    "expression": "tan(sg_alpha) - sg_alpha/(1 rad)",
+    "comment": "Derived: Involute function of the pressure angle.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_rr_root",
+    "expression": "sg_gm*sg_z_r/2 + 1.25*sg_gm",
+    "comment": "Derived: Ring root radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_rr_tip",
+    "expression": "sg_gm*sg_z_r/2 - sg_gm",
+    "comment": "Derived: Ring tip radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_hw",
+    "expression": "2*(sg_rr_root + sg_wall)",
+    "comment": "Derived: Housing square size."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ins_o",
+    "expression": "sg_hw/2 - 5 mm",
+    "comment": "Derived: Cover screws at the housing's corners, this far along X and Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_g0",
+    "expression": "sg_hb + 0.5 mm",
+    "comment": "Derived: Gear zone bottom: 0.5 mm over the floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_g1",
+    "expression": "sg_z_g0 + sg_gf",
+    "comment": "Derived: Gear zone top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_cb",
+    "expression": "sg_z_g1 + 0.5 mm",
+    "comment": "Derived: Carrier underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ct",
+    "expression": "5 mm",
+    "comment": "Derived: Carrier plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_ct",
+    "expression": "sg_z_cb + sg_ct",
+    "comment": "Derived: Carrier plate top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_ht",
+    "expression": "sg_z_ct + 0.5 mm",
+    "comment": "Derived: Housing top, the cover's underside and the 608's bottom face: the spacer lifts the inner ring 0.5 mm off the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_cvt",
+    "expression": "sg_brg_w + 2 mm",
+    "comment": "Derived: Cover thickness: the 608 and a 2 mm shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_cv",
+    "expression": "sg_z_ht + sg_cvt",
+    "comment": "Derived: Cover top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_out_l",
+    "expression": "12 mm",
+    "comment": "Derived: Output stub length above the cover."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_out",
+    "expression": "sg_z_cv + sg_out_l",
+    "comment": "Derived: Output stub top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_flat_o",
+    "expression": "7.5 mm",
+    "comment": "Derived: Across the output stub's flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_rc",
+    "expression": "sg_rr_tip - 1.5 mm",
+    "comment": "Derived: Carrier plate radius: 1.5 mm inside the ring's tips."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_pin_in",
+    "expression": "4 mm",
+    "comment": "Derived: Planet pins' depth in the carrier."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_z_pin0",
+    "expression": "sg_z_g0 + 0.5 mm",
+    "comment": "Derived: Planet pins' bottom end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_fr",
+    "expression": "sg_shaft_d/2 + sg_shaft_clear",
+    "comment": "Derived: Sun bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_ff",
+    "expression": "sg_flat_d - sg_shaft_d/2 + sg_shaft_clear",
+    "comment": "Derived: Sun bore flat's distance from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_orr",
+    "expression": "sg_brg_id/2 - sg_axle_clear",
+    "comment": "Derived: Output stub radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sg_off",
+    "expression": "sg_flat_o - sg_brg_id/2",
+    "comment": "Derived: Output flat's distance from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_s",
+    "expression": "18",
+    "comment": "Sun gear teeth: sets the ratio 1 + z_r/z_s (18 gives 4.33:1, 24 gives 3.5:1, 30 gives 3:1). Range 18 to 30, in steps of 6.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_bl",
+    "expression": "0.1 mm",
+    "comment": "Backlash: each gear's teeth are thinned by this at the pitch circle, and the ring's spaces widened by it. Range 0.05 to 0.2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_planet_clear",
+    "expression": "0.15 mm",
+    "comment": "Radial gap between each planet's bore and its pin (a running fit). Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_pin_fit",
+    "expression": "0 mm",
+    "comment": "Radial gap round each planet pin in the carrier: 0 is a press fit. Range 0 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_shaft_clear",
+    "expression": "0.05 mm",
+    "comment": "Gap round the motor's D shaft in the sun (a press fit). Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_pilot_clear",
+    "expression": "0.2 mm",
+    "comment": "Radial gap round the motor's pilot boss in the housing's recess. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral clearance of the 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between the output stub and the 608's bore. Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_wall",
+    "expression": "3 mm",
+    "comment": "Housing wall outside the ring's root circle, at its thinnest. Range 3 to 6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_gm",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Gear module, all gears."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_r",
+    "expression": "60",
+    "comment": "Fixed constant: Ring gear teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_alpha",
+    "expression": "20 deg",
+    "comment": "Fixed constant: Pressure angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_gf",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Gear face width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_motor_s",
+    "expression": "42 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324: 42 mm square)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_motor_hole_p",
+    "expression": "31 mm",
+    "comment": "Fixed constant: Motor screw square (Adafruit 324; HT17-275 drawing 31 +-0.1 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_motor_len",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Motor body length (assumed, as motorized-display-turntable)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_boss_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Motor pilot boss diameter (HT17-275 drawing: 22 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_boss_h",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Pilot boss height (HT17-275 drawing: 2 +-0.2 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_shaft_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Motor shaft diameter (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_shaft_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length from its front face (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_flat_d",
+    "expression": "4.5 mm",
+    "comment": "Fixed constant: Across the shaft's flat (assumed: a 0.5 mm flat)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_shoulder_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Hole through the cover's shoulder, as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm head, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_hb",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Housing floor thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_clamp",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Floor left under the motor screws' heads: an M3 x 6 then goes 3.5 mm into the motor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_pin_d",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Planet pin diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_p",
+    "expression": "(eg_z_r - eg_z_s)/2",
+    "comment": "Derived: Planet teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ratio",
+    "expression": "1 + eg_z_r/eg_z_s",
+    "comment": "Derived: Reduction, sun in, carrier out, ring held.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_a_c",
+    "expression": "eg_gm*(eg_z_s + eg_z_p)/2",
+    "comment": "Derived: Planet orbit radius: the sun-planet centre distance."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ph_s",
+    "expression": "(1 - cos(eg_z_p*pi*1 rad))/2*pi/eg_z_s",
+    "comment": "Derived: Sun phase: a tooth faces each planet when z_p is even, a gap when it's odd.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ph_p",
+    "expression": "pi/eg_z_p",
+    "comment": "Derived: Planet phase: a gap faces the ring's tooth at +X.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ph_r",
+    "expression": "pi/eg_z_r",
+    "comment": "Derived: Ring phase: a tooth at +X, so a space at half a pitch.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_invA",
+    "expression": "tan(eg_alpha) - eg_alpha/(1 rad)",
+    "comment": "Derived: Involute function of the pressure angle.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_rr_root",
+    "expression": "eg_gm*eg_z_r/2 + 1.25*eg_gm",
+    "comment": "Derived: Ring root radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_rr_tip",
+    "expression": "eg_gm*eg_z_r/2 - eg_gm",
+    "comment": "Derived: Ring tip radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_hw",
+    "expression": "2*(eg_rr_root + eg_wall)",
+    "comment": "Derived: Housing square size."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ins_o",
+    "expression": "eg_hw/2 - 5 mm",
+    "comment": "Derived: Cover screws at the housing's corners, this far along X and Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_g0",
+    "expression": "eg_hb + 0.5 mm",
+    "comment": "Derived: Gear zone bottom: 0.5 mm over the floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_g1",
+    "expression": "eg_z_g0 + eg_gf",
+    "comment": "Derived: Gear zone top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_cb",
+    "expression": "eg_z_g1 + 0.5 mm",
+    "comment": "Derived: Carrier underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ct",
+    "expression": "5 mm",
+    "comment": "Derived: Carrier plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_ct",
+    "expression": "eg_z_cb + eg_ct",
+    "comment": "Derived: Carrier plate top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_ht",
+    "expression": "eg_z_ct + 0.5 mm",
+    "comment": "Derived: Housing top, the cover's underside and the 608's bottom face: the spacer lifts the inner ring 0.5 mm off the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_cvt",
+    "expression": "eg_brg_w + 2 mm",
+    "comment": "Derived: Cover thickness: the 608 and a 2 mm shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_cv",
+    "expression": "eg_z_ht + eg_cvt",
+    "comment": "Derived: Cover top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_out_l",
+    "expression": "12 mm",
+    "comment": "Derived: Output stub length above the cover."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_out",
+    "expression": "eg_z_cv + eg_out_l",
+    "comment": "Derived: Output stub top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_flat_o",
+    "expression": "7.5 mm",
+    "comment": "Derived: Across the output stub's flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_rc",
+    "expression": "eg_rr_tip - 1.5 mm",
+    "comment": "Derived: Carrier plate radius: 1.5 mm inside the ring's tips."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_pin_in",
+    "expression": "4 mm",
+    "comment": "Derived: Planet pins' depth in the carrier."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_z_pin0",
+    "expression": "eg_z_g0 + 0.5 mm",
+    "comment": "Derived: Planet pins' bottom end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_fr",
+    "expression": "eg_shaft_d/2 + eg_shaft_clear",
+    "comment": "Derived: Sun bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_ff",
+    "expression": "eg_flat_d - eg_shaft_d/2 + eg_shaft_clear",
+    "comment": "Derived: Sun bore flat's distance from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_orr",
+    "expression": "eg_brg_id/2 - eg_axle_clear",
+    "comment": "Derived: Output stub radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg_off",
+    "expression": "eg_flat_o - eg_brg_id/2",
+    "comment": "Derived: Output flat's distance from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_C",
+    "expression": "84.5 mm",
+    "comment": "Centre distance between the pulley axes. Range 60 to 100 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_slack",
+    "expression": "2.520146 mm",
+    "comment": "Belt length over the open belt (no idler) at this centre distance: the idler takes it up. Range 1.5 to 3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_axle_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap between each shaft and its 608's bore. Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_bore_clear",
+    "expression": "0.05 mm",
+    "comment": "Radial gap round the shaft in each pulley's D bore (a press fit). Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Diametral clearance of each 608 seat over the outer ring, as bearing-pillow-block. Range 0.05 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_slide_clear",
+    "expression": "0.2 mm",
+    "comment": "Gap each side of the idler block in its pocket. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_washer_clear",
+    "expression": "0.2 mm",
+    "comment": "Radial gap round the shaft in each washer. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z1",
+    "expression": "20",
+    "comment": "Fixed constant: Drive pulley teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z2",
+    "expression": "40",
+    "comment": "Fixed constant: Driven pulley teeth.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_pitch",
+    "expression": "2 mm",
+    "comment": "Fixed constant: GT2 belt pitch (naylamp GT2 belt sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_belt_t",
+    "expression": "1.38 mm",
+    "comment": "Fixed constant: GT2 belt height (naylamp GT2 belt sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_tooth_h",
+    "expression": "0.75 mm",
+    "comment": "Fixed constant: GT2 belt tooth height (naylamp GT2 belt sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_belt_w",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Belt width (naylamp GT2 belt sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_pld",
+    "expression": "0.254 mm",
+    "comment": "Fixed constant: Pitch line to the pulley's outside diameter (GT2 standard, assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_groove_r",
+    "expression": "0.555 mm",
+    "comment": "Fixed constant: Groove radius in the pulleys (assumed round groove, as common printed GT2 pulleys)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_belt_tol",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Belt length tolerance and stretch the slot covers, each way (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_brg_d1",
+    "expression": "11.2 mm",
+    "comment": "Fixed constant: 608 inner ring shoulder (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_shoulder_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Hole through each seat's shoulder, as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (5.5 mm, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_tp",
+    "expression": "9 mm",
+    "comment": "Fixed constant: Plate thickness: a 608 and a 2 mm shoulder."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_gap",
+    "expression": "11 mm",
+    "comment": "Fixed constant: Between the plates: two 1 mm washers and a 9 mm pulley."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_flat",
+    "expression": "3.5 mm",
+    "comment": "Fixed constant: Shafts' flat, from the axis: it keys the pulleys and is the face each shaft prints on."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_out_l",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Shaft stub beyond the front plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_blk",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Idler block size."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_r1",
+    "expression": "ua_z1*ua_pitch/(2*pi)",
+    "comment": "Derived: Drive pulley pitch radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_r2",
+    "expression": "ua_z2*ua_pitch/(2*pi)",
+    "comment": "Derived: Driven pulley pitch radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_ro1",
+    "expression": "ua_r1 - ua_pld",
+    "comment": "Derived: Drive pulley outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_ro2",
+    "expression": "ua_r2 - ua_pld",
+    "comment": "Derived: Driven pulley outside radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_rf1",
+    "expression": "ua_r1 + 1.5 mm",
+    "comment": "Derived: Drive pulley flange radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_rf2",
+    "expression": "ua_r2 + 1.5 mm",
+    "comment": "Derived: Driven pulley flange radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_beta",
+    "expression": "asin((ua_r2 - ua_r1)/ua_C)",
+    "comment": "Derived: Tilt of the belt's straight spans."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_Ls",
+    "expression": "sqrt(ua_C^2 - (ua_r2 - ua_r1)^2)",
+    "comment": "Derived: Length of each straight span."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_L0",
+    "expression": "2*ua_Ls + ua_r1*(pi - 2*ua_beta/(1 rad)) + ua_r2*(pi + 2*ua_beta/(1 rad))",
+    "comment": "Derived: Open belt length over the pitch circles."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_belt_len",
+    "expression": "ua_L0 + ua_slack",
+    "comment": "Derived: Belt length this drive takes: round it to a belt you can buy and set slack to match."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_y_n",
+    "expression": "sqrt(((ua_Ls + ua_slack)/2)^2 - (ua_Ls/2)^2)",
+    "comment": "Derived: Idler deflection of the slack span at the belt's length (point contact)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_y_hi",
+    "expression": "sqrt(((ua_Ls + ua_slack + ua_belt_tol)/2)^2 - (ua_Ls/2)^2)",
+    "comment": "Derived: Deflection for a belt belt_tol longer."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_y_out",
+    "expression": "ua_y_hi + 1.5 mm",
+    "comment": "Derived: Slot's inner end: 1.5 mm past y_hi."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_y_in",
+    "expression": "-1 mm",
+    "comment": "Derived: Slot's outer end: the idler 1 mm clear of the straight span, to fit the belt."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_pb",
+    "expression": "ua_belt_t - ua_tooth_h - ua_pld",
+    "comment": "Derived: Belt's back, out from its pitch line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_ri",
+    "expression": "ua_brg_od/2 + ua_pb",
+    "comment": "Derived: Idler's pitch radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_Mx",
+    "expression": "(ua_C - (ua_r1 + ua_r2)*sin(ua_beta))/2",
+    "comment": "Derived: Slack span's midpoint X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_My",
+    "expression": "-(ua_r1 + ua_r2)*cos(ua_beta)/2",
+    "comment": "Derived: Slack span's midpoint Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_Qx",
+    "expression": "ua_Mx - (ua_ri - ua_y_n)*sin(ua_beta)",
+    "comment": "Derived: Idler axis X at the belt's length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_Qy",
+    "expression": "ua_My - (ua_ri - ua_y_n)*cos(ua_beta)",
+    "comment": "Derived: Idler axis Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_hw",
+    "expression": "ua_blk/2 + ua_slide_clear",
+    "comment": "Derived: Pocket half width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_x0",
+    "expression": "-(max(ua_rf1, ua_brg_od/2 + 0.05 mm) + 3 mm)",
+    "comment": "Derived: Plates' -X edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_x1",
+    "expression": "ua_C + max(ua_rf2, ua_brg_od/2 + 0.05 mm) + 3 mm",
+    "comment": "Derived: Plates' +X edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_yt",
+    "expression": "max(ua_rf2, ua_brg_od/2 + 0.05 mm) + 11 mm",
+    "comment": "Derived: Plates' +Y edge: room for the posts above the flanges."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_yb",
+    "expression": "ua_My - ua_ri - 14.2 mm",
+    "comment": "Derived: Plates' -Y edge: past the pocket's outer end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z_fi",
+    "expression": "ua_tp + ua_gap",
+    "comment": "Derived: Front plate's inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z_fo",
+    "expression": "ua_z_fi + ua_tp",
+    "comment": "Derived: Front plate's outer face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_rs",
+    "expression": "ua_brg_id/2 - ua_axle_clear",
+    "comment": "Derived: Shaft radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z_s0",
+    "expression": "ua_tp - ua_brg_w",
+    "comment": "Derived: Shaft's back end, flush with the back 608."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z_p0",
+    "expression": "ua_tp + 1 mm",
+    "comment": "Derived: Pulley's back face, over a 1 mm washer."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_z_bk",
+    "expression": "ua_tp - 5.5 mm",
+    "comment": "Derived: Pocket floor and the idler block's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_pr",
+    "expression": "ua_brg_id/2 + ua_bore_clear",
+    "comment": "Derived: Pulley bore radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ua_pf",
+    "expression": "ua_flat + ua_bore_clear",
+    "comment": "Derived: Pulley bore flat, from the axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_gap_open",
+    "expression": "50 mm",
+    "comment": "Jaw gap at full open: the open stops are set from it. Range 40 to 56 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_gap_closed",
+    "expression": "4 mm",
+    "comment": "Jaw gap at the closed limit: the closed stops are set from it. Range 3 to 10 mm (the two inner pins' bosses clear each other by gap_closed - 2 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_fl",
+    "expression": "35 mm",
+    "comment": "Finger length past the jaw plate. Range 25 to 50 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_pose",
+    "expression": "0",
+    "comment": "Where the jaws are set: 0 full open, 0.5 half way in gap, 1 the closed limit. Range 0 to 1.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_gmod",
+    "expression": "1.0 mm",
+    "comment": "Fixed: Gear module (both gears; generator constant)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_lk",
+    "expression": "30 mm",
+    "comment": "Fixed: Link length, pivot to pivot (all four links)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_wp",
+    "expression": "20 mm",
+    "comment": "Fixed: Spacing of each side's two pivots, and of each jaw's two pins: the parallelogram's short side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_lw",
+    "expression": "8 mm",
+    "comment": "Fixed: Link arm width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_rb",
+    "expression": "5 mm",
+    "comment": "Fixed: Link boss radius at each pivot and pin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_tl",
+    "expression": "5 mm",
+    "comment": "Fixed: Gear and link thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_tj",
+    "expression": "4 mm",
+    "comment": "Fixed: Jaw plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_fx",
+    "expression": "4 mm",
+    "comment": "Fixed: Gripping face's distance inside the inner pin (B1)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_jy",
+    "expression": "6 mm",
+    "comment": "Fixed: Jaw plate half depth, along Y, about the pins."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_jx",
+    "expression": "6 mm",
+    "comment": "Fixed: Jaw plate's reach outside the outer pin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_fin_t",
+    "expression": "6 mm",
+    "comment": "Fixed: Finger thickness, out from the gripping face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_pb",
+    "expression": "14 mm",
+    "comment": "Fixed: Palm block thickness: its underside is level with the servo tabs' top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_tp",
+    "expression": "6 mm",
+    "comment": "Fixed: Palm top plate thickness over the servo pocket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_palm_x",
+    "expression": "52 mm",
+    "comment": "Fixed: Palm half width along X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_py0",
+    "expression": "-14 mm",
+    "comment": "Fixed: Palm's -Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_py1",
+    "expression": "20 mm",
+    "comment": "Fixed: Palm's +Y edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_st_r",
+    "expression": "2 mm",
+    "comment": "Fixed: Stop post radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_st_t",
+    "expression": "16 mm",
+    "comment": "Fixed: Stop posts' distance along their link from its pivot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_wx",
+    "expression": "44 mm",
+    "comment": "Fixed: Wrist mounting holes' X (either side)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_wy",
+    "expression": "-8 mm",
+    "comment": "Fixed: Wrist mounting holes' Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_l",
+    "expression": "40 mm",
+    "comment": "Fixed: HS-311 case length (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_w",
+    "expression": "20 mm",
+    "comment": "Fixed: HS-311 case width (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_h",
+    "expression": "36.5 mm",
+    "comment": "Fixed: HS-311 case height, base to case top (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_tz",
+    "expression": "26.5 mm",
+    "comment": "Fixed: HS-311 tab underside above the case base (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_tt",
+    "expression": "2.5 mm",
+    "comment": "Fixed: HS-311 tab thickness (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_horn",
+    "expression": "12 mm",
+    "comment": "Fixed: HS-311 horn seat above the tab top (Hitec drawing): the spline's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_hx0",
+    "expression": "33.9 mm",
+    "comment": "Fixed: HS-311 far mounting holes to the output axis (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_hx1",
+    "expression": "13.9 mm",
+    "comment": "Fixed: HS-311 output axis to the near mounting holes (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_hy",
+    "expression": "10.2 mm",
+    "comment": "Fixed: HS-311 mounting holes across the case (Hitec drawing)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_boss_d",
+    "expression": "13.6 mm",
+    "comment": "Fixed: HS-311 output boss diameter: scaled from the Hitec drawing's side view, unconfirmed."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_spl_d",
+    "expression": "6 mm",
+    "comment": "Fixed: HS-311 output spline, 24 teeth, 6 mm (Hitec spec)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_spl_c",
+    "expression": "0.05 mm",
+    "comment": "Fixed: Radial gap round the spline in the Driver Gear's socket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_c",
+    "expression": "0.25 mm",
+    "comment": "Fixed: Gap round the servo case in the palm pocket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_hub_d",
+    "expression": "11 mm",
+    "comment": "Fixed: Driver Gear hub diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_insert_d",
+    "expression": "4 mm",
+    "comment": "Fixed: Hole for an M3 heat-set insert (inventory)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_ins_depth",
+    "expression": "6 mm",
+    "comment": "Fixed: Palm insert hole depth, M3 x 5.7 insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sins_depth",
+    "expression": "4 mm",
+    "comment": "Fixed: Link insert hole depth, M3 x 3.4 short insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed: M3 clearance hole: pivots and pins turn on the 3 mm shank."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed: Counterbore for an M3 socket head (5.5 mm, ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_cb_depth",
+    "expression": "3 mm",
+    "comment": "Fixed: Counterbore depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_z_g",
+    "expression": "24",
+    "comment": "Fixed: gear teeth (generator constant).",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_rp",
+    "expression": "gr_gmod * gr_z_g / 2",
+    "comment": "Derived: Pitch radius; the gears' centres are at X = -rp and +rp."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_xA1",
+    "expression": "gr_rp",
+    "comment": "Derived: Right side's first pivot (the servo axis) X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_xA2",
+    "expression": "gr_rp + gr_wp",
+    "comment": "Derived: Right side's second pivot X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_ph_o",
+    "expression": "asin((gr_gap_open / 2 - gr_rp + gr_fx) / gr_lk)",
+    "comment": "Derived: Link angle at full open, from +Y toward +X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_ph_c",
+    "expression": "asin((gr_gap_closed / 2 - gr_rp + gr_fx) / gr_lk)",
+    "comment": "Derived: Link angle at the closed limit."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_gap_p",
+    "expression": "gr_gap_open + (gr_gap_closed - gr_gap_open) * gr_pose",
+    "comment": "Derived: Jaw gap at this pose."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_ph_p",
+    "expression": "asin((gr_gap_p / 2 - gr_rp + gr_fx) / gr_lk)",
+    "comment": "Derived: Link angle at this pose: the servo's turn from the links' straight-up angle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_zl0",
+    "expression": "0.5 mm",
+    "comment": "Derived: Gear and link layer's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_zl1",
+    "expression": "gr_zl0 + gr_tl",
+    "comment": "Derived: Gear and link layer's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_zj0",
+    "expression": "gr_zl1 + 0.5 mm",
+    "comment": "Derived: Jaw plate's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_zj1",
+    "expression": "gr_zj0 + gr_tj",
+    "comment": "Derived: Jaw plate's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sv_e",
+    "expression": "(gr_sv_hx0 + gr_sv_hx1 - gr_sv_l) / 2",
+    "comment": "Derived: Mounting hole centres outside the case ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sp_far",
+    "expression": "gr_sv_hx0 - gr_sv_e",
+    "comment": "Derived: Output axis to the case's far end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_sp_near",
+    "expression": "gr_sv_hx1 - gr_sv_e",
+    "comment": "Derived: Output axis to the case's near end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_z_sb",
+    "expression": "-gr_tp - 0.5 mm - gr_sv_h",
+    "comment": "Derived: Servo case base: its top 0.5 mm under the pocket's ceiling."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_z_sp",
+    "expression": "gr_z_sb + gr_sv_tz + gr_sv_tt + gr_sv_horn",
+    "comment": "Derived: Spline's top (the horn seat)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_z_hb",
+    "expression": "gr_z_sb + gr_sv_h + 2.5 mm",
+    "comment": "Derived: Driver Gear hub's underside: 0.5 mm over the output boss (2 mm tall, scaled)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_so",
+    "expression": "gr_lw / 2 + gr_st_r",
+    "comment": "Derived: Stop post centres' offset from their link's centre line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_pox",
+    "expression": "gr_xA2 + gr_st_t * sin(gr_ph_o) + gr_so * cos(gr_ph_o)",
+    "comment": "Derived: Open stop X: touches the outer link's outer side at full open."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_poy",
+    "expression": "gr_st_t * cos(gr_ph_o) - gr_so * sin(gr_ph_o)",
+    "comment": "Derived: Open stop Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_pcx",
+    "expression": "gr_xA1 + gr_st_t * sin(gr_ph_c) - gr_so * cos(gr_ph_c)",
+    "comment": "Derived: Closed stop X: touches the gear arm's inner side at the closed limit."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gr_pcy",
+    "expression": "gr_st_t * cos(gr_ph_c) + gr_so * sin(gr_ph_c)",
+    "comment": "Derived: Closed stop Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ze",
+    "expression": "Hs + ua_C",
+    "comment": "Derived: Elbow axis height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zr",
+    "expression": "ze + zr_o",
+    "comment": "Derived: Wrist roll axis height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xs0",
+    "expression": "Lf - 20.5 mm",
+    "comment": "Derived: Wrist servo case base, along X (its tabs' underside on the mount plate at Lf + 6)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xp0",
+    "expression": "xs0 + 49 mm",
+    "comment": "Derived: Gripper palm's back edge: hub 2.5 mm over the case top, 4 mm hub, 6 mm back plate."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Housing Block",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-eg_hw/2",
+     "-eg_hw/2"
+    ],
+    "p1": [
+     "eg_hw/2",
+     "eg_hw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Housing Block",
+    "distance": "eg_z_ht",
+    "name": "Elbow Housing Block",
+    "body_name": "Elbow Ring Housing"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "eg_boss_d + 2*eg_pilot_clear",
+    "depth": "eg_boss_h + 0.2 mm",
+    "type": "simple",
+    "name": "Elbow Pilot Recess",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Ring Bore",
+    "offset": "eg_hb"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*eg_rr_tip"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Ring Bore",
+    "distance": "eg_z_ht - eg_hb",
+    "operation": "cut",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "name": "Elbow Ring Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Ring Space",
+    "offset": "eg_hb"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm + ((eg_gm*eg_z_r/2 - 1*eg_gm) - 0.5 mm)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "((eg_gm*eg_z_r/2 - 1*eg_gm) - 0.5 mm)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)*cos(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)*sin(((-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_r/2 + 1.25*eg_gm)*cos((((-1 + 2*1/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(eg_gm*eg_z_r/2 + 1.25*eg_gm)*sin((((-1 + 2*1/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_r/2 + 1.25*eg_gm)*cos((((-1 + 2*2/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(eg_gm*eg_z_r/2 + 1.25*eg_gm)*sin((((-1 + 2*2/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_r/2 + 1.25*eg_gm)*cos((((-1 + 2*3/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)",
+      "(eg_gm*eg_z_r/2 + 1.25*eg_gm)*sin((((-1 + 2*3/4)*(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((eg_gm*eg_z_r/2 + 1.25*eg_gm)))/(1 rad)))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/((max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)) + ((eg_gm*eg_z_r/2 + 1.25*eg_gm) - max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ],
+     [
+      "0 mm + ((eg_gm*eg_z_r/2 - 1*eg_gm) - 0.5 mm)*cos(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))/(1 rad))))) + eg_ph_r)*1 rad)",
+      "((eg_gm*eg_z_r/2 - 1*eg_gm) - 0.5 mm)*sin(((-(-(((pi*eg_gm/2 - (-eg_bl))/(2*(eg_gm*eg_z_r/2))) + eg_invA - (tan(acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))) - acos((eg_gm*eg_z_r/2*cos(eg_alpha))/(max((eg_gm*eg_z_r/2*cos(eg_alpha)), (eg_gm*eg_z_r/2 - 1*eg_gm))))/(1 rad))))) + eg_ph_r)*1 rad)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Ring Space",
+    "distance": "eg_z_ht - eg_hb",
+    "operation": "cut",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "name": "Elbow Ring Space"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Elbow Ring Space"
+    ],
+    "axis": {
+     "origin": [
+      "0 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "eg_z_r",
+    "name": "Elbow Ring Space Pattern"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "eg_hb"
+    ],
+    "diameter": "8 mm",
+    "depth": "eg_hb",
+    "type": "simple",
+    "name": "Elbow Shaft Hole",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_motor_hole_p/2",
+     "-eg_motor_hole_p/2",
+     "eg_hb"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_hb",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "eg_hb - eg_clamp",
+    "name": "Elbow Motor Screw Hole 1",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_motor_hole_p/2",
+     "eg_motor_hole_p/2",
+     "eg_hb"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_hb",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "eg_hb - eg_clamp",
+    "name": "Elbow Motor Screw Hole 2",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_motor_hole_p/2",
+     "-eg_motor_hole_p/2",
+     "eg_hb"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_hb",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "eg_hb - eg_clamp",
+    "name": "Elbow Motor Screw Hole 3",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_motor_hole_p/2",
+     "eg_motor_hole_p/2",
+     "eg_hb"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_hb",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "eg_hb - eg_clamp",
+    "name": "Elbow Motor Screw Hole 4",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "-eg_ins_o",
+     "eg_z_ht"
+    ],
+    "diameter": "eg_ins_hole",
+    "depth": "eg_ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Elbow Cover Insert Hole 1",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "eg_ins_o",
+     "eg_z_ht"
+    ],
+    "diameter": "eg_ins_hole",
+    "depth": "eg_ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Elbow Cover Insert Hole 2",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_ins_o",
+     "-eg_ins_o",
+     "eg_z_ht"
+    ],
+    "diameter": "eg_ins_hole",
+    "depth": "eg_ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Elbow Cover Insert Hole 3",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_ins_o",
+     "eg_ins_o",
+     "eg_z_ht"
+    ],
+    "diameter": "eg_ins_hole",
+    "depth": "eg_ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Elbow Cover Insert Hole 4",
+    "targets": [
+     "Elbow Ring Housing"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Sun Root",
+    "offset": "eg_z_g0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*(eg_gm*eg_z_s/2 - 1.25*eg_gm)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Sun Root",
+    "distance": "eg_gf",
+    "name": "Elbow Sun Root",
+    "body_name": "Elbow Sun"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Sun Tooth",
+    "offset": "eg_z_g0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm + ((eg_gm*eg_z_s/2 - 1.25*eg_gm) - 0.5 mm)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "((eg_gm*eg_z_s/2 - 1.25*eg_gm) - 0.5 mm)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_s/2 - 1.25*eg_gm)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(eg_gm*eg_z_s/2 - 1.25*eg_gm)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_s/2 + 1*eg_gm)*cos((((-1 + 2*1/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(eg_gm*eg_z_s/2 + 1*eg_gm)*sin((((-1 + 2*1/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_s/2 + 1*eg_gm)*cos((((-1 + 2*2/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(eg_gm*eg_z_s/2 + 1*eg_gm)*sin((((-1 + 2*2/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_s/2 + 1*eg_gm)*cos((((-1 + 2*3/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)",
+      "(eg_gm*eg_z_s/2 + 1*eg_gm)*sin((((-1 + 2*3/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((eg_gm*eg_z_s/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/((max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_s/2 + 1*eg_gm) - max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + (eg_gm*eg_z_s/2 - 1.25*eg_gm)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "(eg_gm*eg_z_s/2 - 1.25*eg_gm)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ],
+     [
+      "0 mm + ((eg_gm*eg_z_s/2 - 1.25*eg_gm) - 0.5 mm)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_s)*1 rad)",
+      "((eg_gm*eg_z_s/2 - 1.25*eg_gm) - 0.5 mm)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_s/2))) + eg_invA - (tan(acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_s/2*cos(eg_alpha))/(max((eg_gm*eg_z_s/2*cos(eg_alpha)), (eg_gm*eg_z_s/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_s)*1 rad)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Sun Tooth",
+    "distance": "eg_gf",
+    "operation": "join",
+    "targets": [
+     "Elbow Sun"
+    ],
+    "name": "Elbow Sun Tooth"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Elbow Sun Tooth"
+    ],
+    "axis": {
+     "origin": [
+      "0 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "eg_z_s",
+    "name": "Elbow Sun Tooth Pattern"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Sun Bore",
+    "offset": "eg_z_g0"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + eg_ff",
+     "sqrt(eg_fr^2 - eg_ff^2)"
+    ],
+    "end": [
+     "0 mm + eg_ff",
+     "-sqrt(eg_fr^2 - eg_ff^2)"
+    ],
+    "through": [
+     "0 mm - eg_fr",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + eg_ff",
+      "-sqrt(eg_fr^2 - eg_ff^2)"
+     ],
+     [
+      "0 mm + eg_ff",
+      "sqrt(eg_fr^2 - eg_ff^2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Sun Bore",
+    "distance": "eg_gf",
+    "operation": "cut",
+    "targets": [
+     "Elbow Sun"
+    ],
+    "name": "Elbow Sun Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Planet Root",
+    "offset": "eg_z_g0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "eg_a_c",
+     "0 mm"
+    ],
+    "diameter": "2*(eg_gm*eg_z_p/2 - 1.25*eg_gm)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Planet Root",
+    "distance": "eg_gf",
+    "name": "Elbow Planet Root",
+    "body_name": "Elbow Planet 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Planet Tooth",
+    "offset": "eg_z_g0"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "eg_a_c + ((eg_gm*eg_z_p/2 - 1.25*eg_gm) - 0.5 mm)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "((eg_gm*eg_z_p/2 - 1.25*eg_gm) - 0.5 mm)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (eg_gm*eg_z_p/2 - 1.25*eg_gm)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(eg_gm*eg_z_p/2 - 1.25*eg_gm)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)*cos(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)*sin(((-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (eg_gm*eg_z_p/2 + 1*eg_gm)*cos((((-1 + 2*1/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(eg_gm*eg_z_p/2 + 1*eg_gm)*sin((((-1 + 2*1/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (eg_gm*eg_z_p/2 + 1*eg_gm)*cos((((-1 + 2*2/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(eg_gm*eg_z_p/2 + 1*eg_gm)*sin((((-1 + 2*2/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (eg_gm*eg_z_p/2 + 1*eg_gm)*cos((((-1 + 2*3/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)",
+      "(eg_gm*eg_z_p/2 + 1*eg_gm)*sin((((-1 + 2*3/4)*(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((eg_gm*eg_z_p/2 + 1*eg_gm)))/(1 rad)))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*6/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*5/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*4/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*3/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*2/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*1/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/((max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)) + ((eg_gm*eg_z_p/2 + 1*eg_gm) - max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm)))*0/6)))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + (eg_gm*eg_z_p/2 - 1.25*eg_gm)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "(eg_gm*eg_z_p/2 - 1.25*eg_gm)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ],
+     [
+      "eg_a_c + ((eg_gm*eg_z_p/2 - 1.25*eg_gm) - 0.5 mm)*cos(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_p)*1 rad)",
+      "((eg_gm*eg_z_p/2 - 1.25*eg_gm) - 0.5 mm)*sin(((-(-(((pi*eg_gm/2 - (eg_bl))/(2*(eg_gm*eg_z_p/2))) + eg_invA - (tan(acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))) - acos((eg_gm*eg_z_p/2*cos(eg_alpha))/(max((eg_gm*eg_z_p/2*cos(eg_alpha)), (eg_gm*eg_z_p/2 - 1.25*eg_gm))))/(1 rad))))) + eg_ph_p)*1 rad)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Planet Tooth",
+    "distance": "eg_gf",
+    "operation": "join",
+    "targets": [
+     "Elbow Planet 1"
+    ],
+    "name": "Elbow Planet Tooth"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Elbow Planet Tooth"
+    ],
+    "axis": {
+     "origin": [
+      "eg_a_c",
+      "0 mm",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": "eg_z_p",
+    "name": "Elbow Planet Tooth Pattern"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_a_c",
+     "0 mm",
+     "eg_z_g1"
+    ],
+    "diameter": "eg_pin_d + 2*eg_planet_clear",
+    "depth": "eg_gf",
+    "type": "simple",
+    "name": "Elbow Planet Bore",
+    "targets": [
+     "Elbow Planet 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "bodies": [
+     "Elbow Planet 1"
+    ],
+    "axis": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 3,
+    "body_names": [
+     "Elbow Planet 2",
+     "Elbow Planet 3"
+    ],
+    "name": "Elbow Planets"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Carrier Plate",
+    "offset": "eg_z_cb"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*eg_rc"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Carrier Plate",
+    "distance": "eg_ct",
+    "name": "Elbow Carrier Plate",
+    "body_name": "Elbow Carrier"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Inner Race Spacer",
+    "offset": "eg_z_ct"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "eg_brg_d1 - 0.2 mm"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Inner Race Spacer",
+    "distance": "eg_z_ht - eg_z_ct",
+    "operation": "join",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "name": "Elbow Inner Race Spacer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Output Stub",
+    "offset": "eg_z_ht"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*eg_orr"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Output Stub",
+    "distance": "eg_z_out - eg_z_ht",
+    "operation": "join",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "name": "Elbow Output Stub"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Output Flat",
+    "offset": "eg_z_cv + 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "eg_off",
+     "-eg_orr - 1 mm"
+    ],
+    "p1": [
+     "eg_orr + 1 mm",
+     "eg_orr + 1 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Output Flat",
+    "distance": "eg_z_out - eg_z_cv - 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "name": "Elbow Output Flat"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "eg_z_cb"
+    ],
+    "diameter": "eg_shaft_d + 1 mm",
+    "depth": "eg_z_ht - eg_z_cb",
+    "type": "simple",
+    "name": "Elbow Shaft Tip Pocket",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_a_c*cos(0 deg)",
+     "eg_a_c*sin(0 deg)",
+     "eg_z_cb"
+    ],
+    "diameter": "eg_pin_d + 2*eg_pin_fit",
+    "depth": "eg_pin_in",
+    "type": "simple",
+    "name": "Elbow Pin Hole 1",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Planet Pin 1",
+    "offset": "eg_z_pin0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "eg_a_c*cos(0 deg)",
+     "eg_a_c*sin(0 deg)"
+    ],
+    "diameter": "eg_pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Planet Pin 1",
+    "distance": "eg_z_cb + eg_pin_in - eg_z_pin0",
+    "name": "Elbow Planet Pin 1",
+    "body_name": "Elbow Planet Pin 1"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_a_c*cos(120 deg)",
+     "eg_a_c*sin(120 deg)",
+     "eg_z_cb"
+    ],
+    "diameter": "eg_pin_d + 2*eg_pin_fit",
+    "depth": "eg_pin_in",
+    "type": "simple",
+    "name": "Elbow Pin Hole 2",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Planet Pin 2",
+    "offset": "eg_z_pin0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "eg_a_c*cos(120 deg)",
+     "eg_a_c*sin(120 deg)"
+    ],
+    "diameter": "eg_pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Planet Pin 2",
+    "distance": "eg_z_cb + eg_pin_in - eg_z_pin0",
+    "name": "Elbow Planet Pin 2",
+    "body_name": "Elbow Planet Pin 2"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_a_c*cos(240 deg)",
+     "eg_a_c*sin(240 deg)",
+     "eg_z_cb"
+    ],
+    "diameter": "eg_pin_d + 2*eg_pin_fit",
+    "depth": "eg_pin_in",
+    "type": "simple",
+    "name": "Elbow Pin Hole 3",
+    "targets": [
+     "Elbow Carrier"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Planet Pin 3",
+    "offset": "eg_z_pin0"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "eg_a_c*cos(240 deg)",
+     "eg_a_c*sin(240 deg)"
+    ],
+    "diameter": "eg_pin_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Planet Pin 3",
+    "distance": "eg_z_cb + eg_pin_in - eg_z_pin0",
+    "name": "Elbow Planet Pin 3",
+    "body_name": "Elbow Planet Pin 3"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Elbow Cover Plate",
+    "offset": "eg_z_ht"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-eg_hw/2",
+     "-eg_hw/2"
+    ],
+    "p1": [
+     "eg_hw/2",
+     "eg_hw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Cover Plate",
+    "distance": "eg_cvt",
+    "name": "Elbow Cover Plate",
+    "body_name": "Elbow Output Cover"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "eg_z_ht"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "eg_shoulder_d",
+    "type": "counterbore",
+    "cb_diameter": "eg_brg_od + eg_brg_clear",
+    "cb_depth": "eg_brg_w",
+    "name": "Elbow Bearing Seat",
+    "targets": [
+     "Elbow Output Cover"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "-eg_ins_o",
+     "eg_z_cv"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_cvt",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "3.2 mm",
+    "name": "Elbow Cover Screw Hole 1",
+    "targets": [
+     "Elbow Output Cover"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "eg_ins_o",
+     "eg_z_cv"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_cvt",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "3.2 mm",
+    "name": "Elbow Cover Screw Hole 2",
+    "targets": [
+     "Elbow Output Cover"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_ins_o",
+     "-eg_ins_o",
+     "eg_z_cv"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_cvt",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "3.2 mm",
+    "name": "Elbow Cover Screw Hole 3",
+    "targets": [
+     "Elbow Output Cover"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "eg_ins_o",
+     "eg_ins_o",
+     "eg_z_cv"
+    ],
+    "diameter": "eg_clear_d",
+    "depth": "eg_cvt",
+    "type": "counterbore",
+    "cb_diameter": "eg_cb_d",
+    "cb_depth": "3.2 mm",
+    "name": "Elbow Cover Screw Hole 4",
+    "targets": [
+     "Elbow Output Cover"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Ring Housing",
+    "point": [
+     0,
+     -30,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Sun",
+    "point": [
+     0,
+     4.5,
+     6.5
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet 1",
+    "point": [
+     21,
+     4.5,
+     6.5
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet 2",
+    "point": [
+     -14.397,
+     15.937,
+     6.5
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet 3",
+    "point": [
+     -6.603,
+     -20.437,
+     6.5
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Carrier",
+    "point": [
+     0,
+     20,
+     19
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet Pin 1",
+    "point": [
+     21,
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet Pin 2",
+    "point": [
+     -10.5,
+     18.187,
+     7
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Planet Pin 3",
+    "point": [
+     -10.5,
+     -18.187,
+     7
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Output Cover",
+    "point": [
+     0,
+     -30,
+     24.5
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "-eg_ins_o",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Arm Elbow Mount Insert 1",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "+eg_ins_o",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Arm Elbow Mount Insert 2",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "+eg_ins_o",
+     "-eg_ins_o",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Arm Elbow Mount Insert 3",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "+eg_ins_o",
+     "+eg_ins_o",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Arm Elbow Mount Insert 4",
+    "targets": [
+     "Elbow Ring Housing"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Elbow Carrier",
+     "Elbow Output Cover",
+     "Elbow Planet 1",
+     "Elbow Planet 2",
+     "Elbow Planet 3",
+     "Elbow Planet Pin 1",
+     "Elbow Planet Pin 2",
+     "Elbow Planet Pin 3",
+     "Elbow Ring Housing",
+     "Elbow Sun"
+    ],
+    "name": "Place Elbow Gearbox Turn",
+    "matrix": [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Elbow Carrier",
+     "Elbow Output Cover",
+     "Elbow Planet 1",
+     "Elbow Planet 2",
+     "Elbow Planet 3",
+     "Elbow Planet Pin 1",
+     "Elbow Planet Pin 2",
+     "Elbow Planet Pin 3",
+     "Elbow Ring Housing",
+     "Elbow Sun"
+    ],
+    "name": "Place Elbow Gearbox",
+    "translate": [
+     "0 mm",
+     "yB",
+     "Hs"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Elbow Coupler",
+    "offset": "15 mm"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "-Hs"
+    ],
+    "diameter": "coup_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Coupler",
+    "distance": "23.5 mm",
+    "name": "Elbow Coupler",
+    "body_name": "Elbow Coupler"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Coupler Shaft Bore",
+    "offset": "15 mm"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (3.5 mm + sc)*(0.0) - (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(-1.0)",
+     "-Hs + (3.5 mm + sc)*(-1.0) + (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)"
+    ],
+    "end": [
+     "0 mm + (3.5 mm + sc)*(0.0) - (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(-1.0)",
+     "-Hs + (3.5 mm + sc)*(-1.0) + (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)"
+    ],
+    "through": [
+     "0 mm + (-(4 mm + sc))*(0.0) - (0 mm)*(-1.0)",
+     "-Hs + (-(4 mm + sc))*(-1.0) + (0 mm)*(0.0)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + (3.5 mm + sc)*(0.0) - (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(-1.0)",
+      "-Hs + (3.5 mm + sc)*(-1.0) + (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)"
+     ],
+     [
+      "0 mm + (3.5 mm + sc)*(0.0) - (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(-1.0)",
+      "-Hs + (3.5 mm + sc)*(-1.0) + (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Coupler Shaft Bore",
+    "distance": "11.5 mm",
+    "operation": "cut",
+    "targets": [
+     "Elbow Coupler"
+    ],
+    "name": "Coupler Shaft Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Coupler Gearbox Bore",
+    "offset": "27.5 mm"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (3.5 mm + sc)*(1.0) - (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)",
+     "-Hs + (3.5 mm + sc)*(0.0) + (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(1.0)"
+    ],
+    "end": [
+     "0 mm + (3.5 mm + sc)*(1.0) - (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)",
+     "-Hs + (3.5 mm + sc)*(0.0) + (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(1.0)"
+    ],
+    "through": [
+     "0 mm + (-(4 mm + sc))*(1.0) - (0 mm)*(0.0)",
+     "-Hs + (-(4 mm + sc))*(0.0) + (0 mm)*(1.0)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm + (3.5 mm + sc)*(1.0) - (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)",
+      "-Hs + (3.5 mm + sc)*(0.0) + (-sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(1.0)"
+     ],
+     [
+      "0 mm + (3.5 mm + sc)*(1.0) - (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(0.0)",
+      "-Hs + (3.5 mm + sc)*(0.0) + (sqrt((4 mm + sc)^2 - (3.5 mm + sc)^2))*(1.0)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Coupler Gearbox Bore",
+    "distance": "11 mm",
+    "operation": "cut",
+    "targets": [
+     "Elbow Coupler"
+    ],
+    "name": "Coupler Gearbox Bore"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Coupler",
+    "point": [
+     0,
+     15,
+     121
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Elbow Mount Plate",
+    "offset": "yB"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-40 mm",
+     "-(Hs - 40 mm)"
+    ],
+    "p1": [
+     "40 mm",
+     "-(Hs + 44 mm)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Mount Plate",
+    "distance": "6 mm",
+    "name": "Elbow Mount Plate",
+    "body_name": "Elbow Mount"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Elbow Mount Window",
+    "offset": "yB"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-21.5 mm",
+     "-(Hs - 21.5 mm)"
+    ],
+    "p1": [
+     "21.5 mm",
+     "-(Hs + 21.5 mm)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Mount Window",
+    "distance": "6 mm",
+    "operation": "cut",
+    "targets": [
+     "Elbow Mount"
+    ],
+    "name": "Elbow Mount Window"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "yB + 6 mm",
+     "Hs - eg_ins_o"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "simple",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Screw Hole 1",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-eg_ins_o",
+     "yB + 6 mm",
+     "Hs + eg_ins_o"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "simple",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Screw Hole 2",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "+eg_ins_o",
+     "yB + 6 mm",
+     "Hs - eg_ins_o"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "simple",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Screw Hole 3",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "+eg_ins_o",
+     "yB + 6 mm",
+     "Hs + eg_ins_o"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "simple",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Screw Hole 4",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Elbow Mount Wall",
+    "offset": "ua_z_fo + yU"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-34 mm",
+     "-(Hs + 36 mm)"
+    ],
+    "p1": [
+     "0 mm",
+     "-(Hs + 44 mm)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Mount Wall",
+    "distance": "yB - (ua_z_fo + yU)",
+    "operation": "join",
+    "targets": [
+     "Elbow Mount"
+    ],
+    "name": "Elbow Mount Wall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Elbow Mount Foot",
+    "offset": "ua_z_fo + yU"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-34 mm",
+     "-(Hs + 44 mm)"
+    ],
+    "p1": [
+     "0 mm",
+     "-(Hs + 60 mm)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Elbow Mount Foot",
+    "distance": "6 mm",
+    "operation": "join",
+    "targets": [
+     "Elbow Mount"
+    ],
+    "name": "Elbow Mount Foot"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-26 mm",
+     "ua_z_fo + yU + 6 mm",
+     "Hs + 52 mm"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "counterbore",
+    "cb_diameter": "cb_d",
+    "cb_depth": "2 mm",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Foot Hole 1",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-8 mm",
+     "ua_z_fo + yU + 6 mm",
+     "Hs + 52 mm"
+    ],
+    "diameter": "clear_d",
+    "depth": "6 mm",
+    "type": "counterbore",
+    "cb_diameter": "cb_d",
+    "cb_depth": "2 mm",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Elbow Mount Foot Hole 2",
+    "targets": [
+     "Elbow Mount"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Elbow Mount",
+    "point": [
+     0,
+     79,
+     155
+    ]
+   }
+  }
+ ]
+}
