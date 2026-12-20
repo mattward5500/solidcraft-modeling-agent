@@ -1,0 +1,840 @@
+{
+  "id": "adjustable-friction-hinge",
+  "name": "Adjustable friction hinge",
+  "summary": "A stand-style hinge that holds any angle from 45 to 180 degrees: Leaf A's two cheeks clasp Leaf B's knuckle on a 4 mm shoulder screw, a stack of disc springs under the screw's head presses them together, and a Thumb Nut on the screw's M3 thread sets the friction.",
+  "teaches": "Keeping a hinge's pivot and stops fixed while its width and spring stack change: the shoulder screw's 20 mm shoulder ends flush with the top cheek, so the knuckle stack is 20 mm less the springs' free height and the cheeks take up the difference; the stops are a web on Leaf A whose faces are the planes Leaf B's faces reach at 45 and 180 degrees, cut as an annulus less a wedge between those planes.",
+  "use_for": [
+    "device-stand",
+    "multi-part-printed-assembly",
+    "replacement-part"
+  ],
+  "take_from_it": "Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop.",
+  "related": [
+    "desk-lamp-with-hinged-arm",
+    "hinged-box-with-latch",
+    "flip-up-desk-display",
+    "device-stand",
+    "knob-on-shaft",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "friction hinge",
+    "torque hinge",
+    "stand hinge",
+    "hinge",
+    "disc spring",
+    "belleville washer",
+    "shoulder screw",
+    "thumb nut",
+    "adjustable",
+    "stop",
+    "mechanism",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Pivot: a 4 x 20 mm shoulder screw (M3 x 4.5 thread) through 4.1 mm holes in both cheeks and the knuckle, on the Z axis",
+    "Friction: nsp disc springs (8 x 4.2 x 0.4 mm) under the screw's head against Leaf A's bottom cheek; the Thumb Nut's M3 insert on the thread against the top cheek",
+    "Mounting: two counterbored M3 holes through each leaf, 32 mm from the pivot"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions (sin, cos)",
+    "sketch.line closed wedge with expression points",
+    "solid.extrude join and cut",
+    "solid.cylinder join and cut",
+    "solid.hole simple and counterbore",
+    "solid.move rotate by a parameter expression and translate",
+    "body.print_face before a move",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "w",
+      "default": 30.0,
+      "min": 24.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "Leaf width along the pivot.",
+      "source": "Width and stack test runs 24, 30 and 40 mm"
+    },
+    {
+      "name": "nsp",
+      "default": 4.0,
+      "min": 2.0,
+      "max": 6.0,
+      "unit": "",
+      "purpose": "Disc springs in the stack (1.2 to 3.6 mm free).",
+      "source": "Width and stack test runs 2, 4 and 6"
+    },
+    {
+      "name": "ang",
+      "default": 110.0,
+      "min": 45.0,
+      "max": 180.0,
+      "unit": "deg",
+      "purpose": "Angle between the leaves.",
+      "source": "Stops at 45 and 180 deg"
+    },
+    {
+      "name": "pc",
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Pivot holes' diameter over the 4 mm shoulder.",
+      "source": "fit-test-coupon running fit"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Leaf A",
+      "volume_mm3": 7827.864,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -6.2
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        23.8
+      ],
+      "note": "Defaults: 30 mm wide, four springs, open 110 deg. Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Leaf B",
+      "volume_mm3": 6726.457,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -6.2
+      ],
+      "bbox_max": [
+        16.5,
+        38.614,
+        23.8
+      ],
+      "note": "Defaults: 30 mm wide, four springs, open 110 deg. Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        17.6
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        26.6
+      ],
+      "note": "Defaults: 30 mm wide, four springs, open 110 deg. Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 6845.255,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -2.6
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the closed stop (45 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 5567.557,
+      "bbox_min": [
+        -30.406,
+        -7.0,
+        -2.6
+      ],
+      "bbox_max": [
+        7.0,
+        30.406,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the closed stop (45 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        18.8
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        27.8
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the closed stop (45 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "110 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 6845.255,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -2.6
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, part open (110 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "110 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 5567.557,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -2.6
+      ],
+      "bbox_max": [
+        16.5,
+        38.614,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, part open (110 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "110 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        18.8
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        27.8
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, part open (110 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "180 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 6845.255,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -2.6
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the flat stop (180 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "180 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 5567.557,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -2.6
+      ],
+      "bbox_max": [
+        40.0,
+        7.0,
+        21.4
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the flat stop (180 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "180 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        18.8
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        27.8
+      ],
+      "note": "Width and stack test: 24 mm wide, 2 springs, at the flat stop (180 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "45 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 7827.864,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -6.2
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the closed stop (45 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "45 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 6726.457,
+      "bbox_min": [
+        -30.406,
+        -7.0,
+        -6.2
+      ],
+      "bbox_max": [
+        7.0,
+        30.406,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the closed stop (45 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "45 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        17.6
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        26.6
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the closed stop (45 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "110 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 7827.864,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -6.2
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, part open (110 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "110 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 6726.457,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -6.2
+      ],
+      "bbox_max": [
+        16.5,
+        38.614,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, part open (110 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "110 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        17.6
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        26.6
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, part open (110 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "180 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 7827.864,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -6.2
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the flat stop (180 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "180 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 6726.457,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -6.2
+      ],
+      "bbox_max": [
+        40.0,
+        7.0,
+        23.8
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the flat stop (180 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "30 mm",
+        "nsp": "4",
+        "ang": "180 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        17.6
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        26.6
+      ],
+      "note": "Width and stack test: 30 mm wide, 4 springs, at the flat stop (180 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "45 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 9583.073,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -11.8
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the closed stop (45 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "45 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 8657.958,
+      "bbox_min": [
+        -30.406,
+        -7.0,
+        -11.8
+      ],
+      "bbox_max": [
+        7.0,
+        30.406,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the closed stop (45 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "45 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        16.4
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        25.4
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the closed stop (45 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "110 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 9583.073,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -11.8
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, part open (110 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "110 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 8657.958,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -11.8
+      ],
+      "bbox_max": [
+        16.5,
+        38.614,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, part open (110 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "110 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        16.4
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        25.4
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, part open (110 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 9583.073,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -11.8
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the flat stop (180 deg). Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 8657.958,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -11.8
+      ],
+      "bbox_max": [
+        40.0,
+        7.0,
+        28.2
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the flat stop (180 deg). Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        16.4
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        25.4
+      ],
+      "note": "Width and stack test: 40 mm wide, 6 springs, at the flat stop (180 deg). Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg",
+        "pc": "0.3 mm"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 9571.99,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -11.8
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        28.2
+      ],
+      "note": "Every parameter at its maximum. Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg",
+        "pc": "0.3 mm"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 8647.402,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -11.8
+      ],
+      "bbox_max": [
+        40.0,
+        7.0,
+        28.2
+      ],
+      "note": "Every parameter at its maximum. Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "40 mm",
+        "nsp": "6",
+        "ang": "180 deg",
+        "pc": "0.3 mm"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        16.4
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        25.4
+      ],
+      "note": "Every parameter at its maximum. Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg",
+        "pc": "0.05 mm"
+      },
+      "body": "Leaf A",
+      "volume_mm3": 6848.712,
+      "bbox_min": [
+        -40.0,
+        -12.0,
+        -2.6
+      ],
+      "bbox_max": [
+        11.619,
+        7.0,
+        21.4
+      ],
+      "note": "Every parameter at its minimum. Leaf A: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg",
+        "pc": "0.05 mm"
+      },
+      "body": "Leaf B",
+      "volume_mm3": 5570.118,
+      "bbox_min": [
+        -30.406,
+        -7.0,
+        -2.6
+      ],
+      "bbox_max": [
+        7.0,
+        30.406,
+        21.4
+      ],
+      "note": "Every parameter at its minimum. Leaf B: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    },
+    {
+      "case": {
+        "w": "24 mm",
+        "nsp": "2",
+        "ang": "45 deg",
+        "pc": "0.05 mm"
+      },
+      "body": "Thumb Nut",
+      "volume_mm3": 1297.195,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        18.8
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        27.8
+      ],
+      "note": "Every parameter at its minimum. Thumb Nut: volume and box worked by hand (hand.py: each band along the pivot a plate, disc or annulus, less the stop wedge as a triangle and a circular segment; Leaf B's box from its corners after the turn)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "4x20-shoulder-screw-m3",
+      "quantity": 1,
+      "role": "Pivot (new in the inventory)"
+    },
+    {
+      "part": "8x4.2x0.4-disc-spring",
+      "quantity": 4,
+      "role": "Friction stack under the head, nsp of them (new in the inventory)"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 1,
+      "role": "In the Thumb Nut"
+    }
+  ],
+  "sources": [
+    "Shoulder screw: Zoro STR601M4X20 (https://www.zoro.com/ampg-shoulder-screw-5g6g-thr-sz-45mm-thr-lg-20-mm-shoulder-lg-18-8-stainless-steel-str601m4x20/i/G6458238/): 4 mm x 20 mm shoulder (+0.25/-0), M3 x 4.5 mm thread, head 6 x 3 mm",
+    "Disc spring: Zoro M36300.084.0004 (https://www.zoro.com/zoro-select-disc-springs-a-heavy-8x42x04mm-pk50-m363000840004/i/G2647368/): 8 x 4.2 x 0.4 mm, 0.6 mm free height, DIN 2093 A",
+    "M3 insert from hardware/INVENTORY.md; the pivot fit from fit-test-coupon",
+    "Assumed: 6 mm leaves 40 mm long, a 7 mm knuckle radius, an 8 mm knuckle, stops at 45 and 180 deg, the 1 mm Thumb Nut recess for the shoulder's rise (six springs at 0.15 mm each); the rest is original",
+    "Untested: holding torque (springs in series at an unmeasured deflection, printed faces' friction), wear of the faces, creep of the printed cheeks under the springs' load"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

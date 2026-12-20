@@ -1,0 +1,529 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w",
+    "expression": "30 mm",
+    "comment": "Leaf width along the pivot. Range 24 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nsp",
+    "expression": "4",
+    "comment": "Disc springs in the stack (in series, alternating). Range 2 to 6.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ang",
+    "expression": "110 deg",
+    "comment": "Angle between the leaves: 45 closed (stop), 180 flat (stop). Range 45 to 180 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pc",
+    "expression": "0.1 mm",
+    "comment": "Pivot holes' diameter over the 4 mm shoulder. Range 0.05 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh_d",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Shoulder screw: 4 mm shoulder, 20 mm long, M3 x 4.5 thread, head 6 x 3 (Zoro STR601M4X20)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh_l",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Shoulder length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ds_h0",
+    "expression": "0.6 mm",
+    "comment": "Fixed constant: Disc spring free height: 8 x 4.2 x 0.4 mm, DIN 2093 A (Zoro M36300.084.0004)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ds_od",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Disc spring outer diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk",
+    "expression": "7 mm",
+    "comment": "Fixed constant: Knuckle and cheek radius (over the 8 mm springs and the 6 mm head)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kb",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Leaf B's knuckle length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tp",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Leaf thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "la",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Leaf length from the pivot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clr",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Radial gap where a leaf passes the other's knuckle (at the closed stop Leaf B's face crosses Leaf A's at 7.84 mm from the pivot)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wr",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Stop web's radial depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "amin",
+    "expression": "45 deg",
+    "comment": "Fixed constant: Closed stop: least angle between the leaves."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_d",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Thumb Nut diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_h",
+    "expression": "9 mm",
+    "comment": "Fixed constant: Thumb Nut height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_cb",
+    "expression": "1 mm",
+    "comment": "Fixed constant: Thumb Nut's bottom recess, for the shoulder's rise as the springs compress (at most 6 x 0.15 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_l",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stk",
+    "expression": "nsp*ds_h0",
+    "comment": "Derived: Spring stack's free height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kk",
+    "expression": "sh_l - stk",
+    "comment": "Derived: Knuckle stack: cheek, knuckle, cheek (the shoulder ends flush with the top cheek)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cw",
+    "expression": "(kk - kb)/2",
+    "comment": "Derived: Each cheek's length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z0",
+    "expression": "kk/2 - w/2",
+    "comment": "Derived: Leaves' bottom edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r1",
+    "expression": "rk + clr",
+    "comment": "Derived: Inner radius where a leaf passes the other's knuckle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "r2",
+    "expression": "r1 + wr",
+    "comment": "Derived: Stop web's outer radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ac",
+    "expression": "180 deg - amin",
+    "comment": "Derived: Leaf B's direction at the closed stop."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bx0",
+    "expression": "-(tp/2)*sin(ac) - (tp/2)*(1 + cos(ac))/sin(ac)*cos(ac)",
+    "comment": "Derived: Stop wedge's apex (X)."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Leaf A Plate",
+    "offset": "z0"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-la",
+     "-tp/2"
+    ],
+    "p1": [
+     "0 mm",
+     "tp/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Leaf A Plate",
+    "distance": "w",
+    "name": "Leaf A Plate",
+    "body_name": "Leaf A"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Stop Web",
+    "offset": "cw"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*r2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Stop Web",
+    "distance": "kb",
+    "operation": "join",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Stop Web"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z0"
+    ],
+    "diameter": "2*r1",
+    "height": "-z0",
+    "operation": "cut",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Leaf A Clear Below"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "cw"
+    ],
+    "diameter": "2*r1",
+    "height": "kb",
+    "operation": "cut",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Leaf A Clear Knuckle"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "kk"
+    ],
+    "diameter": "2*r1",
+    "height": "w/2 - kk/2",
+    "operation": "cut",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Leaf A Clear Above"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*rk",
+    "height": "cw",
+    "operation": "join",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Bottom Cheek"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "kk - cw"
+    ],
+    "diameter": "2*rk",
+    "height": "cw",
+    "operation": "join",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Top Cheek"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Stop Wedge",
+    "offset": "cw"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "bx0",
+      "-tp/2"
+     ],
+     [
+      "3*la",
+      "-tp/2"
+     ],
+     [
+      "3*la",
+      "3*la"
+     ],
+     [
+      "-3*la",
+      "3*la"
+     ],
+     [
+      "-(tp/2)*sin(ac) + (3*la - (tp/2)*cos(ac))/sin(ac)*cos(ac)",
+      "3*la"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Stop Wedge",
+    "distance": "kb",
+    "operation": "cut",
+    "targets": [
+     "Leaf A"
+    ],
+    "name": "Stop Wedge"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "kk"
+    ],
+    "diameter": "sh_d + pc",
+    "depth": "kk",
+    "type": "simple",
+    "name": "Leaf A Pivot Hole",
+    "targets": [
+     "Leaf A"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(la - 8 mm)",
+     "tp/2",
+     "kk/2 - (w/2 - 6 mm)"
+    ],
+    "diameter": "clear_d",
+    "depth": "tp",
+    "type": "counterbore",
+    "name": "Leaf A Mounting Hole 1",
+    "targets": [
+     "Leaf A"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(la - 8 mm)",
+     "tp/2",
+     "kk/2 + (w/2 - 6 mm)"
+    ],
+    "diameter": "clear_d",
+    "depth": "tp",
+    "type": "counterbore",
+    "name": "Leaf A Mounting Hole 2",
+    "targets": [
+     "Leaf A"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Leaf A",
+    "point": [
+     -15,
+     3,
+     15
+    ]
+   }
+  }
+ ]
+}

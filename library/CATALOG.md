@@ -104,6 +104,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Adjustable friction hinge](adjustable-friction-hinge/) | Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop. | validated_cad |
 | [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
@@ -194,6 +195,7 @@ Phone, tablet, headphone, controller and tool stands.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Adjustable friction hinge](adjustable-friction-hinge/) | Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop. | validated_cad |
 | [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
@@ -212,6 +214,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Adjustable friction hinge](adjustable-friction-hinge/) | Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop. | validated_cad |
 | [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Detent rotary selector knob](detent-rotary-selector-knob/) | Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick. | validated_cad |
@@ -323,6 +326,20 @@ Fixtures that locate a part and make contact with it: board nests, spring-probe 
 | [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
+
+### Adjustable friction hinge
+
+Folder and id: `adjustable-friction-hinge`
+
+A stand-style hinge that holds any angle from 45 to 180 degrees: Leaf A's two cheeks clasp Leaf B's knuckle on a 4 mm shoulder screw, a stack of disc springs under the screw's head presses them together, and a Thumb Nut on the screw's M3 thread sets the friction.
+
+- **Teaches:** Keeping a hinge's pivot and stops fixed while its width and spring stack change: the shoulder screw's 20 mm shoulder ends flush with the top cheek, so the knuckle stack is 20 mm less the springs' free height and the cheeks take up the difference; the stops are a web on Leaf A whose faces are the planes Leaf B's faces reach at 45 and 180 degrees, cut as an annulus less a wedge between those planes.
+- **Use for:** device-stand, multi-part-printed-assembly, replacement-part
+- **Parameters:** `w`, `nsp`, `ang`, `pc`
+- **SolidCraft features:** parameter expressions (sin, cos), sketch.line closed wedge with expression points, solid.extrude join and cut, solid.cylinder join and cut, solid.hole simple and counterbore, solid.move rotate by a parameter expression and translate, body.print_face before a move, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** desk-lamp-with-hinged-arm, hinged-box-with-latch, flip-up-desk-display, device-stand, knob-on-shaft, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [adjustable-friction-hinge/](adjustable-friction-hinge/)
 
 ### Arca quick-release plate
 
