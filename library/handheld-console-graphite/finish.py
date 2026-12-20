@@ -16,9 +16,9 @@ for old, new in [("-back_c + 4.8 mm", "-back_c + 6.3 mm"), ("-back_c + 11.8 mm",
 cmds[:] = json.loads(text)
 
 # Ranges narrowed to what the parameter walk (with interference) passed.
-RANGES = {"x_mid": (50, 53), "x_lobe": (79, 81), "x_side": (93, 96), "face_z": (10, 12), "top_c": (36, 40),
-          "bot_c": (39, 41), "bot_lobe": (56, 58), "back_c": (13.5, 15), "back_lobe": (22, 26),
-          "r_face": (3, 4), "wall": (1.8, 2.2), "ctl_y": (3, 5), "scr_y": (1.8, 2), "ss_x": (8, 10.5),
+RANGES = {"x_mid": (50, 53), "x_lobe": (79, 81), "x_side": (99, 102), "face_z": (10, 12), "top_c": (36, 40),
+          "bot_c": (39, 41), "bot_lobe": (50, 54), "back_c": (13.5, 15), "back_lobe": (22, 26),
+          "r_face": (3, 4), "wall": (1.8, 2.2), "ctl_y": (3, 8), "scr_y": (1.8, 2), "ss_x": (8, 10.5),
           "ss_y": (-31.9, -31.5), "ss_d": (4, 4.6)}
 for c in cmds:
     q = c["params"]
@@ -49,7 +49,7 @@ add("explode.create", name="Exploded",
 add("parts.insert", family="socket_head_cap_screw", size="M3", length=10, name="Closure Screws M3x10",
     at=[[x + 1.7, y, -4] for x, y in [(-54, 27.5), (54, 27.5), (-54, -29), (54, -29)]])
 add("parts.insert", family="socket_head_cap_screw", size="M2", length=6, name="PCB Screws M2x6",
-    at=[[x + 1.2, y, 0] for x, y in [(-65, 15), (-87, -7), (87, 15), (65, -7)]])
+    at=[[x + 1.2, y, 0] for x, y in [(-69, 17), (-91, -5), (91, 17), (69, -5)]])
 
 add("parts.insert", family="socket_head_cap_screw", size="M2", length=4, name="Pico Screws M2x4",
     at=[[x + 1.05, 13.8, -7] for x in (-5.7, 5.7)])
