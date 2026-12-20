@@ -4532,6 +4532,69 @@
       ]
     },
     {
+      "id": "round-peg-and-slotted-locator",
+      "name": "Round peg and slotted locator",
+      "summary": "Two printed parts meet at a flat seam and are located by two round pegs on one part: the other part has a round hole for the first peg, which sets its position, and a slot for the second, which stops rotation but lets that peg sit up to 1 mm either side of its nominal place, so a spacing error in the print doesn't make the pegs bind.",
+      "teaches": "Locating two printed parts exactly once: one round hole fixes X and Y, and a slot along the line between the pegs fixes only rotation. Two round holes would fix the position twice, and any printed spacing error then shows up as binding. Also: sizing the slot's length to the spacing error you expect, giving pegs a lead-in, and leaving the holes deeper than the pegs.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "replacement-part"
+      ],
+      "take_from_it": "Use one round hole and one slot, the slot's long axis on the line through both pegs, slot_ext at least the spacing error your printer makes over that distance; give pegs a lead-in chamfer and the holes 0.5 mm of depth past the tips; add retention separately.",
+      "related": [
+        "fit-test-coupon",
+        "screw-and-insert-bosses"
+      ],
+      "tags": [
+        "joinery",
+        "joint",
+        "locating pin",
+        "dowel",
+        "peg",
+        "slot",
+        "slotted hole",
+        "kinematic",
+        "over-constraint",
+        "alignment",
+        "split part",
+        "seam",
+        "registration",
+        "print bed too small",
+        "fdm"
+      ],
+      "interfaces": [
+        "Flat seam; Part A's two pegs (6 mm, 6 mm tall, 0.6 mm lead-in) into Part B's 6.15 mm round hole and a 6.15 mm slot 2 mm long between centres, both 6.5 mm deep; assembly along +Z"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.cylinder join",
+        "solid.cone join (lead-in)",
+        "solid.hole simple",
+        "sketch.slot.center_to_center",
+        "solid.extrude cut",
+        "solid.move translate",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/round-peg-and-slotted-locator",
+      "parameters": [
+        "pitch",
+        "pitch_err",
+        "sep",
+        "peg_d",
+        "peg_l",
+        "loc_c",
+        "slot_c",
+        "slot_ext"
+      ]
+    },
+    {
       "id": "scissor-lift-platform",
       "name": "Scissor lift platform",
       "summary": "A single-stage scissor lift: two pairs of crossed links, fixed pivots on the Base and the Platform at one end, sliding pivots on two sliders running in slots at the other, raised by turning an M5 rod with a knob. The Platform rises from 45 to 112 mm (pivots, 120 mm links) over a 47 mm stroke.",
