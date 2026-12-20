@@ -1,0 +1,351 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t",
+    "expression": "2.5 mm",
+    "comment": "Wall thickness, measured inwards from the outer size. Range 1.6 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sep",
+    "expression": "0",
+    "comment": "Section B pulled off along +X: 0 seated, 1 clear of the tongue. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lap",
+    "expression": "8 mm",
+    "comment": "Overlap of tongue and rebate. Range 4 to 15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc",
+    "expression": "0.2 mm",
+    "comment": "Gap between the tongue and the rebate's face. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eg",
+    "expression": "0.3 mm",
+    "comment": "Gap at the tongue's end. Range 0.2 to 0.6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Wo",
+    "expression": "60 mm",
+    "comment": "Fixed constant: Outer width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ho",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Outer height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ls",
+    "expression": "50 mm",
+    "comment": "Fixed constant: Each section's length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s_t",
+    "expression": "t/2 + sc/2",
+    "comment": "Derived: the tongue's outer face, in from the outside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s_r",
+    "expression": "t/2 - sc/2",
+    "comment": "Derived: the rebate's face, in from the outside: Section B's skin over the tongue."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "travel",
+    "expression": "lap + 5 mm",
+    "comment": "Derived: Section B's travel at sep 1."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section A Wall",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ls",
+     "-Wo/2"
+    ],
+    "p1": [
+     "0 mm",
+     "Wo/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section A Wall",
+    "distance": "Ho",
+    "name": "Section A Wall",
+    "body_name": "Section A"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section A Tongue",
+    "offset": "s_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-Wo/2 + s_t"
+    ],
+    "p1": [
+     "lap - eg",
+     "Wo/2 - s_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section A Tongue",
+    "distance": "Ho - 2*s_t",
+    "operation": "join",
+    "targets": [
+     "Section A"
+    ],
+    "name": "Section A Tongue"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section A Hollow",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ls",
+     "-Wo/2 + t"
+    ],
+    "p1": [
+     "lap - eg",
+     "Wo/2 - t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section A Hollow",
+    "distance": "Ho - 2*t",
+    "operation": "cut",
+    "targets": [
+     "Section A"
+    ],
+    "name": "Section A Hollow"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Section A",
+    "point": [
+     -50,
+     -28.75,
+     20.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section B Wall",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-Wo/2"
+    ],
+    "p1": [
+     "ls",
+     "Wo/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section B Wall",
+    "distance": "Ho",
+    "name": "Section B Wall",
+    "body_name": "Section B"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section B Hollow",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-Wo/2 + t"
+    ],
+    "p1": [
+     "ls",
+     "Wo/2 - t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section B Hollow",
+    "distance": "Ho - 2*t",
+    "operation": "cut",
+    "targets": [
+     "Section B"
+    ],
+    "name": "Section B Hollow"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Section B Rebate",
+    "offset": "s_r"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-Wo/2 + s_r"
+    ],
+    "p1": [
+     "lap",
+     "Wo/2 - s_r"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Section B Rebate",
+    "distance": "Ho - 2*s_r",
+    "operation": "cut",
+    "targets": [
+     "Section B"
+    ],
+    "name": "Section B Rebate"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Section B",
+    "point": [
+     50,
+     -28.75,
+     20.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Section B"
+    ],
+    "translate": [
+     "sep*travel",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Section B pulled off"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

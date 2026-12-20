@@ -102,6 +102,7 @@ Cases for Raspberry Pi, ESP32, Arduino and custom boards, with standoffs, port c
 | [Smart sensor node](smart-sensor-node/) | Mount a board with no holes by its headers: slots open toward the insertion direction, rails with lips over the board's edges, and a stop for its weight. Put the wall mount's retention screw where it is reached from below, and check each part along its assembly path, not just assembled. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
+| [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
 | [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 
 ### Multi-part printed assembly
@@ -172,6 +173,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
+| [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
 | [Universal joint coupling](universal-joint-coupling/) | Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range. | validated_cad |
 | [USB foot pedal (Hall effect)](usb-foot-pedal/) | Build a moving part flat and turn it into place with a parameter angle, so its geometry and its pose are separate; set fixed stops and sensors from the moving part's geometry at a named angle; make the adjustment a screw, and check the swing at several angles for each setting; retain stub axles in open slots with caps, so the pivot needs no long pin. | validated_cad |
 | [Worm drive turntable](worm-drive-turntable/) | Coil a trapezoid section for a worm and sweep a patterned involute outline with the lead angle as twist for its wheel; set the centre distance from the two pitch radii and move the worm, its bearings and its motor with it; carry axial load on rollers at the rim and locate radially at the centre; give the worm its own bearings when the motor would foul the wheel; keep the lead angle under the friction angle for self-locking, and test it. | validated_cad |
@@ -287,6 +289,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
+| [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
 
 ### Planter or garden product
 
@@ -1385,6 +1388,20 @@ A square panel push button: a printed plunger in a flanged housing, pushed up by
 - **Related:** snap-fit-latch, screw-and-insert-bosses, fit-test-coupon, bayonet-twist-lock-mount, knob-on-shaft
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [spring-loaded-push-button/](spring-loaded-push-button/)
+
+### Stepped lap seam
+
+Folder and id: `stepped-lap-seam`
+
+A rectangular housing printed in two sections joins at a stepped lap: an inner lip on one section's wall slides under a rebate in the other's, so the outside stays flush and the seam shows only as a line. The wall thickness is measured inwards from a fixed outer size, so changing it never moves the outside.
+
+- **Teaches:** Splitting a housing that's too long for the bed without a visible step: half the wall continues past the seam as a tongue and the other section's wall is thinned to take it, each half less half the gap. Also: driving the outside from its own dimensions and the wall inwards from them, so a thickness change leaves the exterior silhouette alone.
+- **Use for:** multi-part-printed-assembly, electronics-enclosure, freeform-product-shell
+- **Parameters:** `t`, `sep`, `lap`, `sc`, `eg`
+- **SolidCraft features:** solid.extrude join and cut with inset expressions, solid.move translate, body.print_face, inspect.interference, inspect.clearance
+- **Related:** round-peg-and-slotted-locator, keyed-tapered-peg, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [stepped-lap-seam/](stepped-lap-seam/)
 
 ### Universal joint coupling
 

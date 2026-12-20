@@ -5329,6 +5329,61 @@
       ]
     },
     {
+      "id": "stepped-lap-seam",
+      "name": "Stepped lap seam",
+      "summary": "A rectangular housing printed in two sections joins at a stepped lap: an inner lip on one section's wall slides under a rebate in the other's, so the outside stays flush and the seam shows only as a line. The wall thickness is measured inwards from a fixed outer size, so changing it never moves the outside.",
+      "teaches": "Splitting a housing that's too long for the bed without a visible step: half the wall continues past the seam as a tongue and the other section's wall is thinned to take it, each half less half the gap. Also: driving the outside from its own dimensions and the wall inwards from them, so a thickness change leaves the exterior silhouette alone.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "freeform-product-shell"
+      ],
+      "take_from_it": "Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately.",
+      "related": [
+        "round-peg-and-slotted-locator",
+        "keyed-tapered-peg",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "joinery",
+        "joint",
+        "lap joint",
+        "rebate",
+        "rabbet",
+        "tongue",
+        "seam",
+        "split housing",
+        "flush",
+        "shell",
+        "wall thickness",
+        "print bed too small",
+        "fdm"
+      ],
+      "interfaces": [
+        "Section A's tongue (t/2 - sc/2 thick, lap - eg long) under Section B's rebate (lap deep, skin t/2 - sc/2); gap sc between them; outer size 60 x 40 mm whatever t is; assembly along X"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut with inset expressions",
+        "solid.move translate",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/stepped-lap-seam",
+      "parameters": [
+        "t",
+        "sep",
+        "lap",
+        "sc",
+        "eg"
+      ]
+    },
+    {
       "id": "universal-joint-coupling",
       "name": "Universal joint coupling",
       "summary": "A single Cardan joint for two shafts of different sizes: a printed Spider carries four 4 x 12 mm dowel pins, two in each yoke's ears, a printed clip over each ear covers the pin's end, and each yoke's hub grips its shaft with an M3 cup-point set screw in an M3 insert. Working angle 30 degrees; the yokes clear each other by 2.1 mm there.",
