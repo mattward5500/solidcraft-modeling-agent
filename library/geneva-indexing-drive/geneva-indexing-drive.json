@@ -1,0 +1,3321 @@
+{
+  "format": "solidcraft/95",
+  "name": "geneva-indexing-drive",
+  "units": "mm",
+  "params": [
+    {
+      "name": "nn",
+      "expr": "4",
+      "unit": "",
+      "comment": "Stations: slots on the Geneva Wheel, so the output turns 360/nn degrees per crank turn. Range 4 to 6.",
+      "model": false
+    },
+    {
+      "name": "C",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Centre distance between the two wheels' axes. Range 50 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "crank",
+      "expr": "180 deg",
+      "unit": "deg",
+      "comment": "Crank angle: the pin's angle from the line toward the Geneva Wheel (0 mid-index, 180 locked). Range -180 to 180 deg.",
+      "model": false
+    },
+    {
+      "name": "slot_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Slot width over the pin's 4 mm. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "lk_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Radial gap between the locking disc and the Geneva Wheel's concave arcs. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_c",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round the dowel pin in its hole (0 is a press fit, fit-test-coupon). Range -0.05 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "stub_c",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each printed stub in the 608 bores (0 is a press fit). Range -0.05 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Dowel pin: 4 x 12 mm, DIN 6325 / ISO 8734 m6 (Zoro DP5004012-100P1).",
+      "model": false
+    },
+    {
+      "name": "pin_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Dowel pin length.",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 width.",
+      "model": false
+    },
+    {
+      "name": "brg_clear",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 seat: as bearing-pillow-block.",
+      "model": false
+    },
+    {
+      "name": "brg_id",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 608 bore.",
+      "model": false
+    },
+    {
+      "name": "boss_d",
+      "expr": "11 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Boss on the inner ring only (608 inner ring OD 11.2 mm).",
+      "model": false
+    },
+    {
+      "name": "lip_d",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Seat's lip hole (608 housing shoulder 20 mm at most).",
+      "model": false
+    },
+    {
+      "name": "fp",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Frame top plate: two 608s (14 mm) and a 2 mm lip.",
+      "model": false
+    },
+    {
+      "name": "tw",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Geneva Wheel and locking disc thickness.",
+      "model": false
+    },
+    {
+      "name": "tcp",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank plate thickness (holds the pin 6 mm).",
+      "model": false
+    },
+    {
+      "name": "gz",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Axial gap between the crank plate and the Geneva Wheel.",
+      "model": false
+    },
+    {
+      "name": "bz",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Boss height under the lower 608.",
+      "model": false
+    },
+    {
+      "name": "leg",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Frame leg square.",
+      "model": false
+    },
+    {
+      "name": "hleg",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Legs: from the plate's underside to the table.",
+      "model": false
+    },
+    {
+      "name": "marg",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Frame plate beyond each wheel's sweep.",
+      "model": false
+    },
+    {
+      "name": "stub_top",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stub's top end: 6 mm above the Frame, for the D flat.",
+      "model": false
+    },
+    {
+      "name": "dz",
+      "expr": "17 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bottom of the Crank Arm's and Output Collar's hubs (1 mm above the Frame).",
+      "model": false
+    },
+    {
+      "name": "hub_top",
+      "expr": "24.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Top of both hubs: a 2.5 mm cap over the stub.",
+      "model": false
+    },
+    {
+      "name": "dflat",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: D flat's distance from the axis (1 mm deep on the 8 mm stub).",
+      "model": false
+    },
+    {
+      "name": "dc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Diametral gap of the hubs' D bores.",
+      "model": false
+    },
+    {
+      "name": "arm_l",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank radius to the knob's axis.",
+      "model": false
+    },
+    {
+      "name": "arm_w",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank Arm width.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank Knob diameter.",
+      "model": false
+    },
+    {
+      "name": "knob_h",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank Knob height.",
+      "model": false
+    },
+    {
+      "name": "col_d",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Output Collar diameter.",
+      "model": false
+    },
+    {
+      "name": "arm_hub_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank Arm's hub diameter.",
+      "model": false
+    },
+    {
+      "name": "m2_hole",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2 x 3 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "m2_dp",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2 insert hole depth: the insert and 1 mm for the screw's tip.",
+      "model": false
+    },
+    {
+      "name": "m2_clear",
+      "expr": "2.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M2 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert hole depth.",
+      "model": false
+    },
+    {
+      "name": "knob_bore",
+      "expr": "3.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Crank Knob's bore: turns freely on the M3 screw.",
+      "model": false
+    },
+    {
+      "name": "th",
+      "expr": "180 deg / nn",
+      "unit": "deg",
+      "comment": "Derived: Half the angle between slots.",
+      "model": false
+    },
+    {
+      "name": "al",
+      "expr": "90 deg - th",
+      "unit": "deg",
+      "comment": "Derived: Crank angle at which the pin enters (or leaves) a slot.",
+      "model": false
+    },
+    {
+      "name": "a",
+      "expr": "C*sin(th)",
+      "unit": "mm",
+      "comment": "Derived: Crank radius: the pin meets each slot at right angles, so it enters tangentially.",
+      "model": false
+    },
+    {
+      "name": "b",
+      "expr": "C*cos(th)",
+      "unit": "mm",
+      "comment": "Derived: Geneva Wheel radius at the slot's mouth.",
+      "model": false
+    },
+    {
+      "name": "Rg",
+      "expr": "sqrt(b^2 + (pin_d/2)^2)",
+      "unit": "mm",
+      "comment": "Derived: Geneva Wheel's outer radius: the pin's edge reaches it at entry.",
+      "model": false
+    },
+    {
+      "name": "rl",
+      "expr": "a - pin_d/2 - 3 mm",
+      "unit": "mm",
+      "comment": "Derived: Locking disc radius: 3 mm inside the pin's inner edge.",
+      "model": false
+    },
+    {
+      "name": "rpl",
+      "expr": "a + pin_d/2 + 3 mm",
+      "unit": "mm",
+      "comment": "Derived: Crank plate radius: 3 mm beyond the pin.",
+      "model": false
+    },
+    {
+      "name": "zg",
+      "expr": "-(bz + tw)",
+      "unit": "mm",
+      "comment": "Derived: Geneva Wheel's and the locking disc's underside.",
+      "model": false
+    },
+    {
+      "name": "zc",
+      "expr": "zg - gz - tcp",
+      "unit": "mm",
+      "comment": "Derived: Crank plate's underside.",
+      "model": false
+    },
+    {
+      "name": "half",
+      "expr": "max(Rg, rpl) + marg",
+      "unit": "mm",
+      "comment": "Derived: Frame plate's half depth (Y).",
+      "model": false
+    },
+    {
+      "name": "ins",
+      "expr": "max(0, min(1, (al - abs(crank))/(0.001 deg) + 1))",
+      "unit": "",
+      "comment": "Derived: 1 while the pin is in a slot, 0 while locked.",
+      "model": false
+    },
+    {
+      "name": "psi",
+      "expr": "ins*atan2(a*sin(crank), C - a*cos(crank)) + (1 - ins)*th",
+      "unit": "deg",
+      "comment": "Derived: Geneva Wheel's angle: the slot follows the pin while indexing; a concave arc faces the Drive Wheel while locked.",
+      "model": false
+    },
+    {
+      "name": "d28",
+      "expr": "2*Rg",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d31",
+      "expr": "pin_d + slot_c",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d34",
+      "expr": "2*(rl + lk_c)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d47",
+      "expr": "col_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d62",
+      "expr": "2*rpl",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d65",
+      "expr": "2*rl",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d68",
+      "expr": "2*(Rg + lk_c)",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d81",
+      "expr": "arm_hub_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d96",
+      "expr": "knob_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Frame Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.473521163190604, -55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "-(Rg + marg)",
+              "y": "-half"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [115.42640687119285, -55.426406871192846],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [115.42640687119285, 55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C + rpl + marg",
+              "y": "half"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.473521163190604, 55.426406871192846],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Frame Plate",
+      "suppressed": false,
+      "body_names": [
+        "Frame"
+      ],
+      "requested_body_names": [
+        "Frame"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "fp",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Leg 1",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hleg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.473521163190604, -55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "-(Rg + marg)",
+              "y": "-half"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-40.473521163190604, -55.426406871192846],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-40.473521163190604, -45.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "-(Rg + marg) + leg",
+              "y": "-half + leg"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.473521163190604, -45.426406871192846],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Leg 1",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hleg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Frame"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Leg Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "face_names": [
+        "F4:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [-45.473521163190604, -50.426406871192846, -20.0],
+      "at": [
+        "-(Rg + marg) + leg/2",
+        "-half + leg/2",
+        "-hleg"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Leg 2",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hleg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-50.473521163190604, 45.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "-(Rg + marg)",
+              "y": "half - leg"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-40.473521163190604, 45.426406871192846],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-40.473521163190604, 55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "-(Rg + marg) + leg",
+              "y": "half - leg + leg"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-50.473521163190604, 55.426406871192846],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Leg 2",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hleg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Frame"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Leg Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F7:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [-45.473521163190604, 50.426406871192846, -20.0],
+      "at": [
+        "-(Rg + marg) + leg/2",
+        "half - leg + leg/2",
+        "-hleg"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Leg 3",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hleg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [105.42640687119285, -55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C + rpl + marg - leg",
+              "y": "-half"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [115.42640687119285, -55.426406871192846],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [115.42640687119285, -45.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C + rpl + marg - leg + leg",
+              "y": "-half + leg"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [105.42640687119285, -45.426406871192846],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Leg 3",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hleg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Frame"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Leg Insert 3",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "face_names": [
+        "F10:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [110.42640687119285, -50.426406871192846, -20.0],
+      "at": [
+        "C + rpl + marg - leg + leg/2",
+        "-half + leg/2",
+        "-hleg"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Leg 4",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hleg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [105.42640687119285, 45.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C + rpl + marg - leg",
+              "y": "half - leg"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [115.42640687119285, 45.426406871192846],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [115.42640687119285, 55.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C + rpl + marg - leg + leg",
+              "y": "half - leg + leg"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [105.42640687119285, 55.426406871192846],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Leg 4",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hleg",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Frame"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Leg Insert 4",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F13:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [110.42640687119285, 50.426406871192846, -20.0],
+      "at": [
+        "C + rpl + marg - leg + leg/2",
+        "half - leg + leg/2",
+        "-hleg"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Geneva Bearing Seat",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 0.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "lip_d",
+      "depth": "fp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "brg_od + brg_clear",
+        "cb_depth": "2*brg_w"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Drive Bearing Seat",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24",
+        "d25",
+        "d26"
+      ],
+      "face_names": [
+        "F2:start"
+      ],
+      "participants": [
+        "Frame"
+      ],
+      "type": "hole",
+      "position": [60.0, 0.0, 0.0],
+      "at": [
+        "C",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "lip_d",
+      "depth": "fp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "brg_od + brg_clear",
+        "cb_depth": "2*brg_w"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Geneva Disc",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 42.473521163190604,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 84.94704232638121,
+            "param": "d28"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Geneva Disc",
+      "suppressed": false,
+      "body_names": [
+        "Geneva Wheel"
+      ],
+      "requested_body_names": [
+        "Geneva Wheel"
+      ],
+      "param_names": [
+        "d29"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tw",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "Slot",
+      "suppressed": false,
+      "param_names": [
+        "d30"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [17.573593128807154, -2.15],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [47.473521163190604, -2.15],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [47.473521163190604, 2.15],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [17.573593128807154, 2.15],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [47.473521163190604, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "Rg + 5 mm"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [17.573593128807154, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "C - a"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [32.52355714599888, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 4.3,
+            "param": "d31"
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 7,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Slot",
+      "suppressed": false,
+      "param_names": [
+        "d32"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tw",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Geneva Wheel"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Locking Arc",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zg"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [42.42640687119285, 42.426406871192846],
+            "fixed": true,
+            "exprs": {
+              "x": "C*cos(th)",
+              "y": "C*sin(th)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 37.72640687119284,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 75.45281374238569,
+            "param": "d34"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "Locking Arc",
+      "suppressed": false,
+      "param_names": [
+        "d35"
+      ],
+      "type": "extrude",
+      "sketch": 21,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tw",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Geneva Wheel"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Stations",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "type": "pattern",
+      "features": [20, 22],
+      "pattern": {
+        "type": "circular",
+        "origin": [0.0, 0.0, 0.0],
+        "axis": [0.0, 0.0, 1.0],
+        "count": "nn",
+        "angle": "360 deg"
+      },
+      "blend_copies_together": true
+    },
+    {
+      "id": 24,
+      "name": "Geneva Boss",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39"
+      ],
+      "participants": [
+        "Geneva Wheel"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "-bz"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_d) / 2",
+      "height": "bz",
+      "operation": "join"
+    },
+    {
+      "id": 25,
+      "name": "Geneva Stub",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41"
+      ],
+      "participants": [
+        "Geneva Wheel"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(brg_id - stub_c) / 2",
+      "height": "stub_top",
+      "operation": "join"
+    },
+    {
+      "id": 26,
+      "name": "Geneva D Flat",
+      "suppressed": false,
+      "param_names": [
+        "d42"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + 3 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "Geneva D Flat",
+      "suppressed": false,
+      "param_names": [
+        "d43"
+      ],
+      "type": "extrude",
+      "sketch": 26,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Geneva Wheel"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Geneva Stub Insert",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45"
+      ],
+      "face_names": [
+        "F25:top"
+      ],
+      "participants": [
+        "Geneva Wheel"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 22.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "stub_top"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "m2_hole",
+      "depth": "m2_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Output Hub",
+      "suppressed": false,
+      "param_names": [
+        "d46"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.0,
+            "param": "d47"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "Output Hub",
+      "suppressed": false,
+      "body_names": [
+        "Output Collar"
+      ],
+      "requested_body_names": [
+        "Output Collar"
+      ],
+      "param_names": [
+        "d48"
+      ],
+      "type": "extrude",
+      "sketch": 29,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 31,
+      "name": "Output Boss",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50"
+      ],
+      "participants": [
+        "Output Collar"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "fp - 2 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_d) / 2",
+      "height": "dz - fp + 2 mm",
+      "operation": "join"
+    },
+    {
+      "id": 32,
+      "name": "Output Bore",
+      "suppressed": false,
+      "param_names": [
+        "d51",
+        "d52"
+      ],
+      "participants": [
+        "Output Collar"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "fp - 2 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(brg_id + dc) / 2",
+      "height": "stub_top - fp + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 33,
+      "name": "Output Bore Flat",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.1, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + dc/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + 2 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.1, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Output Bore Flat",
+      "suppressed": false,
+      "param_names": [
+        "d54"
+      ],
+      "type": "extrude",
+      "sketch": 33,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Collar"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Output Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56"
+      ],
+      "face_names": [
+        "F30:top"
+      ],
+      "participants": [
+        "Output Collar"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 24.5],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "hub_top"
+      ],
+      "direction": [-0.0, 9.515711870810757e-17, -1.0],
+      "diameter": "m2_clear",
+      "depth": "hub_top - stub_top",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 36,
+      "name": "Geneva Wheel to psi",
+      "suppressed": false,
+      "param_names": [
+        "d57",
+        "d58",
+        "d59",
+        "d60"
+      ],
+      "type": "move",
+      "bodies": [
+        "Geneva Wheel",
+        "Output Collar"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 0.0, 1.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "psi"
+    },
+    {
+      "id": 37,
+      "name": "Crank Plate",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zc"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 47.426406871192846,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 94.85281374238569,
+            "param": "d62"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 38,
+      "name": "Crank Plate",
+      "suppressed": false,
+      "body_names": [
+        "Drive Wheel"
+      ],
+      "requested_body_names": [
+        "Drive Wheel"
+      ],
+      "param_names": [
+        "d63"
+      ],
+      "type": "extrude",
+      "sketch": 37,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tcp",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 39,
+      "name": "Locking Disc",
+      "suppressed": false,
+      "param_names": [
+        "d64"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zg - gz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 37.426406871192846,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 74.85281374238569,
+            "param": "d65"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 40,
+      "name": "Locking Disc",
+      "suppressed": false,
+      "param_names": [
+        "d66"
+      ],
+      "type": "extrude",
+      "sketch": 39,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tw + gz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Drive Wheel"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Locking Relief",
+      "suppressed": false,
+      "param_names": [
+        "d67"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zg - gz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-60.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-C"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 42.7735211631906,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 85.5470423263812,
+            "param": "d68"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 42,
+      "name": "Locking Relief",
+      "suppressed": false,
+      "param_names": [
+        "d69"
+      ],
+      "type": "extrude",
+      "sketch": 41,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tw + gz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Drive Wheel"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d70",
+        "d71"
+      ],
+      "face_names": [
+        "F38:top"
+      ],
+      "participants": [
+        "Drive Wheel"
+      ],
+      "type": "hole",
+      "position": [-42.426406871192846, 0.0, -8.5],
+      "at": [
+        "-a",
+        "0 mm",
+        "zg - gz"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "pin_d + pin_c",
+      "depth": "tcp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 44,
+      "name": "Drive Boss",
+      "suppressed": false,
+      "param_names": [
+        "d72",
+        "d73"
+      ],
+      "participants": [
+        "Drive Wheel"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "-bz"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_d) / 2",
+      "height": "bz",
+      "operation": "join"
+    },
+    {
+      "id": 45,
+      "name": "Drive Stub",
+      "suppressed": false,
+      "param_names": [
+        "d74",
+        "d75"
+      ],
+      "participants": [
+        "Drive Wheel"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(brg_id - stub_c) / 2",
+      "height": "stub_top",
+      "operation": "join"
+    },
+    {
+      "id": 46,
+      "name": "Drive D Flat",
+      "suppressed": false,
+      "param_names": [
+        "d76"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + 3 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 47,
+      "name": "Drive D Flat",
+      "suppressed": false,
+      "param_names": [
+        "d77"
+      ],
+      "type": "extrude",
+      "sketch": 46,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Drive Wheel"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Drive Stub Insert",
+      "suppressed": false,
+      "param_names": [
+        "d78",
+        "d79"
+      ],
+      "face_names": [
+        "F45:top"
+      ],
+      "participants": [
+        "Drive Wheel"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 22.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "stub_top"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "m2_hole",
+      "depth": "m2_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 49,
+      "name": "Crank Hub",
+      "suppressed": false,
+      "param_names": [
+        "d80"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 9.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 18.0,
+            "param": "d81"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 50,
+      "name": "Crank Hub",
+      "suppressed": false,
+      "body_names": [
+        "Crank Arm"
+      ],
+      "requested_body_names": [
+        "Crank Arm"
+      ],
+      "param_names": [
+        "d82"
+      ],
+      "type": "extrude",
+      "sketch": 49,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 51,
+      "name": "Crank Bar",
+      "suppressed": false,
+      "param_names": [
+        "d83"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -6.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-arm_w/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [36.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [36.0, 6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_l + arm_w/2",
+              "y": "arm_w/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 52,
+      "name": "Crank Bar",
+      "suppressed": false,
+      "param_names": [
+        "d84"
+      ],
+      "type": "extrude",
+      "sketch": 51,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "hub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Crank Arm"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Crank Boss",
+      "suppressed": false,
+      "param_names": [
+        "d85",
+        "d86"
+      ],
+      "participants": [
+        "Crank Arm"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "fp - 2 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(boss_d) / 2",
+      "height": "dz - fp + 2 mm",
+      "operation": "join"
+    },
+    {
+      "id": 54,
+      "name": "Crank Bore",
+      "suppressed": false,
+      "param_names": [
+        "d87",
+        "d88"
+      ],
+      "participants": [
+        "Crank Arm"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "fp - 2 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(brg_id + dc) / 2",
+      "height": "stub_top - fp + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 55,
+      "name": "Crank Bore Flat",
+      "suppressed": false,
+      "param_names": [
+        "d89"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "dz"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [3.1, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + dc/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dflat + 2 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [3.1, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 56,
+      "name": "Crank Bore Flat",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "type": "extrude",
+      "sketch": 55,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "stub_top - dz",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Crank Arm"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Crank Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d91",
+        "d92"
+      ],
+      "face_names": [
+        "F50:top"
+      ],
+      "participants": [
+        "Crank Arm"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 24.5],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "hub_top"
+      ],
+      "direction": [-0.0, 1.2687615827747676e-16, -1.0],
+      "diameter": "m2_clear",
+      "depth": "hub_top - stub_top",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 58,
+      "name": "Knob Insert",
+      "suppressed": false,
+      "param_names": [
+        "d93",
+        "d94"
+      ],
+      "face_names": [
+        "F50:top"
+      ],
+      "participants": [
+        "Crank Arm"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 24.5],
+      "at": [
+        "arm_l",
+        "0 mm",
+        "hub_top"
+      ],
+      "direction": [-0.0, 1.2687615827747676e-16, -1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 59,
+      "name": "Crank Knob",
+      "suppressed": false,
+      "param_names": [
+        "d95"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "hub_top"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [30.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "arm_l"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 6.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 12.0,
+            "param": "d96"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 60,
+      "name": "Crank Knob",
+      "suppressed": false,
+      "body_names": [
+        "Crank Knob"
+      ],
+      "requested_body_names": [
+        "Crank Knob"
+      ],
+      "param_names": [
+        "d97"
+      ],
+      "type": "extrude",
+      "sketch": 59,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "knob_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 61,
+      "name": "Knob Bore",
+      "suppressed": false,
+      "param_names": [
+        "d98",
+        "d99"
+      ],
+      "face_names": [
+        "F60:top"
+      ],
+      "participants": [
+        "Crank Knob"
+      ],
+      "type": "hole",
+      "position": [30.0, 0.0, 36.5],
+      "at": [
+        "arm_l",
+        "0 mm",
+        "hub_top + knob_h"
+      ],
+      "direction": [-1.903142374162151e-16, 0.0, -1.0],
+      "diameter": "knob_bore",
+      "depth": "knob_h",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 62,
+      "name": "Drive Wheel to crank",
+      "suppressed": false,
+      "param_names": [
+        "d100",
+        "d101",
+        "d102",
+        "d103"
+      ],
+      "type": "move",
+      "bodies": [
+        "Drive Wheel",
+        "Crank Arm",
+        "Crank Knob"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 0.0, 1.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "-crank"
+    },
+    {
+      "id": 63,
+      "name": "Drive Wheel to its axis",
+      "suppressed": false,
+      "param_names": [
+        "d104",
+        "d105",
+        "d106"
+      ],
+      "type": "move",
+      "bodies": [
+        "Drive Wheel",
+        "Crank Arm",
+        "Crank Knob"
+      ],
+      "translate": [
+        "C",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 64,
+  "next_component_color_index": 0,
+  "favorites": [
+    "C",
+    "crank",
+    "nn"
+  ],
+  "print_faces": {
+    "Crank Arm": {
+      "body": "Crank Arm",
+      "origin_feature": 50,
+      "name": "F50:top",
+      "point": [14.000714267493642, -14.000714267493645, 24.5],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Crank Knob": {
+      "body": "Crank Knob",
+      "origin_feature": 60,
+      "name": "F60:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 24.5],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 59,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Drive Wheel": {
+      "body": "Drive Wheel",
+      "origin_feature": 38,
+      "name": "F38:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, -14.5],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 37,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Frame": {
+      "body": "Frame",
+      "origin_feature": 2,
+      "name": "F2:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 16.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Geneva Wheel": {
+      "body": "Geneva Wheel",
+      "origin_feature": 18,
+      "name": "F18:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, -8.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 17,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Output Collar": {
+      "body": "Output Collar",
+      "origin_feature": 30,
+      "name": "F30:cap:high:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 24.5],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 29,
+        "high": true,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

@@ -1,0 +1,1633 @@
+{
+  "id": "geneva-indexing-drive",
+  "name": "Geneva indexing drive",
+  "summary": "An external Geneva drive with a hand crank: each turn of the Drive Wheel's 4 mm dowel pin steps the Geneva Wheel one station (4 to 6), and the Drive Wheel's locking disc holds it still between steps. Both wheels hang on printed stubs in two 608 bearings each, in a four-legged Frame.",
+  "teaches": "Deriving a mechanism's geometry from two parameters: with nn stations and centre distance C, the crank radius C sin(180/nn) makes the pin meet each slot at right angles (tangential entry), the slot mouth is at C cos(180/nn), and the locking disc and the Geneva Wheel's concave arcs share one centre when locked. A piecewise expression (max and min) drives the output angle from the crank angle, so one parameter shows entry, mid-index and locked poses.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly",
+    "test-fixture"
+  ],
+  "take_from_it": "Write the kinematics into the parameters, not the poses: crank radius and slot mouth from nn and C, the output angle as atan2 of the pin's position while indexing and a constant while locked. Cut the locking disc's relief as the Geneva Wheel's own circle plus clearance, centred on the pin's line. Hang printed wheels on stubs through two bearings each, so they print flat side down, and clamp them with a hub and a small screw into the stub's end.",
+  "related": [
+    "cam-follower-mechanism",
+    "detent-rotary-selector-knob",
+    "worm-drive-turntable",
+    "bearing-pillow-block",
+    "knob-on-shaft",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "geneva",
+    "geneva drive",
+    "maltese cross",
+    "indexing",
+    "intermittent motion",
+    "stepper mechanism",
+    "crank",
+    "dowel pin",
+    "608 bearing",
+    "mechanism",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Output: the Geneva Wheel's 8 mm stub with a 1 mm D flat, 6 mm above the Frame, clamped in the Output Collar (24 mm) by an M2 x 6 into an M2 insert in the stub's end",
+    "Input: the Crank Arm on the Drive Wheel's stub the same way, its Crank Knob turning on an M3 x 16 into an M3 insert",
+    "Bearings: two 608 per wheel, back to back in a 22.1 x 14 mm seat under the Frame's 16 mm plate, held by a 2 mm lip",
+    "Mounting: four M3 inserts in the Frame's legs, from underneath"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions (sin, cos, sqrt, atan2, max, min, abs)",
+    "sketch.slot.center_to_center",
+    "solid.pattern.circular with an expression count",
+    "solid.extrude join and cut",
+    "solid.cylinder join and cut",
+    "solid.hole simple and counterbore",
+    "solid.move rotate by a parameter expression and translate",
+    "body.print_face before a move",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "nn",
+      "default": 4.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "",
+      "purpose": "Stations: the output turns 360/nn degrees per crank turn.",
+      "source": "Station and centre test runs 4, 5 and 6"
+    },
+    {
+      "name": "C",
+      "default": 60.0,
+      "min": 50.0,
+      "max": 80.0,
+      "unit": "mm",
+      "purpose": "Centre distance between the wheels' axes.",
+      "source": "Station and centre test runs 50, 65 and 80 mm; below 50 mm the 6-station wheel meets the Drive Wheel's boss"
+    },
+    {
+      "name": "crank",
+      "default": 180.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "deg",
+      "purpose": "Crank angle: 0 mid-index, -(90 - 180/nn) entry, 180 locked.",
+      "source": "Poses for the clash check"
+    },
+    {
+      "name": "slot_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Slot width over the pin.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "lk_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Radial gap at the locking arcs.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "pin_c",
+      "default": 0.0,
+      "min": -0.05,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Diametral gap round the dowel pin (0 a press fit).",
+      "source": "fit-test-coupon press fit"
+    },
+    {
+      "name": "stub_c",
+      "default": 0.0,
+      "min": -0.05,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Diametral gap round each stub in the 608 bores (0 a press fit).",
+      "source": "fit-test-coupon press fit"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Frame",
+      "volume_mm3": 290375.911,
+      "bbox_min": [
+        -50.474,
+        -55.426,
+        -20.0
+      ],
+      "bbox_max": [
+        115.426,
+        55.426,
+        16.0
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Geneva Wheel",
+      "volume_mm3": 14858.304,
+      "bbox_min": [
+        -33.173,
+        -33.173,
+        -8.0
+      ],
+      "bbox_max": [
+        33.173,
+        33.173,
+        22.0
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Drive Wheel",
+      "volume_mm3": 67388.514,
+      "bbox_min": [
+        12.574,
+        -47.426,
+        -14.5
+      ],
+      "bbox_max": [
+        107.426,
+        47.426,
+        22.0
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        24.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        69.0,
+        9.0,
+        24.5
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {},
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        24.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        36.0,
+        6.0,
+        36.5
+      ],
+      "note": "Defaults: 4 stations, 60 mm centres, locked. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 215494.765,
+      "bbox_min": [
+        -43.412,
+        -48.355,
+        -20.0
+      ],
+      "bbox_max": [
+        98.355,
+        48.355,
+        16.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 11197.732,
+      "bbox_min": [
+        -28.143,
+        -28.143,
+        -8.0
+      ],
+      "bbox_max": [
+        28.143,
+        28.143,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 47601.73,
+      "bbox_min": [
+        9.645,
+        -40.355,
+        -14.5
+      ],
+      "bbox_max": [
+        90.355,
+        40.355,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        41.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        79.698,
+        29.698,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-45 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        65.213,
+        15.213,
+        24.5
+      ],
+      "bbox_max": [
+        77.213,
+        27.213,
+        36.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, the pin entering a slot (crank -45 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 215494.765,
+      "bbox_min": [
+        -43.412,
+        -48.355,
+        -20.0
+      ],
+      "bbox_max": [
+        98.355,
+        48.355,
+        16.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 11197.732,
+      "bbox_min": [
+        -35.347,
+        -35.347,
+        -8.0
+      ],
+      "bbox_max": [
+        35.347,
+        35.347,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 47601.73,
+      "bbox_min": [
+        9.645,
+        -40.355,
+        -14.5
+      ],
+      "bbox_max": [
+        90.355,
+        40.355,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        41.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        86.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        74.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        86.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 215494.765,
+      "bbox_min": [
+        -43.412,
+        -48.355,
+        -20.0
+      ],
+      "bbox_max": [
+        98.355,
+        48.355,
+        16.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 11197.732,
+      "bbox_min": [
+        -28.143,
+        -28.143,
+        -8.0
+      ],
+      "bbox_max": [
+        28.143,
+        28.143,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 47601.73,
+      "bbox_min": [
+        9.645,
+        -40.355,
+        -14.5
+      ],
+      "bbox_max": [
+        90.355,
+        40.355,
+        22.0
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        14.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        59.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        14.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        26.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 4 stations at 50 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 339173.892,
+      "bbox_min": [
+        -60.624,
+        -60.624,
+        -20.0
+      ],
+      "bbox_max": [
+        116.206,
+        60.624,
+        16.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 26211.386,
+      "bbox_min": [
+        -52.58,
+        -51.301,
+        -8.0
+      ],
+      "bbox_max": [
+        45.166,
+        51.301,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 53747.936,
+      "bbox_min": [
+        21.794,
+        -43.206,
+        -14.5
+      ],
+      "bbox_max": [
+        108.206,
+        43.206,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        56.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        91.014,
+        32.651,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "-54 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        76.634,
+        18.271,
+        24.5
+      ],
+      "bbox_max": [
+        88.634,
+        30.271,
+        36.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, the pin entering a slot (crank -54 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 339173.892,
+      "bbox_min": [
+        -60.624,
+        -60.624,
+        -20.0
+      ],
+      "bbox_max": [
+        116.206,
+        60.624,
+        16.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 26211.386,
+      "bbox_min": [
+        -45.166,
+        -51.301,
+        -8.0
+      ],
+      "bbox_max": [
+        52.58,
+        51.301,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 53747.936,
+      "bbox_min": [
+        21.794,
+        -43.206,
+        -14.5
+      ],
+      "bbox_max": [
+        108.206,
+        43.206,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        56.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        101.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        89.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        101.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 339173.892,
+      "bbox_min": [
+        -60.624,
+        -60.624,
+        -20.0
+      ],
+      "bbox_max": [
+        116.206,
+        60.624,
+        16.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 26211.386,
+      "bbox_min": [
+        -52.58,
+        -51.301,
+        -8.0
+      ],
+      "bbox_max": [
+        45.166,
+        51.301,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 53747.936,
+      "bbox_min": [
+        21.794,
+        -43.206,
+        -14.5
+      ],
+      "bbox_max": [
+        108.206,
+        43.206,
+        22.0
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        29.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        74.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "5",
+        "C": "65 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        29.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        41.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 5 stations at 65 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 516426.671,
+      "bbox_min": [
+        -77.311,
+        -77.311,
+        -20.0
+      ],
+      "bbox_max": [
+        133.0,
+        77.311,
+        16.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 49221.979,
+      "bbox_min": [
+        -62.237,
+        -69.278,
+        -8.0
+      ],
+      "bbox_max": [
+        62.237,
+        69.278,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 57548.21,
+      "bbox_min": [
+        35.0,
+        -45.0,
+        -14.5
+      ],
+      "bbox_max": [
+        125.0,
+        45.0,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        71.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        103.196,
+        34.177,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "-60 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        89.0,
+        19.981,
+        24.5
+      ],
+      "bbox_max": [
+        101.0,
+        31.981,
+        36.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, the pin entering a slot (crank -60 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 516426.671,
+      "bbox_min": [
+        -77.311,
+        -77.311,
+        -20.0
+      ],
+      "bbox_max": [
+        133.0,
+        77.311,
+        16.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 49221.979,
+      "bbox_min": [
+        -69.278,
+        -62.237,
+        -8.0
+      ],
+      "bbox_max": [
+        69.278,
+        62.237,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 57548.21,
+      "bbox_min": [
+        35.0,
+        -45.0,
+        -14.5
+      ],
+      "bbox_max": [
+        125.0,
+        45.0,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        71.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        116.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "0 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        104.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        116.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, mid-index, the pin deepest in the slot (crank 0 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Frame",
+      "volume_mm3": 516426.671,
+      "bbox_min": [
+        -77.311,
+        -77.311,
+        -20.0
+      ],
+      "bbox_max": [
+        133.0,
+        77.311,
+        16.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 49221.979,
+      "bbox_min": [
+        -62.237,
+        -69.278,
+        -8.0
+      ],
+      "bbox_max": [
+        62.237,
+        69.278,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 57548.21,
+      "bbox_min": [
+        35.0,
+        -45.0,
+        -14.5
+      ],
+      "bbox_max": [
+        125.0,
+        45.0,
+        22.0
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        44.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        89.0,
+        9.0,
+        24.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        44.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        56.0,
+        6.0,
+        36.5
+      ],
+      "note": "Station and centre test: 6 stations at 80 mm, locked, the pin opposite (crank 180 deg); checked at three poses only. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 516426.671,
+      "bbox_min": [
+        -77.311,
+        -77.311,
+        -20.0
+      ],
+      "bbox_max": [
+        133.0,
+        77.311,
+        16.0
+      ],
+      "note": "Every parameter at its maximum. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 48042.757,
+      "bbox_min": [
+        -62.104,
+        -69.273,
+        -8.0
+      ],
+      "bbox_max": [
+        62.104,
+        69.273,
+        22.0
+      ],
+      "note": "Every parameter at its maximum. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Every parameter at its maximum. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 57395.409,
+      "bbox_min": [
+        35.0,
+        -45.0,
+        -14.5
+      ],
+      "bbox_max": [
+        125.0,
+        45.0,
+        22.0
+      ],
+      "note": "Every parameter at its maximum. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        44.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        89.0,
+        9.0,
+        24.5
+      ],
+      "note": "Every parameter at its maximum. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "6",
+        "C": "80 mm",
+        "crank": "180 deg",
+        "slot_c": "0.6 mm",
+        "lk_c": "0.6 mm",
+        "pin_c": "0.1 mm",
+        "stub_c": "0.1 mm"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        44.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        56.0,
+        6.0,
+        36.5
+      ],
+      "note": "Every parameter at its maximum. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Frame",
+      "volume_mm3": 215494.765,
+      "bbox_min": [
+        -43.412,
+        -48.355,
+        -20.0
+      ],
+      "bbox_max": [
+        98.355,
+        48.355,
+        16.0
+      ],
+      "note": "Every parameter at its minimum. Frame: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Geneva Wheel",
+      "volume_mm3": 11382.683,
+      "bbox_min": [
+        -28.204,
+        -28.204,
+        -8.0
+      ],
+      "bbox_max": [
+        28.204,
+        28.204,
+        22.0
+      ],
+      "note": "Every parameter at its minimum. Geneva Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Output Collar",
+      "volume_mm3": 3262.605,
+      "bbox_min": [
+        -12.0,
+        -12.0,
+        14.0
+      ],
+      "bbox_max": [
+        12.0,
+        12.0,
+        24.5
+      ],
+      "note": "Every parameter at its minimum. Output Collar: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Drive Wheel",
+      "volume_mm3": 47646.63,
+      "bbox_min": [
+        9.645,
+        -40.355,
+        -14.5
+      ],
+      "bbox_max": [
+        90.355,
+        40.355,
+        22.0
+      ],
+      "note": "Every parameter at its minimum. Drive Wheel: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Crank Arm",
+      "volume_mm3": 4191.342,
+      "bbox_min": [
+        14.0,
+        -9.0,
+        14.0
+      ],
+      "bbox_max": [
+        59.0,
+        9.0,
+        24.5
+      ],
+      "note": "Every parameter at its minimum. Crank Arm: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    },
+    {
+      "case": {
+        "nn": "4",
+        "C": "50 mm",
+        "crank": "-180 deg",
+        "slot_c": "0.2 mm",
+        "lk_c": "0.2 mm",
+        "pin_c": "-0.05 mm",
+        "stub_c": "-0.05 mm"
+      },
+      "body": "Crank Knob",
+      "volume_mm3": 1235.023,
+      "bbox_min": [
+        14.0,
+        -6.0,
+        24.5
+      ],
+      "bbox_max": [
+        26.0,
+        6.0,
+        36.5
+      ],
+      "note": "Every parameter at its minimum. Crank Knob: volume and box worked by hand (hand.py: circles, the slots and the locking lenses by formula; the box from the outer arcs and tip corners after the turn)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 4,
+      "role": "Two per wheel in the Frame"
+    },
+    {
+      "part": "4x12-dowel-pin",
+      "quantity": 1,
+      "role": "Drive pin, pressed into the crank plate (new in the inventory)"
+    },
+    {
+      "part": "m2x3-heat-set-insert",
+      "quantity": 2,
+      "role": "In each stub's end"
+    },
+    {
+      "part": "m2x6-socket-head-screw",
+      "quantity": 2,
+      "role": "Crank Arm and Output Collar onto the stubs"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 5,
+      "role": "Four in the Frame's legs (mounting), one in the Crank Arm for the knob"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 1,
+      "role": "Crank Knob's axle"
+    }
+  ],
+  "sources": [
+    "Dowel pin: Zoro DP5004012-100P1 (https://www.zoro.com/zoro-select-standard-dowel-pin-4-mm-nominal-dia-12-mm-l-hardened-steel-100-pk-dp5004012-100p1/i/G3313414): 4 mm x 12 mm, DIN 6325 / ISO 8734A m6, +0.004 to +0.012 mm, hardened steel",
+    "608 bearing, M2 and M3 screws and inserts from hardware/INVENTORY.md (608 inner ring 11.2 mm, housing shoulder 20 mm at most); fits from fit-test-coupon",
+    "External Geneva geometry from first principles: crank radius C sin(180/n), slot mouth C cos(180/n), indexing over 180 - 360/n degrees of crank turn",
+    "Assumed: 6 mm wheels, a 6 mm crank plate, a 16 mm Frame plate, 3 mm between the pin and the locking disc and beyond it to the crank plate's edge; the clamp's dimensions are original",
+    "Untested: wear (pin, slots, locking arcs), backlash at the locking arcs, the printed stubs' strength in torsion, the M2 inserts in 8 mm stubs (1.4 mm wall at the flat, the insert's minimum 1.3 mm)"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
