@@ -1,0 +1,1625 @@
+{
+  "id": "clear-lid-desktop-terrarium",
+  "name": "Clear-lid desktop terrarium",
+  "summary": "A desktop terrarium of bought 1/8 in clear acrylic panels (floor, four sides and a loose lid) held by eight printed corners, on a printed service base: a Wet Bay with a slide-out Reservoir at the left and an Electronics Bay with a slide-out Arduino Uno tray at the right, each with its own walls, joined by a Spacer that sets the width. A removable Misting Module hooks over the back panel and carries a peristaltic pump outside the enclosure, its outlet through the hook to a nozzle inside and its suction tube down into the Reservoir; the pump's wires run in a groove along the base's back, outside both bays.",
+  "teaches": "Building an enclosure around off-the-shelf panels with printed corners whose slots are sized to the panel's thickest tolerance; making a base parametric in width with one width-dependent Spacer so the wet and electronics modules, their drawers and the corners stay the same parts at every width; keeping water and wiring apart by giving each its own bay and routing the wires in a groove outside both bays, then checking a drawer's whole slide against the wiring and the tubing.",
+  "use_for": [
+    "electronics-enclosure",
+    "multi-part-printed-assembly",
+    "storage-box",
+    "sensor-product"
+  ],
+  "take_from_it": "Size panel slots to the stock's maximum thickness plus a gap and let the panels' ends stop short of the corner so two slots never cross; put every width-dependent dimension in one spacer part and move the far-side parts by W - W0; route wires in a channel outside any compartment that holds water, and check a drawer's travel with the tubes and wires drawn in.",
+  "related": [
+    "electronics-enclosure",
+    "arduino-uno-bumper",
+    "peristaltic-dosing-pump",
+    "screw-and-insert-bosses",
+    "fit-test-coupon",
+    "modular-benchtop-instrument-rack"
+  ],
+  "tags": [
+    "terrarium",
+    "vivarium",
+    "enclosure",
+    "acrylic",
+    "clear panels",
+    "panel corner",
+    "corner connector",
+    "lid",
+    "misting",
+    "mister",
+    "pump",
+    "peristaltic",
+    "reservoir",
+    "drawer",
+    "slide-out",
+    "arduino",
+    "uno",
+    "electronics tray",
+    "wet and dry",
+    "cable groove",
+    "modular",
+    "width",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Panels: 1/8 in clear cast acrylic (3.175 mm nominal, 3.556 mm at most) in 3.806 mm slots 5 mm in from the outer faces; panels end 10 mm in from each outer corner. Cut sizes at W: front and back W - 20 x 250, sides 180 x 250, floor W x 200 with four 3.5 mm holes 4 mm in from the corners, lid W - 5 x 195",
+    "Bottom Corners: stand on the floor panel; one M3 x 16 each through a counterbore, the floor panel's hole and into an insert in a bay's side wall",
+    "Top Corners: sit on the upright panels' top edges in 15 mm deep slots; the lid rests on them 9 mm above the panels, inside 2 mm lips",
+    "Base: Wet Bay and Electronics Bay, each 120 x 200 x 70 mm with 8 mm side walls; Spacer between them W - 240 mm wide, two M3 x 10 at each end through its tabs into inserts in the bays' inner walls",
+    "Reservoir: slides into the Wet Bay from the front on its floor, 0.5 mm each side; 10 mm fill and suction port near its back; about 0.78 L inside",
+    "Electronics Tray: slides into the Electronics Bay; Arduino Uno R3 on four 7 mm standoffs, three M3 x 6 into inserts",
+    "Misting Module: hooks over the back panel's top edge 25 to 95 mm from the left; pump on two M3 x 8 into inserts in its shelf; 5.4 mm hole through the hook for the outlet tube",
+    "Wiring: 10 mm square groove along the base's back, outside both bays' back walls; 8 mm hole into the Electronics Bay; suction tube through a 7 mm port in the Wet Bay's back wall"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "solid.cylinder join and cut",
+    "solid.hole simple and counterbore, in any direction",
+    "solid.move translate by parameter expressions",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "W",
+      "default": 330.0,
+      "min": 280.0,
+      "max": 450.0,
+      "unit": "mm",
+      "purpose": "Enclosure and base width.",
+      "source": "Width test runs 330 and 420; 450 keeps the front panel inside a 24 in sheet"
+    },
+    {
+      "name": "res_out",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Reservoir slid out of the Wet Bay, 0 in to 1 clear.",
+      "source": "Checked at 0, 0.25, 0.5, 0.75 and 1"
+    },
+    {
+      "name": "tray_out",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Electronics Tray slid out, 0 in to 1 clear.",
+      "source": "Checked at 0, 0.5 and 1"
+    },
+    {
+      "name": "rc",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap each side round the Reservoir.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "tc",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap each side round the Electronics Tray.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "slot_c",
+      "default": 0.25,
+      "min": 0.1,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Panel slot width over the panel's thickest, 3.556 mm.",
+      "source": "McMaster-Carr 8560K257 thickness tolerance"
+    },
+    {
+      "name": "lid_c",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "mm",
+      "purpose": "Gap each side between the lid and the Top Corners' lips.",
+      "source": "Assumed panel cutting tolerance"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Wet Bay",
+      "volume_mm3": 441948.976,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        120.0,
+        200.0,
+        70.0
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Wet Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Electronics Bay",
+      "volume_mm3": 442298.478,
+      "bbox_min": [
+        210.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        330.0,
+        200.0,
+        70.0
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Electronics Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Spacer",
+      "volume_mm3": 223942.099,
+      "bbox_min": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        210.0,
+        200.0,
+        70.0
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Spacer: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Reservoir",
+      "volume_mm3": 162941.15,
+      "bbox_min": [
+        8.5,
+        -10.0,
+        3.0
+      ],
+      "bbox_max": [
+        111.5,
+        186.5,
+        52.0
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Reservoir: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Electronics Tray",
+      "volume_mm3": 82991.084,
+      "bbox_min": [
+        218.5,
+        -10.0,
+        3.0
+      ],
+      "bbox_max": [
+        321.5,
+        180.0,
+        65.5
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Electronics Tray: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Corner Front Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        93.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Bottom Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Top Corner Front Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        336.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Top Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Corner Front Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        310.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        330.0,
+        20.0,
+        93.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Bottom Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Top Corner Front Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        310.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        330.0,
+        20.0,
+        336.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Top Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Corner Rear Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        93.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Bottom Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Top Corner Rear Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        336.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Top Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Bottom Corner Rear Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        310.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        330.0,
+        200.0,
+        93.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Bottom Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Top Corner Rear Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        310.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        330.0,
+        200.0,
+        336.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Top Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {},
+      "body": "Misting Module",
+      "volume_mm3": 54798.219,
+      "bbox_min": [
+        25.0,
+        187.194,
+        243.175
+      ],
+      "bbox_max": [
+        95.0,
+        245.0,
+        331.175
+      ],
+      "note": "Defaults: 330 mm wide, Reservoir and Tray in. Misting Module: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Wet Bay",
+      "volume_mm3": 441948.976,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        120.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Wet Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Electronics Bay",
+      "volume_mm3": 442298.478,
+      "bbox_min": [
+        300.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Electronics Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Spacer",
+      "volume_mm3": 441382.099,
+      "bbox_min": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        300.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Spacer: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Reservoir",
+      "volume_mm3": 162941.15,
+      "bbox_min": [
+        8.5,
+        -197.0,
+        3.0
+      ],
+      "bbox_max": [
+        111.5,
+        -0.5,
+        52.0
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Reservoir: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Electronics Tray",
+      "volume_mm3": 82991.084,
+      "bbox_min": [
+        308.5,
+        -10.0,
+        3.0
+      ],
+      "bbox_max": [
+        411.5,
+        180.0,
+        65.5
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Electronics Tray: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Bottom Corner Front Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        93.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Bottom Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Top Corner Front Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        336.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Top Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Bottom Corner Front Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        400.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        420.0,
+        20.0,
+        93.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Bottom Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Top Corner Front Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        400.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        420.0,
+        20.0,
+        336.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Top Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Bottom Corner Rear Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        93.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Bottom Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Top Corner Rear Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        336.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Top Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Bottom Corner Rear Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        400.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        93.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Bottom Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Top Corner Rear Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        400.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        336.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Top Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "1"
+      },
+      "body": "Misting Module",
+      "volume_mm3": 54798.219,
+      "bbox_min": [
+        25.0,
+        187.194,
+        243.175
+      ],
+      "bbox_max": [
+        95.0,
+        245.0,
+        331.175
+      ],
+      "note": "Width test, after: 420 mm wide, the Reservoir slid fully out. Misting Module: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Wet Bay",
+      "volume_mm3": 441948.976,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        120.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Wet Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Electronics Bay",
+      "volume_mm3": 442298.478,
+      "bbox_min": [
+        300.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Electronics Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Spacer",
+      "volume_mm3": 441382.099,
+      "bbox_min": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        300.0,
+        200.0,
+        70.0
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Spacer: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Reservoir",
+      "volume_mm3": 162941.15,
+      "bbox_min": [
+        8.5,
+        -103.5,
+        3.0
+      ],
+      "bbox_max": [
+        111.5,
+        93.0,
+        52.0
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Reservoir: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Electronics Tray",
+      "volume_mm3": 82991.084,
+      "bbox_min": [
+        308.5,
+        -195.0,
+        3.0
+      ],
+      "bbox_max": [
+        411.5,
+        -5.0,
+        65.5
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Electronics Tray: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Bottom Corner Front Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        93.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Bottom Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Top Corner Front Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        336.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Top Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Bottom Corner Front Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        400.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        420.0,
+        20.0,
+        93.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Bottom Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Top Corner Front Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        400.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        420.0,
+        20.0,
+        336.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Top Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Bottom Corner Rear Left",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        0.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        93.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Bottom Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Top Corner Rear Left",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        0.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        336.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Top Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Bottom Corner Rear Right",
+      "volume_mm3": 6104.065,
+      "bbox_min": [
+        400.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        93.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Bottom Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Top Corner Rear Right",
+      "volume_mm3": 8762.2,
+      "bbox_min": [
+        400.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        420.0,
+        200.0,
+        336.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Top Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "420 mm",
+        "res_out": "0.5",
+        "tray_out": "1"
+      },
+      "body": "Misting Module",
+      "volume_mm3": 54798.219,
+      "bbox_min": [
+        25.0,
+        187.194,
+        243.175
+      ],
+      "bbox_max": [
+        95.0,
+        245.0,
+        331.175
+      ],
+      "note": "Width test, after: Reservoir half out, Tray fully out. Misting Module: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Wet Bay",
+      "volume_mm3": 441948.976,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        120.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its maximum. Wet Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Electronics Bay",
+      "volume_mm3": 442298.478,
+      "bbox_min": [
+        330.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        450.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its maximum. Electronics Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Spacer",
+      "volume_mm3": 513862.099,
+      "bbox_min": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        330.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its maximum. Spacer: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Reservoir",
+      "volume_mm3": 161423.65,
+      "bbox_min": [
+        9.0,
+        -197.0,
+        3.0
+      ],
+      "bbox_max": [
+        111.0,
+        -1.0,
+        52.0
+      ],
+      "note": "Every parameter at its maximum. Reservoir: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Electronics Tray",
+      "volume_mm3": 82200.584,
+      "bbox_min": [
+        339.0,
+        -195.0,
+        3.0
+      ],
+      "bbox_max": [
+        441.0,
+        -5.0,
+        65.0
+      ],
+      "note": "Every parameter at its maximum. Electronics Tray: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Bottom Corner Front Left",
+      "volume_mm3": 6004.065,
+      "bbox_min": [
+        0.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        93.175
+      ],
+      "note": "Every parameter at its maximum. Bottom Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Top Corner Front Left",
+      "volume_mm3": 8687.2,
+      "bbox_min": [
+        0.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        336.175
+      ],
+      "note": "Every parameter at its maximum. Top Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Bottom Corner Front Right",
+      "volume_mm3": 6004.065,
+      "bbox_min": [
+        430.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        450.0,
+        20.0,
+        93.175
+      ],
+      "note": "Every parameter at its maximum. Bottom Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Top Corner Front Right",
+      "volume_mm3": 8687.2,
+      "bbox_min": [
+        430.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        450.0,
+        20.0,
+        336.175
+      ],
+      "note": "Every parameter at its maximum. Top Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Bottom Corner Rear Left",
+      "volume_mm3": 6004.065,
+      "bbox_min": [
+        0.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        93.175
+      ],
+      "note": "Every parameter at its maximum. Bottom Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Top Corner Rear Left",
+      "volume_mm3": 8687.2,
+      "bbox_min": [
+        0.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        336.175
+      ],
+      "note": "Every parameter at its maximum. Top Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Bottom Corner Rear Right",
+      "volume_mm3": 6004.065,
+      "bbox_min": [
+        430.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        450.0,
+        200.0,
+        93.175
+      ],
+      "note": "Every parameter at its maximum. Bottom Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Top Corner Rear Right",
+      "volume_mm3": 8687.2,
+      "bbox_min": [
+        430.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        450.0,
+        200.0,
+        336.175
+      ],
+      "note": "Every parameter at its maximum. Top Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "450 mm",
+        "res_out": "1",
+        "tray_out": "1",
+        "rc": "1 mm",
+        "tc": "1 mm",
+        "slot_c": "0.5 mm",
+        "lid_c": "1 mm"
+      },
+      "body": "Misting Module",
+      "volume_mm3": 54932.494,
+      "bbox_min": [
+        25.0,
+        186.944,
+        243.175
+      ],
+      "bbox_max": [
+        95.0,
+        245.0,
+        331.175
+      ],
+      "note": "Every parameter at its maximum. Misting Module: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Wet Bay",
+      "volume_mm3": 441948.976,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        120.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its minimum. Wet Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Electronics Bay",
+      "volume_mm3": 442298.478,
+      "bbox_min": [
+        160.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        280.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its minimum. Electronics Bay: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Spacer",
+      "volume_mm3": 103142.099,
+      "bbox_min": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        160.0,
+        200.0,
+        70.0
+      ],
+      "note": "Every parameter at its minimum. Spacer: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Reservoir",
+      "volume_mm3": 163549.55,
+      "bbox_min": [
+        8.3,
+        -10.0,
+        3.0
+      ],
+      "bbox_max": [
+        111.7,
+        186.7,
+        52.0
+      ],
+      "note": "Every parameter at its minimum. Reservoir: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Electronics Tray",
+      "volume_mm3": 83308.124,
+      "bbox_min": [
+        168.3,
+        -10.0,
+        3.0
+      ],
+      "bbox_max": [
+        271.7,
+        180.0,
+        65.7
+      ],
+      "note": "Every parameter at its minimum. Electronics Tray: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Bottom Corner Front Left",
+      "volume_mm3": 6164.065,
+      "bbox_min": [
+        0.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        93.175
+      ],
+      "note": "Every parameter at its minimum. Bottom Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Top Corner Front Left",
+      "volume_mm3": 8807.2,
+      "bbox_min": [
+        0.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        20.0,
+        336.175
+      ],
+      "note": "Every parameter at its minimum. Top Corner Front Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Bottom Corner Front Right",
+      "volume_mm3": 6164.065,
+      "bbox_min": [
+        260.0,
+        0.0,
+        73.175
+      ],
+      "bbox_max": [
+        280.0,
+        20.0,
+        93.175
+      ],
+      "note": "Every parameter at its minimum. Bottom Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Top Corner Front Right",
+      "volume_mm3": 8807.2,
+      "bbox_min": [
+        260.0,
+        0.0,
+        308.175
+      ],
+      "bbox_max": [
+        280.0,
+        20.0,
+        336.175
+      ],
+      "note": "Every parameter at its minimum. Top Corner Front Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Bottom Corner Rear Left",
+      "volume_mm3": 6164.065,
+      "bbox_min": [
+        0.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        93.175
+      ],
+      "note": "Every parameter at its minimum. Bottom Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Top Corner Rear Left",
+      "volume_mm3": 8807.2,
+      "bbox_min": [
+        0.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        20.0,
+        200.0,
+        336.175
+      ],
+      "note": "Every parameter at its minimum. Top Corner Rear Left: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Bottom Corner Rear Right",
+      "volume_mm3": 6164.065,
+      "bbox_min": [
+        260.0,
+        180.0,
+        73.175
+      ],
+      "bbox_max": [
+        280.0,
+        200.0,
+        93.175
+      ],
+      "note": "Every parameter at its minimum. Bottom Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Top Corner Rear Right",
+      "volume_mm3": 8807.2,
+      "bbox_min": [
+        260.0,
+        180.0,
+        308.175
+      ],
+      "bbox_max": [
+        280.0,
+        200.0,
+        336.175
+      ],
+      "note": "Every parameter at its minimum. Top Corner Rear Right: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    },
+    {
+      "case": {
+        "W": "280 mm",
+        "res_out": "0",
+        "tray_out": "0",
+        "rc": "0.3 mm",
+        "tc": "0.3 mm",
+        "slot_c": "0.1 mm",
+        "lid_c": "0.3 mm"
+      },
+      "body": "Misting Module",
+      "volume_mm3": 54717.655,
+      "bbox_min": [
+        25.0,
+        187.344,
+        243.175
+      ],
+      "bbox_max": [
+        95.0,
+        245.0,
+        331.175
+      ],
+      "note": "Every parameter at its minimum. Misting Module: volume and box worked by hand (hand.py: boxes less boxes and round holes)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "adafruit-3910-peristaltic-pump",
+      "quantity": 1,
+      "role": "Misting pump on the Misting Module's shelf"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 4,
+      "role": "Bottom Corners through the floor panel into the bays"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Spacer to the bays"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Pump flange to the shelf"
+    },
+    {
+      "part": "m3x6-socket-head-screw",
+      "quantity": 3,
+      "role": "Arduino Uno to the tray's standoffs"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 13,
+      "role": "4 corner (in the bays' side walls), 4 Spacer joint, 3 Uno standoff, 2 pump shelf"
+    }
+  ],
+  "sources": [
+    "Panels: McMaster-Carr 8560K257 clear scratch- and UV-resistant cast acrylic sheet (https://www.mcmaster.com/product/8560K257): 1/8 in thick, -0.025 to +0.015 in, 12 x 24 in, each +/- 1/4 in; bought and cut, reference only",
+    "Pump: Adafruit 3910 (https://www.adafruit.com/product/3910): 27.8 mm motor, 66.8 mm overall, 3.7 mm holes 50 mm apart, tubing 3.5 mm bore and 5 mm outside, up to 100 mL/min, 5 to 6 V, 500 mA; flange and head sizes assumed",
+    "Arduino Uno R3: datasheet A000066 (https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf) mounting holes, 68.58 x 53.34 mm board, USB and jack positions as arduino-uno-bumper; bought, reference only",
+    "M3 screws and inserts from hardware/INVENTORY.md; sliding fits from fit-test-coupon",
+    "Assumed: the panels' cut sizes and every printed part's size are original; panel joints sealed with aquarium silicone; a misting nozzle on the outlet tube's end",
+    "Untested: whether the peristaltic pump's pressure makes a mist at a nozzle (it may only spray or drip), the joints' seal, condensation on the lid, the Reservoir's watertightness as printed, the floor panel's sag under substrate; not printed"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
