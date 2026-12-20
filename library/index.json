@@ -5603,6 +5603,71 @@
       ]
     },
     {
+      "id": "soft-square-to-round-lamp-diffuser",
+      "name": "Soft-square-to-round lamp diffuser",
+      "summary": "A printed pendant lamp diffuser whose rounded-square opening blends into a circular mounting collar, built in a curvature-continuous (G2) version to print and a tangent-only (G1) study beside it, hung by three M3 screws from a printed plate clamped on an E27 lampholder.",
+      "teaches": "Blending two unlike profiles without a kink: a circle drawn as eight arcs whose joints match the rounded square's, lofted with end continuity g1 or g2 into straight collar and rim walls, with G2 corners made from degree-5 Bezier control points fixed by expressions; and measuring the seams (inspect.continuity) instead of trusting the zebra picture.",
+      "use_for": [
+        "freeform-product-shell",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range.",
+      "related": [
+        "lofted-freeform-shell",
+        "spline-profile-bottle-with-cap",
+        "screw-and-insert-bosses",
+        "desk-lamp-with-hinged-arm"
+      ],
+      "tags": [
+        "loft",
+        "freeform",
+        "transition",
+        "square to round",
+        "G1",
+        "G2",
+        "tangent",
+        "curvature continuous",
+        "zebra",
+        "continuity",
+        "diffuser",
+        "lamp",
+        "pendant",
+        "E27",
+        "Bezier"
+      ],
+      "interfaces": [
+        "E27 lampholder shade thread 40 x 2.5 (IEC 60399) through the Mounting Plate",
+        "three M3 screws into heat-set inserts, plate to diffuser flange",
+        "open rounded-square rim"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.arc.three_point on expressions (circle as eight arcs)",
+        "sketch.spline.control_point degree 5 on expressions (G2 corners)",
+        "solid.loft continuity g1 and g2 at both ends",
+        "solid.extrude",
+        "solid.combine cut",
+        "solid.hole",
+        "solid.move",
+        "parts.insert socket_head_cap_screw",
+        "body.print_face",
+        "inspect.continuity",
+        "inspect.zebra",
+        "inspect.overhang.report"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/soft-square-to-round-lamp-diffuser",
+      "parameters": [
+        "open_w",
+        "corner_s",
+        "trans_h",
+        "wall"
+      ]
+    },
+    {
       "id": "speaker-driver-mount",
       "name": "Speaker driver mount",
       "summary": "A square baffle that carries a purchased full-range speaker driver: a flush recess for the square flange, a round cutout, and four heat-set insert bosses behind the baffle on the driver's bolt circle. A driver envelope body shows fit and clearance.",

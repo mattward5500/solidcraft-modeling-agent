@@ -1,0 +1,2222 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "open_w",
+    "expression": "130 mm",
+    "comment": "Opening width across the flats, outside. Range 100 to 160 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_s",
+    "expression": "25 mm",
+    "comment": "Corner softness: how far each corner's curve runs along the sides from the sharp corner it replaces (the arc radius on the tangent study). Range 10 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "trans_h",
+    "expression": "110 mm",
+    "comment": "Transition height, collar to opening rim. Range 90 to 140 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "1.6 mm",
+    "comment": "Wall thickness (four 0.4 mm perimeters). Range 1.2 to 2.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Rc",
+    "expression": "42 mm",
+    "comment": "Fixed constant: Collar outside radius (84 mm collar)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "collar_h",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Straight collar height, flange included."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_t",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Flange thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "flange_id",
+    "expression": "63 mm",
+    "comment": "Fixed constant: Flange hole: clears the 60 mm A60 bulb and the 55 mm shade ring as the Diffuser goes on."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rim_h",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Straight rim at the opening."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bolt_r",
+    "expression": "36 mm",
+    "comment": "Fixed constant: Radius of the three M3 screws."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_t",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Mounting Plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_hole",
+    "expression": "41 mm",
+    "comment": "Fixed constant: Mounting Plate hole over the 40 mm shade thread (0.5 mm a side)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thread_d",
+    "expression": "40 mm",
+    "comment": "Fixed constant: E27 lampholder shade thread, 40 x 2.5 IEC 60399 (Vossloh-Schwabe 64601 sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_d",
+    "expression": "55 mm",
+    "comment": "Fixed constant: E27 shade ring diameter (Vimar 02109 sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_h",
+    "expression": "15 mm",
+    "comment": "Fixed constant: E27 shade ring height (Vimar 02109 sheet)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 insert length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "f1",
+    "expression": "0.3",
+    "comment": "Fixed constant: G2 corner: first inner control point's place along the side, as a share of corner_s.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "f2",
+    "expression": "0.62",
+    "comment": "Fixed constant: G2 corner: second inner control point's place along the side, as a share of corner_s.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "study_dx",
+    "expression": "220 mm",
+    "comment": "Fixed constant: Tangent study's offset along X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hw",
+    "expression": "open_w / 2",
+    "comment": "Derived: Half the opening, outside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hwi",
+    "expression": "open_w / 2 - wall",
+    "comment": "Derived: Half the opening, inside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "csi",
+    "expression": "corner_s - wall",
+    "comment": "Derived: Corner softness, inside (the inside arc's radius on the tangent study)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_c",
+    "expression": "-collar_h",
+    "comment": "Derived: Collar's lower end, where the transition starts."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_o",
+    "expression": "-collar_h - trans_h",
+    "comment": "Derived: Opening rim's top, where the transition ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "phi",
+    "expression": "atan((open_w / 2 - corner_s) / (open_w / 2))",
+    "comment": "Derived: Angle of the outside opening's side-to-corner joints from the axes."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "phii",
+    "expression": "atan((open_w / 2 - corner_s) / (open_w / 2 - wall))",
+    "comment": "Derived: Same, inside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Rci",
+    "expression": "Rc - wall",
+    "comment": "Derived: Collar inside radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Collar T",
+    "offset": "z_c"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rc * cos(phi)",
+     "-(Rc * sin(phi))"
+    ],
+    "through": [
+     "Rc",
+     "0 mm"
+    ],
+    "end": [
+     "Rc * cos(phi)",
+     "Rc * sin(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rc * cos(phi)",
+     "Rc * sin(phi)"
+    ],
+    "through": [
+     "Rc * cos(45 deg)",
+     "Rc * cos(45 deg)"
+    ],
+    "end": [
+     "Rc * sin(phi)",
+     "Rc * cos(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rc * sin(phi)))",
+     "Rc * cos(phi)"
+    ],
+    "through": [
+     "-(0 mm)",
+     "Rc"
+    ],
+    "end": [
+     "-(Rc * sin(phi))",
+     "Rc * cos(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * sin(phi))",
+     "Rc * cos(phi)"
+    ],
+    "through": [
+     "-(Rc * cos(45 deg))",
+     "Rc * cos(45 deg)"
+    ],
+    "end": [
+     "-(Rc * cos(phi))",
+     "Rc * sin(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * cos(phi))",
+     "-(-(Rc * sin(phi)))"
+    ],
+    "through": [
+     "-(Rc)",
+     "-(0 mm)"
+    ],
+    "end": [
+     "-(Rc * cos(phi))",
+     "-(Rc * sin(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * cos(phi))",
+     "-(Rc * sin(phi))"
+    ],
+    "through": [
+     "-(Rc * cos(45 deg))",
+     "-(Rc * cos(45 deg))"
+    ],
+    "end": [
+     "-(Rc * sin(phi))",
+     "-(Rc * cos(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(-(Rc * sin(phi))))",
+     "-(Rc * cos(phi))"
+    ],
+    "through": [
+     "-(-(0 mm))",
+     "-(Rc)"
+    ],
+    "end": [
+     "-(-(Rc * sin(phi)))",
+     "-(Rc * cos(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rc * sin(phi)))",
+     "-(Rc * cos(phi))"
+    ],
+    "through": [
+     "-(-(Rc * cos(45 deg)))",
+     "-(Rc * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(Rc * cos(phi)))",
+     "-(Rc * sin(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Opening T",
+    "offset": "z_o"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hw",
+      "-((hw - corner_s))"
+     ],
+     [
+      "hw",
+      "(hw - corner_s)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "hw",
+     "(hw - corner_s)"
+    ],
+    "through": [
+     "(hw - corner_s) + corner_s * cos(45 deg)",
+     "(hw - corner_s) + corner_s * cos(45 deg)"
+    ],
+    "end": [
+     "(hw - corner_s)",
+     "hw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-((hw - corner_s)))",
+      "hw"
+     ],
+     [
+      "-((hw - corner_s))",
+      "hw"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-((hw - corner_s))",
+     "hw"
+    ],
+    "through": [
+     "-((hw - corner_s) + corner_s * cos(45 deg))",
+     "(hw - corner_s) + corner_s * cos(45 deg)"
+    ],
+    "end": [
+     "-(hw)",
+     "(hw - corner_s)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(hw)",
+      "-(-((hw - corner_s)))"
+     ],
+     [
+      "-(hw)",
+      "-((hw - corner_s))"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(hw)",
+     "-((hw - corner_s))"
+    ],
+    "through": [
+     "-((hw - corner_s) + corner_s * cos(45 deg))",
+     "-((hw - corner_s) + corner_s * cos(45 deg))"
+    ],
+    "end": [
+     "-((hw - corner_s))",
+     "-(hw)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-(-((hw - corner_s))))",
+      "-(hw)"
+     ],
+     [
+      "-(-((hw - corner_s)))",
+      "-(hw)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-((hw - corner_s)))",
+     "-(hw)"
+    ],
+    "through": [
+     "-(-((hw - corner_s) + corner_s * cos(45 deg)))",
+     "-((hw - corner_s) + corner_s * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(hw))",
+     "-((hw - corner_s))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Collar T",
+    "distance": "collar_h",
+    "name": "Collar T",
+    "body_name": "Diffuser Tangent"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Collar T"
+     },
+     {
+      "sketch": "Opening T"
+     }
+    ],
+    "continuity": [
+     "g1",
+     "g1"
+    ],
+    "operation": "join",
+    "targets": [
+     "Diffuser Tangent"
+    ],
+    "name": "Transition T"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Opening T",
+    "distance": "-rim_h",
+    "operation": "join",
+    "targets": [
+     "Diffuser Tangent"
+    ],
+    "name": "Rim T"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Inside Collar T",
+    "offset": "z_c"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rci * cos(phii)",
+     "-(Rci * sin(phii))"
+    ],
+    "through": [
+     "Rci",
+     "0 mm"
+    ],
+    "end": [
+     "Rci * cos(phii)",
+     "Rci * sin(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rci * cos(phii)",
+     "Rci * sin(phii)"
+    ],
+    "through": [
+     "Rci * cos(45 deg)",
+     "Rci * cos(45 deg)"
+    ],
+    "end": [
+     "Rci * sin(phii)",
+     "Rci * cos(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rci * sin(phii)))",
+     "Rci * cos(phii)"
+    ],
+    "through": [
+     "-(0 mm)",
+     "Rci"
+    ],
+    "end": [
+     "-(Rci * sin(phii))",
+     "Rci * cos(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * sin(phii))",
+     "Rci * cos(phii)"
+    ],
+    "through": [
+     "-(Rci * cos(45 deg))",
+     "Rci * cos(45 deg)"
+    ],
+    "end": [
+     "-(Rci * cos(phii))",
+     "Rci * sin(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * cos(phii))",
+     "-(-(Rci * sin(phii)))"
+    ],
+    "through": [
+     "-(Rci)",
+     "-(0 mm)"
+    ],
+    "end": [
+     "-(Rci * cos(phii))",
+     "-(Rci * sin(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * cos(phii))",
+     "-(Rci * sin(phii))"
+    ],
+    "through": [
+     "-(Rci * cos(45 deg))",
+     "-(Rci * cos(45 deg))"
+    ],
+    "end": [
+     "-(Rci * sin(phii))",
+     "-(Rci * cos(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(-(Rci * sin(phii))))",
+     "-(Rci * cos(phii))"
+    ],
+    "through": [
+     "-(-(0 mm))",
+     "-(Rci)"
+    ],
+    "end": [
+     "-(-(Rci * sin(phii)))",
+     "-(Rci * cos(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rci * sin(phii)))",
+     "-(Rci * cos(phii))"
+    ],
+    "through": [
+     "-(-(Rci * cos(45 deg)))",
+     "-(Rci * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(Rci * cos(phii)))",
+     "-(Rci * sin(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Inside Opening T",
+    "offset": "z_o"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hwi",
+      "-((hwi - csi))"
+     ],
+     [
+      "hwi",
+      "(hwi - csi)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "hwi",
+     "(hwi - csi)"
+    ],
+    "through": [
+     "(hwi - csi) + csi * cos(45 deg)",
+     "(hwi - csi) + csi * cos(45 deg)"
+    ],
+    "end": [
+     "(hwi - csi)",
+     "hwi"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-((hwi - csi)))",
+      "hwi"
+     ],
+     [
+      "-((hwi - csi))",
+      "hwi"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-((hwi - csi))",
+     "hwi"
+    ],
+    "through": [
+     "-((hwi - csi) + csi * cos(45 deg))",
+     "(hwi - csi) + csi * cos(45 deg)"
+    ],
+    "end": [
+     "-(hwi)",
+     "(hwi - csi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(hwi)",
+      "-(-((hwi - csi)))"
+     ],
+     [
+      "-(hwi)",
+      "-((hwi - csi))"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(hwi)",
+     "-((hwi - csi))"
+    ],
+    "through": [
+     "-((hwi - csi) + csi * cos(45 deg))",
+     "-((hwi - csi) + csi * cos(45 deg))"
+    ],
+    "end": [
+     "-((hwi - csi))",
+     "-(hwi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-(-((hwi - csi))))",
+      "-(hwi)"
+     ],
+     [
+      "-(-((hwi - csi)))",
+      "-(hwi)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-((hwi - csi)))",
+     "-(hwi)"
+    ],
+    "through": [
+     "-(-((hwi - csi) + csi * cos(45 deg)))",
+     "-((hwi - csi) + csi * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(hwi))",
+     "-((hwi - csi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Inside Collar T",
+    "distance": "collar_h - flange_t",
+    "name": "Inside Collar T",
+    "body_name": "Inside T"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Inside Collar T"
+     },
+     {
+      "sketch": "Inside Opening T"
+     }
+    ],
+    "continuity": [
+     "g1",
+     "g1"
+    ],
+    "operation": "join",
+    "targets": [
+     "Inside T"
+    ],
+    "name": "Inside Transition T"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Inside Opening T",
+    "distance": "-rim_h - 1 mm",
+    "operation": "join",
+    "targets": [
+     "Inside T"
+    ],
+    "name": "Inside Rim T"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Diffuser Tangent",
+    "tools": [
+     "Inside T"
+    ],
+    "operation": "cut",
+    "name": "Hollow T"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-flange_t - 1 mm"
+    ],
+    "axis": "Z",
+    "diameter": "flange_id",
+    "height": "flange_t + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Diffuser Tangent"
+    ],
+    "name": "Flange Hole T"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(90 deg)",
+     "bolt_r * sin(90 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 1 T",
+    "targets": [
+     "Diffuser Tangent"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(210 deg)",
+     "bolt_r * sin(210 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 2 T",
+    "targets": [
+     "Diffuser Tangent"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(330 deg)",
+     "bolt_r * sin(330 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 3 T",
+    "targets": [
+     "Diffuser Tangent"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Diffuser Tangent"
+    ],
+    "translate": [
+     "study_dx",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Place Tangent Study"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Diffuser Tangent",
+    "point": [
+     258.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Collar",
+    "offset": "z_c"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rc * cos(phi)",
+     "-(Rc * sin(phi))"
+    ],
+    "through": [
+     "Rc",
+     "0 mm"
+    ],
+    "end": [
+     "Rc * cos(phi)",
+     "Rc * sin(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rc * cos(phi)",
+     "Rc * sin(phi)"
+    ],
+    "through": [
+     "Rc * cos(45 deg)",
+     "Rc * cos(45 deg)"
+    ],
+    "end": [
+     "Rc * sin(phi)",
+     "Rc * cos(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rc * sin(phi)))",
+     "Rc * cos(phi)"
+    ],
+    "through": [
+     "-(0 mm)",
+     "Rc"
+    ],
+    "end": [
+     "-(Rc * sin(phi))",
+     "Rc * cos(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * sin(phi))",
+     "Rc * cos(phi)"
+    ],
+    "through": [
+     "-(Rc * cos(45 deg))",
+     "Rc * cos(45 deg)"
+    ],
+    "end": [
+     "-(Rc * cos(phi))",
+     "Rc * sin(phi)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * cos(phi))",
+     "-(-(Rc * sin(phi)))"
+    ],
+    "through": [
+     "-(Rc)",
+     "-(0 mm)"
+    ],
+    "end": [
+     "-(Rc * cos(phi))",
+     "-(Rc * sin(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rc * cos(phi))",
+     "-(Rc * sin(phi))"
+    ],
+    "through": [
+     "-(Rc * cos(45 deg))",
+     "-(Rc * cos(45 deg))"
+    ],
+    "end": [
+     "-(Rc * sin(phi))",
+     "-(Rc * cos(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(-(Rc * sin(phi))))",
+     "-(Rc * cos(phi))"
+    ],
+    "through": [
+     "-(-(0 mm))",
+     "-(Rc)"
+    ],
+    "end": [
+     "-(-(Rc * sin(phi)))",
+     "-(Rc * cos(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rc * sin(phi)))",
+     "-(Rc * cos(phi))"
+    ],
+    "through": [
+     "-(-(Rc * cos(45 deg)))",
+     "-(Rc * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(Rc * cos(phi)))",
+     "-(Rc * sin(phi))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Opening",
+    "offset": "z_o"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hw",
+      "-((hw - corner_s))"
+     ],
+     [
+      "hw",
+      "(hw - corner_s)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "hw",
+      "(hw - corner_s)"
+     ],
+     [
+      "hw",
+      "(hw - corner_s) + f1 * corner_s"
+     ],
+     [
+      "hw",
+      "(hw - corner_s) + f2 * corner_s"
+     ],
+     [
+      "(hw - corner_s) + f2 * corner_s",
+      "hw"
+     ],
+     [
+      "(hw - corner_s) + f1 * corner_s",
+      "hw"
+     ],
+     [
+      "(hw - corner_s)",
+      "hw"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-((hw - corner_s)))",
+      "hw"
+     ],
+     [
+      "-((hw - corner_s))",
+      "hw"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-((hw - corner_s))",
+      "hw"
+     ],
+     [
+      "-((hw - corner_s) + f1 * corner_s)",
+      "hw"
+     ],
+     [
+      "-((hw - corner_s) + f2 * corner_s)",
+      "hw"
+     ],
+     [
+      "-(hw)",
+      "(hw - corner_s) + f2 * corner_s"
+     ],
+     [
+      "-(hw)",
+      "(hw - corner_s) + f1 * corner_s"
+     ],
+     [
+      "-(hw)",
+      "(hw - corner_s)"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(hw)",
+      "-(-((hw - corner_s)))"
+     ],
+     [
+      "-(hw)",
+      "-((hw - corner_s))"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-(hw)",
+      "-((hw - corner_s))"
+     ],
+     [
+      "-(hw)",
+      "-((hw - corner_s) + f1 * corner_s)"
+     ],
+     [
+      "-(hw)",
+      "-((hw - corner_s) + f2 * corner_s)"
+     ],
+     [
+      "-((hw - corner_s) + f2 * corner_s)",
+      "-(hw)"
+     ],
+     [
+      "-((hw - corner_s) + f1 * corner_s)",
+      "-(hw)"
+     ],
+     [
+      "-((hw - corner_s))",
+      "-(hw)"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-(-((hw - corner_s))))",
+      "-(hw)"
+     ],
+     [
+      "-(-((hw - corner_s)))",
+      "-(hw)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-(-((hw - corner_s)))",
+      "-(hw)"
+     ],
+     [
+      "-(-((hw - corner_s) + f1 * corner_s))",
+      "-(hw)"
+     ],
+     [
+      "-(-((hw - corner_s) + f2 * corner_s))",
+      "-(hw)"
+     ],
+     [
+      "-(-(hw))",
+      "-((hw - corner_s) + f2 * corner_s)"
+     ],
+     [
+      "-(-(hw))",
+      "-((hw - corner_s) + f1 * corner_s)"
+     ],
+     [
+      "-(-(hw))",
+      "-((hw - corner_s))"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Collar",
+    "distance": "collar_h",
+    "name": "Collar",
+    "body_name": "Diffuser"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Collar"
+     },
+     {
+      "sketch": "Opening"
+     }
+    ],
+    "continuity": [
+     "g2",
+     "g2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Diffuser"
+    ],
+    "name": "Transition"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Opening",
+    "distance": "-rim_h",
+    "operation": "join",
+    "targets": [
+     "Diffuser"
+    ],
+    "name": "Rim"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Inside Collar",
+    "offset": "z_c"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rci * cos(phii)",
+     "-(Rci * sin(phii))"
+    ],
+    "through": [
+     "Rci",
+     "0 mm"
+    ],
+    "end": [
+     "Rci * cos(phii)",
+     "Rci * sin(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "Rci * cos(phii)",
+     "Rci * sin(phii)"
+    ],
+    "through": [
+     "Rci * cos(45 deg)",
+     "Rci * cos(45 deg)"
+    ],
+    "end": [
+     "Rci * sin(phii)",
+     "Rci * cos(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rci * sin(phii)))",
+     "Rci * cos(phii)"
+    ],
+    "through": [
+     "-(0 mm)",
+     "Rci"
+    ],
+    "end": [
+     "-(Rci * sin(phii))",
+     "Rci * cos(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * sin(phii))",
+     "Rci * cos(phii)"
+    ],
+    "through": [
+     "-(Rci * cos(45 deg))",
+     "Rci * cos(45 deg)"
+    ],
+    "end": [
+     "-(Rci * cos(phii))",
+     "Rci * sin(phii)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * cos(phii))",
+     "-(-(Rci * sin(phii)))"
+    ],
+    "through": [
+     "-(Rci)",
+     "-(0 mm)"
+    ],
+    "end": [
+     "-(Rci * cos(phii))",
+     "-(Rci * sin(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(Rci * cos(phii))",
+     "-(Rci * sin(phii))"
+    ],
+    "through": [
+     "-(Rci * cos(45 deg))",
+     "-(Rci * cos(45 deg))"
+    ],
+    "end": [
+     "-(Rci * sin(phii))",
+     "-(Rci * cos(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(-(Rci * sin(phii))))",
+     "-(Rci * cos(phii))"
+    ],
+    "through": [
+     "-(-(0 mm))",
+     "-(Rci)"
+    ],
+    "end": [
+     "-(-(Rci * sin(phii)))",
+     "-(Rci * cos(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-(-(Rci * sin(phii)))",
+     "-(Rci * cos(phii))"
+    ],
+    "through": [
+     "-(-(Rci * cos(45 deg)))",
+     "-(Rci * cos(45 deg))"
+    ],
+    "end": [
+     "-(-(Rci * cos(phii)))",
+     "-(Rci * sin(phii))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Inside Opening",
+    "offset": "z_o"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hwi",
+      "-((hwi - csi))"
+     ],
+     [
+      "hwi",
+      "(hwi - csi)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "hwi",
+      "(hwi - csi)"
+     ],
+     [
+      "hwi",
+      "(hwi - csi) + f1 * csi"
+     ],
+     [
+      "hwi",
+      "(hwi - csi) + f2 * csi"
+     ],
+     [
+      "(hwi - csi) + f2 * csi",
+      "hwi"
+     ],
+     [
+      "(hwi - csi) + f1 * csi",
+      "hwi"
+     ],
+     [
+      "(hwi - csi)",
+      "hwi"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-((hwi - csi)))",
+      "hwi"
+     ],
+     [
+      "-((hwi - csi))",
+      "hwi"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-((hwi - csi))",
+      "hwi"
+     ],
+     [
+      "-((hwi - csi) + f1 * csi)",
+      "hwi"
+     ],
+     [
+      "-((hwi - csi) + f2 * csi)",
+      "hwi"
+     ],
+     [
+      "-(hwi)",
+      "(hwi - csi) + f2 * csi"
+     ],
+     [
+      "-(hwi)",
+      "(hwi - csi) + f1 * csi"
+     ],
+     [
+      "-(hwi)",
+      "(hwi - csi)"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(hwi)",
+      "-(-((hwi - csi)))"
+     ],
+     [
+      "-(hwi)",
+      "-((hwi - csi))"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-(hwi)",
+      "-((hwi - csi))"
+     ],
+     [
+      "-(hwi)",
+      "-((hwi - csi) + f1 * csi)"
+     ],
+     [
+      "-(hwi)",
+      "-((hwi - csi) + f2 * csi)"
+     ],
+     [
+      "-((hwi - csi) + f2 * csi)",
+      "-(hwi)"
+     ],
+     [
+      "-((hwi - csi) + f1 * csi)",
+      "-(hwi)"
+     ],
+     [
+      "-((hwi - csi))",
+      "-(hwi)"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(-(-((hwi - csi))))",
+      "-(hwi)"
+     ],
+     [
+      "-(-((hwi - csi)))",
+      "-(hwi)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "-(-((hwi - csi)))",
+      "-(hwi)"
+     ],
+     [
+      "-(-((hwi - csi) + f1 * csi))",
+      "-(hwi)"
+     ],
+     [
+      "-(-((hwi - csi) + f2 * csi))",
+      "-(hwi)"
+     ],
+     [
+      "-(-(hwi))",
+      "-((hwi - csi) + f2 * csi)"
+     ],
+     [
+      "-(-(hwi))",
+      "-((hwi - csi) + f1 * csi)"
+     ],
+     [
+      "-(-(hwi))",
+      "-((hwi - csi))"
+     ]
+    ],
+    "degree": 5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Inside Collar",
+    "distance": "collar_h - flange_t",
+    "name": "Inside Collar",
+    "body_name": "Inside"
+   }
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Inside Collar"
+     },
+     {
+      "sketch": "Inside Opening"
+     }
+    ],
+    "continuity": [
+     "g2",
+     "g2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Inside"
+    ],
+    "name": "Inside Transition"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Inside Opening",
+    "distance": "-rim_h - 1 mm",
+    "operation": "join",
+    "targets": [
+     "Inside"
+    ],
+    "name": "Inside Rim"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Diffuser",
+    "tools": [
+     "Inside"
+    ],
+    "operation": "cut",
+    "name": "Hollow"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-flange_t - 1 mm"
+    ],
+    "axis": "Z",
+    "diameter": "flange_id",
+    "height": "flange_t + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Diffuser"
+    ],
+    "name": "Flange Hole"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(90 deg)",
+     "bolt_r * sin(90 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 1",
+    "targets": [
+     "Diffuser"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(210 deg)",
+     "bolt_r * sin(210 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 2",
+    "targets": [
+     "Diffuser"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(330 deg)",
+     "bolt_r * sin(330 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "clear_d",
+    "depth": "flange_t",
+    "type": "simple",
+    "name": "Screw Hole 3",
+    "targets": [
+     "Diffuser"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Diffuser",
+    "point": [
+     38.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "name": "Flange Screw 90",
+    "point": [
+     0.0,
+     36.0,
+     -3.0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "name": "Flange Screw 210",
+    "point": [
+     -31.1769,
+     -18.0,
+     -3.0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 8,
+    "name": "Flange Screw 330",
+    "point": [
+     31.1769,
+     -18.0,
+     -3.0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body1",
+    "name": "Flange Screw 1"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body2",
+    "name": "Flange Screw 2"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body3",
+    "name": "Flange Screw 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": "Z",
+    "diameter": "2 * Rc",
+    "height": "plate_t",
+    "name": "Mounting Plate",
+    "body_name": "Mounting Plate"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-1 mm"
+    ],
+    "axis": "Z",
+    "diameter": "plate_hole",
+    "height": "plate_t + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Mounting Plate"
+    ],
+    "name": "Thread Hole"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(90 deg)",
+     "bolt_r * sin(90 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Insert Hole 1",
+    "targets": [
+     "Mounting Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(210 deg)",
+     "bolt_r * sin(210 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Insert Hole 2",
+    "targets": [
+     "Mounting Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bolt_r * cos(330 deg)",
+     "bolt_r * sin(330 deg)",
+     "0 mm"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_len + 0.8 mm",
+    "type": "simple",
+    "name": "Insert Hole 3",
+    "targets": [
+     "Mounting Plate"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Mounting Plate",
+    "point": [
+     38.0,
+     0.0,
+     8.0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-ring_h"
+    ],
+    "axis": "Z",
+    "diameter": "ring_d",
+    "height": "ring_h",
+    "name": "Ref Shade Ring",
+    "body_name": "Ref Shade Ring"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-ring_h - 1 mm"
+    ],
+    "axis": "Z",
+    "diameter": "thread_d",
+    "height": "ring_h + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Ref Shade Ring"
+    ],
+    "name": "Ref Shade Ring Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-ring_h + 0.5 mm"
+    ],
+    "axis": "Z",
+    "diameter": "thread_d",
+    "height": "ring_h + plate_t + 3 mm",
+    "name": "Ref Lampholder Thread",
+    "body_name": "Ref Lampholder Thread"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "open_w",
+    "expression": "150 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "corner_s",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0.0,
+     36.0,
+     -6.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "6 mm",
+    "height": "collar_h + trans_h + rim_h + 30 mm",
+    "name": "Tool Path 1",
+    "body_name": "Tool Path 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -31.1769,
+     -18.0,
+     -6.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "6 mm",
+    "height": "collar_h + trans_h + rim_h + 30 mm",
+    "name": "Tool Path 2",
+    "body_name": "Tool Path 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     31.1769,
+     -18.0,
+     -6.0
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "6 mm",
+    "height": "collar_h + trans_h + rim_h + 30 mm",
+    "name": "Tool Path 3",
+    "body_name": "Tool Path 3"
+   }
+  },
+  {
+   "command": "inspect.interference"
+  }
+ ]
+}
