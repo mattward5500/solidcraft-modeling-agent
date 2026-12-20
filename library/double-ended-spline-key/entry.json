@@ -1,0 +1,613 @@
+{
+  "id": "double-ended-spline-key",
+  "name": "Double-ended spline key",
+  "summary": "Two flat panels joined edge to edge by a printed key with a bow-tie section, two dovetails back to back, slid into matching dovetail grooves along both panels' edges. It holds them flush and stops them pulling apart beyond a set play, with no fastener showing on either face; it comes in four short segments that print standing on end, and any segment can be slid out and replaced.",
+  "teaches": "Joining panels edge to edge with a hidden, replaceable key: the key's neck holds the faces flush, its splayed ends lock into undercut grooves, and the flank slope sets how far the panels can part, kc x 2 x depth / (width spread). Also: splitting a long printed key into segments so each prints with its neck's load along the layers.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "freeform-product-shell",
+    "organizer-system"
+  ],
+  "take_from_it": "Use a bow-tie key in dovetail grooves when panels must neither step nor part; pick the flank spread for the play you can accept; print keys short and standing on end so the neck isn't a layer line; add glue if the joint must have no play at all.",
+  "related": [
+    "stepped-lap-seam",
+    "sliding-dovetail-with-removable-stop",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "joinery",
+    "joint",
+    "spline",
+    "key",
+    "bow tie",
+    "butterfly key",
+    "double dovetail",
+    "edge joint",
+    "panel",
+    "hidden fastener",
+    "flush",
+    "replaceable",
+    "fdm"
+  ],
+  "interfaces": [
+    "Each panel's edge has a dovetail groove (3 mm neck widening to 7 mm, 6 mm deep) along the seam; four Key segments slide in along X with 0.15 mm gap; panels can part 0.45 mm before the Keys hold"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed on the YZ plane (groove and bow-tie sections)",
+    "solid.extrude join and cut",
+    "solid.pattern.rectangular of bodies by a parameter count",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "slide",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Keys slid out along -X, 0 home to 1 clear.",
+      "source": "Checked at 0.25, 0.5 and 1"
+    },
+    {
+      "name": "gd",
+      "default": 6.0,
+      "min": 4.0,
+      "max": 7.0,
+      "unit": "mm",
+      "purpose": "Groove depth into each panel.",
+      "source": "Proposed"
+    },
+    {
+      "name": "gm",
+      "default": 3.0,
+      "min": 2.5,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Groove width at the edge (the neck).",
+      "source": "Proposed"
+    },
+    {
+      "name": "gw",
+      "default": 7.0,
+      "min": 5.0,
+      "max": 7.5,
+      "unit": "mm",
+      "purpose": "Groove width at its bottom.",
+      "source": "Proposed; keeps 1.25 mm of skin in a 10 mm panel"
+    },
+    {
+      "name": "kc",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap between Key and groove.",
+      "source": "fit-test-coupon; Prusa: test first"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Panel A",
+      "volume_mm3": 29600.0,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        0.0,
+        10.0
+      ],
+      "note": "Defaults: Keys home. Panel A: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {},
+      "body": "Panel B",
+      "volume_mm3": 29600.0,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        40.0,
+        10.0
+      ],
+      "note": "Defaults: Keys home. Panel B: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {},
+      "body": "Key 1",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        0.5,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        20.062,
+        5.85,
+        8.3
+      ],
+      "note": "Defaults: Keys home. Key 1: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {},
+      "body": "Key 2",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        20.312,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        39.875,
+        5.85,
+        8.3
+      ],
+      "note": "Defaults: Keys home. Key 2: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {},
+      "body": "Key 3",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        40.125,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        59.688,
+        5.85,
+        8.3
+      ],
+      "note": "Defaults: Keys home. Key 3: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {},
+      "body": "Key 4",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        59.938,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        79.5,
+        5.85,
+        8.3
+      ],
+      "note": "Defaults: Keys home. Key 4: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Panel A",
+      "volume_mm3": 29600.0,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        0.0,
+        10.0
+      ],
+      "note": "Keys half slid out. Panel A: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Panel B",
+      "volume_mm3": 29600.0,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        40.0,
+        10.0
+      ],
+      "note": "Keys half slid out. Panel B: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Key 1",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        -42.0,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        -22.438,
+        5.85,
+        8.3
+      ],
+      "note": "Keys half slid out. Key 1: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Key 2",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        -22.188,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        -2.625,
+        5.85,
+        8.3
+      ],
+      "note": "Keys half slid out. Key 2: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Key 3",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        -2.375,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        17.188,
+        5.85,
+        8.3
+      ],
+      "note": "Keys half slid out. Key 3: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0.5"
+      },
+      "body": "Key 4",
+      "volume_mm3": 1064.298,
+      "bbox_min": [
+        17.438,
+        -5.85,
+        1.7
+      ],
+      "bbox_max": [
+        37.0,
+        5.85,
+        8.3
+      ],
+      "note": "Keys half slid out. Key 4: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Panel A",
+      "volume_mm3": 28780.0,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        0.0,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Panel A: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Panel B",
+      "volume_mm3": 28780.0,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        40.0,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Panel B: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Key 1",
+      "volume_mm3": 1330.348,
+      "bbox_min": [
+        -84.5,
+        -6.7,
+        1.625
+      ],
+      "bbox_max": [
+        -64.938,
+        6.7,
+        8.375
+      ],
+      "note": "Every parameter at its maximum. Key 1: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Key 2",
+      "volume_mm3": 1330.348,
+      "bbox_min": [
+        -64.688,
+        -6.7,
+        1.625
+      ],
+      "bbox_max": [
+        -45.125,
+        6.7,
+        8.375
+      ],
+      "note": "Every parameter at its maximum. Key 2: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Key 3",
+      "volume_mm3": 1330.348,
+      "bbox_min": [
+        -44.875,
+        -6.7,
+        1.625
+      ],
+      "bbox_max": [
+        -25.312,
+        6.7,
+        8.375
+      ],
+      "note": "Every parameter at its maximum. Key 3: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "gd": "7 mm",
+        "gm": "4 mm",
+        "gw": "7.5 mm",
+        "kc": "0.3 mm"
+      },
+      "body": "Key 4",
+      "volume_mm3": 1330.348,
+      "bbox_min": [
+        -25.062,
+        -6.7,
+        1.625
+      ],
+      "bbox_max": [
+        -5.5,
+        6.7,
+        8.375
+      ],
+      "note": "Every parameter at its maximum. Key 4: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Panel A",
+      "volume_mm3": 30800.0,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        0.0,
+        10.0
+      ],
+      "note": "Every parameter at its minimum. Panel A: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Panel B",
+      "volume_mm3": 30800.0,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        80.0,
+        40.0,
+        10.0
+      ],
+      "note": "Every parameter at its minimum. Panel B: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Key 1",
+      "volume_mm3": 536.917,
+      "bbox_min": [
+        0.5,
+        -3.9,
+        2.631
+      ],
+      "bbox_max": [
+        20.062,
+        3.9,
+        7.369
+      ],
+      "note": "Every parameter at its minimum. Key 1: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Key 2",
+      "volume_mm3": 536.917,
+      "bbox_min": [
+        20.312,
+        -3.9,
+        2.631
+      ],
+      "bbox_max": [
+        39.875,
+        3.9,
+        7.369
+      ],
+      "note": "Every parameter at its minimum. Key 2: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Key 3",
+      "volume_mm3": 536.917,
+      "bbox_min": [
+        40.125,
+        -3.9,
+        2.631
+      ],
+      "bbox_max": [
+        59.688,
+        3.9,
+        7.369
+      ],
+      "note": "Every parameter at its minimum. Key 3: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "gd": "4 mm",
+        "gm": "2.5 mm",
+        "gw": "5 mm",
+        "kc": "0.1 mm"
+      },
+      "body": "Key 4",
+      "volume_mm3": 536.917,
+      "bbox_min": [
+        59.938,
+        -3.9,
+        2.631
+      ],
+      "bbox_max": [
+        79.5,
+        3.9,
+        7.369
+      ],
+      "note": "Every parameter at its minimum. Key 4: volume and box worked by hand (hand.py: panels less their trapezoid grooves, the bow-tie Key section by the shoelace formula times its length)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Clearances: library/fit-test-coupon",
+    "Untested: the Key's slide, the play and the neck's strength on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Panels": "standing on their outer edge, grooves opening upwards, so the dovetail flanks print as walls",
+      "Keys": "standing on an end face, so the neck's pull lies along the layers"
+    },
+    "fit_log": [
+      {
+        "variant": "kc 0.10",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "kc 0.15 (default)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "kc 0.25",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "panels pulled apart: play at the seam",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Key neck under pull",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

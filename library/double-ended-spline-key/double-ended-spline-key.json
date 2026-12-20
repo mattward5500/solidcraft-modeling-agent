@@ -1,0 +1,885 @@
+{
+  "format": "solidcraft/95",
+  "name": "double-ended-spline-key",
+  "units": "mm",
+  "params": [
+    {
+      "name": "slide",
+      "expr": "0",
+      "unit": "",
+      "comment": "Key slid out along -X: 0 home, 1 clear. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "gd",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Groove depth into each panel. Range 4 to 7 mm.",
+      "model": false
+    },
+    {
+      "name": "gm",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Groove width at the panel's edge (the dovetail's neck). Range 2.5 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "gw",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Groove width at its bottom. Range 5 to 7.5 mm (over gm). With gm 3 and gd 6, the flanks spread 1 in 3, so the panels can part only kc x 3 before the Key holds them.",
+      "model": false
+    },
+    {
+      "name": "kc",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap between the Key and each groove. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "L",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Seam length.",
+      "model": false
+    },
+    {
+      "name": "pw",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Each panel's width.",
+      "model": false
+    },
+    {
+      "name": "t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel thickness: at least 1.25 mm of skin over the widest groove.",
+      "model": false
+    },
+    {
+      "name": "ke",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Keys' ends short of the panels' ends.",
+      "model": false
+    },
+    {
+      "name": "sg",
+      "expr": "0.25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap between Key segments.",
+      "model": false
+    },
+    {
+      "name": "nk",
+      "expr": "4",
+      "unit": "",
+      "comment": "Fixed constant: Key segments along the seam. Each is short enough to print standing on its end, with the neck's pull along the layers.",
+      "model": false
+    },
+    {
+      "name": "zc",
+      "expr": "t/2",
+      "unit": "mm",
+      "comment": "Derived: Groove's centre height.",
+      "model": false
+    },
+    {
+      "name": "kd",
+      "expr": "gd - kc",
+      "unit": "mm",
+      "comment": "Derived: Key's reach into each groove.",
+      "model": false
+    },
+    {
+      "name": "kh",
+      "expr": "gm/2 + kd/gd*(gw - gm)/2 - kc",
+      "unit": "mm",
+      "comment": "Derived: Key's half-height at its ends.",
+      "model": false
+    },
+    {
+      "name": "trav",
+      "expr": "L + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Keys' travel at slide 1.",
+      "model": false
+    },
+    {
+      "name": "kl",
+      "expr": "(L - 2*ke - (nk - 1)*sg)/nk",
+      "unit": "mm",
+      "comment": "Derived: Each Key segment's length.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Panel A Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -40.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-1*pw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [80.0, -40.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [80.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          }
+        ],
+        "counters": {
+          "k": 5,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Panel A Plate",
+      "suppressed": false,
+      "body_names": [
+        "Panel A"
+      ],
+      "requested_body_names": [
+        "Panel A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Panel A Groove",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 6.5],
+            "fixed": true,
+            "exprs": {
+              "y": "zc + gm/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-6.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*gd",
+              "y": "zc + gw/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-6.0, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*gd",
+              "y": "zc - gw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 3.5],
+            "fixed": true,
+            "exprs": {
+              "y": "zc - gm/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Panel A Groove",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "L",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel A"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Panel B Plate",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [80.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [80.0, 40.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L",
+              "y": "1*pw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 40.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "k": 5,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Panel B Plate",
+      "suppressed": false,
+      "body_names": [
+        "Panel B"
+      ],
+      "requested_body_names": [
+        "Panel B"
+      ],
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 7,
+      "name": "Panel B Groove",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 6.5],
+            "fixed": true,
+            "exprs": {
+              "y": "zc + gm/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "1*gd",
+              "y": "zc + gw/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "1*gd",
+              "y": "zc - gw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 3.5],
+            "fixed": true,
+            "exprs": {
+              "y": "zc - gm/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Panel B Groove",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "L",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel B"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Key Body",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "ke"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.85, 8.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-kd",
+              "y": "zc + kh"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, 6.35],
+            "fixed": true,
+            "exprs": {
+              "y": "zc + gm/2 - kc"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [5.85, 8.3],
+            "fixed": true,
+            "exprs": {
+              "x": "kd",
+              "y": "zc + kh"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [5.85, 1.6999999999999997],
+            "fixed": true,
+            "exprs": {
+              "x": "kd",
+              "y": "zc - kh"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, 3.65],
+            "fixed": true,
+            "exprs": {
+              "y": "zc - gm/2 + kc"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-5.85, 1.6999999999999997],
+            "fixed": true,
+            "exprs": {
+              "x": "-kd",
+              "y": "zc - kh"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Key Body",
+      "suppressed": false,
+      "body_names": [
+        "Key 1"
+      ],
+      "requested_body_names": [
+        "Key 1"
+      ],
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 11,
+      "name": "Key Segments",
+      "suppressed": false,
+      "body_names": [
+        "Key 2",
+        "Key 3",
+        "Key 4"
+      ],
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "type": "pattern",
+      "body_name_template": "Key {i}",
+      "body_name_start": 2,
+      "features": [],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "nk",
+        "spacing1": "kl + sg"
+      },
+      "bodies": [
+        "Key 1"
+      ],
+      "blend_copies_together": true
+    },
+    {
+      "id": 12,
+      "name": "Keys slid out",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "move",
+      "bodies": [
+        "Key 1",
+        "Key 2",
+        "Key 3",
+        "Key 4"
+      ],
+      "translate": [
+        "-slide*trav",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 13,
+  "next_component_color_index": 0,
+  "favorites": [
+    "gd",
+    "slide"
+  ],
+  "print_faces": {
+    "Key 1": {
+      "body": "Key 1",
+      "origin_feature": 10,
+      "name": "F10:cap:low:f4ea684a5a196bd2b1c50536251e588018f31450e7867a4ac66fb51f419c417c",
+      "point": [0.5, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 9,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6"
+        ],
+        "holes": []
+      }
+    },
+    "Panel A": {
+      "body": "Panel A",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [0.0, -40.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l1"
+      }
+    },
+    "Panel B": {
+      "body": "Panel B",
+      "origin_feature": 6,
+      "name": "F6:side:l3",
+      "point": [0.0, 40.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 5,
+        "curve": "l3"
+      }
+    }
+  }
+}
