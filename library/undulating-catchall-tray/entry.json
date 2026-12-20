@@ -1,0 +1,484 @@
+{
+  "id": "undulating-catchall-tray",
+  "name": "Undulating catchall tray",
+  "summary": "A printed catchall tray with a lobed, nonplanar rim: three high points and three low points, each its own height parameter, on a revolved wall that leaves a flat upright foot band curvature-continuously, with three seats for clear stick-on bumpers.",
+  "teaches": "Driving a nonplanar rim from independent node heights: cut a revolved, shelled wall from above with two lofts through upright section rectangles every 15 deg, each section's height a smootherstep blend of its two nearest nodes so a node's parameter moves only the sections within 60 deg of it, and the lofts' g2 end continuity joins them without a crease.",
+  "use_for": [
+    "freeform-product-shell",
+    "organizer-system",
+    "storage-box"
+  ],
+  "take_from_it": "To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness.",
+  "related": [
+    "lofted-freeform-shell",
+    "spline-profile-bottle-with-cap",
+    "mug-with-swept-handle",
+    "screw-top-jar",
+    "ergonomic-tool-handle"
+  ],
+  "tags": [
+    "tray",
+    "catchall",
+    "bowl",
+    "dish",
+    "valet tray",
+    "freeform",
+    "surfacing",
+    "nonplanar rim",
+    "undulating",
+    "lobes",
+    "wavy rim",
+    "loft",
+    "section",
+    "smootherstep",
+    "g2",
+    "curvature continuous",
+    "continuity",
+    "zebra",
+    "thickness",
+    "bumper",
+    "bumpon",
+    "revolve",
+    "shell"
+  ],
+  "interfaces": [
+    "Foot: flat bottom, footprint a circle of radius foot_r - edge_r (57 mm at the defaults), standing on three 3M Bumpon SJ5302 bumpers in 8.4 x 0.8 mm seats at r = foot_r - 9 (49 mm), 90, 210 and 330 deg",
+    "Rim: six driven heights at fixed angles, hi_1 90 deg, lo_1 150, hi_2 210, lo_2 270, hi_3 330, lo_3 30 (anticlockwise from +X seen from above)"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.revolve of a control-point spline",
+    "sketch.spline.control_point with three collinear first points (G2 to a line)",
+    "solid.fillet",
+    "solid.shell",
+    "solid.loft cut through upright section sketches, continuity g2 at both ends",
+    "solid.extrude cut",
+    "body.print_face",
+    "inspect.continuity",
+    "inspect.thickness (ball)",
+    "inspect.curvature_comb",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "hi_1",
+      "default": 40,
+      "min": 24,
+      "max": 52,
+      "unit": "mm",
+      "purpose": "Rim height at high point 1 (90 deg, +Y).",
+      "source": "Lobe test runs 40 and 52"
+    },
+    {
+      "name": "hi_2",
+      "default": 34,
+      "min": 24,
+      "max": 52,
+      "unit": "mm",
+      "purpose": "Rim height at high point 2 (210 deg).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hi_3",
+      "default": 30,
+      "min": 24,
+      "max": 52,
+      "unit": "mm",
+      "purpose": "Rim height at high point 3 (330 deg).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lo_1",
+      "default": 18,
+      "min": 15,
+      "max": 26,
+      "unit": "mm",
+      "purpose": "Rim height at low point 1 (150 deg).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lo_2",
+      "default": 20,
+      "min": 15,
+      "max": 26,
+      "unit": "mm",
+      "purpose": "Rim height at low point 2 (270 deg, the front).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "lo_3",
+      "default": 16,
+      "min": 15,
+      "max": 26,
+      "unit": "mm",
+      "purpose": "Rim height at low point 3 (30 deg).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "foot_r",
+      "default": 58,
+      "min": 52,
+      "max": 64,
+      "unit": "mm",
+      "purpose": "Footprint: outer radius of the upright foot band.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "foot_h",
+      "default": 4,
+      "min": 4,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Height of the upright foot band; above the wall, so the shell keeps an inside band face.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "rise",
+      "default": 10,
+      "min": 6,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Upright run of the wall curve's first three control points: how gradually the wall leaves the foot (G2).",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bowl_r",
+      "default": 80,
+      "min": 76,
+      "max": 86,
+      "unit": "mm",
+      "purpose": "Wall curve's middle control point, radius: how far the wall flares.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "bowl_z",
+      "default": 30,
+      "min": 26,
+      "max": 34,
+      "unit": "mm",
+      "purpose": "Wall curve's middle control point, height.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "top_r",
+      "default": 98,
+      "min": 94,
+      "max": 104,
+      "unit": "mm",
+      "purpose": "Wall curve's end point radius, at z 60 above any rim.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 2.4,
+      "min": 2,
+      "max": 3.2,
+      "unit": "mm",
+      "purpose": "Wall and floor thickness.",
+      "source": "Proposed default: six 0.4 mm perimeters"
+    },
+    {
+      "name": "edge_r",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "unit": "mm",
+      "purpose": "Round on the foot's outer bottom edge.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pad_d",
+      "default": 8.4,
+      "min": 8.2,
+      "max": 8.8,
+      "unit": "mm",
+      "purpose": "Bumper seat diameter.",
+      "source": "SJ5302 7.92 mm (DigiKey) plus 0.24 mm a side"
+    },
+    {
+      "name": "pad_depth",
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1,
+      "unit": "mm",
+      "purpose": "Bumper seat depth.",
+      "source": "Proposed default: the 2.16 mm bumper stands 1.36 mm proud"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Tray",
+      "volume_mm3": 53161.233,
+      "bbox_min": [
+        -76.365,
+        -67.052,
+        0.0
+      ],
+      "bbox_max": [
+        73.2,
+        84.824,
+        40.0
+      ],
+      "note": "Defaults (rim 40/18/34/20/30/16 mm). Reviewed build; the same construction matches the hand figure to 0.001 mm3 wherever the rim is flat (checks 5 to 7)."
+    },
+    {
+      "case": {},
+      "body": "Bumper 1",
+      "volume_mm3": 106.413,
+      "bbox_min": [
+        -3.96,
+        45.04,
+        -1.36
+      ],
+      "bbox_max": [
+        3.96,
+        52.96,
+        0.8
+      ],
+      "note": "Hand: SJ5302 envelope pi x 3.96^2 x 2.16 = 106.413 mm3, centred at r 49 mm (90 deg), z -1.36 to 0.8 (0.8 mm into its seat)."
+    },
+    {
+      "case": {},
+      "body": "Bumper 2",
+      "volume_mm3": 106.413,
+      "bbox_min": [
+        -46.395,
+        -28.46,
+        -1.36
+      ],
+      "bbox_max": [
+        -38.475,
+        -20.54,
+        0.8
+      ],
+      "note": "Hand: SJ5302 envelope pi x 3.96^2 x 2.16 = 106.413 mm3, centred at r 49 mm (210 deg), z -1.36 to 0.8 (0.8 mm into its seat)."
+    },
+    {
+      "case": {},
+      "body": "Bumper 3",
+      "volume_mm3": 106.413,
+      "bbox_min": [
+        38.475,
+        -28.46,
+        -1.36
+      ],
+      "bbox_max": [
+        46.395,
+        -20.54,
+        0.8
+      ],
+      "note": "Hand: SJ5302 envelope pi x 3.96^2 x 2.16 = 106.413 mm3, centred at r 49 mm (330 deg), z -1.36 to 0.8 (0.8 mm into its seat)."
+    },
+    {
+      "case": {
+        "hi_1": "52 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 56300.586,
+      "bbox_min": [
+        -76.363,
+        -67.052,
+        0.0
+      ],
+      "bbox_max": [
+        73.198,
+        93.04,
+        52.0
+      ],
+      "note": "Lobe test, after: high point 1 raised from 40 to 52 mm, everything else at defaults. Reviewed build; top of box 52.000 = hi_1."
+    },
+    {
+      "case": {
+        "lo_2": "15 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 51969.479,
+      "bbox_min": [
+        -76.361,
+        -62.337,
+        0.0
+      ],
+      "bbox_max": [
+        73.197,
+        84.824,
+        40.0
+      ],
+      "note": "Low point 2 (front) at its minimum, 15 mm. Reviewed build; the box's -Y end is the rim at 270 deg."
+    },
+    {
+      "case": {
+        "hi_1": "52 mm",
+        "hi_2": "52 mm",
+        "hi_3": "52 mm",
+        "lo_1": "26 mm",
+        "lo_2": "26 mm",
+        "lo_3": "26 mm",
+        "foot_r": "64 mm",
+        "foot_h": "6 mm",
+        "rise": "14 mm",
+        "bowl_r": "86 mm",
+        "bowl_z": "34 mm",
+        "top_r": "104 mm",
+        "wall": "3.2 mm",
+        "edge_r": "1.5 mm",
+        "pad_d": "8.8 mm",
+        "pad_depth": "1 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 105061.471,
+      "bbox_min": [
+        -93.017,
+        -76.112,
+        0.0
+      ],
+      "bbox_max": [
+        93.017,
+        98.247,
+        52.0
+      ],
+      "note": "Every parameter at its maximum. Reviewed build."
+    },
+    {
+      "case": {
+        "hi_1": "24 mm",
+        "hi_2": "24 mm",
+        "hi_3": "24 mm",
+        "lo_1": "15 mm",
+        "lo_2": "15 mm",
+        "lo_3": "15 mm",
+        "foot_r": "52 mm",
+        "foot_h": "4 mm",
+        "rise": "6 mm",
+        "bowl_r": "76 mm",
+        "bowl_z": "26 mm",
+        "top_r": "94 mm",
+        "wall": "2 mm",
+        "edge_r": "0.5 mm",
+        "pad_d": "8.2 mm",
+        "pad_depth": "0.5 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 33097.092,
+      "bbox_min": [
+        -67.191,
+        -60.241,
+        0.0
+      ],
+      "bbox_max": [
+        67.191,
+        70.013,
+        24.0
+      ],
+      "note": "Every parameter at its minimum. Reviewed build."
+    },
+    {
+      "case": {
+        "hi_1": "25 mm",
+        "hi_2": "25 mm",
+        "hi_3": "25 mm",
+        "lo_1": "25 mm",
+        "lo_2": "25 mm",
+        "lo_3": "25 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 51044.167,
+      "bbox_min": [
+        -72.252,
+        -72.252,
+        0.0
+      ],
+      "bbox_max": [
+        72.252,
+        72.252,
+        25.0
+      ],
+      "note": "Flat rim, all six heights 25 mm: the rim cut is the plane z = 25. Hand (hand.py): Pappus on the half-profile, the wall curve sampled 40000 times and offset inward by the wall, less three seats; radius at z = 25 from the same curve. Build 51044.168 mm3."
+    },
+    {
+      "case": {
+        "hi_1": "26 mm",
+        "hi_2": "26 mm",
+        "hi_3": "26 mm",
+        "lo_1": "26 mm",
+        "lo_2": "26 mm",
+        "lo_3": "26 mm",
+        "foot_r": "64 mm",
+        "foot_h": "6 mm",
+        "rise": "14 mm",
+        "bowl_r": "86 mm",
+        "bowl_z": "34 mm",
+        "top_r": "104 mm",
+        "wall": "3.2 mm",
+        "edge_r": "1.5 mm",
+        "pad_d": "8.8 mm",
+        "pad_depth": "1 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 74937.623,
+      "bbox_min": [
+        -74.349,
+        -74.349,
+        0.0
+      ],
+      "bbox_max": [
+        74.349,
+        74.349,
+        26.0
+      ],
+      "note": "Flat rim, all six heights 26 mm, other parameters at their maximum: the rim cut is the plane z = 26. Hand (hand.py): Pappus on the half-profile, the wall curve sampled 40000 times and offset inward by the wall, less three seats; radius at z = 26 from the same curve. Build 74937.624 mm3."
+    },
+    {
+      "case": {
+        "hi_1": "24 mm",
+        "hi_2": "24 mm",
+        "hi_3": "24 mm",
+        "lo_1": "24 mm",
+        "lo_2": "24 mm",
+        "lo_3": "24 mm",
+        "foot_r": "52 mm",
+        "foot_h": "4 mm",
+        "rise": "6 mm",
+        "bowl_r": "76 mm",
+        "bowl_z": "26 mm",
+        "top_r": "94 mm",
+        "wall": "2 mm",
+        "edge_r": "0.5 mm",
+        "pad_d": "8.2 mm",
+        "pad_depth": "0.5 mm"
+      },
+      "body": "Tray",
+      "volume_mm3": 38485.095,
+      "bbox_min": [
+        -70.013,
+        -70.013,
+        0.0
+      ],
+      "bbox_max": [
+        70.013,
+        70.013,
+        24.0
+      ],
+      "note": "Flat rim, all six heights 24 mm, other parameters at their minimum: the rim cut is the plane z = 24. Hand (hand.py): Pappus on the half-profile, the wall curve sampled 40000 times and offset inward by the wall, less three seats; radius at z = 24 from the same curve. Build 38485.095 mm3."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "3m-bumpon-sj5302",
+      "quantity": 3,
+      "role": "Clear stick-on bumpers in the foot's three seats"
+    }
+  ],
+  "sources": [
+    "Bumpers: 3M Bumpon SJ5302, DigiKey 3M SJ5302-R25 (https://www.digikey.com/en/products/detail/3m/SJ5302-R25/7402682): cylindrical dome, 0.312 in (7.92 mm) diameter, 0.085 in (2.16 mm) thick, clear polyurethane, adhesive; drawn as a 7.92 x 2.16 mm cylinder envelope (the dome is not modelled)",
+    "Form cue only, no geometry taken: Georg Jensen Cobra bowl (https://www.georgjensen.com/en-us/dining-and-bar/serveware/cobra-bowl-small/3586626.html), cited by Matt as a reference for how highlights reveal a rim's shape",
+    "Smootherstep 6s^5 - 15s^4 + 10s^3: zero slope and curvature at s = 0 and 1 (standard; worked by hand)"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
