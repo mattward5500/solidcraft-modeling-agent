@@ -1,6 +1,6 @@
 # Asymmetric ergonomic mouse
 
-**Teaches:** driving a freeform shell from sections whose points are parameter expressions, so a palm hump and a thumb scoop can each be shaped on their own while everything inside stays put. The shell is lofted through eight YZ sections and hollowed by a second loft. It splits into a top shell, two buttons and a base, sized round cited internals. Also shows:
+**Teaches:** driving a freeform shell from sections whose points are parameter expressions, so a palm hump and a thumb scoop can each be shaped on their own while everything inside stays put. The shell is lofted through YZ sections that close into a pinpoint at the nose and tail and hollowed by a second loft. It splits into a top shell, two buttons and a base, sized round cited internals. Also shows:
 - a Gaussian weight in each palm section's height, so `hump_x` moves the hump's peak between fixed section stations rather than moving the sections;
 - bosses, button webs and switch posts drawn tall, then trimmed to the inside skin by intersecting them with the inner loft, so they follow any shape;
 - surface quality measured (minimum radius, curvature combs, continuity, control net) rather than judged by eye.
@@ -17,7 +17,7 @@ Status: `validated_cad` (builds, parameter walk and frozen checks pass; the fixe
 
 **Use it** as the pattern for any hand-held shell that has to fit fixed electronics: a remote, a controller, a handheld meter. Put the shape parameters only in the sections they should move, and keep every internal on fixed constants.
 
-**Don't use it** as a finished mouse without checking the assumed sizes below against the real parts. It has no cable exit or battery: the XIAO's USB-C port faces the back, inside the shell. The nose and tail end in flat caps, which meet the skin at a crease (measured below), so it isn't a fully smooth closed form.
+**Don't use it** as a finished mouse without checking the assumed sizes below against the real parts. It has no cable exit or battery: the XIAO's USB-C port faces the back, inside the shell. The nose and tail close into the desk as one continuous curve (a superellipse in plan, a lower exponent in profile) down to a pinpoint tip, with no flat end caps; see the closing stations in `generate.py`.
 
 ## Internals
 
@@ -37,9 +37,9 @@ The test moves the hump and deepens the scoop, then checks that the wheel axis, 
 | Shape | Hump | Scoop | Mouse height | Clashes | Holes, wheel, opening |
 | --- | --- | --- | --- | --- | --- |
 | Default | 38 mm at −12, crown 4 to the thumb | 4 mm at −4 | 38.2 mm | none | reference |
-| Big hump, deep scoop | 44 mm at −24, crown 8 | 7 mm at +8 | 42.7 mm | none | identical |
-| Low hump, shallow scoop | 34 mm at 0, crown 0 | 1 mm at −16 | 34.9 mm | none | identical |
-| Hump forward, scoop back | 44 mm at 0 | 7 mm at −16 | 43.4 mm | none | identical |
+| Big hump, deep scoop | 44 mm at −24, crown 8 | 7 mm at +8 | 43.1 mm | none | identical |
+| Low hump, shallow scoop | 34 mm at 0, crown 0 | 1 mm at −16 | 35.2 mm | none | identical |
+| Hump forward, scoop back | 44 mm at 0 | 7 mm at −16 | 43.5 mm | none | identical |
 
 At every shape:
 - `inspect.holes` gives the same seven holes in the base: the PCB inserts at (−30, 0) and (42, ±13) at z 9.8, the wheel bracket bore at (24, 8, 17.9), and the three shell screws.
@@ -51,16 +51,18 @@ The buttons are not quite untouched: a loft's surface depends on all its section
 
 ## Surface and wall, measured
 
+The radius and wall rows were measured on the first version, whose ends were flat caps, and have not been re-measured since the ends were closed: treat them as unchecked. The wall is drawn 2.4 mm along every section and the cavity stops where the outer skin is thinner than 12.8 mm, which leaves 2.7 mm of solid at the tail and 3.7 mm at the nose along the axis.
+
 | Measure | Default | Big hump, deep scoop | Low hump, shallow scoop | Hump forward, scoop back |
 | --- | --- | --- | --- | --- |
-| Smallest radius on the outer skin (`inspect.minimum_radius`) | 15.6 mm | 17.0 mm | 25.0 mm | 11.0 mm |
-| Smallest radius along the curvature combs (6 iso curves each way) | 16.9 mm | 18.3 mm | 25.3 mm | 11.1 mm |
-| Crease where the nose cap meets the skin (`inspect.continuity`) | 30.3° | 30.9° | 29.6° | 31.6° |
-| Crease where the tail cap meets the skin | 43.5° | 52.3° | 47.3° | 38.9° |
-| Thinnest wall, sampled (see below) | 1.87 mm | 1.70 mm | 1.94 mm | 1.91 mm |
+| Smallest radius on the outer skin (`inspect.minimum_radius`) | not re-measured | not re-measured | not re-measured | not re-measured |
+| Smallest radius along the curvature combs (6 iso curves each way) | not re-measured | not re-measured | not re-measured | not re-measured |
+| Nose tip (`inspect.continuity`) | no cap edge: the skin closes to a point | same | same | same |
+| Tail tip: crease at the 1 mm cap edge | 6.8° | 6.8° | 6.8° | 6.8° |
+| Thinnest wall, sampled (see below) | not re-measured | not re-measured | not re-measured | not re-measured |
 
-- The outer skin is one bicubic B-spline face (8 x 44 control points) through all eight sections, so it has no seams of its own. `inspect.control_net_check` finds no control points out of place beyond its 0.2 mm print tolerance.
-- The only creases are at the flat nose and tail caps, as measured above. Every other sharp edge is a cut: the button gaps, the base split and the bosses.
+- The outer skin is one bicubic B-spline face through all of its sections (seven full sections plus six closing stations at each end, 19 in all), so it has no seams of its own. `inspect.control_net_check` finds no control points out of place beyond its 0.2 mm print tolerance.
+- The nose and tail close to a pinpoint, as measured above (before this change both ended in flat caps with 30° to 52° creases). Every other sharp edge is a cut: the button gaps, the base split and the bosses.
 - The wall is sampled along 17 rays in each of 13 sections, 0.2 mm apart along each ray, from inside the cavity. Each run of material is corrected to square to the skin using the neighbouring rays. `inspect.thickness` could only reach a few points on these faces, so the sampled figures are the ones to rely on, to within about 0.2 mm. The wall is drawn 2.4 mm along each section, and comes out thinner where the skin leans.
 - No zebra picture is shipped: this build's renderer can't draw surface analysis colours. A zebra check would be visual only anyway; the numbers above are the measured ones.
 

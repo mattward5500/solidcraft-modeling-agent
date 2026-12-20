@@ -56,7 +56,7 @@ Never invent component dimensions, material properties, engineering specificatio
 
 ## Modeling workflow
 
-Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modeling-standards.md](docs/modeling-standards.md), [docs/design-patterns.md](docs/design-patterns.md), [docs/manufacturing.md](docs/manufacturing.md), [docs/solidcraft-reference.md](docs/solidcraft-reference.md), [docs/validation-checklist.md](docs/validation-checklist.md) and [docs/rendering.md](docs/rendering.md) at the relevant phases.
+Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modeling-standards.md](docs/modeling-standards.md), [docs/design-patterns.md](docs/design-patterns.md), [docs/manufacturing.md](docs/manufacturing.md), [docs/solidcraft-reference.md](docs/solidcraft-reference.md), [docs/validation-checklist.md](docs/validation-checklist.md) and [docs/rendering.md](docs/rendering.md) at the relevant phases. For any organically shaped product (a mouse, a grip, a sculpted or lofted enclosure) also read [docs/organic-shells.md](docs/organic-shells.md) before planning: every freeform or lofted body must close continuously at both ends, and a flat cut end, kink or bulge is a failed check.
 
 ### Phase 0: Brief and library search
 

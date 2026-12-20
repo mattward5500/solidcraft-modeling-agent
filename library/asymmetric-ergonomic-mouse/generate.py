@@ -1,4 +1,4 @@
-"""Asymmetric ergonomic mouse: a right-hand mouse whose shell is lofted through eight driven YZ sections, with a palm hump
+"""Asymmetric ergonomic mouse: a right-hand mouse whose shell is lofted through driven YZ sections that close into a pinpoint at each end, with a palm hump
 (height, place, lean) and a thumb scoop (depth, place) driven on their own, split into a top shell, two buttons and a base round
 cited internals (PixArt PMW3360 with its LM19-LSI lens, Omron D2F switches, an Alps EC10E encoder under the wheel, a Seeed XIAO
 nRF52840). The hump and scoop sections are the only ones that move: the wheel axis, sensor opening and PCB mounts are fixed.
@@ -89,7 +89,25 @@ for n, e, cm in [("zs", "tb", "Shell to base split."), ("zpt", "zpcb + tpcb", "P
 
 # ---------------------------------------------------------------- sections
 # x, left width, right width, base height, palm terms?  (sections at x <= -8 take the hump and scoop terms)
-SEC = [(-61, 14, 12, 12, 0), (-44, 30, 27, 26, 1), (-26, 36, 32, 35, 1), (-8, 37, 32, 38, 1), (10, 36, 31, 32.5, 0), (28, 33, 29, 26.5, 0), (46, 28, 25, 22.5, 0), (55, 18, 16, 15, 0)]
+SEC_MID = [(-44, 30, 27, 26, 1), (-35, 33.5, 29.5, 30.5, 1), (-26, 36, 32, 35, 1), (-8, 37, 32, 38, 1), (10, 36, 31, 32.5, 0), (28, 33, 29, 26.5, 0), (46, 28.5, 26, 23, 0)]
+# The nose and tail close as one continuous curve instead of ending in a flat cap: from the last full section the
+# width follows a superellipse (exponent PW) to a pinpoint at the tip, and the height falls off more slowly (exponent PH),
+# so the shell reads as a rounded dome in plan and in profile. Every closing station is one scaled copy of its base section.
+X_TAIL, X_NOSE = -61, 57
+PW, PH = 2.2, 1.7
+CLOSE_U = [0.38, 0.66, 0.84, 0.94, 0.985, 1.0]
+def closing(base, xend):
+    x0, wl, wr, hb, palm = base
+    out = []
+    for u in CLOSE_U:
+        fw = (1 - min(u, 0.9975)**PW)**(1/PW)
+        fh = max((1 - min(u, 0.9975)**PH)**(1/PH), 0.0)
+        fh = 0.12 + 0.88*fh
+        out.append((round(x0 + (xend - x0)*u, 3), round(wl*fw, 3), round(wr*fw, 3), round(hb*fh, 3), 0))
+    return out
+TAIL = closing(SEC_MID[0], X_TAIL)[::-1]
+NOSE = closing(SEC_MID[-1], X_NOSE)
+SEC = TAIL + SEC_MID + NOSE
 def shape(x, wl, wr, hb, palm, inner=False):
     g = lambda c, w: f"exp(-(({x} mm - {c})/({w} mm))^2)"
     H = f"({hb} mm + (hump_h - 38 mm)*{g('hump_x', 22)})" if palm else f"{hb} mm"
@@ -117,7 +135,8 @@ def loft(tag, secs, body, inner=False):
 TS, BS, LB, RB, WH = "Top Shell", "Base", "Left Button", "Right Button", "Scroll Wheel"
 loft("Outer", SEC, TS)
 box("Flat Bottom", "-big - 10 mm", "big + 10 mm", "-big", "big", "-zdrop - 1 mm", "zdrop + 1 mm", op="cut", target=TS)
-INNER = [(-58, 12, 10, 12, 0)] + SEC[1:-1] + [(52, 19, 17, 15.5, 0)]
+# the cavity follows the same closing stations, stopping where the outer skin is thinner than twice the wall plus 8 mm
+INNER = [q for q in SEC if min(q[1], q[2], q[3]) > 2*2.4 + 8]
 loft("Inner", INNER, "Cavity", inner=True)
 add("solid.split_body", body=TS, plane={"origin": [0, 0, "zs"], "normal": [0, 0, 1]}, keep_name_at=[0, 0, 30], name="Split Base")
 add("body.rename", body=TS + " (1)", name=BS)
