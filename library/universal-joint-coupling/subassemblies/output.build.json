@@ -1,0 +1,739 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1",
+    "expression": "8 mm",
+    "comment": "Input shaft diameter. Range 4 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2",
+    "expression": "5 mm",
+    "comment": "Output shaft diameter. Range 4 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ax",
+    "expression": "0 deg",
+    "comment": "Bend about the input pins (X). Range -30 to 30 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ay",
+    "expression": "0 deg",
+    "comment": "Bend about the output pins (the Spider's Y). Range -30 to 30 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc",
+    "expression": "0.2 mm",
+    "comment": "Bores' diameter over the shaft. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ec",
+    "expression": "0.2 mm",
+    "comment": "Ear holes' diameter over the 4 mm pins (they turn there). Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pc",
+    "expression": "0 mm",
+    "comment": "Spider holes' diameter over the pins (0 is a press fit). Range -0.05 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Dowel pin: 4 x 12 mm, DIN 6325 / ISO 8734 m6 (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_dp",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Pins' depth in the Spider: the X and Y holes meet only at a corner."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Spider cube."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ri",
+    "expression": "7.5 mm",
+    "comment": "Fixed constant: Ears' inner face: 0.5 mm off the Spider."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ro",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Ears' outer face: flush with the pins' ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ew",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Ear and bridge width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Bridges' inner face: the other yoke's ear tips clear it at 30 deg."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bt",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Bridge thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Hub diameter: an M3 insert's 5.7 mm fits the wall for shafts up to 10 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_l",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Hub length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ct",
+    "expression": "1.2 mm",
+    "comment": "Fixed constant: Clip thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ch",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Clip height, over the pin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ca",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Clip arms' length along the ear."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "amax",
+    "expression": "30 deg",
+    "comment": "Fixed constant: Working angle: the largest bend checked clear in every direction."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Yoke Bridge",
+    "offset": "zb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ew/2",
+     "-ro"
+    ],
+    "p1": [
+     "ew/2",
+     "ro"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Yoke Bridge",
+    "distance": "bt",
+    "name": "Output Yoke Bridge",
+    "body_name": "Output Yoke"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Yoke Ear 1",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ew/2",
+     "-ro"
+    ],
+    "p1": [
+     "ew/2",
+     "-ri"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Yoke Ear 1",
+    "distance": "zb",
+    "operation": "join",
+    "targets": [
+     "Output Yoke"
+    ],
+    "name": "Output Yoke Ear 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "-1*ri",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "diameter": "ew",
+    "height": "ro - ri",
+    "operation": "join",
+    "targets": [
+     "Output Yoke"
+    ],
+    "name": "Output Yoke Ear 1 Round"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-1*ro",
+     "0 mm"
+    ],
+    "diameter": "pin_d + ec",
+    "depth": "ro - ri",
+    "type": "simple",
+    "name": "Output Yoke Ear 1 Pin Hole",
+    "targets": [
+     "Output Yoke"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Yoke Ear 2",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ew/2",
+     "1*ri"
+    ],
+    "p1": [
+     "ew/2",
+     "ro"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Yoke Ear 2",
+    "distance": "zb",
+    "operation": "join",
+    "targets": [
+     "Output Yoke"
+    ],
+    "name": "Output Yoke Ear 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "1*ri",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "diameter": "ew",
+    "height": "ro - ri",
+    "operation": "join",
+    "targets": [
+     "Output Yoke"
+    ],
+    "name": "Output Yoke Ear 2 Round"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "1*ro",
+     "0 mm"
+    ],
+    "diameter": "pin_d + ec",
+    "depth": "ro - ri",
+    "type": "simple",
+    "name": "Output Yoke Ear 2 Pin Hole",
+    "targets": [
+     "Output Yoke"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "zb + bt"
+    ],
+    "axis": "Z",
+    "diameter": "hub_d",
+    "height": "hub_l",
+    "operation": "join",
+    "targets": [
+     "Output Yoke"
+    ],
+    "name": "Output Yoke Hub"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "zb + bt + hub_l"
+    ],
+    "diameter": "d2 + sc",
+    "depth": "hub_l",
+    "type": "simple",
+    "name": "Output Yoke Bore",
+    "targets": [
+     "Output Yoke"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "hub_d/2",
+     "0 mm",
+     "zb + bt + hub_l/2"
+    ],
+    "diameter": "ins_hole",
+    "depth": "hub_d/2",
+    "type": "simple",
+    "name": "Output Yoke Set Screw Insert",
+    "targets": [
+     "Output Yoke"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Output Yoke",
+    "point": [
+     0,
+     9,
+     33
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 1 Plate",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(ew/2 + ct)",
+     "1*ro"
+    ],
+    "p1": [
+     "ew/2 + ct",
+     "1*(ro + ct)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 1 Plate",
+    "distance": "ch",
+    "name": "Output Clip 1 Plate",
+    "body_name": "Output Clip 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 1 Arm 1",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "ew/2",
+     "1*(ro - ca)"
+    ],
+    "p1": [
+     "ew/2 + ct",
+     "ro"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 1 Arm 1",
+    "distance": "ch",
+    "operation": "join",
+    "targets": [
+     "Output Clip 1"
+    ],
+    "name": "Output Clip 1 Arm 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 1 Arm 2",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(ew/2 + ct)",
+     "1*(ro - ca)"
+    ],
+    "p1": [
+     "-ew/2",
+     "ro"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 1 Arm 2",
+    "distance": "ch",
+    "operation": "join",
+    "targets": [
+     "Output Clip 1"
+    ],
+    "name": "Output Clip 1 Arm 2"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Output Clip 1",
+    "point": [
+     0,
+     15.2,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 2 Plate",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(ew/2 + ct)",
+     "-(ro + ct)"
+    ],
+    "p1": [
+     "ew/2 + ct",
+     "-ro"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 2 Plate",
+    "distance": "ch",
+    "name": "Output Clip 2 Plate",
+    "body_name": "Output Clip 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 2 Arm 1",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "ew/2",
+     "-ro"
+    ],
+    "p1": [
+     "ew/2 + ct",
+     "-(ro - ca)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 2 Arm 1",
+    "distance": "ch",
+    "operation": "join",
+    "targets": [
+     "Output Clip 2"
+    ],
+    "name": "Output Clip 2 Arm 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Clip 2 Arm 2",
+    "offset": "-ch/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(ew/2 + ct)",
+     "-ro"
+    ],
+    "p1": [
+     "-ew/2",
+     "-(ro - ca)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Clip 2 Arm 2",
+    "distance": "ch",
+    "operation": "join",
+    "targets": [
+     "Output Clip 2"
+    ],
+    "name": "Output Clip 2 Arm 2"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Output Clip 2",
+    "point": [
+     0,
+     -15.2,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Output Yoke",
+     "Output Clip 1",
+     "Output Clip 2"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "ay",
+    "name": "Output Yoke to ay"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Output Yoke",
+     "Output Clip 1",
+     "Output Clip 2"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "ax",
+    "name": "Output Yoke to ax"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

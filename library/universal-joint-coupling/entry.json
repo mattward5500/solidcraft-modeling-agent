@@ -1,0 +1,1921 @@
+{
+  "id": "universal-joint-coupling",
+  "name": "Universal joint coupling",
+  "summary": "A single Cardan joint for two shafts of different sizes: a printed Spider carries four 4 x 12 mm dowel pins, two in each yoke's ears, a printed clip over each ear covers the pin's end, and each yoke's hub grips its shaft with an M3 cup-point set screw in an M3 insert. Working angle 30 degrees; the yokes clear each other by 2.1 mm there.",
+  "teaches": "Keeping a joint's centre and working angle fixed while the shafts change: everything round the joint (the Spider, the ears, the bridges, the clips) is sized only from the pins and the angle, and the bridges sit far enough out that the other yoke's ear tips clear them at the working angle (14 sin 30 + 5 cos 30 = 11.3 mm < 14 mm); only the hubs' bores follow d1 and d2. The two joint freedoms, ax and ay, place the Spider and the Output Yoke for clash checks in any bend.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly",
+    "replacement-part"
+  ],
+  "take_from_it": "Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range.",
+  "related": [
+    "knob-on-shaft",
+    "nema17-planetary-gearbox",
+    "lead-screw-z-axis",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "universal joint",
+    "u-joint",
+    "cardan joint",
+    "hooke's joint",
+    "coupling",
+    "shaft coupling",
+    "dowel pin",
+    "spider",
+    "yoke",
+    "set screw",
+    "mechanism",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Input: a d1 shaft (4 to 10 mm) in the Input Yoke's 14 mm deep bore, one M3 x 8 cup-point set screw in an M3 insert",
+    "Output: a d2 shaft the same way in the Output Yoke",
+    "Joint: the Spider's centre 19 mm from each hub's inner end; 30 deg working angle in any direction"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join",
+    "solid.cylinder join (round ear ends, hubs)",
+    "solid.hole simple (pin holes, bores, inserts)",
+    "solid.move rotate by parameter expressions",
+    "body.print_face before a move",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "d1",
+      "default": 8.0,
+      "min": 4.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Input shaft diameter.",
+      "source": "Shaft test runs 5, 8 and 10 mm"
+    },
+    {
+      "name": "d2",
+      "default": 5.0,
+      "min": 4.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Output shaft diameter.",
+      "source": "Shaft test runs 5 and 10 mm"
+    },
+    {
+      "name": "ax",
+      "default": 0.0,
+      "min": -30.0,
+      "max": 30.0,
+      "unit": "deg",
+      "purpose": "Bend about the input pins.",
+      "source": "Working angle 30 deg"
+    },
+    {
+      "name": "ay",
+      "default": 0.0,
+      "min": -30.0,
+      "max": 30.0,
+      "unit": "deg",
+      "purpose": "Bend about the output pins.",
+      "source": "Working angle 30 deg"
+    },
+    {
+      "name": "sc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Bores' diameter over the shaft.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "ec",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Ear holes' diameter over the pins.",
+      "source": "fit-test-coupon running fit"
+    },
+    {
+      "name": "pc",
+      "default": 0.0,
+      "min": -0.05,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Spider holes' diameter over the pins (0 a press fit).",
+      "source": "fit-test-coupon press fit"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Input Yoke",
+      "volume_mm3": 8045.201,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -11.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        11.0,
+        14.0,
+        33.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        10.0,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        15.2,
+        4.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {},
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.2,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        -10.0,
+        4.0
+      ],
+      "note": "Defaults: 8 mm in, 5 mm out, straight. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -11.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        11.0,
+        14.0,
+        33.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        10.0,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        15.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.2,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        -10.0,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, straight (0 deg). Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -8.972,
+        -8.972
+      ],
+      "bbox_max": [
+        7.0,
+        8.972,
+        8.972
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -11.0,
+        -21.623,
+        -9.487
+      ],
+      "bbox_max": [
+        11.0,
+        14.866,
+        34.772
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        8.029,
+        -0.339
+      ],
+      "bbox_max": [
+        6.2,
+        15.651,
+        8.957
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.651,
+        -8.957
+      ],
+      "bbox_max": [
+        6.2,
+        -8.029,
+        0.339
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 20 deg about the input pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -5.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        26.026,
+        14.0,
+        34.079
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        10.0,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        15.2,
+        6.564
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "5 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        -15.2,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        -10.0,
+        6.564
+      ],
+      "note": "Shaft test: 5 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8045.201,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -11.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        11.0,
+        14.0,
+        33.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        10.0,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        15.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.2,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        -10.0,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, straight (0 deg). Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8045.201,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -8.972,
+        -8.972
+      ],
+      "bbox_max": [
+        7.0,
+        8.972,
+        8.972
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -11.0,
+        -21.623,
+        -9.487
+      ],
+      "bbox_max": [
+        11.0,
+        14.866,
+        34.772
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        8.029,
+        -0.339
+      ],
+      "bbox_max": [
+        6.2,
+        15.651,
+        8.957
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.651,
+        -8.957
+      ],
+      "bbox_max": [
+        6.2,
+        -8.029,
+        0.339
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 20 deg about the input pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8045.201,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8467.314,
+      "bbox_min": [
+        -5.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        26.026,
+        14.0,
+        34.079
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        10.0,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        15.2,
+        6.564
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "8 mm",
+        "d2": "5 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        -15.2,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        -10.0,
+        6.564
+      ],
+      "note": "Shaft test: 8 mm in, 5 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -11.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        11.0,
+        14.0,
+        33.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        10.0,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        15.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.2,
+        -4.0
+      ],
+      "bbox_max": [
+        6.2,
+        -10.0,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, straight (0 deg). Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -8.972,
+        -8.972
+      ],
+      "bbox_max": [
+        7.0,
+        8.972,
+        8.972
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -11.0,
+        -21.623,
+        -9.487
+      ],
+      "bbox_max": [
+        11.0,
+        14.866,
+        34.772
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        8.029,
+        -0.339
+      ],
+      "bbox_max": [
+        6.2,
+        15.651,
+        8.957
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "20 deg",
+        "ay": "0 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -6.2,
+        -15.651,
+        -8.957
+      ],
+      "bbox_max": [
+        6.2,
+        -8.029,
+        0.339
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 20 deg about the input pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Spider",
+      "volume_mm3": 2492.673,
+      "bbox_min": [
+        -7.0,
+        -7.0,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        7.0,
+        7.0
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 7653.455,
+      "bbox_min": [
+        -5.0,
+        -14.0,
+        -5.0
+      ],
+      "bbox_max": [
+        26.026,
+        14.0,
+        34.079
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        10.0,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        15.2,
+        6.564
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "0 deg",
+        "ay": "30 deg"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        -15.2,
+        -6.564
+      ],
+      "bbox_max": [
+        7.369,
+        -10.0,
+        6.564
+      ],
+      "note": "Shaft test: 10 mm in, 10 mm out, bent 30 deg, the working angle, about the output pins. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 7591.873,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Every parameter at its maximum. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Every parameter at its maximum. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Every parameter at its maximum. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Spider",
+      "volume_mm3": 2479.954,
+      "bbox_min": [
+        -7.0,
+        -9.562,
+        -9.562
+      ],
+      "bbox_max": [
+        7.0,
+        9.562,
+        9.562
+      ],
+      "note": "Every parameter at its maximum. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 7591.873,
+      "bbox_min": [
+        -5.0,
+        -24.205,
+        -11.33
+      ],
+      "bbox_max": [
+        26.026,
+        14.624,
+        32.026
+      ],
+      "note": "Every parameter at its maximum. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        5.378,
+        -0.685
+      ],
+      "bbox_max": [
+        7.369,
+        16.446,
+        13.285
+      ],
+      "note": "Every parameter at its maximum. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "10 mm",
+        "d2": "10 mm",
+        "ax": "30 deg",
+        "ay": "30 deg",
+        "sc": "0.4 mm",
+        "ec": "0.4 mm",
+        "pc": "0.1 mm"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        -16.446,
+        -13.285
+      ],
+      "bbox_max": [
+        7.369,
+        -5.378,
+        0.685
+      ],
+      "note": "Every parameter at its maximum. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Input Yoke",
+      "volume_mm3": 8580.358,
+      "bbox_min": [
+        -14.0,
+        -11.0,
+        -33.0
+      ],
+      "bbox_max": [
+        14.0,
+        11.0,
+        5.0
+      ],
+      "note": "Every parameter at its minimum. Input Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Input Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        10.0,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        15.2,
+        6.2,
+        4.0
+      ],
+      "note": "Every parameter at its minimum. Input Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Input Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -15.2,
+        -6.2,
+        -4.0
+      ],
+      "bbox_max": [
+        -10.0,
+        6.2,
+        4.0
+      ],
+      "note": "Every parameter at its minimum. Input Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Spider",
+      "volume_mm3": 2498.917,
+      "bbox_min": [
+        -7.0,
+        -9.562,
+        -9.562
+      ],
+      "bbox_max": [
+        7.0,
+        9.562,
+        9.562
+      ],
+      "note": "Every parameter at its minimum. Spider: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Output Yoke",
+      "volume_mm3": 8580.358,
+      "bbox_min": [
+        -26.026,
+        -14.624,
+        -11.33
+      ],
+      "bbox_max": [
+        5.0,
+        24.205,
+        32.026
+      ],
+      "note": "Every parameter at its minimum. Output Yoke: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Output Clip 1",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        5.378,
+        -13.285
+      ],
+      "bbox_max": [
+        7.369,
+        16.446,
+        0.685
+      ],
+      "note": "Every parameter at its minimum. Output Clip 1: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    },
+    {
+      "case": {
+        "d1": "4 mm",
+        "d2": "4 mm",
+        "ax": "-30 deg",
+        "ay": "-30 deg",
+        "sc": "0.1 mm",
+        "ec": "0.1 mm",
+        "pc": "-0.05 mm"
+      },
+      "body": "Output Clip 2",
+      "volume_mm3": 195.84,
+      "bbox_min": [
+        -7.369,
+        -16.446,
+        -0.685
+      ],
+      "bbox_max": [
+        7.369,
+        -5.378,
+        13.285
+      ],
+      "note": "Every parameter at its minimum. Output Clip 2: volume and box worked by hand (hand.py: boxes and cylinders, the set screw hole's share of the bore and of the hub's round side by one-line integrals; the turned parts' boxes from their corners and cylinder rims)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "4x12-dowel-pin",
+      "quantity": 4,
+      "role": "Cross pins, pressed 5 mm into the Spider"
+    },
+    {
+      "part": "m3x8-cup-point-set-screw",
+      "quantity": 2,
+      "role": "One in each hub (new in the inventory)"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 2,
+      "role": "One in each hub, for the set screw"
+    }
+  ],
+  "sources": [
+    "Dowel pins: 4 x 12 mm, DIN 6325 / ISO 8734A m6, from hardware/INVENTORY.md (Zoro DP5004012-100P1, https://www.zoro.com/zoro-select-standard-dowel-pin-4-mm-nominal-dia-12-mm-l-hardened-steel-100-pk-dp5004012-100p1/i/G3313414)",
+    "Set screw: Zoro M07840.030.0008 (https://www.zoro.com/zoro-select-socket-set-screw-gr-m3-cup-8mm-l-pk100-m078400300008/i/G9899191): M3 x 8 mm, cup point, DIN 916",
+    "M3 insert from hardware/INVENTORY.md; fits from fit-test-coupon",
+    "Assumed: a 14 mm Spider, 6.5 mm ears 10 mm wide, 5 mm bridges 14 mm from the centre, 22 x 14 mm hubs, 1.2 mm clips held by their arms' grip on the ears' sides; the rest is original",
+    "Untested: speed fluctuation (a single Cardan joint's output speed varies twice a turn, more at larger angles), wear of the pins in printed ears, the clips' grip, the set screws' hold on a round shaft"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

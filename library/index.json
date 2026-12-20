@@ -4872,6 +4872,72 @@
       ]
     },
     {
+      "id": "universal-joint-coupling",
+      "name": "Universal joint coupling",
+      "summary": "A single Cardan joint for two shafts of different sizes: a printed Spider carries four 4 x 12 mm dowel pins, two in each yoke's ears, a printed clip over each ear covers the pin's end, and each yoke's hub grips its shaft with an M3 cup-point set screw in an M3 insert. Working angle 30 degrees; the yokes clear each other by 2.1 mm there.",
+      "teaches": "Keeping a joint's centre and working angle fixed while the shafts change: everything round the joint (the Spider, the ears, the bridges, the clips) is sized only from the pins and the angle, and the bridges sit far enough out that the other yoke's ear tips clear them at the working angle (14 sin 30 + 5 cos 30 = 11.3 mm < 14 mm); only the hubs' bores follow d1 and d2. The two joint freedoms, ax and ay, place the Spider and the Output Yoke for clash checks in any bend.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range.",
+      "related": [
+        "knob-on-shaft",
+        "nema17-planetary-gearbox",
+        "lead-screw-z-axis",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "universal joint",
+        "u-joint",
+        "cardan joint",
+        "hooke's joint",
+        "coupling",
+        "shaft coupling",
+        "dowel pin",
+        "spider",
+        "yoke",
+        "set screw",
+        "mechanism",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Input: a d1 shaft (4 to 10 mm) in the Input Yoke's 14 mm deep bore, one M3 x 8 cup-point set screw in an M3 insert",
+        "Output: a d2 shaft the same way in the Output Yoke",
+        "Joint: the Spider's centre 19 mm from each hub's inner end; 30 deg working angle in any direction"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join",
+        "solid.cylinder join (round ear ends, hubs)",
+        "solid.hole simple (pin holes, bores, inserts)",
+        "solid.move rotate by parameter expressions",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/universal-joint-coupling",
+      "parameters": [
+        "d1",
+        "d2",
+        "ax",
+        "ay",
+        "sc",
+        "ec",
+        "pc"
+      ]
+    },
+    {
       "id": "usb-foot-pedal",
       "name": "USB foot pedal (Hall effect)",
       "summary": "A Hall-effect USB foot pedal: a pedal arm pivots on printed stub axles in slotted cheeks held by two pivot caps, a compression spring lifts it to a rest post, and pressing it swings a 6 x 2 mm magnet in a carrier towards an A1324 linear Hall sensor on a bracket until the arm meets an adjustable M3 stop screw; a QT Py RP2040 in a pocket at the back reads the sensor and talks USB.",
