@@ -57,6 +57,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Box with lift-off lid](box-with-lift-off-lid/) | Size mating parts as offsets of one master outline (inset and corner radius change together) with the fit clearance as its own parameter, and add a lead-in chamfer on the entering part. | validated_cad |
+| [Double-ended spline key](double-ended-spline-key/) | Use a bow-tie key in dovetail grooves when panels must neither step nor part; pick the flank spread for the play you can accept; print keys short and standing on end so the neck isn't a layer line; add glue if the joint must have no play at all. | validated_cad |
 | [Fit test coupon](fit-test-coupon/) | Print it first, find the loosest hole and slot that still hold, and use those clearances in every printed fit on that machine. | validated_cad |
 | [Gridfinity-compatible bin and baseplate](gridfinity-bin-and-baseplate/) | Copy the profile-as-taper-stack (taper changes the corner radius with the inset, so the clearance stays even at the corners), the fixed spec constants kept separate from the driving counts, and the feature pattern over unitless grid counts; start every cutter just outside the part so it meets the outline in an edge, never a face. | validated_cad |
 | [Hinged box with latch](hinged-box-with-latch/) | Build each half of the hinge full length and cut the other half's knuckle slots (length + 2*knuckle_gap) out of it, put the axis at lid_t - knuckle_od/2 below the lid top so the lid prints flat, give the turning knuckles pin_clear and the holding knuckles pin_hold, and draw the stop face as the lid's top plane rotated to open_angle about the axis. | validated_cad |
@@ -135,6 +136,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 | [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
 | [Desktop voice recorder](desktop-voice-recorder/) | Fix the controls to one edge and the driver to the opposite edge so a driver change moves nothing else; give every bought part a reference body, locate boards on pegs through their holes and trap them with posts a clamp_gap above the board, and prove the cable route with a keep-out body and inspect.clearance in a before/after parameter test. | validated_cad |
 | [Detent rotary selector knob](detent-rotary-selector-knob/) | Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick. | validated_cad |
+| [Double-ended spline key](double-ended-spline-key/) | Use a bow-tie key in dovetail grooves when panels must neither step nor part; pick the flank spread for the play you can accept; print keys short and standing on end so the neck isn't a layer line; add glue if the joint must have no play at all. | validated_cad |
 | [Electronics enclosure](electronics-enclosure/) | Keep the board's drawing dimensions as fixed named constants, derive the cavity and corner bosses from them, centre each cutout on its connector with a plug_margin per side, and model the board as a drawing-based envelope body so interference and fit are measurable. | validated_cad |
 | [2020 extrusion corner bracket](extrusion-corner-bracket/) | For anything that bolts to extrusion, centre the part on the face so the slot centreline is Y = 0, keep every hole on it, and check the screws against a reference extrusion with the vendor's slot width and depth. | validated_cad |
 | [Filament spool holder](filament-spool-holder/) | Drive every size from the carried part's own dimensions (bore, width, outside diameter) plus named clearances, and cut matching cradles through both uprights with one symmetric extrude so they stay aligned. | validated_cad |
@@ -288,6 +290,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | --- | --- | --- |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
+| [Double-ended spline key](double-ended-spline-key/) | Use a bow-tie key in dovetail grooves when panels must neither step nor part; pick the flank spread for the play you can accept; print keys short and standing on end so the neck isn't a layer line; add glue if the joint must have no play at all. | validated_cad |
 | [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
 | [Graphite handheld console](handheld-console-graphite/) | The section-sketch loft, inset cavity loft, offset envelope that trims the shoulder caps, and M3 insert closure from the back. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
@@ -709,6 +712,20 @@ A clip that snaps onto 35 mm top-hat DIN rail (EN 60715 TH35, 7.5 or 15 mm deep)
 - **Related:** fit-test-coupon, screw-and-insert-bosses, snap-fit-latch, extrusion-corner-bracket
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [din-rail-mount-clip/](din-rail-mount-clip/)
+
+### Double-ended spline key
+
+Folder and id: `double-ended-spline-key`
+
+Two flat panels joined edge to edge by a printed key with a bow-tie section, two dovetails back to back, slid into matching dovetail grooves along both panels' edges. It holds them flush and stops them pulling apart beyond a set play, with no fastener showing on either face; it comes in four short segments that print standing on end, and any segment can be slid out and replaced.
+
+- **Teaches:** Joining panels edge to edge with a hidden, replaceable key: the key's neck holds the faces flush, its splayed ends lock into undercut grooves, and the flank slope sets how far the panels can part, kc x 2 x depth / (width spread). Also: splitting a long printed key into segments so each prints with its neck's load along the layers.
+- **Use for:** multi-part-printed-assembly, freeform-product-shell, organizer-system
+- **Parameters:** `slide`, `gd`, `gm`, `gw`, `kc`
+- **SolidCraft features:** sketch.line closed on the YZ plane (groove and bow-tie sections), solid.extrude join and cut, solid.pattern.rectangular of bodies by a parameter count, solid.move translate, body.print_face, inspect.interference, inspect.clearance
+- **Related:** stepped-lap-seam, sliding-dovetail-with-removable-stop, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [double-ended-spline-key/](double-ended-spline-key/)
 
 ### Electronics enclosure
 
