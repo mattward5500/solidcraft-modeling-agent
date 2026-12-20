@@ -32,9 +32,11 @@ Screws follow [Fastener sizes](../../docs/modeling-standards.md#fastener-sizes).
 | Name | Default | Tested range | Drives |
 | --- | --- | --- | --- |
 | `half_w` | 110 | 104 to 118 | Half of overall width |
-| `x_mid` | 52 | 48 to 53 | Station at the screen edge |
+| `x_mid` | 52 | 50 to 53 | Station at the screen edge |
 | `x_lobe` | 80 | 79 to 81 | Grip lobe station |
-| `x_side` | 99 | 99 to 102 | Outer station |
+| `x_side` | 99 | 99 to 102 | Outer station, where the tip round starts |
+| `tip_ry` | 18 | 16 to 19 | Tip round, top and bottom |
+| `tip_rz` | 11 | 9 to 11 | Tip round, front and back |
 | `face_z` | 10 | 10 to 12 | Front face height above the parting plane |
 | `top_c` | 36 | 36 to 40 | Top edge at centre |
 | `bot_c` | 39 | 39 to 41 | Arch bottom below the X axis at centre |
