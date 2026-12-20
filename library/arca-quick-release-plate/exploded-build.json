@@ -1,0 +1,812 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plate_l",
+    "expression": "60 mm",
+    "comment": "Plate length. Range 50 to 120 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jaw_c",
+    "expression": "0.2 mm",
+    "comment": "Gap between each jaw's straight faces and the plate's sides, beside the 45 degree contact. Range 0.1 to 0.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wb",
+    "expression": "38.1 mm",
+    "comment": "Fixed constant: Profile width across the plate's underside: RRS's 1.5 in, the Arca-Swiss-type standard."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hv",
+    "expression": "1.5 mm",
+    "comment": "Fixed constant: Profile's straight edge under the bevel (RRS-type plates, per IDS's comparison; traditional Arca 1.905 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wt",
+    "expression": "35 mm",
+    "comment": "Fixed constant: Profile width above the bevel: RRS's 35 mm base width (assumed to be the width at the bevel's top)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tp",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Plate thickness (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Lc",
+    "expression": "34 mm",
+    "comment": "Fixed constant: Clamp length along the plate (fixed: the plate's stops at plate_l/2 - 4 mm must clear it)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hb",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Clamp Body height under the plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hj",
+    "expression": "5.5 mm",
+    "comment": "Fixed constant: Jaws' height above the clamp's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yf",
+    "expression": "-30 mm",
+    "comment": "Fixed constant: Fixed jaw's outer face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ye",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Clamp Body's +Y end face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jg",
+    "expression": "0.2 mm",
+    "comment": "Fixed constant: Gap between the Moving Jaw and the body's end face, its clamping travel."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jt",
+    "expression": "5.8 mm",
+    "comment": "Fixed constant: Moving Jaw's thickness below the clamp's top, which the screw passes through."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zs",
+    "expression": "-8 mm",
+    "comment": "Fixed constant: Clamp screw's axis height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "q_d",
+    "expression": "6.6 mm",
+    "comment": "Fixed constant: 1/4-20 clearance hole."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_f",
+    "expression": "11.11 mm",
+    "comment": "Fixed constant: 1/4-20 hex nut across flats, 7/16 in (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_t",
+    "expression": "5.56 mm",
+    "comment": "Fixed constant: 1/4-20 hex nut thickness, 7/32 in."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_c",
+    "expression": "0.2 mm",
+    "comment": "Fixed constant: Gap round each nut in its pocket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ny",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Clamp nut pocket's -Y face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cam_hd",
+    "expression": "10.2 mm",
+    "comment": "Fixed constant: Counterbore for a 1/4-20 camera screw's 3/8 in head."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cam_hh",
+    "expression": "6.85 mm",
+    "comment": "Fixed constant: Its depth: the 1/4 in head and 0.5 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hbv",
+    "expression": "(wb - wt)/2",
+    "comment": "Derived: Bevel height, from its 45 degrees."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zt",
+    "expression": "hv + hbv",
+    "comment": "Derived: Bevel's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xs",
+    "expression": "plate_l/2 - 4 mm",
+    "comment": "Derived: Safety stops' distance from the plate's centre."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sl",
+    "expression": "plate_l/2 - 14 mm",
+    "comment": "Derived: Camera slot's half length, to its end centres."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Plate Profile",
+    "offset": "-plate_l/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-wb/2",
+      "0 mm"
+     ],
+     [
+      "wb/2",
+      "0 mm"
+     ],
+     [
+      "wb/2",
+      "hv"
+     ],
+     [
+      "wt/2",
+      "zt"
+     ],
+     [
+      "wt/2",
+      "tp"
+     ],
+     [
+      "-wt/2",
+      "tp"
+     ],
+     [
+      "-wt/2",
+      "zt"
+     ],
+     [
+      "-wb/2",
+      "hv"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Plate Profile",
+    "distance": "plate_l",
+    "name": "Plate Profile",
+    "body_name": "Dovetail Plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Camera Slot Counterbore",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-sl",
+      "-cam_hd/2"
+     ],
+     [
+      "sl",
+      "-cam_hd/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "sl",
+     "-cam_hd/2"
+    ],
+    "end": [
+     "sl",
+     "cam_hd/2"
+    ],
+    "through": [
+     "sl + cam_hd/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "sl",
+      "cam_hd/2"
+     ],
+     [
+      "-sl",
+      "cam_hd/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-sl",
+     "cam_hd/2"
+    ],
+    "end": [
+     "-sl",
+     "-cam_hd/2"
+    ],
+    "through": [
+     "-sl - cam_hd/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Camera Slot Counterbore",
+    "distance": "cam_hh",
+    "operation": "cut",
+    "targets": [
+     "Dovetail Plate"
+    ],
+    "name": "Camera Slot Counterbore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Camera Slot",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-sl",
+      "-q_d/2"
+     ],
+     [
+      "sl",
+      "-q_d/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "sl",
+     "-q_d/2"
+    ],
+    "end": [
+     "sl",
+     "q_d/2"
+    ],
+    "through": [
+     "sl + q_d/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "sl",
+      "q_d/2"
+     ],
+     [
+      "-sl",
+      "q_d/2"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "-sl",
+     "q_d/2"
+    ],
+    "end": [
+     "-sl",
+     "-q_d/2"
+    ],
+    "through": [
+     "-sl - q_d/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Camera Slot",
+    "distance": "tp",
+    "operation": "cut",
+    "targets": [
+     "Dovetail Plate"
+    ],
+    "name": "Camera Slot"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-xs",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Safety Stop Insert 1",
+    "targets": [
+     "Dovetail Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "+xs",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Safety Stop Insert 2",
+    "targets": [
+     "Dovetail Plate"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Clamp Body Section",
+    "offset": "-Lc/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "yf",
+      "-hb"
+     ],
+     [
+      "ye",
+      "-hb"
+     ],
+     [
+      "ye",
+      "0 mm"
+     ],
+     [
+      "-1*(wb/2 + jaw_c)",
+      "0 mm"
+     ],
+     [
+      "-1*(wb/2 + jaw_c)",
+      "hv - jaw_c"
+     ],
+     [
+      "-1*(wt/2 + jaw_c)",
+      "zt - jaw_c"
+     ],
+     [
+      "-1*(wt/2 + jaw_c)",
+      "hj"
+     ],
+     [
+      "yf",
+      "hj"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clamp Body Section",
+    "distance": "Lc",
+    "name": "Clamp Body Section",
+    "body_name": "Clamp Body"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Clamp Nut Pocket",
+    "offset": "ny"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-(nut_f + nut_c)/2",
+     "hb"
+    ],
+    "p1": [
+     "(nut_f + nut_c)/2",
+     "-(zs + (nut_f + nut_c)/sqrt(3))"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clamp Nut Pocket",
+    "distance": "nut_t + nut_c",
+    "operation": "cut",
+    "targets": [
+     "Clamp Body"
+    ],
+    "name": "Clamp Nut Pocket"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "ye",
+     "zs"
+    ],
+    "diameter": "q_d",
+    "depth": "ye - ny + 7 mm",
+    "type": "simple",
+    "name": "Clamp Screw Hole",
+    "targets": [
+     "Clamp Body"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Tripod Nut Pocket",
+    "offset": "-hb"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(0 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(0 deg)"
+     ],
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(60 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(60 deg)"
+     ],
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(120 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(120 deg)"
+     ],
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(180 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(180 deg)"
+     ],
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(240 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(240 deg)"
+     ],
+     [
+      "((nut_f + nut_c)/sqrt(3))*cos(300 deg)",
+      "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(300 deg)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Tripod Nut Pocket",
+    "distance": "nut_t + nut_c",
+    "operation": "cut",
+    "targets": [
+     "Clamp Body"
+    ],
+    "name": "Tripod Nut Pocket"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-12 mm",
+     "-hb + nut_t + nut_c"
+    ],
+    "diameter": "q_d",
+    "depth": "8 mm",
+    "type": "simple",
+    "name": "Tripod Screw Hole",
+    "targets": [
+     "Clamp Body"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Moving Jaw Section",
+    "offset": "-Lc/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "1*(wb/2 + jaw_c)",
+      "0 mm"
+     ],
+     [
+      "1*(wb/2 + jaw_c)",
+      "hv - jaw_c"
+     ],
+     [
+      "1*(wt/2 + jaw_c)",
+      "zt - jaw_c"
+     ],
+     [
+      "1*(wt/2 + jaw_c)",
+      "hj"
+     ],
+     [
+      "ye + jg + jt",
+      "hj"
+     ],
+     [
+      "ye + jg + jt",
+      "-hb"
+     ],
+     [
+      "ye + jg",
+      "-hb"
+     ],
+     [
+      "ye + jg",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Jaw Section",
+    "distance": "Lc",
+    "name": "Moving Jaw Section",
+    "body_name": "Moving Jaw"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "ye + jg + jt",
+     "zs"
+    ],
+    "diameter": "q_d",
+    "depth": "jt",
+    "type": "simple",
+    "name": "Moving Jaw Screw Hole",
+    "targets": [
+     "Moving Jaw"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Dovetail Plate"
+    ],
+    "translate": [
+     0,
+     0,
+     30
+    ],
+    "name": "Explode Plate"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Moving Jaw"
+    ],
+    "translate": [
+     0,
+     25,
+     0
+    ],
+    "name": "Explode Moving Jaw"
+   }
+  }
+ ]
+}

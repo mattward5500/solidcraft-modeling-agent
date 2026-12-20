@@ -1,0 +1,1611 @@
+{
+  "format": "solidcraft/95",
+  "name": "arca-quick-release-plate",
+  "units": "mm",
+  "params": [
+    {
+      "name": "plate_l",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Plate length. Range 50 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "jaw_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap between each jaw's straight faces and the plate's sides, beside the 45 degree contact. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "wb",
+      "expr": "38.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Profile width across the plate's underside: RRS's 1.5 in, the Arca-Swiss-type standard.",
+      "model": false
+    },
+    {
+      "name": "hv",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Profile's straight edge under the bevel (RRS-type plates, per IDS's comparison; traditional Arca 1.905 mm).",
+      "model": false
+    },
+    {
+      "name": "wt",
+      "expr": "35 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Profile width above the bevel: RRS's 35 mm base width (assumed to be the width at the bevel's top).",
+      "model": false
+    },
+    {
+      "name": "tp",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Plate thickness (assumed).",
+      "model": false
+    },
+    {
+      "name": "Lc",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clamp length along the plate (fixed: the plate's stops at plate_l/2 - 4 mm must clear it).",
+      "model": false
+    },
+    {
+      "name": "hb",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clamp Body height under the plate.",
+      "model": false
+    },
+    {
+      "name": "hj",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Jaws' height above the clamp's top.",
+      "model": false
+    },
+    {
+      "name": "yf",
+      "expr": "-30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Fixed jaw's outer face.",
+      "model": false
+    },
+    {
+      "name": "ye",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clamp Body's +Y end face.",
+      "model": false
+    },
+    {
+      "name": "jg",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap between the Moving Jaw and the body's end face, its clamping travel.",
+      "model": false
+    },
+    {
+      "name": "jt",
+      "expr": "5.8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Moving Jaw's thickness below the clamp's top, which the screw passes through.",
+      "model": false
+    },
+    {
+      "name": "zs",
+      "expr": "-8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clamp screw's axis height.",
+      "model": false
+    },
+    {
+      "name": "q_d",
+      "expr": "6.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 1/4-20 clearance hole.",
+      "model": false
+    },
+    {
+      "name": "nut_f",
+      "expr": "11.11 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 1/4-20 hex nut across flats, 7/16 in (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "nut_t",
+      "expr": "5.56 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: 1/4-20 hex nut thickness, 7/32 in.",
+      "model": false
+    },
+    {
+      "name": "nut_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap round each nut in its pocket.",
+      "model": false
+    },
+    {
+      "name": "ny",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clamp nut pocket's -Y face.",
+      "model": false
+    },
+    {
+      "name": "cam_hd",
+      "expr": "10.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for a 1/4-20 camera screw's 3/8 in head.",
+      "model": false
+    },
+    {
+      "name": "cam_hh",
+      "expr": "6.85 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Its depth: the 1/4 in head and 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "hbv",
+      "expr": "(wb - wt)/2",
+      "unit": "mm",
+      "comment": "Derived: Bevel height, from its 45 degrees.",
+      "model": false
+    },
+    {
+      "name": "zt",
+      "expr": "hv + hbv",
+      "unit": "mm",
+      "comment": "Derived: Bevel's top.",
+      "model": false
+    },
+    {
+      "name": "xs",
+      "expr": "plate_l/2 - 4 mm",
+      "unit": "mm",
+      "comment": "Derived: Safety stops' distance from the plate's centre.",
+      "model": false
+    },
+    {
+      "name": "sl",
+      "expr": "plate_l/2 - 14 mm",
+      "unit": "mm",
+      "comment": "Derived: Camera slot's half length, to its end centres.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Plate Profile",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-plate_l/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-19.05, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wb/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [19.05, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wb/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [19.05, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "wb/2",
+              "y": "hv"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [17.5, 3.0500000000000007],
+            "fixed": true,
+            "exprs": {
+              "x": "wt/2",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [17.5, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wt/2",
+              "y": "tp"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-17.5, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wt/2",
+              "y": "tp"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-17.5, 3.0500000000000007],
+            "fixed": true,
+            "exprs": {
+              "x": "-wt/2",
+              "y": "zt"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-19.05, 1.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-wb/2",
+              "y": "hv"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Plate Profile",
+      "suppressed": false,
+      "body_names": [
+        "Dovetail Plate"
+      ],
+      "requested_body_names": [
+        "Dovetail Plate"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "plate_l",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Camera Slot Counterbore",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-16.0, -5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "-cam_hd/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.0, -5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "-cam_hd/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [16.0, -5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "-cam_hd/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [16.0, 5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "cam_hd/2"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [21.1, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sl + cam_hd/2"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [16.000000000000004, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [16.0, 5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "cam_hd/2"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-16.0, 5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "cam_hd/2"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-16.0, 5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "cam_hd/2"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-16.0, -5.1],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "-cam_hd/2"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-21.1, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl - cam_hd/2"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [-16.000000000000004, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 2,
+          "l": 2,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Camera Slot Counterbore",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "cam_hh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Dovetail Plate"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Camera Slot",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-16.0, -3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "-q_d/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.0, -3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "-q_d/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [16.0, -3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "-q_d/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [16.0, 3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "q_d/2"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [19.3, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sl + q_d/2"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [15.999999999999998, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [16.0, 3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "sl",
+              "y": "q_d/2"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-16.0, 3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "q_d/2"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-16.0, 3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "q_d/2"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-16.0, -3.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl",
+              "y": "-q_d/2"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-19.3, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sl - q_d/2"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [-15.999999999999998, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 2,
+          "l": 2,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Camera Slot",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tp",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Dovetail Plate"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Safety Stop Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "face_names": [
+        "F2:side:l1"
+      ],
+      "participants": [
+        "Dovetail Plate"
+      ],
+      "type": "hole",
+      "position": [-26.0, 0.0, 0.0],
+      "at": [
+        "-xs",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Safety Stop Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F2:side:l1"
+      ],
+      "participants": [
+        "Dovetail Plate"
+      ],
+      "type": "hole",
+      "position": [26.0, 0.0, 0.0],
+      "at": [
+        "+xs",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Clamp Body Section",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-Lc/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "yf",
+              "y": "-hb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ye",
+              "y": "-hb"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [20.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ye"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-19.25, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(wb/2 + jaw_c)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-19.25, 1.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(wb/2 + jaw_c)",
+              "y": "hv - jaw_c"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [-17.7, 2.8500000000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(wt/2 + jaw_c)",
+              "y": "zt - jaw_c"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [-17.7, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-1*(wt/2 + jaw_c)",
+              "y": "hj"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-30.0, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "yf",
+              "y": "hj"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Clamp Body Section",
+      "suppressed": false,
+      "body_names": [
+        "Clamp Body"
+      ],
+      "requested_body_names": [
+        "Clamp Body"
+      ],
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Lc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 11,
+      "name": "Clamp Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "ny"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.654999999999999, 1.4701684554653331],
+            "fixed": true,
+            "exprs": {
+              "x": "-(nut_f + nut_c)/2",
+              "y": "-(zs + (nut_f + nut_c)/sqrt(3))"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.654999999999999, 1.4701684554653331],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.654999999999999, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(nut_f + nut_c)/2",
+              "y": "hb"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.654999999999999, 16.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Clamp Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_t + nut_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Clamp Body"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Clamp Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F10:side:l2"
+      ],
+      "participants": [
+        "Clamp Body"
+      ],
+      "type": "hole",
+      "position": [0.0, 20.0, -8.0],
+      "at": [
+        "0 mm",
+        "ye",
+        "zs"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "q_d",
+      "depth": "ye - ny + 7 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Tripod Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-hb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [6.529831544534667, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(0 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.2649157722673343, -6.345000000000001],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(60 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(60 deg)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-3.264915772267332, -6.345],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(120 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(120 deg)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.529831544534667, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(180 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(180 deg)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-3.2649157722673365, -17.654999999999998],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(240 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(240 deg)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [3.2649157722673343, -17.655],
+            "fixed": true,
+            "exprs": {
+              "x": "((nut_f + nut_c)/sqrt(3))*cos(300 deg)",
+              "y": "-12 mm + ((nut_f + nut_c)/sqrt(3))*sin(300 deg)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Tripod Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_t + nut_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Clamp Body"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Tripod Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F15:top"
+      ],
+      "participants": [
+        "Clamp Body"
+      ],
+      "type": "hole",
+      "position": [0.0, -12.0, -10.240000000000002],
+      "at": [
+        "0 mm",
+        "-12 mm",
+        "-hb + nut_t + nut_c"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "q_d",
+      "depth": "8 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Moving Jaw Section",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-Lc/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [19.25, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(wb/2 + jaw_c)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [19.25, 1.3],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(wb/2 + jaw_c)",
+              "y": "hv - jaw_c"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [17.7, 2.8500000000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(wt/2 + jaw_c)",
+              "y": "zt - jaw_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [17.7, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(wt/2 + jaw_c)",
+              "y": "hj"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [26.0, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "ye + jg + jt",
+              "y": "hj"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [26.0, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ye + jg + jt",
+              "y": "-hb"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [20.2, -16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ye + jg",
+              "y": "-hb"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [20.2, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ye + jg"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8,
+          "p": 8
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Moving Jaw Section",
+      "suppressed": false,
+      "body_names": [
+        "Moving Jaw"
+      ],
+      "requested_body_names": [
+        "Moving Jaw"
+      ],
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Lc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "Moving Jaw Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F18:side:l5"
+      ],
+      "participants": [
+        "Moving Jaw"
+      ],
+      "type": "hole",
+      "position": [0.0, 26.0, -8.0],
+      "at": [
+        "0 mm",
+        "ye + jg + jt",
+        "zs"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "q_d",
+      "depth": "jt",
+      "hole": {
+        "type": "simple"
+      }
+    }
+  ],
+  "next_id": 20,
+  "next_component_color_index": 0,
+  "favorites": [
+    "jaw_c",
+    "plate_l"
+  ],
+  "print_faces": {
+    "Clamp Body": {
+      "body": "Clamp Body",
+      "origin_feature": 10,
+      "name": "F10:side:l1",
+      "point": [-17.0, 0.0, -16.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 9,
+        "curve": "l1"
+      }
+    },
+    "Dovetail Plate": {
+      "body": "Dovetail Plate",
+      "origin_feature": 2,
+      "name": "F2:side:l5",
+      "point": [-30.0, 0.0, 10.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l5"
+      }
+    },
+    "Moving Jaw": {
+      "body": "Moving Jaw",
+      "origin_feature": 18,
+      "name": "F18:side:l5",
+      "point": [-17.0, 26.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 17,
+        "curve": "l5"
+      }
+    }
+  }
+}
