@@ -2478,6 +2478,70 @@
       ]
     },
     {
+      "id": "kinematic-magnetic-mount",
+      "name": "Kinematic magnetic mount",
+      "summary": "A two-plate Maxwell kinematic mount held shut by magnets: three 8 mm steel balls in the top plate sit in three radial 90 degree V-grooves in the base, 120 degrees apart, and three pairs of 6 x 2 mm disc magnets in the mating faces pull the plates together across a set gap. The top lifts off and drops back to the same place.",
+      "teaches": "Making an exactly constrained (kinematic) mount parametric: three balls in three radial V-grooves give six point contacts, one per degree of freedom, and the seat height follows from the groove alone (a ball sits r*sqrt(2) above a 90 degree groove's root), so the ball circle can grow with the plate while the groove section, each ball's seat and the magnets' gap stay fixed.",
+      "use_for": [
+        "wall-mount",
+        "device-stand",
+        "multi-part-printed-assembly",
+        "test-fixture"
+      ],
+      "take_from_it": "Put the grooves on radii through the centre at 120 degrees; derive each ball's seat height and its pocket depth from the groove depth and the wanted gap; size the gap so the balls hold past their pockets' equator; put the magnets between the grooves so they pull the plates square; check the seat with sphere reference bodies.",
+      "related": [
+        "gridfinity-bin-and-baseplate",
+        "bayonet-twist-lock-mount",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "kinematic mount",
+        "kinematic coupling",
+        "maxwell coupling",
+        "v-groove",
+        "steel ball",
+        "magnet",
+        "quick release",
+        "repeatable",
+        "fixture",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Three 8 mm steel balls (McMaster-Carr 9292K45) glued in 8.1 mm pockets in the Top Plate's underside, on a circle of plate_d/2 - 12 mm at 0, 120 and 240 degrees",
+        "Three radial 90 degree V-grooves, 3.5 mm deep and 14 mm long, in the Base Plate's top, under the balls",
+        "Three pairs of 6 x 2 mm N52 disc magnets (JC Magnetics JCN52-DSC6-2) glued flush in 6.2 mm pockets in both mating faces, at 60, 180 and 300 degrees, gap apart when seated",
+        "Base Plate: three counterbored M3 clearance holes on plate_d/4 - 6 mm for mounting; Top Plate: three M3 x 5.7 inserts on the same circle for the payload"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "sketch on a plane given by origin and directions (radial V-grooves)",
+        "solid.hole simple and counterbore",
+        "parameter expressions with sqrt",
+        "solid.move translate (top plate onto the balls, exploded build)",
+        "body.print_face before a move",
+        "solid.sphere (ball references in the fit check)",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/kinematic-magnetic-mount",
+      "parameters": [
+        "plate_d",
+        "gap",
+        "ball_clear",
+        "mag_clear"
+      ]
+    },
+    {
       "id": "knob-on-shaft",
       "name": "Knob on shaft",
       "summary": "A fluted replacement knob that pushes onto a D-shaft, with a recess that clears the panel nut, a pointer groove over the flat, and a row for knurled shafts.",

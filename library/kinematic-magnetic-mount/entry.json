@@ -1,0 +1,313 @@
+{
+  "id": "kinematic-magnetic-mount",
+  "name": "Kinematic magnetic mount",
+  "summary": "A two-plate Maxwell kinematic mount held shut by magnets: three 8 mm steel balls in the top plate sit in three radial 90 degree V-grooves in the base, 120 degrees apart, and three pairs of 6 x 2 mm disc magnets in the mating faces pull the plates together across a set gap. The top lifts off and drops back to the same place.",
+  "teaches": "Making an exactly constrained (kinematic) mount parametric: three balls in three radial V-grooves give six point contacts, one per degree of freedom, and the seat height follows from the groove alone (a ball sits r*sqrt(2) above a 90 degree groove's root), so the ball circle can grow with the plate while the groove section, each ball's seat and the magnets' gap stay fixed.",
+  "use_for": [
+    "wall-mount",
+    "device-stand",
+    "multi-part-printed-assembly",
+    "test-fixture"
+  ],
+  "take_from_it": "Put the grooves on radii through the centre at 120 degrees; derive each ball's seat height and its pocket depth from the groove depth and the wanted gap; size the gap so the balls hold past their pockets' equator; put the magnets between the grooves so they pull the plates square; check the seat with sphere reference bodies.",
+  "related": [
+    "gridfinity-bin-and-baseplate",
+    "bayonet-twist-lock-mount",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "kinematic mount",
+    "kinematic coupling",
+    "maxwell coupling",
+    "v-groove",
+    "steel ball",
+    "magnet",
+    "quick release",
+    "repeatable",
+    "fixture",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Three 8 mm steel balls (McMaster-Carr 9292K45) glued in 8.1 mm pockets in the Top Plate's underside, on a circle of plate_d/2 - 12 mm at 0, 120 and 240 degrees",
+    "Three radial 90 degree V-grooves, 3.5 mm deep and 14 mm long, in the Base Plate's top, under the balls",
+    "Three pairs of 6 x 2 mm N52 disc magnets (JC Magnetics JCN52-DSC6-2) glued flush in 6.2 mm pockets in both mating faces, at 60, 180 and 300 degrees, gap apart when seated",
+    "Base Plate: three counterbored M3 clearance holes on plate_d/4 - 6 mm for mounting; Top Plate: three M3 x 5.7 inserts on the same circle for the payload"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "sketch on a plane given by origin and directions (radial V-grooves)",
+    "solid.hole simple and counterbore",
+    "parameter expressions with sqrt",
+    "solid.move translate (top plate onto the balls, exploded build)",
+    "body.print_face before a move",
+    "solid.sphere (ball references in the fit check)",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "plate_d",
+      "default": 80.0,
+      "min": 60.0,
+      "max": 120.0,
+      "unit": "mm",
+      "purpose": "Both plates' diameter.",
+      "source": "Plate size test runs 60, 80 and 120 mm"
+    },
+    {
+      "name": "gap",
+      "default": 1.5,
+      "min": 1.0,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Gap between the mating faces when seated, which is the magnets' gap.",
+      "source": "Proposed: 1.5 mm keeps the balls 0.66 mm past their pockets' rims while the magnets still pull across a small gap"
+    },
+    {
+      "name": "ball_clear",
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.2,
+      "unit": "mm",
+      "purpose": "Diametral gap round each ball in its pocket, for glue (fit-test-coupon slip fit).",
+      "source": "fit-test-coupon slip fit, the balls glued"
+    },
+    {
+      "name": "mag_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Diametral gap round each magnet in its pocket, for glue.",
+      "source": "As gridfinity-bin-and-baseplate's magnet pockets, the magnets glued"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base Plate",
+      "volume_mm3": 39097.292,
+      "bbox_min": [
+        -40.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        40.0,
+        8.0
+      ],
+      "note": "Defaults. Base Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {},
+      "body": "Top Plate",
+      "volume_mm3": 39066.295,
+      "bbox_min": [
+        -40.0,
+        -40.0,
+        9.5
+      ],
+      "bbox_max": [
+        40.0,
+        40.0,
+        17.5
+      ],
+      "note": "Defaults. Top Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "60 mm"
+      },
+      "body": "Base Plate",
+      "volume_mm3": 21504.373,
+      "bbox_min": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        30.0,
+        8.0
+      ],
+      "note": "Plate size test: plate_d 60 mm. Base Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "60 mm"
+      },
+      "body": "Top Plate",
+      "volume_mm3": 21473.376,
+      "bbox_min": [
+        -30.0,
+        -30.0,
+        9.5
+      ],
+      "bbox_max": [
+        30.0,
+        30.0,
+        17.5
+      ],
+      "note": "Plate size test: plate_d 60 mm. Top Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "120 mm"
+      },
+      "body": "Base Plate",
+      "volume_mm3": 89362.774,
+      "bbox_min": [
+        -60.0,
+        -60.0,
+        0.0
+      ],
+      "bbox_max": [
+        60.0,
+        60.0,
+        8.0
+      ],
+      "note": "Plate size test: plate_d 120 mm. Base Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "120 mm"
+      },
+      "body": "Top Plate",
+      "volume_mm3": 89331.777,
+      "bbox_min": [
+        -60.0,
+        -60.0,
+        9.5
+      ],
+      "bbox_max": [
+        60.0,
+        60.0,
+        17.5
+      ],
+      "note": "Plate size test: plate_d 120 mm. Top Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "120 mm",
+        "gap": "2 mm",
+        "ball_clear": "0.2 mm",
+        "mag_clear": "0.3 mm"
+      },
+      "body": "Base Plate",
+      "volume_mm3": 89356.884,
+      "bbox_min": [
+        -60.0,
+        -60.0,
+        0.0
+      ],
+      "bbox_max": [
+        60.0,
+        60.0,
+        8.0
+      ],
+      "note": "Every parameter at its maximum. Base Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "120 mm",
+        "gap": "2 mm",
+        "ball_clear": "0.2 mm",
+        "mag_clear": "0.3 mm"
+      },
+      "body": "Top Plate",
+      "volume_mm3": 89387.217,
+      "bbox_min": [
+        -60.0,
+        -60.0,
+        10.0
+      ],
+      "bbox_max": [
+        60.0,
+        60.0,
+        18.0
+      ],
+      "note": "Every parameter at its maximum. Top Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "60 mm",
+        "gap": "1 mm",
+        "ball_clear": "0.05 mm",
+        "mag_clear": "0.1 mm"
+      },
+      "body": "Base Plate",
+      "volume_mm3": 21510.169,
+      "bbox_min": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        30.0,
+        8.0
+      ],
+      "note": "Every parameter at its minimum. Base Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    },
+    {
+      "case": {
+        "plate_d": "60 mm",
+        "gap": "1 mm",
+        "ball_clear": "0.05 mm",
+        "mag_clear": "0.1 mm"
+      },
+      "body": "Top Plate",
+      "volume_mm3": 21411.689,
+      "bbox_min": [
+        -30.0,
+        -30.0,
+        9.0
+      ],
+      "bbox_max": [
+        30.0,
+        30.0,
+        17.0
+      ],
+      "note": "Every parameter at its minimum. Top Plate: volume and box worked by hand (hand.py: the disc less three grooves, each the groove's depth squared times its length, and its pockets and holes)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "8mm-steel-ball",
+      "quantity": 3,
+      "role": "Kinematic contacts in the Top Plate"
+    },
+    {
+      "part": "6x2-disc-magnet",
+      "quantity": 6,
+      "role": "Three in each plate's mating face"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 3,
+      "role": "Payload mounting in the Top Plate"
+    }
+  ],
+  "sources": [
+    "8 mm ball: McMaster-Carr 9292K45 (https://www.mcmaster.com/9292K45/), wear-resistant 52100 alloy steel, 8 mm -0.0025 to 0.0025 mm, Rockwell C60; added to hardware/INVENTORY.md",
+    "Magnets: JC Magnetics JCN52-DSC6-2 (https://www.jc-magnetics.com/6mmx2mm-magnet-disc-N52), 6 x 2 mm N52, about 1.66 lbf to a steel plate in contact, from hardware/INVENTORY.md",
+    "Maxwell kinematic coupling: three balls in three V-grooves on radii 120 degrees apart, six contacts for six degrees of freedom; a ball of radius r in a V-groove of included angle 2a sits r/sin(a) above the groove's root (r*sqrt(2) for 90 degrees)",
+    "M3 screws (ISO 4762), M3 x 5.7 heat-set inserts and clearances from hardware/INVENTORY.md and fit-test-coupon",
+    "Assumed: groove depth 3.5 mm and 14 mm length, 12 mm edge inset, 8 mm plates; magnets glued flush; balls glued in slip-fit pockets",
+    "Untested: repeatability (how closely the top returns), holding force of three magnet pairs across the gap (the 1.66 lbf figure is for contact with steel, not magnet to magnet across a gap), wear of printed groove flanks under steel balls"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
