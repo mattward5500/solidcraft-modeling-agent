@@ -1,0 +1,456 @@
+{
+  "id": "sectioned-instrument-housing",
+  "name": "Sectioned instrument housing",
+  "summary": "A long instrument housing printed as two sections that meet at a stepped lap seam, located by a round peg and a slotted peg, with a dovetail service panel that slides out of Section B's closed end and is held by one M3 screw. The length is one parameter: the seam stays at the middle, the panel stays at the end, and the length test checks that the pegs still align, the panel still comes out and the outline stays a clean box.",
+  "teaches": "Building a long part from joints that are each placed from the feature they serve, not from a fixed origin: the pegs are placed from the seam, the panel and its groove from the end, so changing the length moves each joint with its own reference and nothing drifts out of line. Also: a proof that the parametric change kept the joints working (alignment, a swept removal envelope and the outer outline at three lengths), and print faces marked in each section's own frame so they hold at any length.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure"
+  ],
+  "take_from_it": "Reference each joint to the face it serves; split long prints at a stepped seam with one round and one slotted peg so print error along the pegs' line is taken by the slot; sweep the service panel's section to the end and check that envelope at the shortest and longest lengths, not only the default.",
+  "related": [
+    "round-peg-and-slotted-locator",
+    "stepped-lap-seam",
+    "sliding-dovetail-with-removable-stop",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "joinery",
+    "housing",
+    "instrument housing",
+    "enclosure",
+    "sectioned",
+    "split print",
+    "long part",
+    "printed in sections",
+    "stepped seam",
+    "lap seam",
+    "pegs",
+    "locating pegs",
+    "dovetail",
+    "service panel",
+    "access panel",
+    "proof build",
+    "length test",
+    "fdm"
+  ],
+  "interfaces": [
+    "Seam at x = L/2: Section A's tongue (8 mm lap) in Section B's rebate, 0.2 mm gap to the rebate face; two 6 mm pegs on 18 mm bosses, one in a round hole (0.15 mm), one in a slot along Y (0.15 mm across, 1 mm each way)",
+    "Service Panel: 100 x 40 mm dovetail plate, 4 mm thick, 15 degree flanks with 0.2 mm gap, flush with the top; a tab into the end plate's pocket, one M3 x 10 into an insert, sliding out along +X"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed on the XZ and YZ planes (45 degree bosses, dovetail sections)",
+    "sketch.slot.center_to_center",
+    "solid.extrude join and cut",
+    "solid.cylinder and solid.cone (pegs)",
+    "solid.hole simple and counterbore, along X",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "L",
+      "default": 300.0,
+      "min": 240.0,
+      "max": 400.0,
+      "unit": "mm",
+      "purpose": "Housing length; the seam stays at L/2 and the panel at the end.",
+      "source": "Length test runs 240, 300 and 400"
+    },
+    {
+      "name": "sep",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Section B pulled off along +X, 0 seated to 1 clear.",
+      "source": "Checked at 0 and 0.4"
+    },
+    {
+      "name": "slide",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Service Panel slid out along +X, 0 seated to 1 clear.",
+      "source": "Checked at 0, 0.5 and against the envelope"
+    },
+    {
+      "name": "sc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Seam gap and gap round the tab.",
+      "source": "stepped-lap-seam; fit-test-coupon; Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "eg",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "End gaps.",
+      "source": "stepped-lap-seam"
+    },
+    {
+      "name": "loc_c",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Diametral gap round the round peg.",
+      "source": "round-peg-and-slotted-locator; fit-test-coupon; Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "slot_c",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap across the slot.",
+      "source": "round-peg-and-slotted-locator; fit-test-coupon; Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "dc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap across each dovetail flank.",
+      "source": "sliding-dovetail-with-removable-stop; fit-test-coupon; Prusa: start movable parts at 0.3 mm or more and test"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Section A",
+      "volume_mm3": 191145.007,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        163.7,
+        40.0,
+        60.0
+      ],
+      "note": "Defaults: 300 mm long, seated, panel in. Section A: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {},
+      "body": "Section B",
+      "volume_mm3": 189629.445,
+      "bbox_min": [
+        150.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        300.0,
+        40.0,
+        60.0
+      ],
+      "note": "Defaults: 300 mm long, seated, panel in. Section B: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {},
+      "body": "Service Panel",
+      "volume_mm3": 17275.258,
+      "bbox_min": [
+        200.0,
+        -20.865,
+        44.0
+      ],
+      "bbox_max": [
+        300.0,
+        20.865,
+        60.0
+      ],
+      "note": "Defaults: 300 mm long, seated, panel in. Service Panel: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "240 mm",
+        "sep": "1",
+        "slide": "0.5"
+      },
+      "body": "Section A",
+      "volume_mm3": 167025.007,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        133.7,
+        40.0,
+        60.0
+      ],
+      "note": "Shortest housing, Section B pulled off, panel half out. Section A: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "240 mm",
+        "sep": "1",
+        "slide": "0.5"
+      },
+      "body": "Section B",
+      "volume_mm3": 165509.445,
+      "bbox_min": [
+        139.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        259.0,
+        40.0,
+        60.0
+      ],
+      "note": "Shortest housing, Section B pulled off, panel half out. Section B: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "240 mm",
+        "sep": "1",
+        "slide": "0.5"
+      },
+      "body": "Service Panel",
+      "volume_mm3": 17275.258,
+      "bbox_min": [
+        211.5,
+        -20.865,
+        44.0
+      ],
+      "bbox_max": [
+        311.5,
+        20.865,
+        60.0
+      ],
+      "note": "Shortest housing, Section B pulled off, panel half out. Service Panel: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "400 mm",
+        "sep": "0.3",
+        "slide": "1",
+        "sc": "0.4 mm",
+        "eg": "0.6 mm",
+        "loc_c": "0.4 mm",
+        "slot_c": "0.4 mm",
+        "dc": "0.4 mm"
+      },
+      "body": "Section A",
+      "volume_mm3": 231037.703,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        213.4,
+        40.0,
+        60.0
+      ],
+      "note": "Longest housing, every gap at its maximum, panel out. Section A: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "400 mm",
+        "sep": "0.3",
+        "slide": "1",
+        "sc": "0.4 mm",
+        "eg": "0.6 mm",
+        "loc_c": "0.4 mm",
+        "slot_c": "0.4 mm",
+        "dc": "0.4 mm"
+      },
+      "body": "Section B",
+      "volume_mm3": 229381.747,
+      "bbox_min": [
+        205.7,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        405.7,
+        40.0,
+        60.0
+      ],
+      "note": "Longest housing, every gap at its maximum, panel out. Section B: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "400 mm",
+        "sep": "0.3",
+        "slide": "1",
+        "sc": "0.4 mm",
+        "eg": "0.6 mm",
+        "loc_c": "0.4 mm",
+        "slot_c": "0.4 mm",
+        "dc": "0.4 mm"
+      },
+      "body": "Service Panel",
+      "volume_mm3": 17109.614,
+      "bbox_min": [
+        410.7,
+        -20.658,
+        44.0
+      ],
+      "bbox_max": [
+        510.7,
+        20.658,
+        60.0
+      ],
+      "note": "Longest housing, every gap at its maximum, panel out. Service Panel: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "260 mm",
+        "sc": "0.1 mm",
+        "eg": "0.2 mm",
+        "loc_c": "0.1 mm",
+        "slot_c": "0.1 mm",
+        "dc": "0.1 mm"
+      },
+      "body": "Section A",
+      "volume_mm3": 175205.917,
+      "bbox_min": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        143.8,
+        40.0,
+        60.0
+      ],
+      "note": "260 mm long, every gap at its minimum. Section A: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "260 mm",
+        "sc": "0.1 mm",
+        "eg": "0.2 mm",
+        "loc_c": "0.1 mm",
+        "slot_c": "0.1 mm",
+        "dc": "0.1 mm"
+      },
+      "body": "Section B",
+      "volume_mm3": 173738.158,
+      "bbox_min": [
+        130.0,
+        -40.0,
+        0.0
+      ],
+      "bbox_max": [
+        260.0,
+        40.0,
+        60.0
+      ],
+      "note": "260 mm long, every gap at its minimum. Section B: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    },
+    {
+      "case": {
+        "L": "260 mm",
+        "sc": "0.1 mm",
+        "eg": "0.2 mm",
+        "loc_c": "0.1 mm",
+        "slot_c": "0.1 mm",
+        "dc": "0.1 mm"
+      },
+      "body": "Service Panel",
+      "volume_mm3": 17358.08,
+      "bbox_min": [
+        160.0,
+        -20.968,
+        44.0
+      ],
+      "bbox_max": [
+        260.0,
+        20.968,
+        60.0
+      ],
+      "note": "260 mm long, every gap at its minimum. Service Panel: volume and box worked by hand (hand.py: boxes, the 45 degree boss trapezoids, pegs with their cone tips, the round hole and slot, the dovetail trapezoid and the counterbored hole)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 1,
+      "role": "Holds the Service Panel's tab"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 1,
+      "role": "In Section B's end plate"
+    }
+  ],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Joints from library/round-peg-and-slotted-locator, library/stepped-lap-seam and library/sliding-dovetail-with-removable-stop; clearances from library/fit-test-coupon; screw and insert from hardware/INVENTORY.md",
+    "Assumed: 80 x 60 mm section and 3 mm walls (a size that fits a small instrument board and prints standing on a 250 mm bed up to L 400 in two halves)",
+    "Untested: the seam, pegs and panel slide on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Section A": "standing on its closed end (x = 0), tongue and pegs up; the peg bosses' backs are 45 degrees so they print without support",
+      "Section B": "standing on its closed end (x = L), rebate and peg holes up; the dovetail flanks print as vertical walls and the deck bridges 32 mm over the service opening",
+      "Service Panel": "on its top face, tab up; the flanks lean 15 degrees out"
+    },
+    "fit_log": [
+      {
+        "variant": "Seam: tongue into rebate at sc 0.2",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round peg into its hole at loc_c 0.15",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Slotted peg into its slot at slot_c 0.15",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Panel slides in and out at dc 0.2",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Screw in: panel held",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "L 240 build: all of the above",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "L 400 build: all of the above",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
