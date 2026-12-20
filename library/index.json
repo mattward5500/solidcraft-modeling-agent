@@ -3,6 +3,72 @@
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
   "entries": [
     {
+      "id": "arca-quick-release-plate",
+      "name": "Arca quick-release plate",
+      "summary": "An Arca-Swiss-type dovetail camera plate and a screw clamp: the plate's section is the published profile (38.1 mm across, 45 degree bevels), the clamp's fixed jaw and Moving Jaw hook over the bevels and a 1/4-20 screw into a captive nut pulls them tight, and two M3 safety stops under the plate's ends catch on the clamp's ends.",
+      "teaches": "Building a standard interface from its published profile so it mates with other makers' parts: the plate is one section extruded to length and the jaws' 45 degree faces are the same lines as the plate's bevels, offset by nothing, with clearance only on the straight faces beside them; the plate's length is free while the profile, the jaws' engagement and the clamp stay fixed. Also: safety stops as screw heads standing below the plate's ends that catch on the clamp's end faces, and captive hex nuts in drop-in pockets.",
+      "use_for": [
+        "device-stand",
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws.",
+      "related": [
+        "pi-timelapse-camera-pod",
+        "kinematic-magnetic-mount",
+        "bayonet-twist-lock-mount",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "arca swiss",
+        "arca-swiss",
+        "quick release",
+        "dovetail",
+        "camera plate",
+        "tripod",
+        "clamp",
+        "1/4-20",
+        "captive nut",
+        "safety stop",
+        "photography",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Plate profile: 38.1 mm across the underside, straight 1.5 mm, a 45 degree bevel in to 35 mm, then straight to the 10 mm top; plate_l long",
+        "Camera: a 6.6 mm slot counterbored 10.2 x 6.85 mm from underneath for a 1/4-20 camera screw, plate_l - 28 mm between its end centres",
+        "Clamp: jaws 34 mm long with 45 degree faces on the plate's bevels; the Moving Jaw pulled in by a 1/4-20 x 3/4 in socket head screw into a captive 1/4-20 nut; open it about 2 mm to lift the plate out",
+        "Safety stops: two M3 x 6 screws in M3 x 5.7 inserts 4 mm in from the plate's ends, their heads 3 mm below the plate; the plate slides plate_l - 47.5 mm in the clamp between them",
+        "Mounting: a captive 1/4-20 nut in the Clamp Body's underside for a tripod screw"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "one section extruded to a parameter length (sketch.line on a YZ plane)",
+        "sketch.arc.three_point (slots)",
+        "solid.extrude join and cut",
+        "solid.hole",
+        "hex nut pockets from sketch.line",
+        "body.print_face",
+        "solid.cylinder (reference screws in the fit check)",
+        "solid.move translate (slide to each stop, exploded build)",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/arca-quick-release-plate",
+      "parameters": [
+        "plate_l",
+        "jaw_c"
+      ]
+    },
+    {
       "id": "arduino-uno-bumper",
       "name": "Arduino UNO R3 bumper",
       "summary": "A printed bumper tray for an Arduino UNO R3: a floor, a wall round the board and four standoffs at its mounting holes, three with M3 heat-set inserts. Open-topped notches in the end wall let the USB-B and DC jack run out past the edge.",

@@ -104,6 +104,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Benchtop electronics dock (bent aluminium)](benchtop-electronics-dock/) | Build a bent shell as one contour flange from an open chain on its outside, so width, height and depth are sketch parameters; set board-facing features from the board and chassis features from the chassis; notch printed panels clear of the bends; hold panels with screws through the walls into inserts in side bosses; carry the board on a sled screwed to the rear panel so both come out of the back; check the slide out at several distances and both ends of the width range. | validated_cad |
@@ -190,6 +191,7 @@ Phone, tablet, headphone, controller and tool stands.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
 | [Desk-edge headphone hanger](desk-edge-headphone-hanger/) | Make the clamped thickness a parameter, put the gap the screw closes in its own parameter, and check the screw's reach (length less insert boss) against that gap at both ends of the range. | validated_cad |
 | [Device stand](device-stand/) | Derive every corner of an angled profile from the angle and the thickness parameters (slot width over sin of the angle on the floor, support length from height over sin), and cut weight-saving windows bounded by offset lines rather than filling the triangle. | validated_cad |
@@ -206,6 +208,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bearing pillow block](bearing-pillow-block/) | Seat any ball bearing with one counterbored hole sized from the datasheet (bore = D + press clearance, depth = B, shoulder hole between d1 and Da max) and place the library's bearing envelope in it with a flipped parts.insert pick on the rim, so an interference check proves the seat. | validated_cad |
 | [Detent rotary selector knob](detent-rotary-selector-knob/) | Start each patterned feature (notch, tick) from the one that must line up (under the nub, under the pointer) and pattern it with the count parameter; turn the knob by whole positions with -pos x 360 deg / npos; make the nub a 90 deg V that stops just short of the notch's root, so seated it touches nothing, and check the click by turning half a step (the nub then overlaps the land by the notch depth); prove the marks line up with a thin probe under the pointer that dips into the tick. | validated_cad |
 | [Ergonomic tool handle](ergonomic-tool-handle/) | Drive the grip's side outline with a fit-point spline rail through a few named radii and let solid.sweep scale the section from it; set the flatness as a share of the width so the grip doesn't roll; put the datum at the working end (the ferrule's front) so length changes leave the seat fixed; size the seat from the tube table, not a measured guess. | validated_cad |
@@ -311,6 +314,20 @@ Fixtures that locate a part and make contact with it: board nests, spring-probe 
 | [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
+
+### Arca quick-release plate
+
+Folder and id: `arca-quick-release-plate`
+
+An Arca-Swiss-type dovetail camera plate and a screw clamp: the plate's section is the published profile (38.1 mm across, 45 degree bevels), the clamp's fixed jaw and Moving Jaw hook over the bevels and a 1/4-20 screw into a captive nut pulls them tight, and two M3 safety stops under the plate's ends catch on the clamp's ends.
+
+- **Teaches:** Building a standard interface from its published profile so it mates with other makers' parts: the plate is one section extruded to length and the jaws' 45 degree faces are the same lines as the plate's bevels, offset by nothing, with clearance only on the straight faces beside them; the plate's length is free while the profile, the jaws' engagement and the clamp stay fixed. Also: safety stops as screw heads standing below the plate's ends that catch on the clamp's end faces, and captive hex nuts in drop-in pockets.
+- **Use for:** device-stand, multi-part-printed-assembly, replacement-part
+- **Parameters:** `plate_l`, `jaw_c`
+- **SolidCraft features:** one section extruded to a parameter length (sketch.line on a YZ plane), sketch.arc.three_point (slots), solid.extrude join and cut, solid.hole, hex nut pockets from sketch.line, body.print_face, solid.cylinder (reference screws in the fit check), solid.move translate (slide to each stop, exploded build), inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** pi-timelapse-camera-pod, kinematic-magnetic-mount, bayonet-twist-lock-mount, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [arca-quick-release-plate/](arca-quick-release-plate/)
 
 ### Arduino UNO R3 bumper
 
