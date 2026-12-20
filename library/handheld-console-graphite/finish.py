@@ -16,7 +16,7 @@ for old, new in [("-back_c + 4.8 mm", "-back_c + 6.3 mm"), ("-back_c + 11.8 mm",
 cmds[:] = json.loads(text)
 
 # Ranges narrowed to what the parameter walk (with interference) passed.
-RANGES = {"x_mid": (48, 53), "x_lobe": (79, 81), "x_side": (99, 102), "face_z": (10, 12), "top_c": (36, 40),
+RANGES = {"x_mid": (50, 53), "x_lobe": (79, 81), "x_side": (99, 102), "face_z": (10, 12), "top_c": (36, 40),
           "bot_c": (39, 41), "bot_lobe": (50, 54), "back_c": (13.5, 15), "back_lobe": (22, 26),
           "r_face": (3, 4), "wall": (1.8, 2.2), "ctl_y": (3, 8), "scr_y": (1.8, 2), "ss_x": (8, 10.5),
           "ss_y": (-31.9, -31.5), "ss_d": (4, 4.6)}
