@@ -486,6 +486,66 @@
       ]
     },
     {
+      "id": "bonded-scarf-splice",
+      "name": "Bonded scarf splice",
+      "summary": "A long printed box shell made as two sections and glued for good at a scarf: every wall's end is cut on a 1 in 4 slope through its thickness, Section A keeping the inside and Section B the outside, with a 0.15 mm glue line on the slopes. Keys on Section A ride between rails in Section B and land on a stop, so the sections line up and hold the glue line while it cures.",
+      "teaches": "Making a permanent splice in a printed shell too long for the bed: a scarf through each wall's thickness, blunted to a land so it prints; a glue gap made by holding one section back along the axis by glue_gap * sqrt(k^2 + 1), so the glue line stays the same thickness at any slope; and registration (keys, rails and a stop) kept off the glue faces.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "replacement-part"
+      ],
+      "take_from_it": "Slope each wall 1 in k through its thickness, keep the inside on one section and the outside on the other, stop each feather at a land; hold the sections apart along the axis by glue_gap * sqrt(k^2 + 1) with a stop, not with the glue faces; locate with keys that ride the inside faces and run between rails.",
+      "related": [
+        "split-shell-seam-with-captive-screws",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "joinery",
+        "joint",
+        "scarf",
+        "scarf joint",
+        "splice",
+        "bonded",
+        "glue",
+        "adhesive",
+        "epoxy",
+        "glue line",
+        "bond line",
+        "glue relief",
+        "registration",
+        "key",
+        "stop",
+        "long part",
+        "too big for the bed",
+        "sectioned print",
+        "fdm"
+      ],
+      "interfaces": [
+        "Section A into Section B along +X: every wall sloped 1 in 4 over 11.2 mm, 0.6 mm lands, 0.15 mm glue line square to the slopes, 0.62 mm glue channels at the outer and inner steps; two 8 x 4 mm keys between rails with 0.1 mm each side, ending on stop blocks"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.loft join and cut (scarf frustum between two YZ rectangles)",
+        "solid.extrude new, cut and join",
+        "solid.move translate with an expression",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.measure between two faces (glue line)"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/bonded-scarf-splice",
+      "parameters": [
+        "k",
+        "glue_gap",
+        "key_c",
+        "sep"
+      ]
+    },
+    {
       "id": "box-with-lift-off-lid",
       "name": "Box with lift-off lid",
       "summary": "A rounded rectangular box shelled open at the top and a lid whose inner lip drops into the opening with a set clearance and a chamfered lead-in.",

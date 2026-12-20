@@ -1,0 +1,2292 @@
+{
+  "format": "solidcraft/95",
+  "name": "bonded-scarf-splice",
+  "units": "mm",
+  "params": [
+    {
+      "name": "k",
+      "expr": "4",
+      "unit": "",
+      "comment": "Scarf slope, 1 in k: the sloped face runs k mm along X for each mm through the wall. Range 3 to 8.",
+      "model": false
+    },
+    {
+      "name": "glue_gap",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Glue line on the sloped faces, square to them. Range 0.1 to 0.2 mm (3M DP420's data sheet tests bond lines of 0.13 to 0.20 mm).",
+      "model": false
+    },
+    {
+      "name": "key_c",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Gap each side between a key and its rails. Range 0.05 to 0.15 mm; keep it at or under glue_gap so the side faces never touch.",
+      "model": false
+    },
+    {
+      "name": "sep",
+      "expr": "0",
+      "unit": "",
+      "comment": "Section A pulled back along -X: 0 glued, 1 clear of Section B. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "Wo",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shell width outside.",
+      "model": false
+    },
+    {
+      "name": "Ho",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shell height outside.",
+      "model": false
+    },
+    {
+      "name": "t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wall thickness.",
+      "model": false
+    },
+    {
+      "name": "land",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Blunt end left on each feather edge: one and a half 0.4 mm extrusion widths.",
+      "model": false
+    },
+    {
+      "name": "La",
+      "expr": "100 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Section A's length from the outer seam line.",
+      "model": false
+    },
+    {
+      "name": "Lb",
+      "expr": "100 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Section B's length from the outer seam line.",
+      "model": false
+    },
+    {
+      "name": "kw",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Key width.",
+      "model": false
+    },
+    {
+      "name": "kh",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Key height.",
+      "model": false
+    },
+    {
+      "name": "kb",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Key's root inside Section A, behind its step.",
+      "model": false
+    },
+    {
+      "name": "kx",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Key's reach past Section A's tip.",
+      "model": false
+    },
+    {
+      "name": "rw",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rail width.",
+      "model": false
+    },
+    {
+      "name": "st",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop block thickness.",
+      "model": false
+    },
+    {
+      "name": "S",
+      "expr": "k*(t - 2*land)",
+      "unit": "mm",
+      "comment": "Derived: Length of the sloped face along X.",
+      "model": false
+    },
+    {
+      "name": "delta",
+      "expr": "glue_gap*sqrt(k*k + 1)",
+      "unit": "mm",
+      "comment": "Derived: How far Section A is held back from flush, so the sloped faces are glue_gap apart.",
+      "model": false
+    },
+    {
+      "name": "xs",
+      "expr": "S - delta + kx",
+      "unit": "mm",
+      "comment": "Derived: The stop face in Section B, where the keys' ends land.",
+      "model": false
+    },
+    {
+      "name": "travel",
+      "expr": "S + kx + 10 mm",
+      "unit": "mm",
+      "comment": "Derived: Section A's travel at sep 1.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "A Block",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-100.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-La",
+              "y": "-Wo/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-0.6184658438426425, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-0.618465843842649, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-delta",
+              "y": "Wo/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-100.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "A Block",
+      "suppressed": false,
+      "body_names": [
+        "Section A"
+      ],
+      "requested_body_names": [
+        "Section A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "A Scarf Start",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-delta"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-29.4, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-Wo/2 + land",
+              "y": "land"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [29.4, 0.6],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [29.4, 39.4],
+            "fixed": true,
+            "exprs": {
+              "x": "Wo/2 - (land)",
+              "y": "Ho - (land)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-29.4, 39.4],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "A Scarf End",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "S - delta"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-26.6, 3.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-Wo/2 + t - land",
+              "y": "t - land"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [26.6, 3.4],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [26.6, 36.6],
+            "fixed": true,
+            "exprs": {
+              "x": "Wo/2 - (t - land)",
+              "y": "Ho - (t - land)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-26.6, 36.6],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "A Scarf",
+      "suppressed": false,
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 4,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "join",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "A Bore",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-101.0, -26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-La - 1 mm",
+              "y": "-Wo/2 + t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [12.200000000000003, -26.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [12.2, 26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "S + 1 mm",
+              "y": "Wo/2 - t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-101.0, 26.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "A Bore",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 6,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "A Floor Key",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-kb",
+              "y": "-kw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.581534156157346, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "S - delta + kx",
+              "y": "kw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.0, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "A Floor Key",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "A Ceiling Key",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "Ho - t - kh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-kb",
+              "y": "-kw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.581534156157346, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "S - delta + kx",
+              "y": "kw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.0, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "A Ceiling Key",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section A"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "B Block",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-Wo/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [100.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [100.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "Lb",
+              "y": "Wo/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "B Block",
+      "suppressed": false,
+      "body_names": [
+        "Section B"
+      ],
+      "requested_body_names": [
+        "Section B"
+      ],
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 14,
+      "name": "B Scarf Start",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-29.4, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-Wo/2 + land",
+              "y": "land"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [29.4, 0.6],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [29.4, 39.4],
+            "fixed": true,
+            "exprs": {
+              "x": "Wo/2 - (land)",
+              "y": "Ho - (land)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-29.4, 39.4],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "B Scarf End",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "S"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-26.6, 3.4],
+            "fixed": true,
+            "exprs": {
+              "x": "-Wo/2 + t - land",
+              "y": "t - land"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [26.6, 3.4],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [26.6, 36.6],
+            "fixed": true,
+            "exprs": {
+              "x": "Wo/2 - (t - land)",
+              "y": "Ho - (t - land)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-26.6, 36.6],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "B Scarf",
+      "suppressed": false,
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 14,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 15,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "B Bore",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [10.2, -26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "S - 1 mm",
+              "y": "-Wo/2 + t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [101.0, -26.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [101.0, 26.0],
+            "fixed": true,
+            "exprs": {
+              "x": "Lb + 1 mm",
+              "y": "Wo/2 - t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [10.2, 26.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "B Bore",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ho - 2*t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "B Floor Rail Left",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.2, 4.1],
+            "fixed": true,
+            "exprs": {
+              "x": "S",
+              "y": "kw/2 + key_c"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.58153415615735, 4.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, 7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "kw/2 + key_c + rw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.2, 7.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "B Floor Rail Left",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "B Floor Rail Right",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.2, -7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "S",
+              "y": "-kw/2 - key_c - rw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.58153415615735, -7.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, -4.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "-kw/2 - key_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.2, -4.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "B Floor Rail Right",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 21,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "B Floor Stop",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [20.58153415615735, -7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "-kw/2 - key_c - rw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [23.58153415615735, -7.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [23.58153415615735, 7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs + st",
+              "y": "kw/2 + key_c + rw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [20.58153415615735, 7.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 24,
+      "name": "B Floor Stop",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "extrude",
+      "sketch": 23,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "B Ceiling Rail Left",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "Ho - t - kh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.2, 4.1],
+            "fixed": true,
+            "exprs": {
+              "x": "S",
+              "y": "kw/2 + key_c"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.58153415615735, 4.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, 7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "kw/2 + key_c + rw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.2, 7.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "B Ceiling Rail Left",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "extrude",
+      "sketch": 25,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "B Ceiling Rail Right",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "Ho - t - kh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.2, -7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "S",
+              "y": "-kw/2 - key_c - rw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.58153415615735, -7.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.58153415615735, -4.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "-kw/2 - key_c"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.2, -4.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "B Ceiling Rail Right",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 27,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "B Ceiling Stop",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "Ho - t - kh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [20.58153415615735, -7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs",
+              "y": "-kw/2 - key_c - rw"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [23.58153415615735, -7.1],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [23.58153415615735, 7.1],
+            "fixed": true,
+            "exprs": {
+              "x": "xs + st",
+              "y": "kw/2 + key_c + rw"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [20.58153415615735, 7.1],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "B Ceiling Stop",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 29,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Section B"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Section A pulled back",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30",
+        "d31"
+      ],
+      "type": "move",
+      "bodies": [
+        "Section A"
+      ],
+      "translate": [
+        "-sep*travel",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 32,
+  "next_component_color_index": 0,
+  "favorites": [
+    "glue_gap",
+    "k",
+    "sep"
+  ],
+  "print_faces": {
+    "Section A": {
+      "body": "Section A",
+      "origin_feature": 2,
+      "name": "F2:side:l4",
+      "point": [-100.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l4"
+      }
+    },
+    "Section B": {
+      "body": "Section B",
+      "origin_feature": 13,
+      "name": "F13:side:l2",
+      "point": [100.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 12,
+        "curve": "l2"
+      }
+    }
+  }
+}
