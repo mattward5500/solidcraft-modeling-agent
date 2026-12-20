@@ -1,0 +1,789 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nn",
+    "expression": "4",
+    "comment": "Stations: slots on the Geneva Wheel, so the output turns 360/nn degrees per crank turn. Range 4 to 6.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "C",
+    "expression": "60 mm",
+    "comment": "Centre distance between the two wheels' axes. Range 50 to 80 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank",
+    "expression": "180 deg",
+    "comment": "Crank angle: the pin's angle from the line toward the Geneva Wheel (0 mid-index, 180 locked). Range -180 to 180 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_c",
+    "expression": "0.3 mm",
+    "comment": "Slot width over the pin's 4 mm. Range 0.2 to 0.6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_c",
+    "expression": "0.3 mm",
+    "comment": "Radial gap between the locking disc and the Geneva Wheel's concave arcs. Range 0.2 to 0.6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_c",
+    "expression": "0 mm",
+    "comment": "Diametral gap round the dowel pin in its hole (0 is a press fit, fit-test-coupon). Range -0.05 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stub_c",
+    "expression": "0 mm",
+    "comment": "Diametral gap round each printed stub in the 608 bores (0 is a press fit). Range -0.05 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Dowel pin: 4 x 12 mm, DIN 6325 / ISO 8734 m6 (Zoro DP5004012-100P1)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_l",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Dowel pin length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 outer diameter (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Fixed constant: 608 seat: as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_id",
+    "expression": "8 mm",
+    "comment": "Fixed constant: 608 bore."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "11 mm",
+    "comment": "Fixed constant: Boss on the inner ring only (608 inner ring OD 11.2 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_d",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Seat's lip hole (608 housing shoulder 20 mm at most)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fp",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Frame top plate: two 608s (14 mm) and a 2 mm lip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Geneva Wheel and locking disc thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tcp",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Crank plate thickness (holds the pin 6 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gz",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Axial gap between the crank plate and the Geneva Wheel."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bz",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Boss height under the lower 608."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Frame leg square."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hleg",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Legs: from the plate's underside to the table."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "marg",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Frame plate beyond each wheel's sweep."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stub_top",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Stub's top end: 6 mm above the Frame, for the D flat."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dz",
+    "expression": "17 mm",
+    "comment": "Fixed constant: Bottom of the Crank Arm's and Output Collar's hubs (1 mm above the Frame)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_top",
+    "expression": "24.5 mm",
+    "comment": "Fixed constant: Top of both hubs: a 2.5 mm cap over the stub."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dflat",
+    "expression": "3 mm",
+    "comment": "Fixed constant: D flat's distance from the axis (1 mm deep on the 8 mm stub)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dc",
+    "expression": "0.2 mm",
+    "comment": "Fixed constant: Diametral gap of the hubs' D bores."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_l",
+    "expression": "30 mm",
+    "comment": "Fixed constant: Crank radius to the knob's axis."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_w",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Crank Arm width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_d",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Crank Knob diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_h",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Crank Knob height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "col_d",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Output Collar diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_hub_d",
+    "expression": "18 mm",
+    "comment": "Fixed constant: Crank Arm's hub diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m2_hole",
+    "expression": "3.2 mm",
+    "comment": "Fixed constant: M2 x 3 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m2_dp",
+    "expression": "5 mm",
+    "comment": "Fixed constant: M2 insert hole depth: the insert and 1 mm for the screw's tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m2_clear",
+    "expression": "2.4 mm",
+    "comment": "Fixed constant: M2 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: M3 insert hole depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_bore",
+    "expression": "3.6 mm",
+    "comment": "Fixed constant: Crank Knob's bore: turns freely on the M3 screw."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th",
+    "expression": "180 deg / nn",
+    "comment": "Derived: Half the angle between slots."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "al",
+    "expression": "90 deg - th",
+    "comment": "Derived: Crank angle at which the pin enters (or leaves) a slot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "a",
+    "expression": "C*sin(th)",
+    "comment": "Derived: Crank radius: the pin meets each slot at right angles, so it enters tangentially."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "b",
+    "expression": "C*cos(th)",
+    "comment": "Derived: Geneva Wheel radius at the slot's mouth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Rg",
+    "expression": "sqrt(b^2 + (pin_d/2)^2)",
+    "comment": "Derived: Geneva Wheel's outer radius: the pin's edge reaches it at entry."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rl",
+    "expression": "a - pin_d/2 - 3 mm",
+    "comment": "Derived: Locking disc radius: 3 mm inside the pin's inner edge."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rpl",
+    "expression": "a + pin_d/2 + 3 mm",
+    "comment": "Derived: Crank plate radius: 3 mm beyond the pin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zg",
+    "expression": "-(bz + tw)",
+    "comment": "Derived: Geneva Wheel's and the locking disc's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc",
+    "expression": "zg - gz - tcp",
+    "comment": "Derived: Crank plate's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "half",
+    "expression": "max(Rg, rpl) + marg",
+    "comment": "Derived: Frame plate's half depth (Y)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins",
+    "expression": "max(0, min(1, (al - abs(crank))/(0.001 deg) + 1))",
+    "comment": "Derived: 1 while the pin is in a slot, 0 while locked."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "psi",
+    "expression": "ins*atan2(a*sin(crank), C - a*cos(crank)) + (1 - ins)*th",
+    "comment": "Derived: Geneva Wheel's angle: the slot follows the pin while indexing; a concave arc faces the Drive Wheel while locked."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Geneva Disc",
+    "offset": "zg"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*Rg"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Geneva Disc",
+    "distance": "tw",
+    "name": "Geneva Disc",
+    "body_name": "Geneva Wheel"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Slot",
+    "offset": "zg"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "C - a",
+     "0 mm"
+    ],
+    "p1": [
+     "Rg + 5 mm",
+     "0 mm"
+    ],
+    "width": "pin_d + slot_c"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Slot",
+    "distance": "tw",
+    "operation": "cut",
+    "targets": [
+     "Geneva Wheel"
+    ],
+    "name": "Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Locking Arc",
+    "offset": "zg"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "C*cos(th)",
+     "C*sin(th)"
+    ],
+    "diameter": "2*(rl + lk_c)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Locking Arc",
+    "distance": "tw",
+    "operation": "cut",
+    "targets": [
+     "Geneva Wheel"
+    ],
+    "name": "Locking Arc"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Slot",
+     "Locking Arc"
+    ],
+    "axis": "Z",
+    "count": "nn",
+    "name": "Stations"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "-bz"
+    ],
+    "diameter": "boss_d",
+    "height": "bz",
+    "operation": "join",
+    "targets": [
+     "Geneva Wheel"
+    ],
+    "name": "Geneva Boss"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "brg_id - stub_c",
+    "height": "stub_top",
+    "operation": "join",
+    "targets": [
+     "Geneva Wheel"
+    ],
+    "name": "Geneva Stub"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Geneva D Flat",
+    "offset": "dz"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "dflat",
+     "-5 mm"
+    ],
+    "p1": [
+     "dflat + 3 mm",
+     "5 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Geneva D Flat",
+    "distance": "stub_top - dz",
+    "operation": "cut",
+    "targets": [
+     "Geneva Wheel"
+    ],
+    "name": "Geneva D Flat"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "stub_top"
+    ],
+    "diameter": "m2_hole",
+    "depth": "m2_dp",
+    "type": "simple",
+    "name": "Geneva Stub Insert",
+    "targets": [
+     "Geneva Wheel"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Geneva Wheel",
+    "point": [
+     0,
+     7,
+     -8
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Hub",
+    "offset": "dz"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "col_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Hub",
+    "distance": "hub_top - dz",
+    "name": "Output Hub",
+    "body_name": "Output Collar"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "fp - 2 mm"
+    ],
+    "diameter": "boss_d",
+    "height": "dz - fp + 2 mm",
+    "operation": "join",
+    "targets": [
+     "Output Collar"
+    ],
+    "name": "Output Boss"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "fp - 2 mm"
+    ],
+    "diameter": "brg_id + dc",
+    "height": "stub_top - fp + 2 mm",
+    "operation": "cut",
+    "targets": [
+     "Output Collar"
+    ],
+    "name": "Output Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Output Bore Flat",
+    "offset": "dz"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "dflat + dc/2",
+     "-5 mm"
+    ],
+    "p1": [
+     "dflat + 2 mm",
+     "5 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Output Bore Flat",
+    "distance": "stub_top - dz",
+    "operation": "join",
+    "targets": [
+     "Output Collar"
+    ],
+    "name": "Output Bore Flat"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "hub_top"
+    ],
+    "diameter": "m2_clear",
+    "depth": "hub_top - stub_top",
+    "type": "simple",
+    "name": "Output Screw Hole",
+    "targets": [
+     "Output Collar"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Output Collar",
+    "point": [
+     0,
+     7,
+     24.5
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Geneva Wheel",
+     "Output Collar"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "psi",
+    "name": "Geneva Wheel to psi"
+   }
+  }
+ ]
+}

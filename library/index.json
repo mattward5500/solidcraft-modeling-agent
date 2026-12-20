@@ -2091,6 +2091,76 @@
       ]
     },
     {
+      "id": "geneva-indexing-drive",
+      "name": "Geneva indexing drive",
+      "summary": "An external Geneva drive with a hand crank: each turn of the Drive Wheel's 4 mm dowel pin steps the Geneva Wheel one station (4 to 6), and the Drive Wheel's locking disc holds it still between steps. Both wheels hang on printed stubs in two 608 bearings each, in a four-legged Frame.",
+      "teaches": "Deriving a mechanism's geometry from two parameters: with nn stations and centre distance C, the crank radius C sin(180/nn) makes the pin meet each slot at right angles (tangential entry), the slot mouth is at C cos(180/nn), and the locking disc and the Geneva Wheel's concave arcs share one centre when locked. A piecewise expression (max and min) drives the output angle from the crank angle, so one parameter shows entry, mid-index and locked poses.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly",
+        "test-fixture"
+      ],
+      "take_from_it": "Write the kinematics into the parameters, not the poses: crank radius and slot mouth from nn and C, the output angle as atan2 of the pin's position while indexing and a constant while locked. Cut the locking disc's relief as the Geneva Wheel's own circle plus clearance, centred on the pin's line. Hang printed wheels on stubs through two bearings each, so they print flat side down, and clamp them with a hub and a small screw into the stub's end.",
+      "related": [
+        "cam-follower-mechanism",
+        "detent-rotary-selector-knob",
+        "worm-drive-turntable",
+        "bearing-pillow-block",
+        "knob-on-shaft",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "geneva",
+        "geneva drive",
+        "maltese cross",
+        "indexing",
+        "intermittent motion",
+        "stepper mechanism",
+        "crank",
+        "dowel pin",
+        "608 bearing",
+        "mechanism",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Output: the Geneva Wheel's 8 mm stub with a 1 mm D flat, 6 mm above the Frame, clamped in the Output Collar (24 mm) by an M2 x 6 into an M2 insert in the stub's end",
+        "Input: the Crank Arm on the Drive Wheel's stub the same way, its Crank Knob turning on an M3 x 16 into an M3 insert",
+        "Bearings: two 608 per wheel, back to back in a 22.1 x 14 mm seat under the Frame's 16 mm plate, held by a 2 mm lip",
+        "Mounting: four M3 inserts in the Frame's legs, from underneath"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions (sin, cos, sqrt, atan2, max, min, abs)",
+        "sketch.slot.center_to_center",
+        "solid.pattern.circular with an expression count",
+        "solid.extrude join and cut",
+        "solid.cylinder join and cut",
+        "solid.hole simple and counterbore",
+        "solid.move rotate by a parameter expression and translate",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/geneva-indexing-drive",
+      "parameters": [
+        "nn",
+        "C",
+        "crank",
+        "slot_c",
+        "lk_c",
+        "pin_c",
+        "stub_c"
+      ]
+    },
+    {
       "id": "gridfinity-bin-and-baseplate",
       "name": "Gridfinity-compatible bin and baseplate",
       "summary": "A Gridfinity-compatible storage bin sized in 42 mm grid units and 7 mm height units, with stepped feet, magnet pockets and a stacking lip, seated in a matching open-frame baseplate.",
