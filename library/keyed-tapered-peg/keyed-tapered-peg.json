@@ -1,0 +1,820 @@
+{
+  "format": "solidcraft/95",
+  "name": "keyed-tapered-peg",
+  "units": "mm",
+  "params": [
+    {
+      "name": "sep",
+      "expr": "0",
+      "unit": "",
+      "comment": "Part A lifted along +Z: 0 seated, 1 clear of the socket. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Peg diameter at the shoulder. Range 6 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Peg diameter at the tip. Range 4.5 to 6 mm, under d1 and over 2 x fa.",
+      "model": false
+    },
+    {
+      "name": "tl",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Peg length below the shoulder. Range 8 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "fa",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Key flat's distance from the peg's axis. Range 1.5 to 2.2 mm (inside the tip's radius).",
+      "model": false
+    },
+    {
+      "name": "tc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round the taper, and twice the gap at the flat. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "L",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Parts' length.",
+      "model": false
+    },
+    {
+      "name": "Wd",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Parts' width.",
+      "model": false
+    },
+    {
+      "name": "bh",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Part B's height.",
+      "model": false
+    },
+    {
+      "name": "pt",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Part A's plate thickness.",
+      "model": false
+    },
+    {
+      "name": "sh_d",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Seating shoulder diameter.",
+      "model": false
+    },
+    {
+      "name": "sh_h",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Seating shoulder height: the gap it leaves between the plate and Part B.",
+      "model": false
+    },
+    {
+      "name": "bot",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Socket depth past the peg's tip.",
+      "model": false
+    },
+    {
+      "name": "po_d",
+      "expr": "3.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Push-out hole diameter.",
+      "model": false
+    },
+    {
+      "name": "lift",
+      "expr": "tl + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Part A's travel at sep 1.",
+      "model": false
+    },
+    {
+      "name": "ds_bot",
+      "expr": "d2 + tc - (d1 - d2)*bot/tl",
+      "unit": "mm",
+      "comment": "Derived: socket diameter at its bottom, on the same taper.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Part A Plate",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "sh_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-Wd/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.0, -15.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.0, 15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "Wd/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.0, 15.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Part A Plate",
+      "suppressed": false,
+      "body_names": [
+        "Part A"
+      ],
+      "requested_body_names": [
+        "Part A"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Part A Shoulder",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(sh_d) / 2",
+      "height": "sh_h",
+      "operation": "join"
+    },
+    {
+      "id": 4,
+      "name": "Part A Peg",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cone",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, -1.0],
+      "radius": "(d1) / 2",
+      "top_radius": "(d2) / 2",
+      "height": "tl",
+      "operation": "join"
+    },
+    {
+      "id": 5,
+      "name": "Part A Key Flat",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-tl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [2.0, -4.5],
+            "fixed": true,
+            "exprs": {
+              "x": "fa",
+              "y": "-d1/2 - 1 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.5, -4.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [4.5, 4.5],
+            "fixed": true,
+            "exprs": {
+              "x": "d1/2 + 1 mm",
+              "y": "d1/2 + 1 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [2.0, 4.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Part A Key Flat",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Part A"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Part B Block",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-bh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-Wd/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.0, -15.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [20.0, 15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "Wd/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-20.0, 15.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Part B Block",
+      "suppressed": false,
+      "body_names": [
+        "Part B"
+      ],
+      "requested_body_names": [
+        "Part B"
+      ],
+      "param_names": [
+        "d13"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "Part B Socket",
+      "suppressed": false,
+      "param_names": [
+        "d14",
+        "d15",
+        "d16"
+      ],
+      "participants": [
+        "Part B"
+      ],
+      "type": "cone",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, -1.0],
+      "radius": "(d1 + tc) / 2",
+      "top_radius": "(ds_bot) / 2",
+      "height": "tl + bot",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "Part B Key Flat",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-tl - bot"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [2.1, -5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "fa + tc/2",
+              "y": "-d1/2 - 2 mm"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.5, -5.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.5, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "d1/2 + 2 mm",
+              "y": "d1/2 + 2 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [2.1, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Part B Key Flat",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tl + bot",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Part B"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Push-out Hole",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F8:start"
+      ],
+      "participants": [
+        "Part B"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, -16.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "-bh"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "po_d",
+      "depth": "bh - tl - bot",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Part A lifted",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "move",
+      "bodies": [
+        "Part A"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "sep*lift"
+      ]
+    }
+  ],
+  "next_id": 14,
+  "next_component_color_index": 0,
+  "favorites": [
+    "d1",
+    "sep"
+  ],
+  "print_faces": {
+    "Part A": {
+      "body": "Part A",
+      "origin_feature": 2,
+      "name": "F2:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 5.5],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Part B": {
+      "body": "Part B",
+      "origin_feature": 8,
+      "name": "F8:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -16.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 7,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
