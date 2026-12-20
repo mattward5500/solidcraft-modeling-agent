@@ -284,6 +284,83 @@
       ]
     },
     {
+      "id": "asymmetric-ergonomic-mouse",
+      "name": "Asymmetric ergonomic mouse",
+      "summary": "A right-hand mouse whose shell is lofted through eight driven YZ sections, with a palm hump (height, position, lean towards the thumb) and a thumb scoop (depth, position) driven on their own. The shell splits into a top shell, two buttons and a base, sized round cited internals: a PixArt PMW3360 sensor with its LM19-LSI lens 2.4 mm off the desk, two Omron D2F switches, an Alps EC10E encoder under a printed scroll wheel, and a Seeed XIAO nRF52840. Moving the hump and deepening the scoop leaves the wheel axis, sensor opening and PCB mounts where they are.",
+      "teaches": "Driving a freeform shell from sections whose points are parameter expressions: a Gaussian weight in each section's height moves the hump's peak between fixed section stations, another in the thumb-side point digs the scoop, and only the palm sections carry them. Also: hollowing a loft with an inner loft instead of a shell, trimming bosses, webs and posts to the inside skin by intersecting them with that inner loft so they follow any shape, splitting the skin into top, buttons and base with planes, and measuring surface quality (minimum radius, curvature combs, continuity, control net) instead of judging it by eye.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "ergonomic-handheld"
+      ],
+      "take_from_it": "Put shape parameters only in the sections they should move and keep every internal on fixed constants; trim anything that meets the skin against the inner loft so it follows the shape; check the fixed features by measuring them at the shape's extremes, not by looking.",
+      "related": [
+        "lofted-freeform-shell",
+        "handheld-console-graphite",
+        "usb-foot-pedal",
+        "screw-and-insert-bosses"
+      ],
+      "tags": [
+        "mouse",
+        "ergonomic",
+        "asymmetric",
+        "right hand",
+        "palm hump",
+        "thumb scoop",
+        "freeform",
+        "loft",
+        "surfacing",
+        "driven sections",
+        "split shell",
+        "buttons",
+        "scroll wheel",
+        "pmw3360",
+        "d2f",
+        "ec10e",
+        "xiao",
+        "nrf52840",
+        "fdm"
+      ],
+      "interfaces": [
+        "Base: sensor opening 22.5 x 17.5 mm at the origin, lens plane 2.4 mm above the desk; three PCB bosses with M2 inserts at (-30, 0), (42, +-13), PCB underside 9.8 mm; wheel bracket bore 3.2 mm at (24, 8, 17.9)",
+        "Top shell to base: three M2 x 6 from below into inserts at (-46, 0), (0, 26), (0, -24)",
+        "Buttons: each held at its back by a 1.6 mm tab under a top-shell boss with one M2 x 4 into an insert; a post 0.2 mm over its D2F plunger; 0.5 mm gap all round",
+        "Scroll wheel: 24 mm, 7 mm wide, axis at x 24, z 17.9; 3.5 mm shaft into the EC10E's 3.6 mm hollow shaft, 3 mm stub in the base bracket"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.spline.fit_point with parameter-expression points, fixed",
+        "solid.loft through eight sections (outer) and eight (inner)",
+        "solid.split_body by planes",
+        "solid.combine cut, intersect and join (bosses trimmed to the inner skin)",
+        "solid.hole simple and counterbore",
+        "solid.cylinder",
+        "solid.move",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.holes",
+        "inspect.continuity",
+        "inspect.minimum_radius",
+        "inspect.curvature_comb",
+        "inspect.control_net_check",
+        "inspect.classify_points"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/asymmetric-ergonomic-mouse",
+      "parameters": [
+        "hump_h",
+        "hump_x",
+        "hump_y",
+        "scoop_d",
+        "scoop_x",
+        "bgap",
+        "open"
+      ]
+    },
+    {
       "id": "bayonet-twist-lock-mount",
       "name": "Bayonet twist-lock mount",
       "summary": "A quick-release bayonet mount: a square receiver plate, screwed to a panel from behind into four heat-set inserts, with a lip, lug notches, an undercut groove, stop blocks and a printed detent tongue; and an adapter (flange, spigot and 2 to 4 ramped lugs) that drops in through the notches and turns by lock_ang until its lugs meet the stops under the lip and the detent dome clicks into the flange.",
