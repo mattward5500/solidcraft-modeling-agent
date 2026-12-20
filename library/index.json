@@ -4133,6 +4133,71 @@
       ]
     },
     {
+      "id": "scissor-lift-platform",
+      "name": "Scissor lift platform",
+      "summary": "A single-stage scissor lift: two pairs of crossed links, fixed pivots on the Base and the Platform at one end, sliding pivots on two sliders running in slots at the other, raised by turning an M5 rod with a knob. The Platform rises from 45 to 112 mm (pivots, 120 mm links) over a 47 mm stroke.",
+      "teaches": "Driving a scissor's height through its span: with links of length L at angle th, the sliding pivots sit at L cos th and the top pivots L sin th higher, so one angle parameter places every part, and the slots are derived as long as the stroke L (cos th_low - cos th_high) plus the slider. The two link planes are offset by a link's thickness and a gap, and each end pivot's partner part sits in the other link's plane where that link never reaches.",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "device-stand",
+        "test-fixture"
+      ],
+      "take_from_it": "Put the links on two planes per side and let ears and sliders borrow the other link's plane at the end where it never goes; derive slot lengths from the angle range, not by hand; pin every joint with one screw size into inserts; drive the bottom slider with a fine thread (M5 x 0.8) so the lift holds its height without a brake.",
+      "related": [
+        "lead-screw-z-axis",
+        "screw-and-insert-bosses",
+        "flexure-microscope-stage",
+        "device-stand",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "scissor lift",
+        "lab jack",
+        "lift table",
+        "linkage",
+        "crossed links",
+        "slider",
+        "lead screw",
+        "m5",
+        "knob",
+        "mechanism",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Payload: four M3 x 3.4 inserts in the Platform's top, 35 mm either side of the centre line",
+        "Mounting: four counterbored M3 holes through the Base's plate",
+        "Drive: an M5 x 0.8 rod through the Base's end block, an M5 nut captive in the Base Slider, a jam nut inside the block and the Knob's captive nut outside",
+        "Pivots: ten M3 x 10 through the links into M3 x 5.7 inserts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions (cos, sin, sqrt)",
+        "sketch.slot.center_to_center for the links",
+        "sketch.line closed hexagon with expression points",
+        "solid.extrude join and cut",
+        "solid.hole simple and counterbore",
+        "solid.move rotate and translate by parameter expressions",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/scissor-lift-platform",
+      "parameters": [
+        "L",
+        "ht",
+        "piv_c",
+        "tg_c"
+      ]
+    },
+    {
       "id": "screw-and-insert-bosses",
       "name": "Screw and insert bosses",
       "summary": "A base with two printed bosses clamped to a lid by M3 socket head screws: one boss takes a brass heat-set insert, the other a screw threaded straight into a pilot hole. The lid has ISO 273 clearance holes with ISO 4762 counterbores.",

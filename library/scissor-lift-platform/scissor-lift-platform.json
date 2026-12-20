@@ -1,0 +1,4504 @@
+{
+  "format": "solidcraft/95",
+  "name": "scissor-lift-platform",
+  "units": "mm",
+  "params": [
+    {
+      "name": "L",
+      "expr": "120 mm",
+      "unit": "mm",
+      "comment": "Link length, pivot to pivot. Range 80 to 160 mm.",
+      "model": false
+    },
+    {
+      "name": "ht",
+      "expr": "0.5",
+      "unit": "",
+      "comment": "Height: 0 lowest (links at 15 deg), 1 highest (55 deg). Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "piv_c",
+      "expr": "0.4 mm",
+      "unit": "mm",
+      "comment": "Pivot holes' diameter over the M3 screw's 3 mm. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "tg_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Slots' width over the sliders' 10 mm tongues. Range 0.2 to 0.6 mm.",
+      "model": false
+    },
+    {
+      "name": "th0",
+      "expr": "15 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Links' angle at the lowest position.",
+      "model": false
+    },
+    {
+      "name": "th1",
+      "expr": "55 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Links' angle at the highest position.",
+      "model": false
+    },
+    {
+      "name": "lw",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Link width.",
+      "model": false
+    },
+    {
+      "name": "lth",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Link thickness: holds an M3 x 5.7 insert at its middle.",
+      "model": false
+    },
+    {
+      "name": "gp",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap between neighbours along Y.",
+      "model": false
+    },
+    {
+      "name": "ya",
+      "expr": "27 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Link A's inner face (|Y|).",
+      "model": false
+    },
+    {
+      "name": "tb",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base and Platform plate thickness.",
+      "model": false
+    },
+    {
+      "name": "zb",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bottom pivots' height.",
+      "model": false
+    },
+    {
+      "name": "ew",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Ears' thickness (Y).",
+      "model": false
+    },
+    {
+      "name": "sh",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Sliders' half length (X).",
+      "model": false
+    },
+    {
+      "name": "tgw",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Sliders' tongue width.",
+      "model": false
+    },
+    {
+      "name": "tgh",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tongue height into the slot.",
+      "model": false
+    },
+    {
+      "name": "wb",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base and Platform half width (Y).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth.",
+      "model": false
+    },
+    {
+      "name": "sins_dp",
+      "expr": "4.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Short M3 x 3.4 insert hole depth (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "rod_hole",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clearance for the M5 rod.",
+      "model": false
+    },
+    {
+      "name": "nut_af",
+      "expr": "8.1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pocket for an M5 nut, 8 mm across flats (DIN 934).",
+      "model": false
+    },
+    {
+      "name": "nut_h",
+      "expr": "4.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pocket for the nut's 4 mm height.",
+      "model": false
+    },
+    {
+      "name": "hxr",
+      "expr": "nut_af/sqrt(3)",
+      "unit": "mm",
+      "comment": "Fixed constant: Knob's hex pocket: corner radius.",
+      "model": false
+    },
+    {
+      "name": "knob_d",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Knob diameter.",
+      "model": false
+    },
+    {
+      "name": "knob_l",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Knob length.",
+      "model": false
+    },
+    {
+      "name": "th",
+      "expr": "th0 + ht*(th1 - th0)",
+      "unit": "deg",
+      "comment": "Derived: Links' angle now.",
+      "model": false
+    },
+    {
+      "name": "s",
+      "expr": "L*cos(th)",
+      "unit": "mm",
+      "comment": "Derived: Span: the sliding pivots' X.",
+      "model": false
+    },
+    {
+      "name": "h",
+      "expr": "L*sin(th)",
+      "unit": "mm",
+      "comment": "Derived: Height between the pivot rows.",
+      "model": false
+    },
+    {
+      "name": "s0",
+      "expr": "L*cos(th0)",
+      "unit": "mm",
+      "comment": "Derived: Span at the lowest position (the sliders' far end).",
+      "model": false
+    },
+    {
+      "name": "s1",
+      "expr": "L*cos(th1)",
+      "unit": "mm",
+      "comment": "Derived: Span at the highest position (their near end).",
+      "model": false
+    },
+    {
+      "name": "zpt",
+      "expr": "zb + h",
+      "unit": "mm",
+      "comment": "Derived: Top pivots' height.",
+      "model": false
+    },
+    {
+      "name": "yb",
+      "expr": "ya + lth + gp",
+      "unit": "mm",
+      "comment": "Derived: Link B's inner face.",
+      "model": false
+    },
+    {
+      "name": "xe",
+      "expr": "s0 + sh + 6 mm",
+      "unit": "mm",
+      "comment": "Derived: End block's inner face: the slider's far end, a 4 mm jam nut and 2 mm.",
+      "model": false
+    },
+    {
+      "name": "rod_len",
+      "expr": "xe + 10 mm + 0.5 mm + knob_l + 1 mm - (s1 - sh - 2 mm)",
+      "unit": "mm",
+      "comment": "Derived: M5 rod length: 2 mm behind the slider at its near end to 1 mm beyond the Knob.",
+      "model": false
+    },
+    {
+      "name": "d48",
+      "expr": "knob_d",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d95",
+      "expr": "lw",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d114",
+      "expr": "lw",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d133",
+      "expr": "lw",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d152",
+      "expr": "lw",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-10.0, -45.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-wb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [139.9110991546882, -45.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [139.9110991546882, 45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xe + 10 mm",
+              "y": "wb"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-10.0, 45.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Plate",
+      "suppressed": false,
+      "body_names": [
+        "Base"
+      ],
+      "requested_body_names": [
+        "Base"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Base Slot",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [59.82917236212552, -5.15],
+            "fixed": true,
+            "exprs": {
+              "x": "s1 - sh - 1 mm",
+              "y": "-(tgw + tg_c)/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [124.9110991546882, -5.15],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [124.9110991546882, 5.15],
+            "fixed": true,
+            "exprs": {
+              "x": "s0 + sh + 1 mm",
+              "y": "(tgw + tg_c)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [59.82917236212552, 5.15],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Base Slot",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Base Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, -26.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-(ya - gp)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -26.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, -18.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-(ya - gp - ew)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, -18.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Base Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb + 6 mm - tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Base Ear Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "face_names": [
+        "F6:side:l1"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [0.0, -26.5, 14.0],
+      "at": [
+        "0 mm",
+        "-1*(ya - gp)",
+        "zb"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Base Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, 18.5],
+            "fixed": true,
+            "exprs": {
+              "y": "1*(ya - gp - ew)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 18.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 26.5],
+            "fixed": true,
+            "exprs": {
+              "y": "ya - gp"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, 26.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Base Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb + 6 mm - tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Base Ear Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "face_names": [
+        "F9:side:l3"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [0.0, 26.5, 14.0],
+      "at": [
+        "0 mm",
+        "1*(ya - gp)",
+        "zb"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "End Block",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [129.9110991546882, -12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xe"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [139.9110991546882, -12.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [139.9110991546882, 12.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xe + 10 mm"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [129.9110991546882, 12.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "End Block",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb + 8 mm - tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Rod Hole",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F2:side:l2"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [139.9110991546882, 0.0, 14.0],
+      "at": [
+        "xe + 10 mm",
+        "0 mm",
+        "zb"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "rod_hole",
+      "depth": "10 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Base Mounting Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18",
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-4.0, -39.0, 6.0],
+      "at": [
+        "-4 mm",
+        "-39 mm",
+        "tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Base Mounting Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [-4.0, 39.0, 6.0],
+      "at": [
+        "-4 mm",
+        "39 mm",
+        "tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Base Mounting Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26",
+        "d27",
+        "d28"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [133.9110991546882, -39.0, 6.0],
+      "at": [
+        "xe + 4 mm",
+        "-39 mm",
+        "tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Base Mounting Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30",
+        "d31",
+        "d32"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [133.9110991546882, 39.0, 6.0],
+      "at": [
+        "xe + 4 mm",
+        "39 mm",
+        "tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "tb",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Base Slider",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "tb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-8.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sh",
+              "y": "-(yb - gp)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [8.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [8.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sh",
+              "y": "yb - gp"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Base Slider",
+      "suppressed": false,
+      "body_names": [
+        "Base Slider"
+      ],
+      "requested_body_names": [
+        "Base Slider"
+      ],
+      "param_names": [
+        "d34"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb + 6 mm - tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 20,
+      "name": "Base Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d35"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-tgw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "y": "tgw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Base Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d36"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb - 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Base Slider"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Base Slider Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38"
+      ],
+      "face_names": [
+        "F19:side:l1"
+      ],
+      "participants": [
+        "Base Slider"
+      ],
+      "type": "hole",
+      "position": [0.0, -33.0, 14.0],
+      "at": [
+        "0 mm",
+        "-1*(yb - gp)",
+        "zb"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Base Slider Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d39",
+        "d40"
+      ],
+      "face_names": [
+        "F19:side:l3"
+      ],
+      "participants": [
+        "Base Slider"
+      ],
+      "type": "hole",
+      "position": [0.0, 33.0, 14.0],
+      "at": [
+        "0 mm",
+        "1*(yb - gp)",
+        "zb"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Slider Rod Hole",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42"
+      ],
+      "face_names": [
+        "F19:side:l2"
+      ],
+      "participants": [
+        "Base Slider"
+      ],
+      "type": "hole",
+      "position": [8.0, 0.0, 14.0],
+      "at": [
+        "sh",
+        "0 mm",
+        "zb"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "rod_hole",
+      "depth": "2*sh",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d43"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb - 4.7 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-2.1, -4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "-nut_h/2",
+              "y": "-nut_af/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [2.1, -4.05],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [2.1, 4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "nut_h/2",
+              "y": "nut_af/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-2.1, 4.05],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d44"
+      ],
+      "type": "extrude",
+      "sketch": 25,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "6 mm + 4.7 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base Slider"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Base Slider to s",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46",
+        "d47"
+      ],
+      "type": "move",
+      "bodies": [
+        "Base Slider"
+      ],
+      "translate": [
+        "s",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Knob",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.0,
+            "param": "d48"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 29,
+      "name": "Knob",
+      "suppressed": false,
+      "body_names": [
+        "Knob"
+      ],
+      "requested_body_names": [
+        "Knob"
+      ],
+      "param_names": [
+        "d49"
+      ],
+      "type": "extrude",
+      "sketch": 28,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "knob_l",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 30,
+      "name": "Knob Bore",
+      "suppressed": false,
+      "param_names": [
+        "d50",
+        "d51"
+      ],
+      "face_names": [
+        "F29:top"
+      ],
+      "participants": [
+        "Knob"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 12.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "knob_l"
+      ],
+      "direction": [-9.515711870810757e-17, 0.0, -1.0],
+      "diameter": "rod_hole",
+      "depth": "knob_l",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 31,
+      "name": "Knob Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d52"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "knob_l - nut_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [4.676537180435969, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "hxr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [2.3382685902179845, 4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "hxr/2",
+              "y": "nut_af/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-2.3382685902179845, 4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "-hxr/2",
+              "y": "nut_af/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.676537180435969, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-hxr"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-2.3382685902179845, -4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "-hxr/2",
+              "y": "-nut_af/2"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [2.3382685902179845, -4.05],
+            "fixed": true,
+            "exprs": {
+              "x": "hxr/2",
+              "y": "-nut_af/2"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 32,
+      "name": "Knob Nut Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "extrude",
+      "sketch": 31,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Knob"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Knob along X",
+      "suppressed": false,
+      "param_names": [
+        "d54",
+        "d55",
+        "d56",
+        "d57"
+      ],
+      "type": "move",
+      "bodies": [
+        "Knob"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "90 deg"
+    },
+    {
+      "id": 34,
+      "name": "Knob to the end block",
+      "suppressed": false,
+      "param_names": [
+        "d58",
+        "d59",
+        "d60"
+      ],
+      "type": "move",
+      "bodies": [
+        "Knob"
+      ],
+      "translate": [
+        "xe + 10.5 mm",
+        "0 mm",
+        "zb"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Platform Plate",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "8 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-10.0, -45.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-wb"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [133.9110991546882, -45.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [133.9110991546882, 45.0],
+            "fixed": true,
+            "exprs": {
+              "x": "s0 + sh + 10 mm",
+              "y": "wb"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-10.0, 45.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Platform Plate",
+      "suppressed": false,
+      "body_names": [
+        "Platform"
+      ],
+      "requested_body_names": [
+        "Platform"
+      ],
+      "param_names": [
+        "d62"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 37,
+      "name": "Platform Slot",
+      "suppressed": false,
+      "param_names": [
+        "d63"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "8 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [59.82917236212552, -5.15],
+            "fixed": true,
+            "exprs": {
+              "x": "s1 - sh - 1 mm",
+              "y": "-(tgw + tg_c)/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [124.9110991546882, -5.15],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [124.9110991546882, 5.15],
+            "fixed": true,
+            "exprs": {
+              "x": "s0 + sh + 1 mm",
+              "y": "(tgw + tg_c)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [59.82917236212552, 5.15],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 38,
+      "name": "Platform Slot",
+      "suppressed": false,
+      "param_names": [
+        "d64"
+      ],
+      "type": "extrude",
+      "sketch": 37,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Platform"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Platform Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d65"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, -33.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-(yb - gp)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -33.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, -25.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-(yb - gp - ew)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, -25.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 40,
+      "name": "Platform Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d66"
+      ],
+      "type": "extrude",
+      "sketch": 39,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "14 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Platform"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Platform Ear Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "face_names": [
+        "F40:side:l1"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [0.0, -33.0, 0.0],
+      "at": [
+        "0 mm",
+        "-1*(yb - gp)",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 42,
+      "name": "Platform Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d69"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, 25.0],
+            "fixed": true,
+            "exprs": {
+              "y": "1*(yb - gp - ew)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 25.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 33.0],
+            "fixed": true,
+            "exprs": {
+              "y": "yb - gp"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, 33.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 43,
+      "name": "Platform Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d70"
+      ],
+      "type": "extrude",
+      "sketch": 42,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "14 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Platform"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Platform Ear Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d71",
+        "d72"
+      ],
+      "face_names": [
+        "F43:side:l3"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [0.0, 33.0, 0.0],
+      "at": [
+        "0 mm",
+        "1*(yb - gp)",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 45,
+      "name": "Payload Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d73",
+        "d74"
+      ],
+      "face_names": [
+        "F36:top"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [10.0, -35.0, 14.0],
+      "at": [
+        "10 mm",
+        "-35 mm",
+        "8 mm + tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "sins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 46,
+      "name": "Payload Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "face_names": [
+        "F36:top"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [10.0, 35.0, 14.0],
+      "at": [
+        "10 mm",
+        "35 mm",
+        "8 mm + tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "sins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 47,
+      "name": "Payload Insert 3",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "face_names": [
+        "F36:top"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [123.9110991546882, -35.0, 14.0],
+      "at": [
+        "s0 + sh",
+        "-35 mm",
+        "8 mm + tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "sins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 48,
+      "name": "Payload Insert 4",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "face_names": [
+        "F36:top"
+      ],
+      "participants": [
+        "Platform"
+      ],
+      "type": "hole",
+      "position": [123.9110991546882, 35.0, 14.0],
+      "at": [
+        "s0 + sh",
+        "35 mm",
+        "8 mm + tb"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "sins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 49,
+      "name": "Platform to zpt",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82",
+        "d83"
+      ],
+      "type": "move",
+      "bodies": [
+        "Platform"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "zpt"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Top Slider",
+      "suppressed": false,
+      "param_names": [
+        "d84"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-6 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-8.0, -26.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-sh",
+              "y": "-(ya - gp)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [8.0, -26.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [8.0, 26.5],
+            "fixed": true,
+            "exprs": {
+              "x": "sh",
+              "y": "ya - gp"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.0, 26.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 51,
+      "name": "Top Slider",
+      "suppressed": false,
+      "body_names": [
+        "Top Slider"
+      ],
+      "requested_body_names": [
+        "Top Slider"
+      ],
+      "param_names": [
+        "d85"
+      ],
+      "type": "extrude",
+      "sketch": 50,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "14 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 52,
+      "name": "Top Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d86"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "8 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-tgw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "y": "tgw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 53,
+      "name": "Top Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d87"
+      ],
+      "type": "extrude",
+      "sketch": 52,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tgh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Top Slider"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Top Slider Insert 1",
+      "suppressed": false,
+      "param_names": [
+        "d88",
+        "d89"
+      ],
+      "face_names": [
+        "F51:side:l1"
+      ],
+      "participants": [
+        "Top Slider"
+      ],
+      "type": "hole",
+      "position": [0.0, -26.5, 0.0],
+      "at": [
+        "0 mm",
+        "-1*(ya - gp)",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 55,
+      "name": "Top Slider Insert 2",
+      "suppressed": false,
+      "param_names": [
+        "d90",
+        "d91"
+      ],
+      "face_names": [
+        "F51:side:l3"
+      ],
+      "participants": [
+        "Top Slider"
+      ],
+      "type": "hole",
+      "position": [0.0, 26.5, 0.0],
+      "at": [
+        "0 mm",
+        "1*(ya - gp)",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 56,
+      "name": "Top Slider to s",
+      "suppressed": false,
+      "param_names": [
+        "d92",
+        "d93",
+        "d94"
+      ],
+      "type": "move",
+      "bodies": [
+        "Top Slider"
+      ],
+      "translate": [
+        "s",
+        "0 mm",
+        "zpt"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Link A1",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [120.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [120.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [120.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [60.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 12.0,
+            "param": "d95"
+          },
+          {
+            "id": "k8",
+            "type": "coincident",
+            "p": 0,
+            "q": 6
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 8,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 58,
+      "name": "Link A1",
+      "suppressed": false,
+      "body_names": [
+        "Link A1"
+      ],
+      "requested_body_names": [
+        "Link A1"
+      ],
+      "param_names": [
+        "d96"
+      ],
+      "type": "extrude",
+      "sketch": 57,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lth",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 59,
+      "name": "Link A1 Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d97",
+        "d98"
+      ],
+      "face_names": [
+        "F58:top"
+      ],
+      "participants": [
+        "Link A1"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 6.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 60,
+      "name": "Link A1 Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d99",
+        "d100"
+      ],
+      "face_names": [
+        "F58:top"
+      ],
+      "participants": [
+        "Link A1"
+      ],
+      "type": "hole",
+      "position": [120.0, 0.0, 6.0],
+      "at": [
+        "L",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 61,
+      "name": "Link A1 Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d101",
+        "d102"
+      ],
+      "face_names": [
+        "F58:top"
+      ],
+      "participants": [
+        "Link A1"
+      ],
+      "type": "hole",
+      "position": [60.0, 0.0, 6.0],
+      "at": [
+        "L/2",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 62,
+      "name": "Link A1 stood up",
+      "suppressed": false,
+      "param_names": [
+        "d103",
+        "d104",
+        "d105",
+        "d106"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A1"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "90 deg"
+    },
+    {
+      "id": 63,
+      "name": "Link A1 tilted",
+      "suppressed": false,
+      "param_names": [
+        "d107",
+        "d108",
+        "d109",
+        "d110"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A1"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "-th"
+    },
+    {
+      "id": 64,
+      "name": "Link A1 to its pivot",
+      "suppressed": false,
+      "param_names": [
+        "d111",
+        "d112",
+        "d113"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A1"
+      ],
+      "translate": [
+        "0 mm",
+        "ya + lth",
+        "zb"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Link A2",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [120.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [120.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [120.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [60.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 12.0,
+            "param": "d114"
+          },
+          {
+            "id": "k8",
+            "type": "coincident",
+            "p": 0,
+            "q": 6
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 8,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 66,
+      "name": "Link A2",
+      "suppressed": false,
+      "body_names": [
+        "Link A2"
+      ],
+      "requested_body_names": [
+        "Link A2"
+      ],
+      "param_names": [
+        "d115"
+      ],
+      "type": "extrude",
+      "sketch": 65,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lth",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 67,
+      "name": "Link A2 Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d116",
+        "d117"
+      ],
+      "face_names": [
+        "F66:top"
+      ],
+      "participants": [
+        "Link A2"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 6.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 68,
+      "name": "Link A2 Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d118",
+        "d119"
+      ],
+      "face_names": [
+        "F66:top"
+      ],
+      "participants": [
+        "Link A2"
+      ],
+      "type": "hole",
+      "position": [120.0, 0.0, 6.0],
+      "at": [
+        "L",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 69,
+      "name": "Link A2 Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d120",
+        "d121"
+      ],
+      "face_names": [
+        "F66:top"
+      ],
+      "participants": [
+        "Link A2"
+      ],
+      "type": "hole",
+      "position": [60.0, 0.0, 6.0],
+      "at": [
+        "L/2",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 70,
+      "name": "Link A2 stood up",
+      "suppressed": false,
+      "param_names": [
+        "d122",
+        "d123",
+        "d124",
+        "d125"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "90 deg"
+    },
+    {
+      "id": 71,
+      "name": "Link A2 tilted",
+      "suppressed": false,
+      "param_names": [
+        "d126",
+        "d127",
+        "d128",
+        "d129"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "-th"
+    },
+    {
+      "id": 72,
+      "name": "Link A2 to its pivot",
+      "suppressed": false,
+      "param_names": [
+        "d130",
+        "d131",
+        "d132"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link A2"
+      ],
+      "translate": [
+        "0 mm",
+        "-ya",
+        "zb"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Link B1",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [120.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [120.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [120.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [60.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 12.0,
+            "param": "d133"
+          },
+          {
+            "id": "k8",
+            "type": "coincident",
+            "p": 0,
+            "q": 6
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 8,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 74,
+      "name": "Link B1",
+      "suppressed": false,
+      "body_names": [
+        "Link B1"
+      ],
+      "requested_body_names": [
+        "Link B1"
+      ],
+      "param_names": [
+        "d134"
+      ],
+      "type": "extrude",
+      "sketch": 73,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lth",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 75,
+      "name": "Link B1 Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d135",
+        "d136"
+      ],
+      "face_names": [
+        "F74:top"
+      ],
+      "participants": [
+        "Link B1"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 6.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 76,
+      "name": "Link B1 Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d137",
+        "d138"
+      ],
+      "face_names": [
+        "F74:top"
+      ],
+      "participants": [
+        "Link B1"
+      ],
+      "type": "hole",
+      "position": [120.0, 0.0, 6.0],
+      "at": [
+        "L",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 77,
+      "name": "Link B1 Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d139",
+        "d140"
+      ],
+      "face_names": [
+        "F74:top"
+      ],
+      "participants": [
+        "Link B1"
+      ],
+      "type": "hole",
+      "position": [60.0, 0.0, 6.0],
+      "at": [
+        "L/2",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 78,
+      "name": "Link B1 stood up",
+      "suppressed": false,
+      "param_names": [
+        "d141",
+        "d142",
+        "d143",
+        "d144"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B1"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "90 deg"
+    },
+    {
+      "id": 79,
+      "name": "Link B1 tilted",
+      "suppressed": false,
+      "param_names": [
+        "d145",
+        "d146",
+        "d147",
+        "d148"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B1"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "th - 180 deg"
+    },
+    {
+      "id": 80,
+      "name": "Link B1 to its pivot",
+      "suppressed": false,
+      "param_names": [
+        "d149",
+        "d150",
+        "d151"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B1"
+      ],
+      "translate": [
+        "s",
+        "yb + lth",
+        "zb"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Link B2",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [120.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [120.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 6.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [120.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [60.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 12.0,
+            "param": "d152"
+          },
+          {
+            "id": "k8",
+            "type": "coincident",
+            "p": 0,
+            "q": 6
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 8,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 82,
+      "name": "Link B2",
+      "suppressed": false,
+      "body_names": [
+        "Link B2"
+      ],
+      "requested_body_names": [
+        "Link B2"
+      ],
+      "param_names": [
+        "d153"
+      ],
+      "type": "extrude",
+      "sketch": 81,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lth",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 83,
+      "name": "Link B2 Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d154",
+        "d155"
+      ],
+      "face_names": [
+        "F82:top"
+      ],
+      "participants": [
+        "Link B2"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 6.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 84,
+      "name": "Link B2 Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d156",
+        "d157"
+      ],
+      "face_names": [
+        "F82:top"
+      ],
+      "participants": [
+        "Link B2"
+      ],
+      "type": "hole",
+      "position": [120.0, 0.0, 6.0],
+      "at": [
+        "L",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 85,
+      "name": "Link B2 Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d158",
+        "d159"
+      ],
+      "face_names": [
+        "F82:top"
+      ],
+      "participants": [
+        "Link B2"
+      ],
+      "type": "hole",
+      "position": [60.0, 0.0, 6.0],
+      "at": [
+        "L/2",
+        "0 mm",
+        "lth"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3 mm + piv_c",
+      "depth": "lth",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 86,
+      "name": "Link B2 stood up",
+      "suppressed": false,
+      "param_names": [
+        "d160",
+        "d161",
+        "d162",
+        "d163"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "90 deg"
+    },
+    {
+      "id": 87,
+      "name": "Link B2 tilted",
+      "suppressed": false,
+      "param_names": [
+        "d164",
+        "d165",
+        "d166",
+        "d167"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "th - 180 deg"
+    },
+    {
+      "id": 88,
+      "name": "Link B2 to its pivot",
+      "suppressed": false,
+      "param_names": [
+        "d168",
+        "d169",
+        "d170"
+      ],
+      "type": "move",
+      "bodies": [
+        "Link B2"
+      ],
+      "translate": [
+        "s",
+        "-yb",
+        "zb"
+      ]
+    }
+  ],
+  "next_id": 89,
+  "next_component_color_index": 0,
+  "favorites": [
+    "L",
+    "ht"
+  ],
+  "print_faces": {
+    "Base": {
+      "body": "Base",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Base Slider": {
+      "body": "Base Slider",
+      "origin_feature": 19,
+      "name": "F19:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 20.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 18,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Knob": {
+      "body": "Knob",
+      "origin_feature": 29,
+      "name": "F29:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 28,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    },
+    "Link A1": {
+      "body": "Link A1",
+      "origin_feature": 58,
+      "name": "F58:cap:low:8712c691264814ca91bbfe0d7c8c4dcece28fbd8d779e15917060378194b8d8d",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 57,
+        "high": false,
+        "outer": [
+          "a1",
+          "a2",
+          "l1",
+          "l2"
+        ],
+        "holes": []
+      }
+    },
+    "Link A2": {
+      "body": "Link A2",
+      "origin_feature": 66,
+      "name": "F66:cap:low:8712c691264814ca91bbfe0d7c8c4dcece28fbd8d779e15917060378194b8d8d",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 65,
+        "high": false,
+        "outer": [
+          "a1",
+          "a2",
+          "l1",
+          "l2"
+        ],
+        "holes": []
+      }
+    },
+    "Link B1": {
+      "body": "Link B1",
+      "origin_feature": 74,
+      "name": "F74:cap:low:8712c691264814ca91bbfe0d7c8c4dcece28fbd8d779e15917060378194b8d8d",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 73,
+        "high": false,
+        "outer": [
+          "a1",
+          "a2",
+          "l1",
+          "l2"
+        ],
+        "holes": []
+      }
+    },
+    "Link B2": {
+      "body": "Link B2",
+      "origin_feature": 82,
+      "name": "F82:cap:low:8712c691264814ca91bbfe0d7c8c4dcece28fbd8d779e15917060378194b8d8d",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 81,
+        "high": false,
+        "outer": [
+          "a1",
+          "a2",
+          "l1",
+          "l2"
+        ],
+        "holes": []
+      }
+    },
+    "Platform": {
+      "body": "Platform",
+      "origin_feature": 36,
+      "name": "F36:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 14.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 35,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Top Slider": {
+      "body": "Top Slider",
+      "origin_feature": 51,
+      "name": "F51:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -6.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 50,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}
