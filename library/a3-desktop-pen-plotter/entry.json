@@ -1,0 +1,3038 @@
+{
+  "id": "a3-desktop-pen-plotter",
+  "name": "A3 desktop pen plotter",
+  "summary": "A two-axis pen plotter for A3 paper built from three motorized-camera-slider axes: two Y axes (2020 extrusion, MGN12 rail, NEMA 17 and GT2 pulley under a motor mount at the rear, 608 idler at the front) joined by two cross beams and four printed corner brackets, a gantry of two printed carriages carrying the X extrusion and rail with the X motor standing on a printed box and the X idler on the right carriage, a pen carriage whose HS-311 servo lifts a sliding pen holder, and a cable drag chain from the table to the gantry. 19 printed parts, M3 throughout.",
+  "teaches": "Making a machine parametric in one size while its interfaces stay put: the drawing width Wd sets the X extrusion, rail and belt and the cross beams, and moves the right-hand Y axis, carriage, idler and brackets as rigid copies; the left Y axis, both motor mounts, the X Motor Mount and every pen-head part are built from the left side and the pen's axis and never change. Also: building every moving or mirrored part at one reference pose, setting its print face there, then moving it by parameter expressions; a pen lift that rests the pen on the paper by its weight and lifts it by a servo-driven pin under a collar, sized by asin of the lift; and checking all four corners of travel at both ends of the width range.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Put the datum on the side whose interfaces must not move; derive every length from the drawing area and the end clearances; reuse a validated axis whole (mounts, carriage, clamp, idler) rather than redesigning it; keep anything that reaches the paper (pen, servo, cross beams) out of the drawing area's column, and check the pen and servo against the cross beams at the corners.",
+  "related": [
+    "motorized-camera-slider",
+    "gt2-belt-pulley-tensioner",
+    "cable-drag-chain",
+    "extrusion-corner-bracket",
+    "servo-parallel-jaw-gripper",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "pen plotter",
+    "plotter",
+    "drawing machine",
+    "a3",
+    "xy gantry",
+    "cartesian",
+    "2020 extrusion",
+    "mgn12",
+    "linear rail",
+    "gt2 belt",
+    "nema 17",
+    "stepper",
+    "608 bearing",
+    "idler",
+    "belt clamp",
+    "servo",
+    "hs-311",
+    "pen lift",
+    "drag chain",
+    "cable routing",
+    "corner bracket",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Paper: A3 (420 x 297 mm) on the table between the frame; pen axis at X = 0, Y = 0 at the paper's front left corner; the table is 61.75 mm under the Y extrusions' top faces",
+    "Y and X rails: MGN12 on each extrusion's top slot, M3 x 8 into slot nuts every 25 mm",
+    "Carriages on MGN12H blocks: four M3 x 8 each in counterbores into the block's 20 x 20 mm M3 holes",
+    "Belt ends: in each carriage's clamp channel on the inner strand, folded and tied",
+    "NEMA 17s: Y motors under their plates, X motor standing on the X Motor Mount, shaft down; 22.4 mm pilot holes, four M3 into the 31 mm square",
+    "Y motor and idler mounts and Chain Anchor: on the Y extrusions' bottom slots, M3 into slot nuts; the mounts' feet stand on the table",
+    "Cross beams: four corner brackets, one M3 x 8 into a slot nut on each leg",
+    "X extrusion on the carriages: two M3 x 10 up through each carriage into slot nuts in its bottom slot",
+    "Pen: up to 10.6 mm across, held in the Pen Holder by an M3 x 8 into an insert in the collar",
+    "HS-311 servo: through the Pen Carriage's wall, four M3 x 8 through its tabs into inserts; the Lift Arm on its spline with the horn screw",
+    "Drag chain (cable-drag-chain, cw 20, bend_r 50, about 13 links): Fixed Mount on the Chain Anchor, Moving Mount on the X Motor Mount's chain wall, two M3 x 8 each into the mounts' inserts"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "sketch.line closed (corner bracket L and gussets)",
+    "solid.cylinder join (Lift Arm hub and pin)",
+    "solid.hole simple and counterbore, in any direction",
+    "parameter expressions with asin, sin and max",
+    "body.print_face before a move",
+    "solid.move translate and rotate by parameter expressions",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "Wd",
+      "default": 420.0,
+      "min": 300.0,
+      "max": 450.0,
+      "unit": "mm",
+      "purpose": "Drawing width; sets the X extrusion, rail and belt and the cross beams.",
+      "source": "A3 long side 420 mm (ISO 216); width test runs 300 and 450"
+    },
+    {
+      "name": "pos_x",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Pen position across the paper.",
+      "source": "Travel corners at 0 and 1"
+    },
+    {
+      "name": "pos_y",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Pen position along the paper.",
+      "source": "Travel corners at 0 and 1"
+    },
+    {
+      "name": "pen_up",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Pen lift, 0 down on the paper, 1 lifted 6 mm.",
+      "source": "Servo swing a_d to a_u, 23.1 deg"
+    },
+    {
+      "name": "belt_clear",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the belt in each clamp channel.",
+      "source": "fit-test-coupon, as motorized-camera-slider"
+    },
+    {
+      "name": "guide_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Diametral gap round the Pen Holder's tube in its guide.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "bearing_gap",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Axial gap each side of each idler 608.",
+      "source": "As motorized-camera-slider"
+    },
+    {
+      "name": "axle_clear",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Radial gap between each printed axle and its 608.",
+      "source": "As motorized-camera-slider"
+    },
+    {
+      "name": "spl_c",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Radial gap round the servo spline in the Lift Arm.",
+      "source": "As servo-parallel-jaw-gripper"
+    },
+    {
+      "name": "sv_c",
+      "default": 0.25,
+      "min": 0.15,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the servo case in the wall's opening.",
+      "source": "As servo-parallel-jaw-gripper"
+    },
+    {
+      "name": "cb_depth",
+      "default": 3.3,
+      "min": 3.3,
+      "max": 4.0,
+      "unit": "mm",
+      "purpose": "Counterbore depth for the M3 heads over each MGN12H block.",
+      "source": "As motorized-camera-slider"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Left Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Left Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        462.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        520.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Right Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        462.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        517.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Right Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        487.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        515.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        15.0,
+        0.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        322.8,
+        0.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Left Carriage",
+      "volume_mm3": 40791.896,
+      "bbox_min": [
+        -79.8,
+        156.134,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        233.5,
+        21.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Right Carriage",
+      "volume_mm3": 38784.283,
+      "bbox_min": [
+        415.8,
+        160.5,
+        -15.0
+      ],
+      "bbox_max": [
+        494.8,
+        233.5,
+        21.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        156.134,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        206.134,
+        55.25
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "X Idler Mount",
+      "volume_mm3": 8710.31,
+      "bbox_min": [
+        446.8,
+        160.5,
+        21.0
+      ],
+      "bbox_max": [
+        494.8,
+        192.5,
+        36.3
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "X Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        448.8,
+        162.5,
+        34.5
+      ],
+      "bbox_max": [
+        484.8,
+        190.5,
+        37.8
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Pen Carriage",
+      "volume_mm3": 85460.725,
+      "bbox_min": [
+        180.0,
+        106.5,
+        7.973
+      ],
+      "bbox_max": [
+        240.0,
+        223.5,
+        62.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        197.0,
+        135.5,
+        23.0
+      ],
+      "bbox_max": [
+        223.0,
+        161.5,
+        73.0
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {},
+      "body": "Lift Arm",
+      "volume_mm3": 2223.515,
+      "bbox_min": [
+        194.5,
+        126.0,
+        14.127
+      ],
+      "bbox_max": [
+        223.353,
+        154.5,
+        27.973
+      ],
+      "note": "Defaults: A3, 420 mm wide, pen at the middle, down. Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Width test, before: Wd 300 mm. Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Width test, before: Wd 300 mm. Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        342.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        400.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        342.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        397.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Width test, before: Wd 300 mm. Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        367.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        395.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Width test, before: Wd 300 mm. Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        319.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        344.8,
+        15.0,
+        0.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        319.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        344.8,
+        322.8,
+        0.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40791.896,
+      "bbox_min": [
+        -79.8,
+        156.134,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        233.5,
+        21.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38784.283,
+      "bbox_min": [
+        295.8,
+        160.5,
+        -15.0
+      ],
+      "bbox_max": [
+        374.8,
+        233.5,
+        21.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        156.134,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        206.134,
+        55.25
+      ],
+      "note": "Width test, before: Wd 300 mm. X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8710.31,
+      "bbox_min": [
+        326.8,
+        160.5,
+        21.0
+      ],
+      "bbox_max": [
+        374.8,
+        192.5,
+        36.3
+      ],
+      "note": "Width test, before: Wd 300 mm. X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        328.8,
+        162.5,
+        34.5
+      ],
+      "bbox_max": [
+        364.8,
+        190.5,
+        37.8
+      ],
+      "note": "Width test, before: Wd 300 mm. X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85460.725,
+      "bbox_min": [
+        120.0,
+        106.5,
+        7.973
+      ],
+      "bbox_max": [
+        180.0,
+        223.5,
+        62.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        137.0,
+        135.5,
+        23.0
+      ],
+      "bbox_max": [
+        163.0,
+        161.5,
+        73.0
+      ],
+      "note": "Width test, before: Wd 300 mm. Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2223.515,
+      "bbox_min": [
+        134.5,
+        126.0,
+        14.127
+      ],
+      "bbox_max": [
+        163.353,
+        154.5,
+        27.973
+      ],
+      "note": "Width test, before: Wd 300 mm. Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Width test, after: Wd 450 mm. Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Width test, after: Wd 450 mm. Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        492.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        550.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        492.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        547.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Width test, after: Wd 450 mm. Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        517.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        545.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Width test, after: Wd 450 mm. Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        469.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        494.8,
+        15.0,
+        0.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        469.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        494.8,
+        322.8,
+        0.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40791.896,
+      "bbox_min": [
+        -79.8,
+        156.134,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        233.5,
+        21.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38784.283,
+      "bbox_min": [
+        445.8,
+        160.5,
+        -15.0
+      ],
+      "bbox_max": [
+        524.8,
+        233.5,
+        21.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        156.134,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        206.134,
+        55.25
+      ],
+      "note": "Width test, after: Wd 450 mm. X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8710.31,
+      "bbox_min": [
+        476.8,
+        160.5,
+        21.0
+      ],
+      "bbox_max": [
+        524.8,
+        192.5,
+        36.3
+      ],
+      "note": "Width test, after: Wd 450 mm. X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        478.8,
+        162.5,
+        34.5
+      ],
+      "bbox_max": [
+        514.8,
+        190.5,
+        37.8
+      ],
+      "note": "Width test, after: Wd 450 mm. X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85460.725,
+      "bbox_min": [
+        195.0,
+        106.5,
+        7.973
+      ],
+      "bbox_max": [
+        255.0,
+        223.5,
+        62.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        212.0,
+        135.5,
+        23.0
+      ],
+      "bbox_max": [
+        238.0,
+        161.5,
+        73.0
+      ],
+      "note": "Width test, after: Wd 450 mm. Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2223.515,
+      "bbox_min": [
+        209.5,
+        126.0,
+        14.127
+      ],
+      "bbox_max": [
+        238.353,
+        154.5,
+        27.973
+      ],
+      "note": "Width test, after: Wd 450 mm. Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Travel corner: front left, pen lifted. Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Travel corner: front left, pen lifted. Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        462.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        520.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        462.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        517.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Travel corner: front left, pen lifted. Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        487.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        515.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Travel corner: front left, pen lifted. Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        15.0,
+        0.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        322.8,
+        0.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40791.896,
+      "bbox_min": [
+        -79.8,
+        7.634,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        85.0,
+        21.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38784.283,
+      "bbox_min": [
+        415.8,
+        12.0,
+        -15.0
+      ],
+      "bbox_max": [
+        494.8,
+        85.0,
+        21.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        7.634,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        57.634,
+        55.25
+      ],
+      "note": "Travel corner: front left, pen lifted. X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8710.31,
+      "bbox_min": [
+        446.8,
+        12.0,
+        21.0
+      ],
+      "bbox_max": [
+        494.8,
+        44.0,
+        36.3
+      ],
+      "note": "Travel corner: front left, pen lifted. X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        448.8,
+        14.0,
+        34.5
+      ],
+      "bbox_max": [
+        484.8,
+        42.0,
+        37.8
+      ],
+      "note": "Travel corner: front left, pen lifted. X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85460.725,
+      "bbox_min": [
+        -30.0,
+        -42.0,
+        7.973
+      ],
+      "bbox_max": [
+        30.0,
+        75.0,
+        62.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        -13.0,
+        -13.0,
+        29.0
+      ],
+      "bbox_max": [
+        13.0,
+        13.0,
+        79.0
+      ],
+      "note": "Travel corner: front left, pen lifted. Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "0",
+        "pos_y": "0",
+        "pen_up": "1"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2223.515,
+      "bbox_min": [
+        -15.5,
+        -22.5,
+        15.973
+      ],
+      "bbox_max": [
+        13.321,
+        6.0,
+        30.962
+      ],
+      "note": "Travel corner: front left, pen lifted. Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Travel corner: rear right, pen lifted. Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Travel corner: rear right, pen lifted. Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        462.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        520.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39373.161,
+      "bbox_min": [
+        462.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        517.8,
+        -35.0,
+        -4.7
+      ],
+      "note": "Travel corner: rear right, pen lifted. Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        487.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        515.8,
+        -68.0,
+        -3.2
+      ],
+      "note": "Travel corner: rear right, pen lifted. Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        15.0,
+        0.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        439.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        464.8,
+        322.8,
+        0.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40791.896,
+      "bbox_min": [
+        -79.8,
+        304.634,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        382.0,
+        21.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38784.283,
+      "bbox_min": [
+        415.8,
+        309.0,
+        -15.0
+      ],
+      "bbox_max": [
+        494.8,
+        382.0,
+        21.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        304.634,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        354.634,
+        55.25
+      ],
+      "note": "Travel corner: rear right, pen lifted. X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8710.31,
+      "bbox_min": [
+        446.8,
+        309.0,
+        21.0
+      ],
+      "bbox_max": [
+        494.8,
+        341.0,
+        36.3
+      ],
+      "note": "Travel corner: rear right, pen lifted. X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2818.813,
+      "bbox_min": [
+        448.8,
+        311.0,
+        34.5
+      ],
+      "bbox_max": [
+        484.8,
+        339.0,
+        37.8
+      ],
+      "note": "Travel corner: rear right, pen lifted. X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85460.725,
+      "bbox_min": [
+        390.0,
+        255.0,
+        7.973
+      ],
+      "bbox_max": [
+        450.0,
+        372.0,
+        62.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        407.0,
+        284.0,
+        29.0
+      ],
+      "bbox_max": [
+        433.0,
+        310.0,
+        79.0
+      ],
+      "note": "Travel corner: rear right, pen lifted. Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "pos_x": "1",
+        "pos_y": "1",
+        "pen_up": "1"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2223.515,
+      "bbox_min": [
+        404.5,
+        274.5,
+        15.973
+      ],
+      "bbox_max": [
+        433.321,
+        303.0,
+        30.962
+      ],
+      "note": "Travel corner: rear right, pen lifted. Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39273.574,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.5
+      ],
+      "note": "Every parameter at its maximum (front right corner). Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2823.959,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        492.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        550.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39273.574,
+      "bbox_min": [
+        492.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        547.8,
+        -35.0,
+        -4.5
+      ],
+      "note": "Every parameter at its maximum (front right corner). Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2823.959,
+      "bbox_min": [
+        517.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        545.8,
+        -68.0,
+        -3.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        469.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        494.8,
+        15.0,
+        0.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        469.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        494.8,
+        322.8,
+        0.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40632.528,
+      "bbox_min": [
+        -79.8,
+        7.634,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        85.0,
+        21.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38624.915,
+      "bbox_min": [
+        445.8,
+        12.0,
+        -15.0
+      ],
+      "bbox_max": [
+        524.8,
+        85.0,
+        21.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        7.634,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        57.634,
+        55.25
+      ],
+      "note": "Every parameter at its maximum (front right corner). X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8610.724,
+      "bbox_min": [
+        476.8,
+        12.0,
+        21.0
+      ],
+      "bbox_max": [
+        524.8,
+        44.0,
+        36.5
+      ],
+      "note": "Every parameter at its maximum (front right corner). X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2823.959,
+      "bbox_min": [
+        478.8,
+        14.0,
+        34.5
+      ],
+      "bbox_max": [
+        514.8,
+        42.0,
+        38.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85068.579,
+      "bbox_min": [
+        420.0,
+        -42.0,
+        7.973
+      ],
+      "bbox_max": [
+        480.0,
+        75.0,
+        62.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        437.0,
+        -13.0,
+        29.0
+      ],
+      "bbox_max": [
+        463.0,
+        13.0,
+        79.0
+      ],
+      "note": "Every parameter at its maximum (front right corner). Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "450 mm",
+        "pos_x": "1",
+        "pos_y": "0",
+        "pen_up": "1",
+        "belt_clear": "0.4 mm",
+        "guide_c": "0.5 mm",
+        "bearing_gap": "0.5 mm",
+        "axle_clear": "0.15 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm",
+        "cb_depth": "4 mm"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2221.583,
+      "bbox_min": [
+        434.5,
+        -22.5,
+        15.973
+      ],
+      "bbox_max": [
+        463.321,
+        6.0,
+        30.962
+      ],
+      "note": "Every parameter at its maximum (front right corner). Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        -100.166,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        427.8,
+        -20.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Left Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Idler Mount",
+      "volume_mm3": 39422.792,
+      "bbox_min": [
+        -97.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        -42.8,
+        -35.0,
+        -4.8
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Left Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Idler Cap",
+      "volume_mm3": 2816.24,
+      "bbox_min": [
+        -95.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        -67.8,
+        -68.0,
+        -3.3
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Left Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Motor Mount",
+      "volume_mm3": 34312.524,
+      "bbox_min": [
+        342.8,
+        347.8,
+        -61.75
+      ],
+      "bbox_max": [
+        400.166,
+        427.8,
+        -20.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Right Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Idler Mount",
+      "volume_mm3": 39422.792,
+      "bbox_min": [
+        342.8,
+        -106.0,
+        -61.75
+      ],
+      "bbox_max": [
+        397.8,
+        -35.0,
+        -4.8
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Right Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Idler Cap",
+      "volume_mm3": 2816.24,
+      "bbox_min": [
+        367.8,
+        -104.0,
+        -6.5
+      ],
+      "bbox_max": [
+        395.8,
+        -68.0,
+        -3.3
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Right Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Front Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        15.0,
+        0.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Front Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Rear Left Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        -44.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        -19.8,
+        322.8,
+        0.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Rear Left Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Front Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        319.8,
+        -10.0,
+        -20.0
+      ],
+      "bbox_max": [
+        344.8,
+        15.0,
+        0.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Front Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Rear Right Bracket",
+      "volume_mm3": 4930.366,
+      "bbox_min": [
+        319.8,
+        297.8,
+        -20.0
+      ],
+      "bbox_max": [
+        344.8,
+        322.8,
+        0.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Rear Right Bracket: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Chain Anchor",
+      "volume_mm3": 15720.733,
+      "bbox_min": [
+        -136.8,
+        203.134,
+        -61.25
+      ],
+      "bbox_max": [
+        -46.8,
+        233.134,
+        -20.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Chain Anchor: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Left Carriage",
+      "volume_mm3": 40839.776,
+      "bbox_min": [
+        -79.8,
+        304.634,
+        -15.0
+      ],
+      "bbox_max": [
+        4.2,
+        382.0,
+        21.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Left Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Right Carriage",
+      "volume_mm3": 38832.163,
+      "bbox_min": [
+        295.8,
+        309.0,
+        -15.0
+      ],
+      "bbox_max": [
+        374.8,
+        382.0,
+        21.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Right Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "X Motor Mount",
+      "volume_mm3": 26933.103,
+      "bbox_min": [
+        -136.8,
+        304.634,
+        21.0
+      ],
+      "bbox_max": [
+        -32.8,
+        354.634,
+        55.25
+      ],
+      "note": "Every parameter at its minimum (rear left corner). X Motor Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "X Idler Mount",
+      "volume_mm3": 8759.941,
+      "bbox_min": [
+        326.8,
+        309.0,
+        21.0
+      ],
+      "bbox_max": [
+        374.8,
+        341.0,
+        36.2
+      ],
+      "note": "Every parameter at its minimum (rear left corner). X Idler Mount: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "X Idler Cap",
+      "volume_mm3": 2816.24,
+      "bbox_min": [
+        328.8,
+        311.0,
+        34.5
+      ],
+      "bbox_max": [
+        364.8,
+        339.0,
+        37.7
+      ],
+      "note": "Every parameter at its minimum (rear left corner). X Idler Cap: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Pen Carriage",
+      "volume_mm3": 85645.208,
+      "bbox_min": [
+        -30.0,
+        255.0,
+        7.973
+      ],
+      "bbox_max": [
+        30.0,
+        372.0,
+        62.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Pen Carriage: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Pen Holder",
+      "volume_mm3": 5866.247,
+      "bbox_min": [
+        -13.0,
+        284.0,
+        23.0
+      ],
+      "bbox_max": [
+        13.0,
+        310.0,
+        73.0
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Pen Holder: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    },
+    {
+      "case": {
+        "Wd": "300 mm",
+        "pos_x": "0",
+        "pos_y": "1",
+        "pen_up": "0",
+        "belt_clear": "0.1 mm",
+        "guide_c": "0.2 mm",
+        "bearing_gap": "0.2 mm",
+        "axle_clear": "0 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm",
+        "cb_depth": "3.3 mm"
+      },
+      "body": "Lift Arm",
+      "volume_mm3": 2225.416,
+      "bbox_min": [
+        -15.5,
+        274.5,
+        14.127
+      ],
+      "bbox_max": [
+        13.353,
+        303.0,
+        27.973
+      ],
+      "note": "Every parameter at its minimum (rear left corner). Lift Arm: volume and box worked by hand (hand.py: unions of boxes, cylinders and holes; the pen clamp's radial hole and the Lift Arm's hub by one-line integrals; the Lift Arm's box from its rotated corners and rims)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 108,
+      "role": "53 rail screws at Wd 420 (17 per Y rail, 19 on the X rail), 12 carriage, 12 motor, 6 idler cap, 8 bracket, 4 Chain Anchor, 2 chain wall, 4 X Motor Mount base, 2 X Idler Mount base, 4 servo tab, 1 pen clamp"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 12,
+      "role": "Eight Y mount slot screws, four X extrusion screws through the carriages"
+    },
+    {
+      "part": "m3-slot-nut-2020",
+      "quantity": 75,
+      "role": "53 under the rails, 8 under the Y mounts, 8 for the brackets, 2 for the Chain Anchor, 4 in the X extrusion's bottom slot"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 17,
+      "role": "Four Y cap pillars, two X cap pillars, four in the Left Carriage, two in the Right Carriage, four in the servo wall, one in the pen collar"
+    },
+    {
+      "part": "608-ball-bearing",
+      "quantity": 3,
+      "role": "Y and X idlers"
+    },
+    {
+      "part": "hitec-hs-311-servo",
+      "quantity": 1,
+      "role": "Pen lift"
+    }
+  ],
+  "sources": [
+    "Axes: motorized-camera-slider (its motor mount, idler mount, cap and carriage clamp, unchanged in the Y axes; turned over for the X motor); MGN12H and MGN12 from its HIWIN listing: H 13, H1 3, W 27, B 20, C 20, L 47.6, rail 12 x 8, 25 mm pitch",
+    "NEMA 17: Adafruit 324 (https://www.adafruit.com/product/324), 42 mm square, M3 on a 31 mm square, 5 x 24 mm shaft; GT2 20 tooth pulley: Adafruit 1251 (https://www.adafruit.com/product/1251), 16 mm outer edge, 16 mm long, 5 mm bore",
+    "GT2 belt: 2 mm pitch, 6 mm wide, 1.38 mm thick (naylamp GT2 sheet, as gt2-belt-pulley-tensioner); ServoCity 6 mm GT2 belt, 5 m (https://www.servocity.com/2mm-pitch-gt2-timing-belt-6mm-width-5-meter-cut-length/)",
+    "2020 extrusion: MISUMI HFS5-2020, 5 series, 6 mm slot (https://cz.misumi-ec.com/vona2/detail/110302684010), slot and slot nut rules from extrusion-corner-bracket; M3 slot nut HNTAJ5 from hardware/INVENTORY.md",
+    "HS-311: Hitec drawing as servo-parallel-jaw-gripper (https://hitecrcd.com/search/product_home/HS-311): case 40 x 20 x 36.5 mm, tabs 2.5 mm with their underside 26.5 mm over the base, 4.5 mm holes 10.2 mm apart, 33.9 and 13.9 mm from the output axis, spline top 12 mm over the tab top",
+    "Drag chain: cable-drag-chain at cw 20, pitch 25, bend_r 50; its mounts' insert spacing (8.8 and 11.5 mm either side) and 24 mm from pivot to end face",
+    "Paper: ISO 216 A3, 420 x 297 mm",
+    "Assumed: the motor body 34 mm long with a 22 mm boss and the pulley's tooth band 11.25 mm from its hub end (as motorized-camera-slider); a 10 mm pen 140 mm long; the servo's output boss 13.6 mm across and 2 mm tall (scaled, as servo-parallel-jaw-gripper); pen_v, xmg, the corner bracket and Chain Anchor sizes and the frame's 5 mm end clearances are original",
+    "Untested: drawing accuracy, backlash, belt tension and stretch, the gantry's racking with two independent Y motors, pen pressure from the holder's weight, the servo's speed and the drag chain's sag; not printed"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

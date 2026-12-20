@@ -104,6 +104,7 @@ Anything split into printed parts that must align and join: snap fits, pegs, sea
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [A3 desktop pen plotter](a3-desktop-pen-plotter/) | Put the datum on the side whose interfaces must not move; derive every length from the drawing area and the end clearances; reuse a validated axis whole (mounts, carriage, clamp, idler) rather than redesigning it; keep anything that reaches the paper (pen, servo, cross beams) out of the drawing area's column, and check the pen and servo against the cross beams at the corners. | validated_cad |
 | [Adjustable friction hinge](adjustable-friction-hinge/) | Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop. | validated_cad |
 | [Arca quick-release plate](arca-quick-release-plate/) | Take a standard profile's published values as named constants and say which you read how; make the mating faces the same lines as the profile's and put clearance only where nothing should touch; keep the clamp independent of the plate's length; stop a sliding part with screw heads at its ends; check it slid to each stop with reference screws. | validated_cad |
 | [Bayonet twist-lock mount](bayonet-twist-lock-mount/) | Build one lug, notch and stop on the +X axis and pattern them n times about the axis; set stops at lock_ang from the lug's leading face so contact is exact; open the groove from the mounting face so it prints without supports; put the detent on a thin cantilever cut from the plate, with holes in the flange at the entry and lock angles; check by turning and lifting the adapter: locked, lifted by the clamp gap, over-turned, mid-turn and unlocked. | validated_cad |
@@ -285,6 +286,7 @@ Fans, turntables and other products built around a purchased motor: shaft hub, h
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [A3 desktop pen plotter](a3-desktop-pen-plotter/) | Put the datum on the side whose interfaces must not move; derive every length from the drawing area and the end clearances; reuse a validated axis whole (mounts, carriage, clamp, idler) rather than redesigning it; keep anything that reaches the paper (pen, servo, cross beams) out of the drawing area's column, and check the pen and servo against the cross beams at the corners. | validated_cad |
 | [Cable drag chain](cable-drag-chain/) | Nest a link's front plates inside the next link's back plates with a side gap; round both ends on the pivot so the plates clear at any angle; put a pin and a peg on the front plates and a hole and an arc slot in the back plates; set the slot's sweep from the minimum bend radius; pattern the link by an expression count and move the end mount by count times pitch; check neighbours straight, in a U-bend and curled at the stops. | validated_cad |
 | [Cam and follower mechanism](cam-follower-mechanism/) | Pose every moving part from one angle parameter: turn the camshaft bodies with solid.move about the shaft axis and build each follower at the height of its cam's support function; size the follower face from the widest contact offset (the tangent cam's flank length at the top of the lift range); check the spring between its solid height and free length at the lowest and highest follower positions. | validated_cad |
 | [Desk fan](desk-fan/) | Copy the shaft hub (bore = shaft + shaft_fit, a radial M3 set screw whose hub radius is set_len + 0.7 mm), the alignment/retention split (spigot, lap lip and ring step align; M3 screws into heat-set inserts hold), the pivot on screws through yoke arms into pads on the ring, and the base height derived from tilt_max so the tilted shroud always clears the base. | validated_cad |
@@ -329,6 +331,20 @@ Fixtures that locate a part and make contact with it: board nests, spring-probe 
 | [Self-centering bench gripper](self-centering-bench-gripper/) | Put the datum on the shared drive member and derive both moving parts from it with opposite signs; draw a gear's angle from the position it drives so every parameter case is in mesh; check backlash as the nearest distance between the gear and rack at several positions, and add a control with negative backlash to prove the check catches a clash. | validated_cad |
 
 ## All models
+
+### A3 desktop pen plotter
+
+Folder and id: `a3-desktop-pen-plotter`
+
+A two-axis pen plotter for A3 paper built from three motorized-camera-slider axes: two Y axes (2020 extrusion, MGN12 rail, NEMA 17 and GT2 pulley under a motor mount at the rear, 608 idler at the front) joined by two cross beams and four printed corner brackets, a gantry of two printed carriages carrying the X extrusion and rail with the X motor standing on a printed box and the X idler on the right carriage, a pen carriage whose HS-311 servo lifts a sliding pen holder, and a cable drag chain from the table to the gantry. 19 printed parts, M3 throughout.
+
+- **Teaches:** Making a machine parametric in one size while its interfaces stay put: the drawing width Wd sets the X extrusion, rail and belt and the cross beams, and moves the right-hand Y axis, carriage, idler and brackets as rigid copies; the left Y axis, both motor mounts, the X Motor Mount and every pen-head part are built from the left side and the pen's axis and never change. Also: building every moving or mirrored part at one reference pose, setting its print face there, then moving it by parameter expressions; a pen lift that rests the pen on the paper by its weight and lifts it by a servo-driven pin under a collar, sized by asin of the lift; and checking all four corners of travel at both ends of the width range.
+- **Use for:** motorized-product, multi-part-printed-assembly
+- **Parameters:** `Wd`, `pos_x`, `pos_y`, `pen_up`, `belt_clear`, `guide_c`, `bearing_gap`, `axle_clear`, `spl_c`, `sv_c`, `cb_depth`
+- **SolidCraft features:** solid.extrude join and cut, sketch.line closed (corner bracket L and gussets), solid.cylinder join (Lift Arm hub and pin), solid.hole simple and counterbore, in any direction, parameter expressions with asin, sin and max, body.print_face before a move, solid.move translate and rotate by parameter expressions, inspect.interference, inspect.clearance, file.save of each subassembly
+- **Related:** motorized-camera-slider, gt2-belt-pulley-tensioner, cable-drag-chain, extrusion-corner-bracket, servo-parallel-jaw-gripper, screw-and-insert-bosses, fit-test-coupon
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [a3-desktop-pen-plotter/](a3-desktop-pen-plotter/)
 
 ### Adjustable friction hinge
 

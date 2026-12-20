@@ -3,6 +3,97 @@
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
   "entries": [
     {
+      "id": "a3-desktop-pen-plotter",
+      "name": "A3 desktop pen plotter",
+      "summary": "A two-axis pen plotter for A3 paper built from three motorized-camera-slider axes: two Y axes (2020 extrusion, MGN12 rail, NEMA 17 and GT2 pulley under a motor mount at the rear, 608 idler at the front) joined by two cross beams and four printed corner brackets, a gantry of two printed carriages carrying the X extrusion and rail with the X motor standing on a printed box and the X idler on the right carriage, a pen carriage whose HS-311 servo lifts a sliding pen holder, and a cable drag chain from the table to the gantry. 19 printed parts, M3 throughout.",
+      "teaches": "Making a machine parametric in one size while its interfaces stay put: the drawing width Wd sets the X extrusion, rail and belt and the cross beams, and moves the right-hand Y axis, carriage, idler and brackets as rigid copies; the left Y axis, both motor mounts, the X Motor Mount and every pen-head part are built from the left side and the pen's axis and never change. Also: building every moving or mirrored part at one reference pose, setting its print face there, then moving it by parameter expressions; a pen lift that rests the pen on the paper by its weight and lifts it by a servo-driven pin under a collar, sized by asin of the lift; and checking all four corners of travel at both ends of the width range.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Put the datum on the side whose interfaces must not move; derive every length from the drawing area and the end clearances; reuse a validated axis whole (mounts, carriage, clamp, idler) rather than redesigning it; keep anything that reaches the paper (pen, servo, cross beams) out of the drawing area's column, and check the pen and servo against the cross beams at the corners.",
+      "related": [
+        "motorized-camera-slider",
+        "gt2-belt-pulley-tensioner",
+        "cable-drag-chain",
+        "extrusion-corner-bracket",
+        "servo-parallel-jaw-gripper",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "pen plotter",
+        "plotter",
+        "drawing machine",
+        "a3",
+        "xy gantry",
+        "cartesian",
+        "2020 extrusion",
+        "mgn12",
+        "linear rail",
+        "gt2 belt",
+        "nema 17",
+        "stepper",
+        "608 bearing",
+        "idler",
+        "belt clamp",
+        "servo",
+        "hs-311",
+        "pen lift",
+        "drag chain",
+        "cable routing",
+        "corner bracket",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Paper: A3 (420 x 297 mm) on the table between the frame; pen axis at X = 0, Y = 0 at the paper's front left corner; the table is 61.75 mm under the Y extrusions' top faces",
+        "Y and X rails: MGN12 on each extrusion's top slot, M3 x 8 into slot nuts every 25 mm",
+        "Carriages on MGN12H blocks: four M3 x 8 each in counterbores into the block's 20 x 20 mm M3 holes",
+        "Belt ends: in each carriage's clamp channel on the inner strand, folded and tied",
+        "NEMA 17s: Y motors under their plates, X motor standing on the X Motor Mount, shaft down; 22.4 mm pilot holes, four M3 into the 31 mm square",
+        "Y motor and idler mounts and Chain Anchor: on the Y extrusions' bottom slots, M3 into slot nuts; the mounts' feet stand on the table",
+        "Cross beams: four corner brackets, one M3 x 8 into a slot nut on each leg",
+        "X extrusion on the carriages: two M3 x 10 up through each carriage into slot nuts in its bottom slot",
+        "Pen: up to 10.6 mm across, held in the Pen Holder by an M3 x 8 into an insert in the collar",
+        "HS-311 servo: through the Pen Carriage's wall, four M3 x 8 through its tabs into inserts; the Lift Arm on its spline with the horn screw",
+        "Drag chain (cable-drag-chain, cw 20, bend_r 50, about 13 links): Fixed Mount on the Chain Anchor, Moving Mount on the X Motor Mount's chain wall, two M3 x 8 each into the mounts' inserts"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "sketch.line closed (corner bracket L and gussets)",
+        "solid.cylinder join (Lift Arm hub and pin)",
+        "solid.hole simple and counterbore, in any direction",
+        "parameter expressions with asin, sin and max",
+        "body.print_face before a move",
+        "solid.move translate and rotate by parameter expressions",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/a3-desktop-pen-plotter",
+      "parameters": [
+        "Wd",
+        "pos_x",
+        "pos_y",
+        "pen_up",
+        "belt_clear",
+        "guide_c",
+        "bearing_gap",
+        "axle_clear",
+        "spl_c",
+        "sv_c",
+        "cb_depth"
+      ]
+    },
+    {
       "id": "adjustable-friction-hinge",
       "name": "Adjustable friction hinge",
       "summary": "A stand-style hinge that holds any angle from 45 to 180 degrees: Leaf A's two cheeks clasp Leaf B's knuckle on a 4 mm shoulder screw, a stack of disc springs under the screw's head presses them together, and a Thumb Nut on the screw's M3 thread sets the friction.",
