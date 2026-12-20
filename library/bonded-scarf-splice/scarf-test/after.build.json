@@ -1,0 +1,790 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "k",
+    "expression": "4",
+    "comment": "Scarf slope, 1 in k: the sloped face runs k mm along X for each mm through the wall. Range 3 to 8.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "glue_gap",
+    "expression": "0.15 mm",
+    "comment": "Glue line on the sloped faces, square to them. Range 0.1 to 0.2 mm (3M DP420's data sheet tests bond lines of 0.13 to 0.20 mm).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_c",
+    "expression": "0.1 mm",
+    "comment": "Gap each side between a key and its rails. Range 0.05 to 0.15 mm; keep it at or under glue_gap so the side faces never touch."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sep",
+    "expression": "0",
+    "comment": "Section A pulled back along -X: 0 glued, 1 clear of Section B. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Wo",
+    "expression": "60 mm",
+    "comment": "Fixed constant: Shell width outside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ho",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Shell height outside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Wall thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "land",
+    "expression": "0.6 mm",
+    "comment": "Fixed constant: Blunt end left on each feather edge: one and a half 0.4 mm extrusion widths."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "La",
+    "expression": "100 mm",
+    "comment": "Fixed constant: Section A's length from the outer seam line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Lb",
+    "expression": "100 mm",
+    "comment": "Fixed constant: Section B's length from the outer seam line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kw",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Key width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kh",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Key height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kb",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Key's root inside Section A, behind its step."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kx",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Key's reach past Section A's tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rw",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Rail width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "st",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Stop block thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "S",
+    "expression": "k*(t - 2*land)",
+    "comment": "Derived: Length of the sloped face along X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "delta",
+    "expression": "glue_gap*sqrt(k*k + 1)",
+    "comment": "Derived: How far Section A is held back from flush, so the sloped faces are glue_gap apart."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xs",
+    "expression": "S - delta + kx",
+    "comment": "Derived: The stop face in Section B, where the keys' ends land."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "travel",
+    "expression": "S + kx + 10 mm",
+    "comment": "Derived: Section A's travel at sep 1."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "A Block",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-La",
+     "-Wo/2"
+    ],
+    "p1": [
+     "-delta",
+     "Wo/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "A Block",
+    "distance": "Ho",
+    "name": "A Block",
+    "body_name": "Section A"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "A Scarf Start",
+    "offset": "-delta"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Wo/2 + land",
+     "land"
+    ],
+    "p1": [
+     "Wo/2 - (land)",
+     "Ho - (land)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "A Scarf End",
+    "offset": "S - delta"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Wo/2 + t - land",
+     "t - land"
+    ],
+    "p1": [
+     "Wo/2 - (t - land)",
+     "Ho - (t - land)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "A Scarf Start"
+     },
+     {
+      "sketch": "A Scarf End"
+     }
+    ],
+    "name": "A Scarf",
+    "operation": "join",
+    "targets": [
+     "Section A"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "A Bore",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-La - 1 mm",
+     "-Wo/2 + t"
+    ],
+    "p1": [
+     "S + 1 mm",
+     "Wo/2 - t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "A Bore",
+    "distance": "Ho - 2*t",
+    "operation": "cut",
+    "targets": [
+     "Section A"
+    ],
+    "name": "A Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "A Floor Key",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-kb",
+     "-kw/2"
+    ],
+    "p1": [
+     "S - delta + kx",
+     "kw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "A Floor Key",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section A"
+    ],
+    "name": "A Floor Key"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "A Ceiling Key",
+    "offset": "Ho - t - kh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-kb",
+     "-kw/2"
+    ],
+    "p1": [
+     "S - delta + kx",
+     "kw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "A Ceiling Key",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section A"
+    ],
+    "name": "A Ceiling Key"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Section A",
+    "point": [
+     -100,
+     0,
+     2.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Block",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-Wo/2"
+    ],
+    "p1": [
+     "Lb",
+     "Wo/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Block",
+    "distance": "Ho",
+    "name": "B Block",
+    "body_name": "Section B"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "B Scarf Start",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Wo/2 + land",
+     "land"
+    ],
+    "p1": [
+     "Wo/2 - (land)",
+     "Ho - (land)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "B Scarf End",
+    "offset": "S"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Wo/2 + t - land",
+     "t - land"
+    ],
+    "p1": [
+     "Wo/2 - (t - land)",
+     "Ho - (t - land)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "B Scarf Start"
+     },
+     {
+      "sketch": "B Scarf End"
+     }
+    ],
+    "name": "B Scarf",
+    "operation": "cut",
+    "targets": [
+     "Section B"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Bore",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "S - 1 mm",
+     "-Wo/2 + t"
+    ],
+    "p1": [
+     "Lb + 1 mm",
+     "Wo/2 - t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Bore",
+    "distance": "Ho - 2*t",
+    "operation": "cut",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Floor Rail Left",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "S",
+     "kw/2 + key_c"
+    ],
+    "p1": [
+     "xs",
+     "kw/2 + key_c + rw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Floor Rail Left",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Floor Rail Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Floor Rail Right",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "S",
+     "-kw/2 - key_c - rw"
+    ],
+    "p1": [
+     "xs",
+     "-kw/2 - key_c"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Floor Rail Right",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Floor Rail Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Floor Stop",
+    "offset": "t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "xs",
+     "-kw/2 - key_c - rw"
+    ],
+    "p1": [
+     "xs + st",
+     "kw/2 + key_c + rw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Floor Stop",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Floor Stop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Ceiling Rail Left",
+    "offset": "Ho - t - kh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "S",
+     "kw/2 + key_c"
+    ],
+    "p1": [
+     "xs",
+     "kw/2 + key_c + rw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Ceiling Rail Left",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Ceiling Rail Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Ceiling Rail Right",
+    "offset": "Ho - t - kh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "S",
+     "-kw/2 - key_c - rw"
+    ],
+    "p1": [
+     "xs",
+     "-kw/2 - key_c"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Ceiling Rail Right",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Ceiling Rail Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "B Ceiling Stop",
+    "offset": "Ho - t - kh"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "xs",
+     "-kw/2 - key_c - rw"
+    ],
+    "p1": [
+     "xs + st",
+     "kw/2 + key_c + rw"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "B Ceiling Stop",
+    "distance": "kh",
+    "operation": "join",
+    "targets": [
+     "Section B"
+    ],
+    "name": "B Ceiling Stop"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Section B",
+    "point": [
+     100,
+     0,
+     2.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Section A"
+    ],
+    "translate": [
+     "-sep*travel",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Section A pulled back"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "k",
+    "expression": "6"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}

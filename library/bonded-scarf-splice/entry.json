@@ -1,0 +1,400 @@
+{
+ "id": "bonded-scarf-splice",
+ "name": "Bonded scarf splice",
+ "summary": "A long printed box shell made as two sections and glued for good at a scarf: every wall's end is cut on a 1 in 4 slope through its thickness, Section A keeping the inside and Section B the outside, with a 0.15 mm glue line on the slopes. Keys on Section A ride between rails in Section B and land on a stop, so the sections line up and hold the glue line while it cures.",
+ "teaches": "Making a permanent splice in a printed shell too long for the bed: a scarf through each wall's thickness, blunted to a land so it prints; a glue gap made by holding one section back along the axis by glue_gap * sqrt(k^2 + 1), so the glue line stays the same thickness at any slope; and registration (keys, rails and a stop) kept off the glue faces.",
+ "use_for": [
+  "multi-part-printed-assembly",
+  "electronics-enclosure",
+  "replacement-part"
+ ],
+ "take_from_it": "Slope each wall 1 in k through its thickness, keep the inside on one section and the outside on the other, stop each feather at a land; hold the sections apart along the axis by glue_gap * sqrt(k^2 + 1) with a stop, not with the glue faces; locate with keys that ride the inside faces and run between rails.",
+ "related": [
+  "split-shell-seam-with-captive-screws",
+  "fit-test-coupon"
+ ],
+ "tags": [
+  "joinery",
+  "joint",
+  "scarf",
+  "scarf joint",
+  "splice",
+  "bonded",
+  "glue",
+  "adhesive",
+  "epoxy",
+  "glue line",
+  "bond line",
+  "glue relief",
+  "registration",
+  "key",
+  "stop",
+  "long part",
+  "too big for the bed",
+  "sectioned print",
+  "fdm"
+ ],
+ "interfaces": [
+  "Section A into Section B along +X: every wall sloped 1 in 4 over 11.2 mm, 0.6 mm lands, 0.15 mm glue line square to the slopes, 0.62 mm glue channels at the outer and inner steps; two 8 x 4 mm keys between rails with 0.1 mm each side, ending on stop blocks"
+ ],
+ "process": [
+  "fdm"
+ ],
+ "native_features": [
+  "solid.loft join and cut (scarf frustum between two YZ rectangles)",
+  "solid.extrude new, cut and join",
+  "solid.move translate with an expression",
+  "body.print_face",
+  "inspect.interference",
+  "inspect.measure between two faces (glue line)"
+ ],
+ "parameters": [
+  {
+   "name": "k",
+   "default": 4,
+   "min": 3,
+   "max": 8,
+   "unit": "",
+   "purpose": "Scarf slope, 1 in k. The scarf test runs 4 to 6",
+   "source": "Proposed; a longer slope gives more glue area but a longer splice"
+  },
+  {
+   "name": "glue_gap",
+   "default": 0.15,
+   "min": 0.1,
+   "max": 0.2,
+   "unit": "mm",
+   "purpose": "Glue line on the sloped faces, square to them",
+   "source": "3M Scotch-Weld DP420 data sheet: its overlap shear tests use 0.005 to 0.008 in (0.13 to 0.20 mm) bond lines"
+  },
+  {
+   "name": "key_c",
+   "default": 0.1,
+   "min": 0.05,
+   "max": 0.15,
+   "unit": "mm",
+   "purpose": "Gap each side between a key and its rails",
+   "source": "Proposed; keep at or under glue_gap so the sloped side faces never touch; start from fit-test-coupon"
+  },
+  {
+   "name": "sep",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "purpose": "Section A pulled back along -X",
+   "source": "Assembly direction, reversed"
+  }
+ ],
+ "checks": [
+  {
+   "case": {},
+   "body": "Section A",
+   "volume_mm3": 79713.697,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    20.582,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1) (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "Section B",
+   "volume_mm3": 70419.444,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3 (hand.py)"
+  },
+  {
+   "case": {
+    "k": "6"
+   },
+   "body": "Section A",
+   "volume_mm3": 81822.772,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    25.888,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'k': 6} (hand.py)"
+  },
+  {
+   "case": {
+    "k": "6"
+   },
+   "body": "Section B",
+   "volume_mm3": 68419.5,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'k': 6} (hand.py)"
+  },
+  {
+   "case": {
+    "k": "3"
+   },
+   "body": "Section A",
+   "volume_mm3": 78656.879,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    17.926,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'k': 3} (hand.py)"
+  },
+  {
+   "case": {
+    "k": "3"
+   },
+   "body": "Section B",
+   "volume_mm3": 71419.28,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'k': 3} (hand.py)"
+  },
+  {
+   "case": {
+    "k": "8"
+   },
+   "body": "Section A",
+   "volume_mm3": 83929.468,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    31.191,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'k': 8} (hand.py)"
+  },
+  {
+   "case": {
+    "k": "8"
+   },
+   "body": "Section B",
+   "volume_mm3": 66419.413,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'k': 8} (hand.py)"
+  },
+  {
+   "case": {
+    "glue_gap": "0.1 mm"
+   },
+   "body": "Section A",
+   "volume_mm3": 79878.621,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    20.788,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'glue_gap': 0.1} (hand.py)"
+  },
+  {
+   "case": {
+    "glue_gap": "0.1 mm"
+   },
+   "body": "Section B",
+   "volume_mm3": 70429.34,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'glue_gap': 0.1} (hand.py)"
+  },
+  {
+   "case": {
+    "glue_gap": "0.2 mm"
+   },
+   "body": "Section A",
+   "volume_mm3": 79548.772,
+   "bbox_min": [
+    -100.0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    20.375,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'glue_gap': 0.2} (hand.py)"
+  },
+  {
+   "case": {
+    "glue_gap": "0.2 mm"
+   },
+   "body": "Section B",
+   "volume_mm3": 70409.549,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'glue_gap': 0.2} (hand.py)"
+  },
+  {
+   "case": {
+    "key_c": "0.15 mm"
+   },
+   "body": "Section B",
+   "volume_mm3": 70421.844,
+   "bbox_min": [
+    0,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    100,
+    30.0,
+    40
+   ],
+   "note": "60 x 40 x 100 block less the same scarf frustum from 0 to S and the bore from S on, plus four 3 x 4 rails from S to the stop face and two stop blocks (kw + 2 key_c + 2 rw) x 4 x 3; case {'key_c': 0.15} (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "1"
+   },
+   "body": "Section A",
+   "volume_mm3": 79713.697,
+   "bbox_min": [
+    -131.2,
+    -30.0,
+    0
+   ],
+   "bbox_max": [
+    -10.618,
+    30.0,
+    40
+   ],
+   "note": "block from -La to -delta, plus the scarf frustum from the outside inset by land at -delta to inset by t - land at S - delta (integral of (a0 - 2s/k)(b0 - 2s/k)), less the 52 x 32 bore over its length, plus two 8 x 4 keys from -20 to S - delta + 10; delta = glue_gap * sqrt(k^2 + 1); case {'sep': 1} (hand.py)"
+  }
+ ],
+ "hardware": [],
+ "sources": [
+  "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+  "3M Scotch-Weld Epoxy Adhesive DP420 technical data sheet (https://multimedia.3m.com/mws/media/1235389O/dp420-technical-data-sheet.pdf): overlap shear tests at 0.005 to 0.008 in bond lines, 20 minute work life at 23 C, plastics prepared by isopropyl alcohol wipe or alcohol, abrade and alcohol",
+  "Clearances: library/fit-test-coupon",
+  "Assumed: the 0.6 mm land (one and a half 0.4 mm extrusion widths); the shell's size and wall; that a two-part epoxy such as DP420 is used (any gap-filling glue whose data sheet allows a 0.1 to 0.2 mm bond line will do)",
+  "Untested: bond strength, the keys' slide and the stop on any printer; the fit log in print_record is blank until printed"
+ ],
+ "status": "validated_cad",
+ "print_tested": null,
+ "built_with": "solidcraft 0.67.1",
+ "provenance": "original",
+ "created": "2026-12-20",
+ "print_record": {
+  "printer": null,
+  "material": "PETG (proposed)",
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "orientation": {
+   "Section A": "standing on its far end, scarf and keys up, so each wall's slope prints as a steep outside chamfer and the keys stand straight",
+   "Section B": "standing on its far end, scarf up, so the slopes print as a steep inside chamfer and the rails and stops grow off the walls"
+  },
+  "fit_log": [
+   {
+    "variant": "dry fit, key_c 0.05",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "dry fit, key_c 0.1 (default)",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "dry fit, key_c 0.15",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "keys reach the stops before the slopes touch",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "glue line even all round (look at the outer seam)",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "glued joint, k 4: bent by hand to failure",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "glued joint, k 6: bent by hand to failure",
+    "result": "untested, awaiting print",
+    "notes": ""
+   }
+  ],
+  "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+ }
+}
