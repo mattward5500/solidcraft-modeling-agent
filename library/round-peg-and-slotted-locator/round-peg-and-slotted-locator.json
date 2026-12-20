@@ -1,0 +1,748 @@
+{
+  "format": "solidcraft/95",
+  "name": "round-peg-and-slotted-locator",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pitch",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Peg spacing. Range 20 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "pitch_err",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Printed error in the second peg's position, to check the slot. Range -0.5 to 0.5 mm, inside the smallest slot_ext.",
+      "model": false
+    },
+    {
+      "name": "sep",
+      "expr": "0",
+      "unit": "",
+      "comment": "Part B lifted off along +Z: 0 seated, 1 clear of the pegs. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Peg diameter. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "peg_l",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Peg length above the seam. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "loc_c",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round the first peg in its hole: a locating fit. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_c",
+      "expr": "0.15 mm",
+      "unit": "mm",
+      "comment": "Gap across the slot. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "slot_ext",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Slot length each way past the second peg's nominal place. Range 0.5 to 2 mm.",
+      "model": false
+    },
+    {
+      "name": "L",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Parts' length.",
+      "model": false
+    },
+    {
+      "name": "Wd",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Parts' width.",
+      "model": false
+    },
+    {
+      "name": "Ht",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Each part's height.",
+      "model": false
+    },
+    {
+      "name": "ch",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Lead-in chamfer at each peg's tip.",
+      "model": false
+    },
+    {
+      "name": "bot",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hole and slot depth past the peg's tip.",
+      "model": false
+    },
+    {
+      "name": "lift",
+      "expr": "peg_l + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Part B's travel at sep 1.",
+      "model": false
+    },
+    {
+      "name": "d18",
+      "expr": "peg_d + slot_c",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Part A Block",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-Ht"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-Wd/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [30.0, -10.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [30.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "Wd/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.0, 10.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Part A Block",
+      "suppressed": false,
+      "body_names": [
+        "Part A"
+      ],
+      "requested_body_names": [
+        "Part A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ht",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Round Peg",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-pitch/2",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(peg_d) / 2",
+      "height": "peg_l - ch",
+      "operation": "join"
+    },
+    {
+      "id": 4,
+      "name": "Round Peg Lead-in",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cone",
+      "base": [
+        "-pitch/2",
+        "0 mm",
+        "peg_l - ch"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(peg_d) / 2",
+      "top_radius": "(peg_d - 2*ch) / 2",
+      "height": "ch",
+      "operation": "join"
+    },
+    {
+      "id": 5,
+      "name": "Slotted Peg",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "pitch/2 + pitch_err",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(peg_d) / 2",
+      "height": "peg_l - ch",
+      "operation": "join"
+    },
+    {
+      "id": 6,
+      "name": "Slotted Peg Lead-in",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "Part A"
+      ],
+      "type": "cone",
+      "base": [
+        "pitch/2 + pitch_err",
+        "0 mm",
+        "peg_l - ch"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(peg_d) / 2",
+      "top_radius": "(peg_d - 2*ch) / 2",
+      "height": "ch",
+      "operation": "join"
+    },
+    {
+      "id": 7,
+      "name": "Part B Block",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-30.0, -10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-L/2",
+              "y": "-Wd/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [30.0, -10.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [30.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "L/2",
+              "y": "Wd/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-30.0, 10.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Part B Block",
+      "suppressed": false,
+      "body_names": [
+        "Part B"
+      ],
+      "requested_body_names": [
+        "Part B"
+      ],
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "Ht",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "Locating Hole",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F8:start"
+      ],
+      "participants": [
+        "Part B"
+      ],
+      "type": "hole",
+      "position": [-20.0, 0.0, 0.0],
+      "at": [
+        "-pitch/2",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "peg_d + loc_c",
+      "depth": "peg_l + bot",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Locating Slot",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [19.0, -3.075],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [21.0, -3.075],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [21.0, 3.075],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [19.0, 3.075],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [21.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch/2 + slot_ext"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [19.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch/2 - slot_ext"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [20.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "diameter",
+            "c": 1,
+            "value": 6.15,
+            "param": "d18"
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 7,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Locating Slot",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "peg_l + bot",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Part B"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Part B lifted",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22"
+      ],
+      "type": "move",
+      "bodies": [
+        "Part B"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "sep*lift"
+      ]
+    }
+  ],
+  "next_id": 13,
+  "next_component_color_index": 0,
+  "favorites": [
+    "pitch",
+    "pitch_err",
+    "sep"
+  ],
+  "print_faces": {
+    "Part A": {
+      "body": "Part A",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -12.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Part B": {
+      "body": "Part B",
+      "origin_feature": 8,
+      "name": "F8:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 7,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

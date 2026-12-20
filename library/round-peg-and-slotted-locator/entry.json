@@ -1,0 +1,345 @@
+{
+  "id": "round-peg-and-slotted-locator",
+  "name": "Round peg and slotted locator",
+  "summary": "Two printed parts meet at a flat seam and are located by two round pegs on one part: the other part has a round hole for the first peg, which sets its position, and a slot for the second, which stops rotation but lets that peg sit up to 1 mm either side of its nominal place, so a spacing error in the print doesn't make the pegs bind.",
+  "teaches": "Locating two printed parts exactly once: one round hole fixes X and Y, and a slot along the line between the pegs fixes only rotation. Two round holes would fix the position twice, and any printed spacing error then shows up as binding. Also: sizing the slot's length to the spacing error you expect, giving pegs a lead-in, and leaving the holes deeper than the pegs.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "replacement-part"
+  ],
+  "take_from_it": "Use one round hole and one slot, the slot's long axis on the line through both pegs, slot_ext at least the spacing error your printer makes over that distance; give pegs a lead-in chamfer and the holes 0.5 mm of depth past the tips; add retention separately.",
+  "related": [
+    "fit-test-coupon",
+    "screw-and-insert-bosses"
+  ],
+  "tags": [
+    "joinery",
+    "joint",
+    "locating pin",
+    "dowel",
+    "peg",
+    "slot",
+    "slotted hole",
+    "kinematic",
+    "over-constraint",
+    "alignment",
+    "split part",
+    "seam",
+    "registration",
+    "print bed too small",
+    "fdm"
+  ],
+  "interfaces": [
+    "Flat seam; Part A's two pegs (6 mm, 6 mm tall, 0.6 mm lead-in) into Part B's 6.15 mm round hole and a 6.15 mm slot 2 mm long between centres, both 6.5 mm deep; assembly along +Z"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.cylinder join",
+    "solid.cone join (lead-in)",
+    "solid.hole simple",
+    "sketch.slot.center_to_center",
+    "solid.extrude cut",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "pitch",
+      "default": 40.0,
+      "min": 20.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "Peg spacing.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "pitch_err",
+      "default": 0.0,
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Printed error in the second peg's place, to check the slot.",
+      "source": "Fit checked from -1 to 1 mm at the default slot_ext"
+    },
+    {
+      "name": "sep",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Part B lifted along +Z, 0 seated to 1 clear.",
+      "source": "Checked at 0, 0.25, 0.5 and 1"
+    },
+    {
+      "name": "peg_d",
+      "default": 6.0,
+      "min": 4.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Peg diameter.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "peg_l",
+      "default": 6.0,
+      "min": 4.0,
+      "max": 10.0,
+      "unit": "mm",
+      "purpose": "Peg length above the seam.",
+      "source": "Proposed default"
+    },
+    {
+      "name": "loc_c",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Diametral gap round the first peg: a locating fit.",
+      "source": "fit-test-coupon; Prusa: no universal value, test first"
+    },
+    {
+      "name": "slot_c",
+      "default": 0.15,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap across the slot.",
+      "source": "fit-test-coupon"
+    },
+    {
+      "name": "slot_ext",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "unit": "mm",
+      "purpose": "Slot length each way past the second peg's nominal place.",
+      "source": "Proposed: covers 1 mm of spacing error over 40 mm"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Part A",
+      "volume_mm3": 14732.959,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        -12.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        6.0
+      ],
+      "note": "Defaults: pegs 40 mm apart, seated. Part A: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {},
+      "body": "Part B",
+      "volume_mm3": 13933.876,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        12.0
+      ],
+      "note": "Defaults: pegs 40 mm apart, seated. Part B: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch_err": "1 mm",
+        "sep": "0.5"
+      },
+      "body": "Part A",
+      "volume_mm3": 14732.959,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        -12.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        6.0
+      ],
+      "note": "Second peg 1 mm long on its spacing, Part B half lifted. Part A: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch_err": "1 mm",
+        "sep": "0.5"
+      },
+      "body": "Part B",
+      "volume_mm3": 13933.876,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        5.5
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        17.5
+      ],
+      "note": "Second peg 1 mm long on its spacing, Part B half lifted. Part B: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch": "40 mm",
+        "pitch_err": "0.5 mm",
+        "sep": "1",
+        "peg_d": "10 mm",
+        "peg_l": "10 mm",
+        "loc_c": "0.4 mm",
+        "slot_c": "0.4 mm",
+        "slot_ext": "2 mm"
+      },
+      "body": "Part A",
+      "volume_mm3": 15959.939,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        -12.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Part A: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch": "40 mm",
+        "pitch_err": "0.5 mm",
+        "sep": "1",
+        "peg_d": "10 mm",
+        "peg_l": "10 mm",
+        "loc_c": "0.4 mm",
+        "slot_c": "0.4 mm",
+        "slot_ext": "2 mm"
+      },
+      "body": "Part B",
+      "volume_mm3": 12179.278,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        15.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        27.0
+      ],
+      "note": "Every parameter at its maximum. Part B: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch": "20 mm",
+        "pitch_err": "-0.5 mm",
+        "sep": "0",
+        "peg_d": "4 mm",
+        "peg_l": "4 mm",
+        "loc_c": "0.1 mm",
+        "slot_c": "0.1 mm",
+        "slot_ext": "0.5 mm"
+      },
+      "body": "Part A",
+      "volume_mm3": 14496.459,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        -12.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        4.0
+      ],
+      "note": "Every parameter at its minimum. Part A: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    },
+    {
+      "case": {
+        "pitch": "20 mm",
+        "pitch_err": "-0.5 mm",
+        "sep": "0",
+        "peg_d": "4 mm",
+        "peg_l": "4 mm",
+        "loc_c": "0.1 mm",
+        "slot_c": "0.1 mm",
+        "slot_ext": "0.5 mm"
+      },
+      "body": "Part B",
+      "volume_mm3": 14262.727,
+      "bbox_min": [
+        -30.0,
+        -10.0,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        10.0,
+        12.0
+      ],
+      "note": "Every parameter at its minimum. Part B: volume and box worked by hand (hand.py: boxes, peg cylinders and lead-in frustums, the round hole and the slot as a rectangle plus a circle)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Clearances: library/fit-test-coupon",
+    "Untested: the locating fit on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Part A": "on its bottom face, pegs standing up so they print round",
+      "Part B": "on its seam face, so the hole and slot print as vertical holes; use elephant foot compensation or a 0.3 mm chamfer at their mouths"
+    },
+    "fit_log": [
+      {
+        "variant": "loc_c 0.10",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "loc_c 0.15 (default)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "loc_c 0.25",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "slot with pitch_err +1 mm",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "slot with pitch_err -1 mm",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

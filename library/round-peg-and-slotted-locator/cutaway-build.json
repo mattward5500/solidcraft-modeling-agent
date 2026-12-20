@@ -1,0 +1,468 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch",
+    "expression": "40 mm",
+    "comment": "Peg spacing. Range 20 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch_err",
+    "expression": "0 mm",
+    "comment": "Printed error in the second peg's position, to check the slot. Range -0.5 to 0.5 mm, inside the smallest slot_ext.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sep",
+    "expression": "0",
+    "comment": "Part B lifted off along +Z: 0 seated, 1 clear of the pegs. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_d",
+    "expression": "6 mm",
+    "comment": "Peg diameter. Range 4 to 10 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_l",
+    "expression": "6 mm",
+    "comment": "Peg length above the seam. Range 4 to 10 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "loc_c",
+    "expression": "0.15 mm",
+    "comment": "Diametral gap round the first peg in its hole: a locating fit. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_c",
+    "expression": "0.15 mm",
+    "comment": "Gap across the slot. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_ext",
+    "expression": "1 mm",
+    "comment": "Slot length each way past the second peg's nominal place. Range 0.5 to 2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "60 mm",
+    "comment": "Fixed constant: Parts' length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Wd",
+    "expression": "20 mm",
+    "comment": "Fixed constant: Parts' width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ht",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Each part's height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ch",
+    "expression": "0.6 mm",
+    "comment": "Fixed constant: Lead-in chamfer at each peg's tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bot",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Hole and slot depth past the peg's tip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lift",
+    "expression": "peg_l + 5 mm",
+    "comment": "Derived: Part B's travel at sep 1."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part A Block",
+    "offset": "-Ht"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-Wd/2"
+    ],
+    "p1": [
+     "L/2",
+     "Wd/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part A Block",
+    "distance": "Ht",
+    "name": "Part A Block",
+    "body_name": "Part A"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-pitch/2",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "peg_d",
+    "height": "peg_l - ch",
+    "name": "Round Peg",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "-pitch/2",
+     "0 mm",
+     "peg_l - ch"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "peg_d",
+    "top_diameter": "peg_d - 2*ch",
+    "height": "ch",
+    "name": "Round Peg Lead-in",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "pitch/2 + pitch_err",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "peg_d",
+    "height": "peg_l - ch",
+    "name": "Slotted Peg",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "pitch/2 + pitch_err",
+     "0 mm",
+     "peg_l - ch"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "peg_d",
+    "top_diameter": "peg_d - 2*ch",
+    "height": "ch",
+    "name": "Slotted Peg Lead-in",
+    "operation": "join",
+    "targets": [
+     "Part A"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Part A",
+    "point": [
+     0,
+     0,
+     -12
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Part B Block",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-Wd/2"
+    ],
+    "p1": [
+     "L/2",
+     "Wd/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Part B Block",
+    "distance": "Ht",
+    "name": "Part B Block",
+    "body_name": "Part B"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-pitch/2",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "peg_d + loc_c",
+    "depth": "peg_l + bot",
+    "type": "simple",
+    "name": "Locating Hole",
+    "targets": [
+     "Part B"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Locating Slot",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     "pitch/2 - slot_ext",
+     "0 mm"
+    ],
+    "p1": [
+     "pitch/2 + slot_ext",
+     "0 mm"
+    ],
+    "width": "peg_d + slot_c"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Locating Slot",
+    "distance": "peg_l + bot",
+    "operation": "cut",
+    "targets": [
+     "Part B"
+    ],
+    "name": "Locating Slot"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Part B",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Part B"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "sep*lift"
+    ],
+    "name": "Part B lifted"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Part B"
+    ],
+    "translate": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "name": "Part out Part B"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cutaway",
+    "offset": -20
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -40,
+     -15
+    ],
+    "p1": [
+     40,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cutaway",
+    "distance": 45,
+    "operation": "cut",
+    "targets": [
+     "Part A",
+     "Part B"
+    ],
+    "name": "Cutaway"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -45,
+     0,
+     14
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": 2,
+    "height": 14,
+    "name": "Assembly Direction",
+    "body_name": "Assembly Direction"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     -45,
+     0,
+     28
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": 5,
+    "top_diameter": 0.01,
+    "height": 6,
+    "operation": "join",
+    "targets": [
+     "Assembly Direction"
+    ],
+    "name": "Assembly Direction Head"
+   }
+  }
+ ]
+}
