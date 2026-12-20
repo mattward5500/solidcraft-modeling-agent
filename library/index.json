@@ -3336,6 +3336,93 @@
       ]
     },
     {
+      "id": "modular-parts-sorting-conveyor",
+      "name": "Modular parts sorting conveyor",
+      "summary": "A small flat-belt conveyor that grows by bolt-on bed sections: a Drive Module with a NEMA 17 on 608 bearings turns a crowned roller; 2 to 6 identical 150 mm bed sections screw end to end on lugs; an Exit Module carries the tensioning idler, a servo diverter paddle that sweeps parts off the left edge into a Side Chute, and an End Chute for parts that ride to the end; an IR break-beam Sensor Gate clamps over the fences anywhere along the bed. Adding a section moves the whole exit end and lengthens the belt by 300 mm; the drive end never changes.",
+      "teaches": "Making a conveyor parametric in its length without touching the drive: one bed section patterned by n_s, an exit module that carries everything downstream and moves with it, and a belt length that follows from the roller centres. Also: tracking a flat belt with crowned rollers and a screw-adjusted idler in slots; a clamp-on sensor gate whose range keeps clear of the joints; checking a servo paddle at several points across its swing.",
+      "use_for": [
+        "motorized-product",
+        "multi-part-printed-assembly",
+        "sensor-product",
+        "test-fixture"
+      ],
+      "take_from_it": "Pattern the repeated section and move every downstream part by (n_s \u2212 built count) \u00d7 length, so one parameter grows the machine; derive belt length from roller centres and give the idler a tension travel that covers a belt's cut tolerance; keep a sweeping arm above everything it passes and check it at both ends and between.",
+      "related": [
+        "motorized-camera-slider",
+        "gt2-belt-pulley-tensioner",
+        "bearing-pillow-block",
+        "servo-parallel-jaw-gripper",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "conveyor",
+        "belt conveyor",
+        "sorting",
+        "sorter",
+        "diverter",
+        "paddle",
+        "chute",
+        "flat belt",
+        "crowned roller",
+        "belt tracking",
+        "idler",
+        "tensioner",
+        "break beam",
+        "ir sensor",
+        "sensor gate",
+        "nema 17",
+        "608",
+        "hs-311",
+        "servo",
+        "modular",
+        "pattern",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Joints: every section's upstream end has two lugs a side (24 x 4 x 16 mm) over the part before it, each with two M3 x 8 into heat-set inserts in that part's wall; the same joint at the Drive Module's downstream end and the Exit Module's upstream end",
+        "Belt: 60 mm wide, 1.5 mm thick flat belt (assumed), on 30 mm crowned rollers whose crowns sit at the bed's top face; 3 mm from each belt edge to the walls; loop length 2 x (roller centres) + pi x 31.5 mm, 1289 mm at three sections, 300 mm more per section",
+        "Drive: 8 mm shaft in two 608s in the Drive Module's side plates, roller set-screwed to it; a 5 to 8 mm flexible coupler to a NEMA 17 standing off the right plate on four M3 x 8",
+        "Idler: fixed 8 mm shaft in slots in both Exit Module walls, roller on two 608s; one M3 x 16 per side through an insert in a boss pushes the shaft downstream: 8 mm of travel, 16 mm of belt",
+        "Diverter: HS-311 hanging output down in the Servo Bracket on four M3 x 8 into inserts; the bracket screws to the right fence with two M3 x 8; the Paddle on the spline with the servo's horn screw, its blade 1.5 mm over the belt",
+        "Sensor Gate: rests on both fence tops and is held by two M3 x 8 cup-point set screws in inserts; anywhere from 22 mm past the drive joint to 22 mm short of the exit joint; break-beam housings (20 x 10 x 8 mm) in its uprights, facing across",
+        "Chutes: Side Chute on two M3 x 8 into the Exit Module's left wall; End Chute on two M3 x 16 into the walls' downstream ends"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude join and cut",
+        "solid.cone (crowned rollers)",
+        "solid.cylinder join and cut",
+        "solid.pattern.rectangular of bodies by a parameter count with body name templates",
+        "sketch.line closed on YZ and XZ planes (chutes)",
+        "solid.hole simple and counterbore, in any direction",
+        "solid.move translate by parameter expressions",
+        "solid.move rotate about an axis by a parameter angle",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/modular-parts-sorting-conveyor",
+      "parameters": [
+        "n_s",
+        "g_pos",
+        "swing",
+        "tens",
+        "brg_c",
+        "sl_c",
+        "gate_c",
+        "spl_c",
+        "sv_c"
+      ]
+    },
+    {
       "id": "motorized-camera-slider",
       "name": "Motorized camera slider",
       "summary": "A belt-driven camera slider on one 2020 extrusion: an MGN12 rail on the extrusion's top slot, a printed carriage on its MGN12H block with a belt clamp and a captive 1/4-20 nut, a NEMA 17 with a GT2 20 tooth pulley under a motor mount at one end, and a 608 bearing idler under a cap at the other. Both mounts clamp the extrusion's bottom slot with M3 screws into slot nuts and stand on their own feet.",

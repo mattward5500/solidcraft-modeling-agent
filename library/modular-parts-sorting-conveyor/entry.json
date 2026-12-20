@@ -1,0 +1,1619 @@
+{
+  "id": "modular-parts-sorting-conveyor",
+  "name": "Modular parts sorting conveyor",
+  "summary": "A small flat-belt conveyor that grows by bolt-on bed sections: a Drive Module with a NEMA 17 on 608 bearings turns a crowned roller; 2 to 6 identical 150 mm bed sections screw end to end on lugs; an Exit Module carries the tensioning idler, a servo diverter paddle that sweeps parts off the left edge into a Side Chute, and an End Chute for parts that ride to the end; an IR break-beam Sensor Gate clamps over the fences anywhere along the bed. Adding a section moves the whole exit end and lengthens the belt by 300 mm; the drive end never changes.",
+  "teaches": "Making a conveyor parametric in its length without touching the drive: one bed section patterned by n_s, an exit module that carries everything downstream and moves with it, and a belt length that follows from the roller centres. Also: tracking a flat belt with crowned rollers and a screw-adjusted idler in slots; a clamp-on sensor gate whose range keeps clear of the joints; checking a servo paddle at several points across its swing.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly",
+    "sensor-product",
+    "test-fixture"
+  ],
+  "take_from_it": "Pattern the repeated section and move every downstream part by (n_s \u2212 built count) \u00d7 length, so one parameter grows the machine; derive belt length from roller centres and give the idler a tension travel that covers a belt's cut tolerance; keep a sweeping arm above everything it passes and check it at both ends and between.",
+  "related": [
+    "motorized-camera-slider",
+    "gt2-belt-pulley-tensioner",
+    "bearing-pillow-block",
+    "servo-parallel-jaw-gripper",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "conveyor",
+    "belt conveyor",
+    "sorting",
+    "sorter",
+    "diverter",
+    "paddle",
+    "chute",
+    "flat belt",
+    "crowned roller",
+    "belt tracking",
+    "idler",
+    "tensioner",
+    "break beam",
+    "ir sensor",
+    "sensor gate",
+    "nema 17",
+    "608",
+    "hs-311",
+    "servo",
+    "modular",
+    "pattern",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Joints: every section's upstream end has two lugs a side (24 x 4 x 16 mm) over the part before it, each with two M3 x 8 into heat-set inserts in that part's wall; the same joint at the Drive Module's downstream end and the Exit Module's upstream end",
+    "Belt: 60 mm wide, 1.5 mm thick flat belt (assumed), on 30 mm crowned rollers whose crowns sit at the bed's top face; 3 mm from each belt edge to the walls; loop length 2 x (roller centres) + pi x 31.5 mm, 1289 mm at three sections, 300 mm more per section",
+    "Drive: 8 mm shaft in two 608s in the Drive Module's side plates, roller set-screwed to it; a 5 to 8 mm flexible coupler to a NEMA 17 standing off the right plate on four M3 x 8",
+    "Idler: fixed 8 mm shaft in slots in both Exit Module walls, roller on two 608s; one M3 x 16 per side through an insert in a boss pushes the shaft downstream: 8 mm of travel, 16 mm of belt",
+    "Diverter: HS-311 hanging output down in the Servo Bracket on four M3 x 8 into inserts; the bracket screws to the right fence with two M3 x 8; the Paddle on the spline with the servo's horn screw, its blade 1.5 mm over the belt",
+    "Sensor Gate: rests on both fence tops and is held by two M3 x 8 cup-point set screws in inserts; anywhere from 22 mm past the drive joint to 22 mm short of the exit joint; break-beam housings (20 x 10 x 8 mm) in its uprights, facing across",
+    "Chutes: Side Chute on two M3 x 8 into the Exit Module's left wall; End Chute on two M3 x 16 into the walls' downstream ends"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.extrude join and cut",
+    "solid.cone (crowned rollers)",
+    "solid.cylinder join and cut",
+    "solid.pattern.rectangular of bodies by a parameter count with body name templates",
+    "sketch.line closed on YZ and XZ planes (chutes)",
+    "solid.hole simple and counterbore, in any direction",
+    "solid.move translate by parameter expressions",
+    "solid.move rotate about an axis by a parameter angle",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "n_s",
+      "default": 3.0,
+      "min": 2.0,
+      "max": 6.0,
+      "unit": "",
+      "purpose": "Bed sections.",
+      "source": "Sort test runs 3 and 4"
+    },
+    {
+      "name": "g_pos",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Sensor Gate along the bed, 0 at the upstream end to 1 at the downstream end.",
+      "source": "Checked at 0, 0.25, 0.5 and 1"
+    },
+    {
+      "name": "swing",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Diverter swing, 0 parked along the right edge to 1 at 45 degrees across the belt.",
+      "source": "Checked at 0, 0.25, 0.5, 0.75 and 1"
+    },
+    {
+      "name": "tens",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Idler shaft in its slots, 0 fully upstream (slack) to 1 fully downstream (tight).",
+      "source": "Checked at 0, 0.5 and 1"
+    },
+    {
+      "name": "brg_c",
+      "default": 0.1,
+      "min": 0.0,
+      "max": 0.2,
+      "unit": "mm",
+      "purpose": "Diametral gap round each 608 in its seat.",
+      "source": "fit-test-coupon press to slip fit"
+    },
+    {
+      "name": "sl_c",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the idler shaft in its slots.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "gate_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap between the Sensor Gate's cheeks and a fence.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "spl_c",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Radial gap round the servo spline in the Paddle.",
+      "source": "As servo-parallel-jaw-gripper"
+    },
+    {
+      "name": "sv_c",
+      "default": 0.25,
+      "min": 0.15,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the servo case in the bracket.",
+      "source": "As servo-parallel-jaw-gripper"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Drive Module",
+      "volume_mm3": 63355.138,
+      "bbox_min": [
+        -51.0,
+        -41.0,
+        -40.0
+      ],
+      "bbox_max": [
+        0.0,
+        78.5,
+        10.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Drive Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Drive Roller",
+      "volume_mm3": 40351.436,
+      "bbox_min": [
+        -45.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        -15.0,
+        32.0,
+        -0.031
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Drive Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Idler Roller",
+      "volume_mm3": 34450.386,
+      "bbox_min": [
+        550.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        580.0,
+        32.0,
+        0.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Idler Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Bed Section 1",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        -12.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        150.0,
+        45.0,
+        6.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Bed Section 1: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Bed Section 2",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        138.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        300.0,
+        45.0,
+        6.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Bed Section 2: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Bed Section 3",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        288.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        450.0,
+        45.0,
+        6.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Bed Section 3: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Exit Module",
+      "volume_mm3": 115837.829,
+      "bbox_min": [
+        438.0,
+        -49.0,
+        -40.0
+      ],
+      "bbox_max": [
+        582.0,
+        49.0,
+        6.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Exit Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Side Chute",
+      "volume_mm3": 34724.366,
+      "bbox_min": [
+        464.0,
+        -121.0,
+        -39.0
+      ],
+      "bbox_max": [
+        538.0,
+        -41.0,
+        19.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Side Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "End Chute",
+      "volume_mm3": 44332.574,
+      "bbox_min": [
+        582.0,
+        -41.0,
+        -39.0
+      ],
+      "bbox_max": [
+        671.0,
+        41.0,
+        17.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. End Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Servo Bracket",
+      "volume_mm3": 10059.291,
+      "bbox_min": [
+        453.0,
+        5.6,
+        6.0
+      ],
+      "bbox_max": [
+        495.0,
+        62.4,
+        41.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Servo Bracket: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Paddle",
+      "volume_mm3": 6231.783,
+      "bbox_min": [
+        459.0,
+        18.0,
+        3.0
+      ],
+      "bbox_max": [
+        535.0,
+        30.0,
+        31.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Paddle: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {},
+      "body": "Sensor Gate",
+      "volume_mm3": 29966.471,
+      "bbox_min": [
+        215.0,
+        -48.3,
+        -1.0
+      ],
+      "bbox_max": [
+        235.0,
+        48.3,
+        46.0
+      ],
+      "note": "Defaults: three bed sections, gate in the middle, diverter parked, belt at mid tension. Sensor Gate: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Drive Module",
+      "volume_mm3": 63355.138,
+      "bbox_min": [
+        -51.0,
+        -41.0,
+        -40.0
+      ],
+      "bbox_max": [
+        0.0,
+        78.5,
+        10.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Drive Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Drive Roller",
+      "volume_mm3": 40351.436,
+      "bbox_min": [
+        -45.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        -15.0,
+        32.0,
+        -0.031
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Drive Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Idler Roller",
+      "volume_mm3": 34450.386,
+      "bbox_min": [
+        700.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        730.0,
+        32.0,
+        0.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Idler Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Bed Section 1",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        -12.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        150.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Bed Section 1: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Bed Section 2",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        138.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        300.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Bed Section 2: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Bed Section 3",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        288.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        450.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Bed Section 3: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Bed Section 4",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        438.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        600.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Bed Section 4: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Exit Module",
+      "volume_mm3": 115837.829,
+      "bbox_min": [
+        588.0,
+        -49.0,
+        -40.0
+      ],
+      "bbox_max": [
+        732.0,
+        49.0,
+        6.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Exit Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Side Chute",
+      "volume_mm3": 34724.366,
+      "bbox_min": [
+        614.0,
+        -121.0,
+        -39.0
+      ],
+      "bbox_max": [
+        688.0,
+        -41.0,
+        19.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Side Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "End Chute",
+      "volume_mm3": 44332.574,
+      "bbox_min": [
+        732.0,
+        -41.0,
+        -39.0
+      ],
+      "bbox_max": [
+        821.0,
+        41.0,
+        17.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. End Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Servo Bracket",
+      "volume_mm3": 10059.291,
+      "bbox_min": [
+        603.0,
+        5.6,
+        6.0
+      ],
+      "bbox_max": [
+        645.0,
+        62.4,
+        41.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Servo Bracket: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Paddle",
+      "volume_mm3": 6231.783,
+      "bbox_min": [
+        609.0,
+        -26.558,
+        3.0
+      ],
+      "bbox_max": [
+        665.558,
+        30.0,
+        31.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Paddle: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "swing": "1"
+      },
+      "body": "Sensor Gate",
+      "volume_mm3": 29966.471,
+      "bbox_min": [
+        151.0,
+        -48.3,
+        -1.0
+      ],
+      "bbox_max": [
+        171.0,
+        48.3,
+        46.0
+      ],
+      "note": "Sort test, after: a fourth bed section, the gate moved over the first joint, the diverter fully across. Sensor Gate: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Drive Module",
+      "volume_mm3": 63355.138,
+      "bbox_min": [
+        -51.0,
+        -41.0,
+        -40.0
+      ],
+      "bbox_max": [
+        0.0,
+        78.5,
+        10.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Drive Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Drive Roller",
+      "volume_mm3": 40351.436,
+      "bbox_min": [
+        -45.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        -15.0,
+        32.0,
+        -0.031
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Drive Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Idler Roller",
+      "volume_mm3": 34450.386,
+      "bbox_min": [
+        696.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        726.0,
+        32.0,
+        0.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Idler Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Bed Section 1",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        -12.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        150.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Bed Section 1: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Bed Section 2",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        138.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        300.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Bed Section 2: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Bed Section 3",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        288.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        450.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Bed Section 3: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Bed Section 4",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        438.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        600.0,
+        45.0,
+        6.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Bed Section 4: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Exit Module",
+      "volume_mm3": 115837.829,
+      "bbox_min": [
+        588.0,
+        -49.0,
+        -40.0
+      ],
+      "bbox_max": [
+        732.0,
+        49.0,
+        6.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Exit Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Side Chute",
+      "volume_mm3": 34724.366,
+      "bbox_min": [
+        614.0,
+        -121.0,
+        -39.0
+      ],
+      "bbox_max": [
+        688.0,
+        -41.0,
+        19.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Side Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "End Chute",
+      "volume_mm3": 44332.574,
+      "bbox_min": [
+        732.0,
+        -41.0,
+        -39.0
+      ],
+      "bbox_max": [
+        821.0,
+        41.0,
+        17.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. End Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Servo Bracket",
+      "volume_mm3": 10059.291,
+      "bbox_min": [
+        603.0,
+        5.6,
+        6.0
+      ],
+      "bbox_max": [
+        645.0,
+        62.4,
+        41.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Servo Bracket: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Paddle",
+      "volume_mm3": 6231.783,
+      "bbox_min": [
+        609.0,
+        -4.174,
+        3.0
+      ],
+      "bbox_max": [
+        680.246,
+        30.0,
+        31.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Paddle: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "4",
+        "g_pos": "0.25",
+        "tens": "0",
+        "swing": "0.5"
+      },
+      "body": "Sensor Gate",
+      "volume_mm3": 29966.471,
+      "bbox_min": [
+        151.0,
+        -48.3,
+        -1.0
+      ],
+      "bbox_max": [
+        171.0,
+        48.3,
+        46.0
+      ],
+      "note": "Sort test, after, belt slack: idler fully upstream, diverter half way. Sensor Gate: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Drive Module",
+      "volume_mm3": 63306.428,
+      "bbox_min": [
+        -51.0,
+        -41.0,
+        -40.0
+      ],
+      "bbox_max": [
+        0.0,
+        78.5,
+        10.0
+      ],
+      "note": "Every parameter at its maximum. Drive Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Drive Roller",
+      "volume_mm3": 40351.436,
+      "bbox_min": [
+        -45.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        -15.0,
+        32.0,
+        -0.031
+      ],
+      "note": "Every parameter at its maximum. Drive Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Idler Roller",
+      "volume_mm3": 34401.675,
+      "bbox_min": [
+        1004.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        1034.0,
+        32.0,
+        0.0
+      ],
+      "note": "Every parameter at its maximum. Idler Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 1",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        -12.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        150.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 1: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 2",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        138.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        300.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 2: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 3",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        288.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        450.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 3: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 4",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        438.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        600.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 4: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 5",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        588.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        750.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 5: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Bed Section 6",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        738.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        900.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Bed Section 6: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Exit Module",
+      "volume_mm3": 115676.549,
+      "bbox_min": [
+        888.0,
+        -49.0,
+        -40.0
+      ],
+      "bbox_max": [
+        1032.0,
+        49.0,
+        6.0
+      ],
+      "note": "Every parameter at its maximum. Exit Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Side Chute",
+      "volume_mm3": 34724.366,
+      "bbox_min": [
+        914.0,
+        -121.0,
+        -39.0
+      ],
+      "bbox_max": [
+        988.0,
+        -41.0,
+        19.0
+      ],
+      "note": "Every parameter at its maximum. Side Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "End Chute",
+      "volume_mm3": 44332.574,
+      "bbox_min": [
+        1032.0,
+        -41.0,
+        -39.0
+      ],
+      "bbox_max": [
+        1121.0,
+        41.0,
+        17.0
+      ],
+      "note": "Every parameter at its maximum. End Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Servo Bracket",
+      "volume_mm3": 9930.561,
+      "bbox_min": [
+        903.0,
+        5.6,
+        6.0
+      ],
+      "bbox_max": [
+        945.0,
+        62.4,
+        41.0
+      ],
+      "note": "Every parameter at its maximum. Servo Bracket: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Paddle",
+      "volume_mm3": 6229.851,
+      "bbox_min": [
+        909.0,
+        -26.558,
+        3.0
+      ],
+      "bbox_max": [
+        965.558,
+        30.0,
+        31.0
+      ],
+      "note": "Every parameter at its maximum. Paddle: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "6",
+        "g_pos": "1",
+        "swing": "1",
+        "tens": "1",
+        "brg_c": "0.2 mm",
+        "sl_c": "0.4 mm",
+        "gate_c": "0.5 mm",
+        "spl_c": "0.1 mm",
+        "sv_c": "0.4 mm"
+      },
+      "body": "Sensor Gate",
+      "volume_mm3": 30558.471,
+      "bbox_min": [
+        868.0,
+        -48.5,
+        -1.0
+      ],
+      "bbox_max": [
+        888.0,
+        48.5,
+        46.0
+      ],
+      "note": "Every parameter at its maximum. Sensor Gate: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Drive Module",
+      "volume_mm3": 63403.629,
+      "bbox_min": [
+        -51.0,
+        -41.0,
+        -40.0
+      ],
+      "bbox_max": [
+        0.0,
+        78.5,
+        10.0
+      ],
+      "note": "Every parameter at its minimum. Drive Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Drive Roller",
+      "volume_mm3": 40351.436,
+      "bbox_min": [
+        -45.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        -15.0,
+        32.0,
+        -0.031
+      ],
+      "note": "Every parameter at its minimum. Drive Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Idler Roller",
+      "volume_mm3": 34498.876,
+      "bbox_min": [
+        396.0,
+        -32.0,
+        -30.0
+      ],
+      "bbox_max": [
+        426.0,
+        32.0,
+        0.0
+      ],
+      "note": "Every parameter at its minimum. Idler Roller: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Bed Section 1",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        -12.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        150.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its minimum. Bed Section 1: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Bed Section 2",
+      "volume_mm3": 152600.007,
+      "bbox_min": [
+        138.0,
+        -45.0,
+        -40.0
+      ],
+      "bbox_max": [
+        300.0,
+        45.0,
+        6.0
+      ],
+      "note": "Every parameter at its minimum. Bed Section 2: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Exit Module",
+      "volume_mm3": 115916.549,
+      "bbox_min": [
+        288.0,
+        -49.0,
+        -40.0
+      ],
+      "bbox_max": [
+        432.0,
+        49.0,
+        6.0
+      ],
+      "note": "Every parameter at its minimum. Exit Module: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Side Chute",
+      "volume_mm3": 34724.366,
+      "bbox_min": [
+        314.0,
+        -121.0,
+        -39.0
+      ],
+      "bbox_max": [
+        388.0,
+        -41.0,
+        19.0
+      ],
+      "note": "Every parameter at its minimum. Side Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "End Chute",
+      "volume_mm3": 44332.574,
+      "bbox_min": [
+        432.0,
+        -41.0,
+        -39.0
+      ],
+      "bbox_max": [
+        521.0,
+        41.0,
+        17.0
+      ],
+      "note": "Every parameter at its minimum. End Chute: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Servo Bracket",
+      "volume_mm3": 10144.411,
+      "bbox_min": [
+        303.0,
+        5.6,
+        6.0
+      ],
+      "bbox_max": [
+        345.0,
+        62.4,
+        41.0
+      ],
+      "note": "Every parameter at its minimum. Servo Bracket: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Paddle",
+      "volume_mm3": 6233.684,
+      "bbox_min": [
+        309.0,
+        18.0,
+        3.0
+      ],
+      "bbox_max": [
+        385.0,
+        30.0,
+        31.0
+      ],
+      "note": "Every parameter at its minimum. Paddle: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    },
+    {
+      "case": {
+        "n_s": "2",
+        "g_pos": "0",
+        "swing": "0",
+        "tens": "0",
+        "brg_c": "0 mm",
+        "sl_c": "0.1 mm",
+        "gate_c": "0.2 mm",
+        "spl_c": "0 mm",
+        "sv_c": "0.15 mm"
+      },
+      "body": "Sensor Gate",
+      "volume_mm3": 29670.471,
+      "bbox_min": [
+        12.0,
+        -48.2,
+        -1.0
+      ],
+      "bbox_max": [
+        32.0,
+        48.2,
+        46.0
+      ],
+      "note": "Every parameter at its minimum. Sensor Gate: volume and box worked by hand (hand.py: boxes, frustums, polygon areas and holes; the Drive Roller's set-screw hole through the crown into the bore by Gauss-Legendre quadrature; the Paddle's box from its rotated corners and hub)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "608-ball-bearing",
+      "quantity": 4,
+      "role": "Two carry the drive shaft in the side plates, two carry the Idler Roller on its shaft"
+    },
+    {
+      "part": "8mm-linear-shaft",
+      "quantity": 2,
+      "role": "Drive shaft cut to 96 mm, idler shaft cut to 92 mm"
+    },
+    {
+      "part": "5-8-flex-coupler",
+      "quantity": 1,
+      "role": "NEMA 17 to the drive shaft"
+    },
+    {
+      "part": "hitec-hs-311-servo",
+      "quantity": 1,
+      "role": "Swings the diverter Paddle"
+    },
+    {
+      "part": "adafruit-2167-ir-break-beam",
+      "quantity": 1,
+      "role": "Emitter and receiver pair in the Sensor Gate"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 28,
+      "role": "16 joint lugs (at 3 sections), 4 motor, 4 servo tabs, 2 bracket foot, 2 Side Chute"
+    },
+    {
+      "part": "m3x16-socket-head-screw",
+      "quantity": 4,
+      "role": "2 idler tension screws, 2 End Chute"
+    },
+    {
+      "part": "m3x8-cup-point-set-screw",
+      "quantity": 3,
+      "role": "Drive Roller on its shaft, 2 Sensor Gate clamps"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 31,
+      "role": "16 joint (4 drive, 4 per section at 3 sections), 2 tension, 2 End Chute, 2 Side Chute, 2 bracket foot, 4 servo tab, 1 Drive Roller, 2 Sensor Gate"
+    }
+  ],
+  "sources": [
+    "608 bearing (22 x 8 x 7 mm), 8 mm shaft, 5 to 8 mm coupler (Adafruit 1176, https://www.adafruit.com/product/1176: 18 mm across, 25 mm long), M3 screws, set screws and inserts from hardware/INVENTORY.md",
+    "NEMA 17: Adafruit 324 (https://www.adafruit.com/product/324): 42 mm square, M3 holes on a 31 mm square, 5 mm shaft 24 mm long; the 22 mm boss and 34 mm body length assumed, as motorized-camera-slider; bought, reference only",
+    "HS-311: Hitec drawing (https://hitecrcd.com/search/product_home/HS-311): case 40 x 20 x 36.5 mm, tabs 2.5 mm with their underside 26.5 mm over the base, holes 10.2 mm across and 33.9 / 13.9 mm from the output axis, 24 tooth 6 mm spline 12 mm over the tab top; output boss 13.6 x 2 mm and the M3 horn screw as servo-parallel-jaw-gripper",
+    "IR break beam: Adafruit 2167 (https://www.adafruit.com/product/2167): housings 20 x 10 x 8 mm, about 25 cm sensing distance, 3.3 to 5.5 V, open collector output",
+    "Assumed: the belt (60 mm wide, 1.5 mm thick flat PVC, joined to length), the 0.5 mm roller crown, the 45 degree swing, and every printed part's size are original; bought, reference only",
+    "Untested: the belt's tracking on the real crown, the drive roller's grip on the belt (no lagging), the bed's friction under the belt, sorting speed and the paddle's timing against the gate, the servo's force on heavy parts, jack-screw creep under belt tension, the chutes' slopes; not printed"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
