@@ -1,0 +1,562 @@
+{
+  "id": "lead-screw-z-axis",
+  "name": "Lead screw Z axis",
+  "summary": "A vertical lead screw axis: a NEMA 17 under the Bottom Mount turns a TR8x8 lead screw through a 5 to 8 mm flexible coupler, the screw's top runs in a 608 in the Top Block, and a Carriage on four LM8UU bearings rides two 8 mm rods, driven by a small Delrin anti-backlash nut hung under its bridge.",
+  "teaches": "Making a linear axis parametric in its travel: the rods, the screw and the Top Block's height all follow travel, while the rod spacing, the nut's place on the carriage and the motor interface stay fixed; the carriage's end stops sit a set clearance short of each block, and pos (0 to 1) puts it anywhere between them for clash checks at both ends.",
+  "use_for": [
+    "motorized-product",
+    "multi-part-printed-assembly",
+    "test-fixture"
+  ],
+  "take_from_it": "Derive every travel-dependent length (rods, screw, top block) from one travel parameter and keep the interfaces fixed; hang the nut under a bridge so its screws are reachable from the top; carry two linear bearings per rod in a housing deep enough for inserts in front; check both end stops with reference bodies for every bought part.",
+  "related": [
+    "nema17-planetary-gearbox",
+    "motorized-camera-slider",
+    "bearing-pillow-block",
+    "worm-drive-turntable",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "lead screw",
+    "z axis",
+    "linear axis",
+    "tr8x8",
+    "t8",
+    "anti-backlash nut",
+    "lm8uu",
+    "linear bearing",
+    "8 mm rod",
+    "nema 17",
+    "stepper",
+    "coupler",
+    "608 bearing",
+    "3d printer",
+    "cnc",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Motor: NEMA 17 under the Bottom Mount's 6 mm plate, pilot in a 22.4 mm hole, four M3 x 10 on a 31 mm square",
+    "Coupler: 5 to 8 mm flexible coupler (Adafruit 1176) between the motor shaft and the screw, the joint at its middle, 24 mm above the motor face",
+    "Lead screw: TR8x8 (8 mm per turn), travel + 76 mm long, its top in a 608 seated in the Top Block (as bearing-pillow-block)",
+    "Rods: two 8 mm rods 60 mm apart, travel + 78 mm long, pressed 12 mm into the Bottom Mount's towers and the Top Block",
+    "Carriage: four LM8UU (two per rod) in 15.05 mm bores; the nut's 22 mm flange under its bridge on two M3 x 8 into the flange's threads; four M3 inserts in its front face for the payload",
+    "Mounting: four counterbored M3 holes in the Bottom Mount's plate; two M3 inserts in the Top Block's front face"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "parameter expressions (lengths and heights from travel and pos)",
+    "solid.extrude join",
+    "solid.hole simple and counterbore (bores, sockets, 608 seat)",
+    "solid.move translate by a parameter expression (carriage at pos, top block at travel)",
+    "body.print_face before a move",
+    "solid.cylinder join and cut (reference parts in the fit check)",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "travel",
+      "default": 150.0,
+      "min": 100.0,
+      "max": 300.0,
+      "unit": "mm",
+      "purpose": "Carriage travel between its end stops.",
+      "source": "Travel test runs 100, 150 and 300 mm"
+    },
+    {
+      "name": "pos",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Carriage position: 0 at the lower end stop, 1 at the upper.",
+      "source": "Both end stops checked for clashes"
+    },
+    {
+      "name": "lm_c",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.15,
+      "unit": "mm",
+      "purpose": "Diametral gap round each LM8UU in its bore, for glue.",
+      "source": "fit-test-coupon: 0 is a press, 0.05 to 0.15 a glued slip fit"
+    },
+    {
+      "name": "rod_c",
+      "default": 0.0,
+      "min": -0.05,
+      "max": 0.1,
+      "unit": "mm",
+      "purpose": "Diametral gap round each rod in its sockets (0 is a press fit).",
+      "source": "fit-test-coupon press fit; set from a printed coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Bottom Mount",
+      "volume_mm3": 37732.607,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Defaults (150 mm travel, carriage half way). Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {},
+      "body": "Carriage",
+      "volume_mm3": 59759.858,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        117.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        167.0
+      ],
+      "note": "Defaults (150 mm travel, carriage half way). Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {},
+      "body": "Top Block",
+      "volume_mm3": 36119.534,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        244.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        260.0
+      ],
+      "note": "Defaults (150 mm travel, carriage half way). Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37732.607,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its lower stop. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59759.858,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        42.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        92.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its lower stop. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36119.534,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        194.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        210.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its lower stop. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "1"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37732.607,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its upper stop. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "1"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59759.858,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        142.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        192.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its upper stop. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "1"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36119.534,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        194.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        210.0
+      ],
+      "note": "Travel test: 100 mm, carriage at its upper stop. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "0"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37732.607,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its lower stop. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "0"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59759.858,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        42.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        92.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its lower stop. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "0"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36119.534,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        394.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        410.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its lower stop. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37732.607,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its upper stop. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59759.858,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        342.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        392.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its upper stop. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36119.534,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        394.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        410.0
+      ],
+      "note": "Travel test: 300 mm, carriage at its upper stop. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1",
+        "lm_c": "0.15 mm",
+        "rod_c": "0.1 mm"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37702.259,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Every parameter at its maximum. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1",
+        "lm_c": "0.15 mm",
+        "rod_c": "0.1 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59522.668,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        342.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        392.0
+      ],
+      "note": "Every parameter at its maximum. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "300 mm",
+        "pos": "1",
+        "lm_c": "0.15 mm",
+        "rod_c": "0.1 mm"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36089.186,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        394.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        410.0
+      ],
+      "note": "Every parameter at its maximum. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0",
+        "lm_c": "0 mm",
+        "rod_c": "-0.05 mm"
+      },
+      "body": "Bottom Mount",
+      "volume_mm3": 37747.639,
+      "bbox_min": [
+        -41.0,
+        -25.0,
+        0.0
+      ],
+      "bbox_max": [
+        41.0,
+        25.0,
+        40.0
+      ],
+      "note": "Every parameter at its minimum. Bottom Mount: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0",
+        "lm_c": "0 mm",
+        "rod_c": "-0.05 mm"
+      },
+      "body": "Carriage",
+      "volume_mm3": 59877.864,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        42.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        92.0
+      ],
+      "note": "Every parameter at its minimum. Carriage: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    },
+    {
+      "case": {
+        "travel": "100 mm",
+        "pos": "0",
+        "lm_c": "0 mm",
+        "rod_c": "-0.05 mm"
+      },
+      "body": "Top Block",
+      "volume_mm3": 36134.567,
+      "bbox_min": [
+        -41.0,
+        -16.0,
+        194.0
+      ],
+      "bbox_max": [
+        41.0,
+        16.0,
+        210.0
+      ],
+      "note": "Every parameter at its minimum. Top Block: volume and box worked by hand (hand.py: its blocks less its bores, sockets, seat and holes; its height from travel and pos)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "t8x8-lead-screw-delrin-nut",
+      "quantity": 1,
+      "role": "Lead screw (travel + 76 mm) and its anti-backlash nut (new in the inventory)"
+    },
+    {
+      "part": "lm8uu-linear-bearing",
+      "quantity": 4,
+      "role": "Two per rod in the Carriage (new in the inventory)"
+    },
+    {
+      "part": "8mm-linear-shaft",
+      "quantity": 2,
+      "role": "Guide rods, travel + 78 mm (new in the inventory)"
+    },
+    {
+      "part": "5-8-flex-coupler",
+      "quantity": 1,
+      "role": "Motor shaft to lead screw (new in the inventory)"
+    },
+    {
+      "part": "608-ball-bearing",
+      "quantity": 1,
+      "role": "Lead screw's top, in the Top Block"
+    },
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 4,
+      "role": "Motor to the Bottom Mount"
+    },
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 2,
+      "role": "Nut flange under the Carriage's bridge"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 6,
+      "role": "Four in the Carriage's front (payload), two in the Top Block's front (mounting)"
+    }
+  ],
+  "sources": [
+    "Lead screw and nut: ZYLtech HW-SC-T8x8-Small-DELRIN-cut-P (https://www.zyltech.com/8mm-t8x8-lead-screw-trapezoidal-acme-w-small-delrin-anti-backlash-nut-kit-custom-length-up-to-1000mm): T8x8 four start, 2 mm pitch, 8 mm lead, 304 stainless; small Delrin anti-backlash nut 22 mm across with M3 threaded holes 16 mm apart, 4 to 8 N preload",
+    "LM8UU: Adafruit 1181 (https://www.adafruit.com/product/1181): 24 mm long x 15 mm outer x 8 mm inner diameter",
+    "Rods: PBC Linear NIM08-0300-SL (https://pbclinear.com/products/NIM08-0300-SL): 8 mm 1060 carbon steel, length +/- 0.8 mm, custom lengths",
+    "Coupler: Adafruit 1176 (https://www.adafruit.com/product/1176): 25 mm x 18 mm diameter, 5 and 8 mm bores",
+    "NEMA 17: Adafruit 324 (https://www.adafruit.com/product/324): 42 mm square, M3 holes on a 31 mm square, 5 mm x 24 mm shaft; 22 mm pilot from the Applied Motion HT17-275 drawing (https://www.mouser.com/datasheet/3/229/1/HT17_275_RevJ.PDF)",
+    "608 and M3 hardware from hardware/INVENTORY.md; the 608 seat as bearing-pillow-block; fits from fit-test-coupon",
+    "Assumed: the nut's flange 4 mm thick and its body, spring and rear nut inside a 14 x 28 mm envelope (ZYLtech gives only the flange's diameter and holes); the lead screw's plain 8 mm top running in the 608's bore; a 48 mm motor body as the clearance envelope",
+    "Untested: backlash (the anti-backlash nut's preload is the maker's figure, not measured), wobble (screw straightness, coupler alignment), the carriage's stiffness, speed and load"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

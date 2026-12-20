@@ -1,0 +1,517 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "travel",
+    "expression": "150 mm",
+    "comment": "Carriage travel between its end stops. Range 100 to 300 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pos",
+    "expression": "0.5",
+    "comment": "Carriage position: 0 at the lower end stop, 1 at the upper. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lm_c",
+    "expression": "0.05 mm",
+    "comment": "Diametral gap round each LM8UU in its bore, for glue. Range 0 to 0.15 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_c",
+    "expression": "0 mm",
+    "comment": "Diametral gap round each rod in its sockets (0 is a press fit, fit-test-coupon). Range -0.05 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rx",
+    "expression": "30 mm",
+    "comment": "Fixed constant: Rods' distance either side of the screw (fixed: the rod spacing is 60 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Rod: PBC Linear NIM08, 8 mm hardened carbon steel."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lm_d",
+    "expression": "15 mm",
+    "comment": "Fixed constant: LM8UU outer diameter (Adafruit 1181: 24 x 15 x 8 mm)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lm_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: LM8UU length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ms",
+    "expression": "42.3 mm",
+    "comment": "Fixed constant: NEMA 17 body (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mh",
+    "expression": "31 mm",
+    "comment": "Fixed constant: NEMA 17 screw square (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pil_d",
+    "expression": "22.4 mm",
+    "comment": "Fixed constant: Hole for the 22 mm pilot (HT17-275), 0.2 mm each side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_d",
+    "expression": "18 mm",
+    "comment": "Fixed constant: Coupler: Adafruit 1176, 18 mm across, 25 mm long, 5 and 8 mm bores."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_l",
+    "expression": "25 mm",
+    "comment": "Fixed constant: Coupler length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh_l",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Motor shaft length from its face (Adafruit 324)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nf_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Anti-backlash nut flange: ZYLtech small Delrin, 22 mm across, M3 threaded holes 16 mm apart."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nf_p",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Nut's hole spacing."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nf_t",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Nut flange thickness (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nb_d",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Nut body, spring and rear nut envelope diameter (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nb_l",
+    "expression": "28 mm",
+    "comment": "Fixed constant: Their length under the flange (assumed)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tpl",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Bottom Mount plate."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "twr",
+    "expression": "40 mm",
+    "comment": "Fixed constant: Rod towers' top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sock",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Rod socket depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hcar",
+    "expression": "50 mm",
+    "comment": "Fixed constant: Carriage height: two LM8UU per rod, 48 mm, and 1 mm each end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tbr",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Carriage bridge thickness, under which the nut hangs."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cy",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Carriage and Top Block half depth (Y): the payload inserts in the front face stop 2 mm short of the bearing bores."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hw",
+    "expression": "41 mm",
+    "comment": "Fixed constant: Carriage and Top Block half width (X)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "htop",
+    "expression": "16 mm",
+    "comment": "Fixed constant: Top Block height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gap_e",
+    "expression": "2 mm",
+    "comment": "Fixed constant: Clearance at each end stop."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_od",
+    "expression": "22 mm",
+    "comment": "Fixed constant: 608 (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_w",
+    "expression": "7 mm",
+    "comment": "Fixed constant: 608 width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "brg_clear",
+    "expression": "0.1 mm",
+    "comment": "Fixed constant: 608 seat: as bearing-pillow-block."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_lo",
+    "expression": "twr + gap_e",
+    "comment": "Derived: Carriage's lowest underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_car",
+    "expression": "z_lo + pos*travel",
+    "comment": "Derived: Carriage's underside now."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_tb",
+    "expression": "z_lo + hcar + travel + gap_e",
+    "comment": "Derived: Top Block's underside."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_z",
+    "expression": "sh_l - cp_l/2",
+    "comment": "Derived: Coupler's bottom: the joint between shaft and screw at its middle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc_z",
+    "expression": "sh_l + 1 mm",
+    "comment": "Derived: Lead screw's bottom end, 1 mm over the motor shaft."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_len",
+    "expression": "z_tb + sock - (twr - sock)",
+    "comment": "Derived: Rod length: socket to socket."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_len",
+    "expression": "z_tb + brg_w - sc_z",
+    "comment": "Derived: Lead screw length: coupler to the top of the 608."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Top Block"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-hw",
+     "-cy"
+    ],
+    "p1": [
+     "hw",
+     "cy"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Top Block",
+    "distance": "htop",
+    "name": "Top Block",
+    "body_name": "Top Block"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-1*rx",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "rod_d + rod_c",
+    "depth": "sock",
+    "type": "simple",
+    "name": "Top Rod Socket 1",
+    "targets": [
+     "Top Block"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "1*rx",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "rod_d + rod_c",
+    "depth": "sock",
+    "type": "simple",
+    "name": "Top Rod Socket 2",
+    "targets": [
+     "Top Block"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "16 mm",
+    "depth": "htop",
+    "type": "counterbore",
+    "name": "Top Bearing Seat",
+    "targets": [
+     "Top Block"
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "cb_diameter": "brg_od + brg_clear",
+    "cb_depth": "brg_w"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-1*(rx + 5 mm)",
+     "-cy",
+     "htop/2"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Top Mounting Insert 1",
+    "targets": [
+     "Top Block"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "1*(rx + 5 mm)",
+     "-cy",
+     "htop/2"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Top Mounting Insert 2",
+    "targets": [
+     "Top Block"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Top Block",
+    "point": [
+     20,
+     0,
+     16
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top Block"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "z_tb"
+    ],
+    "name": "Top Block to its place"
+   }
+  },
+  {
+   "command": "inspect.interference",
+   "params": {}
+  }
+ ]
+}
