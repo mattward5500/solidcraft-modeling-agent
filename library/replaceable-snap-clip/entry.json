@@ -1,0 +1,477 @@
+{
+  "id": "replaceable-snap-clip",
+  "name": "Replaceable snap clip",
+  "summary": "Two printed shell walls joined at a seam by a separate printed clip that straddles a rib split across the seam, snaps into a notch in each half, and comes off when a small screwdriver is pushed through a slot in each wall; the clip is the part that wears and gets replaced.",
+  "teaches": "Making the snap fit a separate, sacrificial part: the clip's legs do all the bending, its bridge rests on the rib as the stop, square hooks under the notch ceilings keep it on, the rib halves pressing on its legs keep the seam shut, and a tool slot through each wall opens under a hook's ramp so a flat blade pushed in from outside bends the leg out; leg strain is a derived parameter.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "storage-box",
+    "replacement-part"
+  ],
+  "take_from_it": "Copy the clip as one closed YZ profile with expression points (bridge, legs, hooks), the notch sized hook_d + fit_c deep and n_h = hook top + snap_g high, the bridge resting on the rib as the stop, and a tool slot through the wall spanning exactly from the leg's inner face to the notch's end so a blade meets the hook's ramp; keep insert_strain_pct in view and make rib_h tall enough for it.",
+  "related": [
+    "snap-fit-latch",
+    "fit-test-coupon",
+    "screw-and-insert-bosses",
+    "clevis-with-captive-printed-pin"
+  ],
+  "tags": [
+    "snap fit",
+    "clip",
+    "sacrificial clip",
+    "replaceable",
+    "tool release",
+    "release slot",
+    "cantilever",
+    "hook",
+    "seam",
+    "split shell",
+    "joinery",
+    "print bed too small",
+    "print orientation"
+  ],
+  "interfaces": [
+    "printed clip over a rib split across a seam",
+    "hooks in notches at the rib's foot",
+    "tool slot through the wall under each hook"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed polyline with expression points",
+    "solid.extrude symmetric",
+    "solid.extrude cut (notch, tool slot)",
+    "solid.move translate",
+    "derived check parameters",
+    "body.print_face on a side face",
+    "inspect.interference"
+  ],
+  "parameters": [
+    {
+      "name": "rib_h",
+      "default": 16,
+      "min": 12,
+      "max": 24,
+      "unit": "mm",
+      "purpose": "Rib height; sets the legs' free length and so their strain",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "rib_t",
+      "default": 4,
+      "min": 3,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "Each shell's half of the rib",
+      "source": "Proposed default"
+    },
+    {
+      "name": "leg_t",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Clip leg thickness in the bending direction",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "clip_w",
+      "default": 6,
+      "min": 4,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Clip width along the seam; the notches follow",
+      "source": "Proposed default"
+    },
+    {
+      "name": "hook_d",
+      "default": 0.8,
+      "min": 0.5,
+      "max": 1.2,
+      "unit": "mm",
+      "purpose": "Hook reach into the notch, which is also how far a leg bends",
+      "source": "Proposed default; check insert_strain_pct"
+    },
+    {
+      "name": "lead_a",
+      "default": 30,
+      "min": 20,
+      "max": 45,
+      "unit": "deg",
+      "purpose": "Hook lead-in ramp angle",
+      "source": "As snap-fit-latch"
+    },
+    {
+      "name": "fit_c",
+      "default": 0.3,
+      "min": 0.15,
+      "max": 0.45,
+      "unit": "mm",
+      "purpose": "Gap round the clip in the rib and notches, per side",
+      "source": "Prusa's starting gap for moving parts (0.3 mm); set from the fit-test plate on the user's printer"
+    },
+    {
+      "name": "snap_g",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Play between a hook's top and its notch's ceiling",
+      "source": "Proposed default, as snap-fit-latch"
+    },
+    {
+      "name": "bridge_t",
+      "default": 2.5,
+      "min": 1.5,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Clip bridge thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall_t",
+      "default": 3,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Shell wall thickness",
+      "source": "Proposed default"
+    },
+    {
+      "name": "tool_w",
+      "default": 2.5,
+      "min": 2,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Tool slot width along the seam",
+      "source": "Sized for a small flat screwdriver; proposed default"
+    },
+    {
+      "name": "clip_up",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "purpose": "Clip lifted along +Z, 0 home, 1 clear",
+      "source": "Pose for the assembly check"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Shell A",
+      "volume_mm3": 3022.6298,
+      "bbox_min": [
+        -15.0,
+        -25,
+        -3
+      ],
+      "bbox_max": [
+        15.0,
+        0,
+        16
+      ],
+      "note": "Defaults. Shell A: worked by hand (hand.py): wall sw x pl x wall_t + rib half rib_x x rib_t x rib_h, less the notch n_w x n_d x n_h and the tool slot tool_w x (y_li - rib_t + n_d) x wall_t."
+    },
+    {
+      "case": {},
+      "body": "Shell B",
+      "volume_mm3": 3022.6298,
+      "bbox_min": [
+        -15.0,
+        0,
+        -3
+      ],
+      "bbox_max": [
+        15.0,
+        25,
+        16
+      ],
+      "note": "Defaults. Shell B: worked by hand (hand.py): mirror image of Shell A."
+    },
+    {
+      "case": {},
+      "body": "Clip",
+      "volume_mm3": 491.8547,
+      "bbox_min": [
+        -3.0,
+        -5.9,
+        0.6
+      ],
+      "bbox_max": [
+        3.0,
+        5.9,
+        18.5
+      ],
+      "note": "Defaults. Clip: worked by hand (hand.py): clip_w x section: bridge 2 y_lo x bridge_t, two legs leg_t x (rib_h - leg_g), two hooks hp x land + hp x rl / 2."
+    },
+    {
+      "case": {
+        "rib_h": "22 mm"
+      },
+      "body": "Shell A",
+      "volume_mm3": 3325.0298,
+      "bbox_min": [
+        -15.0,
+        -25,
+        -3
+      ],
+      "bbox_max": [
+        15.0,
+        0,
+        22.0
+      ],
+      "note": "Rib test: rib_h 22; rib and legs 6 mm taller, notch, hooks and tool slot unchanged. Shell A: worked by hand (hand.py): wall sw x pl x wall_t + rib half rib_x x rib_t x rib_h, less the notch n_w x n_d x n_h and the tool slot tool_w x (y_li - rib_t + n_d) x wall_t."
+    },
+    {
+      "case": {
+        "rib_h": "22 mm"
+      },
+      "body": "Shell B",
+      "volume_mm3": 3325.0298,
+      "bbox_min": [
+        -15.0,
+        0,
+        -3
+      ],
+      "bbox_max": [
+        15.0,
+        25,
+        22.0
+      ],
+      "note": "Rib test: rib_h 22; rib and legs 6 mm taller, notch, hooks and tool slot unchanged. Shell B: worked by hand (hand.py): mirror image of Shell A."
+    },
+    {
+      "case": {
+        "rib_h": "22 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 607.0547,
+      "bbox_min": [
+        -3.0,
+        -5.9,
+        0.6
+      ],
+      "bbox_max": [
+        3.0,
+        5.9,
+        24.5
+      ],
+      "note": "Rib test: rib_h 22; rib and legs 6 mm taller, notch, hooks and tool slot unchanged. Clip: worked by hand (hand.py): clip_w x section: bridge 2 y_lo x bridge_t, two legs leg_t x (rib_h - leg_g), two hooks hp x land + hp x rl / 2."
+    },
+    {
+      "case": {
+        "rib_h": "12 mm",
+        "rib_t": "8 mm",
+        "leg_t": "2.4 mm",
+        "clip_w": "10 mm",
+        "hook_d": "1.2 mm",
+        "lead_a": "45 deg",
+        "fit_c": "0.45 mm",
+        "snap_g": "0.4 mm",
+        "bridge_t": "4 mm",
+        "wall_t": "4 mm",
+        "tool_w": "4 mm"
+      },
+      "body": "Shell A",
+      "volume_mm3": 4532.1472,
+      "bbox_min": [
+        -15.0,
+        -25,
+        -4.0
+      ],
+      "bbox_max": [
+        15.0,
+        0,
+        12.0
+      ],
+      "note": "Every size at its largest, rib_h at its smallest (12). Shell A: worked by hand (hand.py): wall sw x pl x wall_t + rib half rib_x x rib_t x rib_h, less the notch n_w x n_d x n_h and the tool slot tool_w x (y_li - rib_t + n_d) x wall_t."
+    },
+    {
+      "case": {
+        "rib_h": "12 mm",
+        "rib_t": "8 mm",
+        "leg_t": "2.4 mm",
+        "clip_w": "10 mm",
+        "hook_d": "1.2 mm",
+        "lead_a": "45 deg",
+        "fit_c": "0.45 mm",
+        "snap_g": "0.4 mm",
+        "bridge_t": "4 mm",
+        "wall_t": "4 mm",
+        "tool_w": "4 mm"
+      },
+      "body": "Shell B",
+      "volume_mm3": 4532.1472,
+      "bbox_min": [
+        -15.0,
+        0,
+        -4.0
+      ],
+      "bbox_max": [
+        15.0,
+        25,
+        12.0
+      ],
+      "note": "Every size at its largest, rib_h at its smallest (12). Shell B: worked by hand (hand.py): mirror image of Shell A."
+    },
+    {
+      "case": {
+        "rib_h": "12 mm",
+        "rib_t": "8 mm",
+        "leg_t": "2.4 mm",
+        "clip_w": "10 mm",
+        "hook_d": "1.2 mm",
+        "lead_a": "45 deg",
+        "fit_c": "0.45 mm",
+        "snap_g": "0.4 mm",
+        "bridge_t": "4 mm",
+        "wall_t": "4 mm",
+        "tool_w": "4 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 1458.925,
+      "bbox_min": [
+        -5.0,
+        -10.85,
+        0.6
+      ],
+      "bbox_max": [
+        5.0,
+        10.85,
+        16.0
+      ],
+      "note": "Every size at its largest, rib_h at its smallest (12). Clip: worked by hand (hand.py): clip_w x section: bridge 2 y_lo x bridge_t, two legs leg_t x (rib_h - leg_g), two hooks hp x land + hp x rl / 2."
+    },
+    {
+      "case": {
+        "rib_t": "3 mm",
+        "leg_t": "1.2 mm",
+        "clip_w": "4 mm",
+        "hook_d": "0.5 mm",
+        "lead_a": "20 deg",
+        "fit_c": "0.15 mm",
+        "snap_g": "0.1 mm",
+        "bridge_t": "1.5 mm",
+        "wall_t": "2 mm",
+        "tool_w": "2 mm"
+      },
+      "body": "Shell A",
+      "volume_mm3": 1982.8545,
+      "bbox_min": [
+        -15.0,
+        -25,
+        -2.0
+      ],
+      "bbox_max": [
+        15.0,
+        0,
+        16
+      ],
+      "note": "Every size at its smallest, rib_h 16. Shell A: worked by hand (hand.py): wall sw x pl x wall_t + rib half rib_x x rib_t x rib_h, less the notch n_w x n_d x n_h and the tool slot tool_w x (y_li - rib_t + n_d) x wall_t."
+    },
+    {
+      "case": {
+        "rib_t": "3 mm",
+        "leg_t": "1.2 mm",
+        "clip_w": "4 mm",
+        "hook_d": "0.5 mm",
+        "lead_a": "20 deg",
+        "fit_c": "0.15 mm",
+        "snap_g": "0.1 mm",
+        "bridge_t": "1.5 mm",
+        "wall_t": "2 mm",
+        "tool_w": "2 mm"
+      },
+      "body": "Clip",
+      "volume_mm3": 207.2832,
+      "bbox_min": [
+        -2.0,
+        -4.35,
+        0.6
+      ],
+      "bbox_max": [
+        2.0,
+        4.35,
+        17.5
+      ],
+      "note": "Every size at its smallest, rib_h 16. Clip: worked by hand (hand.py): clip_w x section: bridge 2 y_lo x bridge_t, two legs leg_t x (rib_h - leg_g), two hooks hp x land + hp x rl / 2."
+    },
+    {
+      "case": {
+        "clip_up": "1"
+      },
+      "body": "Clip",
+      "volume_mm3": 491.8547,
+      "bbox_min": [
+        -3.0,
+        -5.9,
+        21.6
+      ],
+      "bbox_max": [
+        3.0,
+        5.9,
+        39.5
+      ],
+      "note": "Clip lifted clear of the rib by rib_h + 5. Clip: worked by hand (hand.py): clip_w x section: bridge 2 y_lo x bridge_t, two legs leg_t x (rib_h - leg_g), two hooks hp x land + hp x rl / 2."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Print-fit guidance: Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): about 0.3 mm gap to start for parts that move, no single value suits every printer, print a test",
+    "Leg strain for a constant rectangular cantilever, strain = 1.5 t y / L^2: Bayer MaterialScience, Snap-Fit Joints for Plastics, A Design Guide (as library/snap-fit-latch)",
+    "Hook, lead-in, land and stop arrangement after library/snap-fit-latch",
+    "No purchased hardware: the clip is printed and replaces screws at this seam"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed) for the clip, PETG or PLA for the shells",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Clip": "on its side face, so the U profile lies flat and the legs' length is in the layers",
+      "Shell A": "on the wall's outer face; the rib stands up, the notch is a 1.1 mm overhang at its foot and the tool slot a vertical hole",
+      "Shell B": "as Shell A"
+    },
+    "fit_log": [
+      {
+        "variant": "clip pushed on by hand, fit_c 0.3 (default): slides down and snaps?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "clip holds: pull it straight up by the bridge",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "seam held: pull the shells apart by hand",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "release: flat screwdriver through each tool slot lifts the clip off without cracking a leg",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "clip on and off 10 times: any leg cracked or hook rounded?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "fit_c 0.2 and 0.4 variants: which goes on cleanly without rattle?",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

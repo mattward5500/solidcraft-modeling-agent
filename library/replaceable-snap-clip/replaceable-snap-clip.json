@@ -1,0 +1,1679 @@
+{
+  "format": "solidcraft/95",
+  "name": "replaceable-snap-clip",
+  "units": "mm",
+  "params": [
+    {
+      "name": "rib_h",
+      "expr": "16 mm",
+      "unit": "mm",
+      "comment": "Rib height over the walls' inner faces; sets the legs' free length. Range 12 to 24 mm.",
+      "model": false
+    },
+    {
+      "name": "rib_t",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Each shell's half of the rib, across the seam. Range 3 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "leg_t",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "Clip leg thickness, in the direction it bends. Range 1.2 to 2.4 mm.",
+      "model": false
+    },
+    {
+      "name": "clip_w",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Clip width along the seam. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "hook_d",
+      "expr": "0.8 mm",
+      "unit": "mm",
+      "comment": "How far each hook reaches into its notch past the rib's face. Range 0.5 to 1.2 mm.",
+      "model": false
+    },
+    {
+      "name": "lead_a",
+      "expr": "30 deg",
+      "unit": "deg",
+      "comment": "Hook lead-in ramp angle from the leg. Range 20 to 45 deg.",
+      "model": false
+    },
+    {
+      "name": "fit_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap between the clip and the rib or notch, per side. Prusa's starting gap for moving parts; set it from the fit-test plate. Range 0.15 to 0.45 mm.",
+      "model": false
+    },
+    {
+      "name": "snap_g",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Play between a hook's top and its notch's ceiling, clip home. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "bridge_t",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Clip bridge thickness. Range 1.5 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Shell wall thickness, which the tool slots go through. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "tool_w",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Tool slot width along the seam: a small flat screwdriver. Range 2 to 4 mm.",
+      "model": false
+    },
+    {
+      "name": "clip_up",
+      "expr": "0",
+      "unit": "",
+      "comment": "Clip lifted off along +Z: 0 home, 1 clear of the rib. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "land",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Flat land on each hook.",
+      "model": false
+    },
+    {
+      "name": "leg_g",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Gap under the legs, over the walls.",
+      "model": false
+    },
+    {
+      "name": "rib_end",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Rib past the notch at each end along the seam.",
+      "model": false
+    },
+    {
+      "name": "pl",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Each shell's length across the seam.",
+      "model": false
+    },
+    {
+      "name": "sw",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shells' length along the seam.",
+      "model": false
+    },
+    {
+      "name": "hp",
+      "expr": "fit_c + hook_d",
+      "unit": "mm",
+      "comment": "Derived: Hook's reach out of the leg.",
+      "model": false
+    },
+    {
+      "name": "rl",
+      "expr": "hp/tan(lead_a)",
+      "unit": "mm",
+      "comment": "Derived: Hook ramp height.",
+      "model": false
+    },
+    {
+      "name": "z_ret",
+      "expr": "leg_g + rl + land",
+      "unit": "mm",
+      "comment": "Derived: Hooks' square tops.",
+      "model": false
+    },
+    {
+      "name": "n_h",
+      "expr": "z_ret + snap_g",
+      "unit": "mm",
+      "comment": "Derived: Notch height: the ceiling the hooks catch under.",
+      "model": false
+    },
+    {
+      "name": "n_d",
+      "expr": "hook_d + fit_c",
+      "unit": "mm",
+      "comment": "Derived: Notch depth into the rib.",
+      "model": false
+    },
+    {
+      "name": "n_w",
+      "expr": "clip_w + 2*fit_c",
+      "unit": "mm",
+      "comment": "Derived: Notch width along the seam.",
+      "model": false
+    },
+    {
+      "name": "rib_x",
+      "expr": "n_w + 2*rib_end",
+      "unit": "mm",
+      "comment": "Derived: Rib length along the seam.",
+      "model": false
+    },
+    {
+      "name": "y_li",
+      "expr": "rib_t + fit_c",
+      "unit": "mm",
+      "comment": "Derived: Legs' inner faces, either side of the seam.",
+      "model": false
+    },
+    {
+      "name": "y_lo",
+      "expr": "y_li + leg_t",
+      "unit": "mm",
+      "comment": "Derived: Legs' outer faces.",
+      "model": false
+    },
+    {
+      "name": "z_br",
+      "expr": "rib_h + bridge_t",
+      "unit": "mm",
+      "comment": "Derived: Clip's top.",
+      "model": false
+    },
+    {
+      "name": "lift",
+      "expr": "rib_h + 5 mm",
+      "unit": "mm",
+      "comment": "Derived: Clip travel from home to clear of the rib.",
+      "model": false
+    },
+    {
+      "name": "leg_l",
+      "expr": "rib_h - z_ret",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: a leg's free length, bridge to hook.",
+      "model": false
+    },
+    {
+      "name": "insert_deflection",
+      "expr": "hook_d",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: how far each leg bends out while its hook passes the rib's face.",
+      "model": false
+    },
+    {
+      "name": "insert_strain_pct",
+      "expr": "150 * leg_t * insert_deflection / leg_l^2",
+      "unit": "",
+      "comment": "Derived: Derived, for checking: peak strain at a leg's root in percent, 1.5*t*y/L^2 for a straight cantilever.",
+      "model": false
+    },
+    {
+      "name": "ret_cover",
+      "expr": "hook_d",
+      "unit": "mm",
+      "comment": "Derived: Derived, for checking: how far a hook's top overlaps its notch's ceiling, clip home.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Shell A Wall",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-wall_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.0, -25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sw/2",
+              "y": "-(pl)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.0, -25.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [15.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Shell A Wall",
+      "suppressed": false,
+      "body_names": [
+        "Shell A"
+      ],
+      "requested_body_names": [
+        "Shell A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "wall_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Shell A Rib",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.3, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-rib_x/2",
+              "y": "-(rib_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.3, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.3, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rib_x/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.3, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Shell A Rib",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "rib_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Shell A"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Shell A Notch",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.3, -4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-n_w/2",
+              "y": "-(rib_t)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.3, -4.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [3.3, -2.9],
+            "fixed": true,
+            "exprs": {
+              "x": "n_w/2",
+              "y": "-(rib_t - n_d)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.3, -2.9],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Shell A Notch",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "n_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Shell A"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Shell A Tool Slot",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-wall_t - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-1.25, -4.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-tool_w/2",
+              "y": "-(y_li)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [1.25, -4.3],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [1.25, -2.9],
+            "fixed": true,
+            "exprs": {
+              "x": "tool_w/2",
+              "y": "-(rib_t - n_d)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-1.25, -2.9],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Shell A Tool Slot",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "wall_t + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Shell A"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Shell B Wall",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-wall_t"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [15.0, 25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sw/2",
+              "y": "pl"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.0, 25.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Shell B Wall",
+      "suppressed": false,
+      "body_names": [
+        "Shell B"
+      ],
+      "requested_body_names": [
+        "Shell B"
+      ],
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "wall_t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 11,
+      "name": "Shell B Rib",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.3, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-rib_x/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.3, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.3, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "rib_x/2",
+              "y": "rib_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.3, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Shell B Rib",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "rib_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Shell B"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Shell B Notch",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.3, 2.9],
+            "fixed": true,
+            "exprs": {
+              "x": "-n_w/2",
+              "y": "rib_t - n_d"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.3, 2.9],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [3.3, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "n_w/2",
+              "y": "rib_t"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.3, 4.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Shell B Notch",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "n_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Shell B"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Shell B Tool Slot",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-wall_t - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-1.25, 2.9],
+            "fixed": true,
+            "exprs": {
+              "x": "-tool_w/2",
+              "y": "rib_t - n_d"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [1.25, 2.9],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [1.25, 4.3],
+            "fixed": true,
+            "exprs": {
+              "x": "tool_w/2",
+              "y": "y_li"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-1.25, 4.3],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Shell B Tool Slot",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "wall_t + 1 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Shell B"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Clip Profile",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.9, 18.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-y_lo",
+              "y": "z_br"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.9, 18.5],
+            "fixed": true,
+            "exprs": {
+              "x": "y_lo",
+              "y": "z_br"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [5.9, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "y_lo",
+              "y": "leg_g"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [4.3, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "y_li",
+              "y": "leg_g"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [3.1999999999999997, 2.5052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "y_li - hp",
+              "y": "leg_g + rl"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [3.1999999999999997, 3.0052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "y_li - hp",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [4.3, 3.0052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "y_li",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [4.3, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "y_li",
+              "y": "rib_h"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-4.3, 16.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-y_li",
+              "y": "rib_h"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-4.3, 3.0052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "-y_li",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-3.1999999999999997, 3.0052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "-(y_li - hp)",
+              "y": "z_ret"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-3.1999999999999997, 2.5052558883257654],
+            "fixed": true,
+            "exprs": {
+              "x": "-(y_li - hp)",
+              "y": "leg_g + rl"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-4.3, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-y_li",
+              "y": "leg_g"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-5.9, 0.6],
+            "fixed": true,
+            "exprs": {
+              "x": "-y_lo",
+              "y": "leg_g"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 13,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 14,
+          "p": 14
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Clip",
+      "suppressed": false,
+      "body_names": [
+        "Clip"
+      ],
+      "requested_body_names": [
+        "Clip"
+      ],
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "clip_w",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "Clip home",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "type": "move",
+      "bodies": [
+        "Clip"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "clip_up*lift"
+      ]
+    }
+  ],
+  "next_id": 20,
+  "next_component_color_index": 0,
+  "favorites": [
+    "clip_up",
+    "clip_w",
+    "fit_c",
+    "hook_d",
+    "lead_a",
+    "leg_t",
+    "rib_h",
+    "rib_t",
+    "wall_t"
+  ],
+  "print_faces": {
+    "Clip": {
+      "body": "Clip",
+      "origin_feature": 18,
+      "name": "F18:cap:high:a1d2339888ea403f39330e9c0e4009767abdf5b23a94cf72342dd5cebe6a1d61",
+      "point": [3.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 17,
+        "high": true,
+        "outer": [
+          "l1",
+          "l10",
+          "l11",
+          "l12",
+          "l13",
+          "l14",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7",
+          "l8",
+          "l9"
+        ],
+        "holes": []
+      }
+    },
+    "Shell A": {
+      "body": "Shell A",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -3.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Shell B": {
+      "body": "Shell B",
+      "origin_feature": 10,
+      "name": "F10:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -3.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 9,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

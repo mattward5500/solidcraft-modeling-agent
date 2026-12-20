@@ -1,0 +1,758 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "16 mm",
+    "comment": "Rib height over the walls' inner faces; sets the legs' free length. Range 12 to 24 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_t",
+    "expression": "4 mm",
+    "comment": "Each shell's half of the rib, across the seam. Range 3 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_t",
+    "expression": "1.6 mm",
+    "comment": "Clip leg thickness, in the direction it bends. Range 1.2 to 2.4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clip_w",
+    "expression": "6 mm",
+    "comment": "Clip width along the seam. Range 4 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_d",
+    "expression": "0.8 mm",
+    "comment": "How far each hook reaches into its notch past the rib's face. Range 0.5 to 1.2 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lead_a",
+    "expression": "30 deg",
+    "comment": "Hook lead-in ramp angle from the leg. Range 20 to 45 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_c",
+    "expression": "0.3 mm",
+    "comment": "Gap between the clip and the rib or notch, per side. Prusa's starting gap for moving parts; set it from the fit-test plate. Range 0.15 to 0.45 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_g",
+    "expression": "0.2 mm",
+    "comment": "Play between a hook's top and its notch's ceiling, clip home. Range 0.1 to 0.4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bridge_t",
+    "expression": "2.5 mm",
+    "comment": "Clip bridge thickness. Range 1.5 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall_t",
+    "expression": "3 mm",
+    "comment": "Shell wall thickness, which the tool slots go through. Range 2 to 4 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tool_w",
+    "expression": "2.5 mm",
+    "comment": "Tool slot width along the seam: a small flat screwdriver. Range 2 to 4 mm.",
+    "favorite": false
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clip_up",
+    "expression": "0",
+    "comment": "Clip lifted off along +Z: 0 home, 1 clear of the rib. Range 0 to 1.",
+    "favorite": true,
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "land",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Flat land on each hook."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_g",
+    "expression": "0.6 mm",
+    "comment": "Fixed constant: Gap under the legs, over the walls."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_end",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Rib past the notch at each end along the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pl",
+    "expression": "25 mm",
+    "comment": "Fixed constant: Each shell's length across the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sw",
+    "expression": "30 mm",
+    "comment": "Fixed constant: Shells' length along the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hp",
+    "expression": "fit_c + hook_d",
+    "comment": "Derived: Hook's reach out of the leg."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rl",
+    "expression": "hp/tan(lead_a)",
+    "comment": "Derived: Hook ramp height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ret",
+    "expression": "leg_g + rl + land",
+    "comment": "Derived: Hooks' square tops."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n_h",
+    "expression": "z_ret + snap_g",
+    "comment": "Derived: Notch height: the ceiling the hooks catch under."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n_d",
+    "expression": "hook_d + fit_c",
+    "comment": "Derived: Notch depth into the rib."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n_w",
+    "expression": "clip_w + 2*fit_c",
+    "comment": "Derived: Notch width along the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_x",
+    "expression": "n_w + 2*rib_end",
+    "comment": "Derived: Rib length along the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_li",
+    "expression": "rib_t + fit_c",
+    "comment": "Derived: Legs' inner faces, either side of the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "y_lo",
+    "expression": "y_li + leg_t",
+    "comment": "Derived: Legs' outer faces."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_br",
+    "expression": "rib_h + bridge_t",
+    "comment": "Derived: Clip's top."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lift",
+    "expression": "rib_h + 5 mm",
+    "comment": "Derived: Clip travel from home to clear of the rib."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "leg_l",
+    "expression": "rib_h - z_ret",
+    "comment": "Derived: Derived, for checking: a leg's free length, bridge to hook."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_deflection",
+    "expression": "hook_d",
+    "comment": "Derived: Derived, for checking: how far each leg bends out while its hook passes the rib's face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_strain_pct",
+    "expression": "150 * leg_t * insert_deflection / leg_l^2",
+    "comment": "Derived: Derived, for checking: peak strain at a leg's root in percent, 1.5*t*y/L^2 for a straight cantilever."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ret_cover",
+    "expression": "hook_d",
+    "comment": "Derived: Derived, for checking: how far a hook's top overlaps its notch's ceiling, clip home."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell A Wall",
+    "offset": "-wall_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-sw/2",
+     "-(pl)"
+    ],
+    "p1": [
+     "sw/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell A Wall",
+    "distance": "wall_t",
+    "name": "Shell A Wall",
+    "body_name": "Shell A"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell A Rib",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-rib_x/2",
+     "-(rib_t)"
+    ],
+    "p1": [
+     "rib_x/2",
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell A Rib",
+    "distance": "rib_h",
+    "operation": "join",
+    "targets": [
+     "Shell A"
+    ],
+    "name": "Shell A Rib"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell A Notch",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-n_w/2",
+     "-(rib_t)"
+    ],
+    "p1": [
+     "n_w/2",
+     "-(rib_t - n_d)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell A Notch",
+    "distance": "n_h",
+    "operation": "cut",
+    "targets": [
+     "Shell A"
+    ],
+    "name": "Shell A Notch"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell A Tool Slot",
+    "offset": "-wall_t - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-tool_w/2",
+     "-(y_li)"
+    ],
+    "p1": [
+     "tool_w/2",
+     "-(rib_t - n_d)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell A Tool Slot",
+    "distance": "wall_t + 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Shell A"
+    ],
+    "name": "Shell A Tool Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell B Wall",
+    "offset": "-wall_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-sw/2",
+     "0 mm"
+    ],
+    "p1": [
+     "sw/2",
+     "pl"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell B Wall",
+    "distance": "wall_t",
+    "name": "Shell B Wall",
+    "body_name": "Shell B"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell B Rib",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-rib_x/2",
+     "0 mm"
+    ],
+    "p1": [
+     "rib_x/2",
+     "rib_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell B Rib",
+    "distance": "rib_h",
+    "operation": "join",
+    "targets": [
+     "Shell B"
+    ],
+    "name": "Shell B Rib"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell B Notch",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-n_w/2",
+     "rib_t"
+    ],
+    "p1": [
+     "n_w/2",
+     "rib_t - n_d"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell B Notch",
+    "distance": "n_h",
+    "operation": "cut",
+    "targets": [
+     "Shell B"
+    ],
+    "name": "Shell B Notch"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shell B Tool Slot",
+    "offset": "-wall_t - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-tool_w/2",
+     "y_li"
+    ],
+    "p1": [
+     "tool_w/2",
+     "rib_t - n_d"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Shell B Tool Slot",
+    "distance": "wall_t + 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Shell B"
+    ],
+    "name": "Shell B Tool Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Clip Profile",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "-y_lo",
+      "z_br"
+     ],
+     [
+      "y_lo",
+      "z_br"
+     ],
+     [
+      "y_lo",
+      "leg_g"
+     ],
+     [
+      "y_li",
+      "leg_g"
+     ],
+     [
+      "y_li - hp",
+      "leg_g + rl"
+     ],
+     [
+      "y_li - hp",
+      "z_ret"
+     ],
+     [
+      "y_li",
+      "z_ret"
+     ],
+     [
+      "y_li",
+      "rib_h"
+     ],
+     [
+      "-y_li",
+      "rib_h"
+     ],
+     [
+      "-y_li",
+      "z_ret"
+     ],
+     [
+      "-(y_li - hp)",
+      "z_ret"
+     ],
+     [
+      "-(y_li - hp)",
+      "leg_g + rl"
+     ],
+     [
+      "-y_li",
+      "leg_g"
+     ],
+     [
+      "-y_lo",
+      "leg_g"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Clip Profile",
+    "distance": "clip_w",
+    "direction": "symmetric",
+    "name": "Clip",
+    "body_name": "Clip"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Clip"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "clip_up*lift"
+    ],
+    "name": "Clip home"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Clip"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "rib_h/2 + 4 mm"
+    ],
+    "name": "Clip partway on"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cutaway",
+    "offset": "-wall_t - 2 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-pl - 2 mm"
+    ],
+    "p1": [
+     "sw",
+     "pl + 2 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cutaway",
+    "distance": "rib_h*2 + 20 mm",
+    "operation": "cut",
+    "targets": [
+     "Shell A",
+     "Shell B",
+     "Clip"
+    ],
+    "name": "Cutaway"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z_br + rib_h/2 + 18 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "1.5 mm",
+    "height": "8 mm",
+    "name": "Assembly Direction",
+    "body_name": "Assembly Direction"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z_br + rib_h/2 + 10 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "4 mm",
+    "top_diameter": "0.01 mm",
+    "height": "5 mm",
+    "operation": "join",
+    "targets": [
+     "Assembly Direction"
+    ],
+    "name": "Assembly Direction Head"
+   }
+  }
+ ]
+}
