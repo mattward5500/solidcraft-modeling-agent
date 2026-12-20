@@ -1,0 +1,985 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "120 mm",
+    "comment": "Link length, pivot to pivot. Range 80 to 160 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ht",
+    "expression": "0.5",
+    "comment": "Height: 0 lowest (links at 15 deg), 1 highest (55 deg). Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "piv_c",
+    "expression": "0.4 mm",
+    "comment": "Pivot holes' diameter over the M3 screw's 3 mm. Range 0.2 to 0.6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tg_c",
+    "expression": "0.3 mm",
+    "comment": "Slots' width over the sliders' 10 mm tongues. Range 0.2 to 0.6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th0",
+    "expression": "15 deg",
+    "comment": "Fixed constant: Links' angle at the lowest position."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th1",
+    "expression": "55 deg",
+    "comment": "Fixed constant: Links' angle at the highest position."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lw",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Link width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lth",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Link thickness: holds an M3 x 5.7 insert at its middle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gp",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Gap between neighbours along Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ya",
+    "expression": "27 mm",
+    "comment": "Fixed constant: Link A's inner face (|Y|)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tb",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Base and Platform plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Bottom pivots' height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ew",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Ears' thickness (Y)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sh",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Sliders' half length (X)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tgw",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Sliders' tongue width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tgh",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Tongue height into the slot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wb",
+    "expression": "45 mm",
+    "comment": "Fixed constant: Base and Platform half width (Y)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sins_dp",
+    "expression": "4.2 mm",
+    "comment": "Fixed constant: Short M3 x 3.4 insert hole depth (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_hole",
+    "expression": "5.5 mm",
+    "comment": "Fixed constant: Clearance for the M5 rod."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_af",
+    "expression": "8.1 mm",
+    "comment": "Fixed constant: Pocket for an M5 nut, 8 mm across flats (DIN 934)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_h",
+    "expression": "4.2 mm",
+    "comment": "Fixed constant: Pocket for the nut's 4 mm height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hxr",
+    "expression": "nut_af/sqrt(3)",
+    "comment": "Fixed constant: Knob's hex pocket: corner radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_d",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Knob diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "knob_l",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Knob length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th",
+    "expression": "th0 + ht*(th1 - th0)",
+    "comment": "Derived: Links' angle now."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s",
+    "expression": "L*cos(th)",
+    "comment": "Derived: Span: the sliding pivots' X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h",
+    "expression": "L*sin(th)",
+    "comment": "Derived: Height between the pivot rows."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s0",
+    "expression": "L*cos(th0)",
+    "comment": "Derived: Span at the lowest position (the sliders' far end)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s1",
+    "expression": "L*cos(th1)",
+    "comment": "Derived: Span at the highest position (their near end)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zpt",
+    "expression": "zb + h",
+    "comment": "Derived: Top pivots' height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yb",
+    "expression": "ya + lth + gp",
+    "comment": "Derived: Link B's inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xe",
+    "expression": "s0 + sh + 6 mm",
+    "comment": "Derived: End block's inner face: the slider's far end, a 4 mm jam nut and 2 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_len",
+    "expression": "xe + 10 mm + 0.5 mm + knob_l + 1 mm - (s1 - sh - 2 mm)",
+    "comment": "Derived: M5 rod length: 2 mm behind the slider at its near end to 1 mm beyond the Knob."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Plate",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-10 mm",
+     "-wb"
+    ],
+    "p1": [
+     "xe + 10 mm",
+     "wb"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Plate",
+    "distance": "tb",
+    "name": "Base Plate",
+    "body_name": "Base"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Slot",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "s1 - sh - 1 mm",
+     "-(tgw + tg_c)/2"
+    ],
+    "p1": [
+     "s0 + sh + 1 mm",
+     "(tgw + tg_c)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Slot",
+    "distance": "tb",
+    "operation": "cut",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Ear 1",
+    "offset": "tb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-6 mm",
+     "-(ya - gp)"
+    ],
+    "p1": [
+     "6 mm",
+     "-(ya - gp - ew)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Ear 1",
+    "distance": "zb + 6 mm - tb",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Ear 1"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-1*(ya - gp)",
+     "zb"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Base Ear Insert 1",
+    "targets": [
+     "Base"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Ear 2",
+    "offset": "tb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-6 mm",
+     "1*(ya - gp - ew)"
+    ],
+    "p1": [
+     "6 mm",
+     "ya - gp"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Ear 2",
+    "distance": "zb + 6 mm - tb",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "Base Ear 2"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "1*(ya - gp)",
+     "zb"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Base Ear Insert 2",
+    "targets": [
+     "Base"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "End Block",
+    "offset": "tb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "xe",
+     "-12 mm"
+    ],
+    "p1": [
+     "xe + 10 mm",
+     "12 mm"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "End Block",
+    "distance": "zb + 8 mm - tb",
+    "operation": "join",
+    "targets": [
+     "Base"
+    ],
+    "name": "End Block"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "xe + 10 mm",
+     "0 mm",
+     "zb"
+    ],
+    "diameter": "rod_hole",
+    "depth": "10 mm",
+    "type": "simple",
+    "name": "Rod Hole",
+    "targets": [
+     "Base"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-4 mm",
+     "-39 mm",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 1",
+    "targets": [
+     "Base"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-4 mm",
+     "39 mm",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 2",
+    "targets": [
+     "Base"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "xe + 4 mm",
+     "-39 mm",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 3",
+    "targets": [
+     "Base"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "xe + 4 mm",
+     "39 mm",
+     "tb"
+    ],
+    "diameter": "clear_d",
+    "depth": "tb",
+    "type": "counterbore",
+    "name": "Base Mounting Hole 4",
+    "targets": [
+     "Base"
+    ],
+    "cb_diameter": "cb_d",
+    "cb_depth": "3.5 mm"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base",
+    "point": [
+     20,
+     20,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Slider",
+    "offset": "tb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-sh",
+     "-(yb - gp)"
+    ],
+    "p1": [
+     "sh",
+     "yb - gp"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Slider",
+    "distance": "zb + 6 mm - tb",
+    "name": "Base Slider",
+    "body_name": "Base Slider"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Tongue",
+    "offset": "1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-6 mm",
+     "-tgw/2"
+    ],
+    "p1": [
+     "6 mm",
+     "tgw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Tongue",
+    "distance": "tb - 1 mm",
+    "operation": "join",
+    "targets": [
+     "Base Slider"
+    ],
+    "name": "Base Tongue"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-1*(yb - gp)",
+     "zb"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Base Slider Insert 1",
+    "targets": [
+     "Base Slider"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "1*(yb - gp)",
+     "zb"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "name": "Base Slider Insert 2",
+    "targets": [
+     "Base Slider"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "sh",
+     "0 mm",
+     "zb"
+    ],
+    "diameter": "rod_hole",
+    "depth": "2*sh",
+    "type": "simple",
+    "name": "Slider Rod Hole",
+    "targets": [
+     "Base Slider"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut Pocket",
+    "offset": "zb - 4.7 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-nut_h/2",
+     "-nut_af/2"
+    ],
+    "p1": [
+     "nut_h/2",
+     "nut_af/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Nut Pocket",
+    "distance": "6 mm + 4.7 mm",
+    "operation": "cut",
+    "targets": [
+     "Base Slider"
+    ],
+    "name": "Nut Pocket"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base Slider",
+    "point": [
+     0,
+     20,
+     20
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Base Slider"
+    ],
+    "translate": [
+     "s",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Base Slider to s"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Knob"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "knob_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Knob",
+    "distance": "knob_l",
+    "name": "Knob",
+    "body_name": "Knob"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "0 mm",
+     "knob_l"
+    ],
+    "diameter": "rod_hole",
+    "depth": "knob_l",
+    "type": "simple",
+    "name": "Knob Bore",
+    "targets": [
+     "Knob"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Knob Nut Pocket",
+    "offset": "knob_l - nut_h"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "hxr",
+      "0 mm"
+     ],
+     [
+      "hxr/2",
+      "nut_af/2"
+     ],
+     [
+      "-hxr/2",
+      "nut_af/2"
+     ],
+     [
+      "-hxr",
+      "0 mm"
+     ],
+     [
+      "-hxr/2",
+      "-nut_af/2"
+     ],
+     [
+      "hxr/2",
+      "-nut_af/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Knob Nut Pocket",
+    "distance": "nut_h",
+    "operation": "cut",
+    "targets": [
+     "Knob"
+    ],
+    "name": "Knob Nut Pocket"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Knob",
+    "point": [
+     8,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Knob"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "name": "Knob along X"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Knob"
+    ],
+    "translate": [
+     "xe + 10.5 mm",
+     "0 mm",
+     "zb"
+    ],
+    "name": "Knob to the end block"
+   }
+  }
+ ]
+}
