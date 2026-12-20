@@ -5516,6 +5516,73 @@
       ]
     },
     {
+      "id": "split-shell-seam-with-captive-screws",
+      "name": "Split-shell seam with captive screws",
+      "summary": "A printed box split into a Base Shell and a Top Shell, with a Raspberry Pi 4 already installed on M2.5 standoffs. A lip on the Base Shell locates the Top Shell, four M3 x 16 screws close the seam into heat-set inserts, and a printed washer threaded on each screw keeps it in the Top Shell when undone.",
+      "teaches": "Keeping seam alignment, screw reach and retention apart in a split shell: a lip locates the shells before any screw engages; each head seat is derived from the seam height and the screw length so the same screw always reaches the same depth into its insert; a printed washer in a pocket that floats more than one thread pitch keeps each screw captive; and the driver paths are checked with the internals in.",
+      "use_for": [
+        "electronics-enclosure",
+        "multi-part-printed-assembly",
+        "storage-box"
+      ],
+      "take_from_it": "Derive the head seat from the seam and the screw (z_hs = seam + screw length - reach) rather than a fixed counterbore; locate the shell with a lip whose gap is no bigger than the screws' radial clearance; make screws captive with a printed washer in a pocket a thread pitch taller than it; check a hex blade down every counterbore and over every board screw.",
+      "related": [
+        "screw-and-insert-bosses",
+        "electronics-enclosure",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "joinery",
+        "joint",
+        "split shell",
+        "seam",
+        "parting line",
+        "captive screw",
+        "retained screw",
+        "captive washer",
+        "heat-set insert",
+        "M3",
+        "M2.5",
+        "screw reach",
+        "driver access",
+        "tool access",
+        "locating lip",
+        "alignment",
+        "Raspberry Pi 4",
+        "fdm"
+      ],
+      "interfaces": [
+        "Top Shell on Base Shell: 1.4 x 4 mm lip inside the Base Shell's wall, 0.2 mm gap each side; four M3 x 16 through 3.4 mm holes into M3 x 5.7 inserts flush at the seam, 5 mm reach; head seat at seam + 11 mm; assembly along -Z",
+        "Captive washer: 6 x 1.5 mm printed ring, 2.5 mm bore, in a 6.6 mm pocket 0.6 mm taller than it at the bottom of each Top Shell boss",
+        "Raspberry Pi 4 on four 7.2 x 6 mm standoffs with M2.5 x 4 inserts, M2.5 x 6 screws"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.extrude new, cut and join",
+        "solid.cylinder join and cut",
+        "parts.insert socket_head_cap_screw seated on a hole by a rigid joint",
+        "joint.edit offset as an expression (screws backing off)",
+        "body.rename",
+        "solid.move translate with an expression",
+        "body.print_face",
+        "inspect.interference with exclude_pairs",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/split-shell-seam-with-captive-screws",
+      "parameters": [
+        "seam_z",
+        "sep",
+        "lip_c",
+        "reach",
+        "wfloat",
+        "washer_id"
+      ]
+    },
+    {
       "id": "spring-loaded-push-button",
       "name": "Spring-loaded push button",
       "summary": "A square panel push button: a printed plunger in a flanged housing, pushed up by a Lee Spring LC 022B 05 S compression spring and held by two snap hooks in windows in the housing walls; half way down two flexing bumps click over ridges, and the cap landing on the flange is the travel stop, placed so the spring is never pressed closer than 1.6 mm to its solid height.",

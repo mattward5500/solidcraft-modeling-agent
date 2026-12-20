@@ -1,0 +1,724 @@
+{
+ "id": "split-shell-seam-with-captive-screws",
+ "name": "Split-shell seam with captive screws",
+ "summary": "A printed box split into a Base Shell and a Top Shell, with a Raspberry Pi 4 already installed on M2.5 standoffs. A lip on the Base Shell locates the Top Shell, four M3 x 16 screws close the seam into heat-set inserts, and a printed washer threaded on each screw keeps it in the Top Shell when undone.",
+ "teaches": "Keeping seam alignment, screw reach and retention apart in a split shell: a lip locates the shells before any screw engages; each head seat is derived from the seam height and the screw length so the same screw always reaches the same depth into its insert; a printed washer in a pocket that floats more than one thread pitch keeps each screw captive; and the driver paths are checked with the internals in.",
+ "use_for": [
+  "electronics-enclosure",
+  "multi-part-printed-assembly",
+  "storage-box"
+ ],
+ "take_from_it": "Derive the head seat from the seam and the screw (z_hs = seam + screw length - reach) rather than a fixed counterbore; locate the shell with a lip whose gap is no bigger than the screws' radial clearance; make screws captive with a printed washer in a pocket a thread pitch taller than it; check a hex blade down every counterbore and over every board screw.",
+ "related": [
+  "screw-and-insert-bosses",
+  "electronics-enclosure",
+  "fit-test-coupon"
+ ],
+ "tags": [
+  "joinery",
+  "joint",
+  "split shell",
+  "seam",
+  "parting line",
+  "captive screw",
+  "retained screw",
+  "captive washer",
+  "heat-set insert",
+  "M3",
+  "M2.5",
+  "screw reach",
+  "driver access",
+  "tool access",
+  "locating lip",
+  "alignment",
+  "Raspberry Pi 4",
+  "fdm"
+ ],
+ "interfaces": [
+  "Top Shell on Base Shell: 1.4 x 4 mm lip inside the Base Shell's wall, 0.2 mm gap each side; four M3 x 16 through 3.4 mm holes into M3 x 5.7 inserts flush at the seam, 5 mm reach; head seat at seam + 11 mm; assembly along -Z",
+  "Captive washer: 6 x 1.5 mm printed ring, 2.5 mm bore, in a 6.6 mm pocket 0.6 mm taller than it at the bottom of each Top Shell boss",
+  "Raspberry Pi 4 on four 7.2 x 6 mm standoffs with M2.5 x 4 inserts, M2.5 x 6 screws"
+ ],
+ "process": [
+  "fdm"
+ ],
+ "native_features": [
+  "solid.extrude new, cut and join",
+  "solid.cylinder join and cut",
+  "parts.insert socket_head_cap_screw seated on a hole by a rigid joint",
+  "joint.edit offset as an expression (screws backing off)",
+  "body.rename",
+  "solid.move translate with an expression",
+  "body.print_face",
+  "inspect.interference with exclude_pairs",
+  "inspect.clearance"
+ ],
+ "parameters": [
+  {
+   "name": "seam_z",
+   "default": 30,
+   "min": 24,
+   "max": 41,
+   "unit": "mm",
+   "purpose": "Seam height: where the Base Shell ends and the Top Shell starts. The seam test moves it from 30 to 40",
+   "source": "Proposed; 41 keeps the M3 head under the Top Shell's top face"
+  },
+  {
+   "name": "sep",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "unit": "",
+   "purpose": "Opening the joint: screws back off (0 to 0.25), then the Top Shell lifts with its captive screws (0.25 to 1)",
+   "source": "Assembly direction, reversed"
+  },
+  {
+   "name": "lip_c",
+   "default": 0.2,
+   "min": 0.1,
+   "max": 0.3,
+   "unit": "mm",
+   "purpose": "Gap each side between the locating lip and the Top Shell's inside wall",
+   "source": "Start from fit-test-coupon; above 0.2 the screws' 0.2 mm radial clearance sets the position instead"
+  },
+  {
+   "name": "reach",
+   "default": 5,
+   "min": 4.5,
+   "max": 5.5,
+   "unit": "mm",
+   "purpose": "How far each screw reaches below the seam into its insert; sets the head seat",
+   "source": "1.5 d minimum (docs/modeling-standards.md), capped by the 5.7 mm insert"
+  },
+  {
+   "name": "wfloat",
+   "default": 0.6,
+   "min": 0.5,
+   "max": 1,
+   "unit": "mm",
+   "purpose": "Washer pocket height over the washer",
+   "source": "At least one M3 pitch (0.5 mm), so the washer never fights the insert's thread phase"
+  },
+  {
+   "name": "washer_id",
+   "default": 2.5,
+   "min": 2.3,
+   "max": 2.7,
+   "unit": "mm",
+   "purpose": "Captive washer bore, under the 3 mm thread so the screw cuts through it",
+   "source": "Proposed (same as screw-and-insert-bosses' pilot_d); tune with a test print"
+  }
+ ],
+ "checks": [
+  {
+   "case": {},
+   "body": "Base Shell",
+   "volume_mm3": 63863.859,
+   "bbox_min": [
+    -61,
+    -37,
+    0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    34
+   ],
+   "note": "L x W x seam_z block, less the (L - 2 wall) x (W - 2 wall) cavity above the floor; plus the lip ring (inside the wall, lip_t thick) from 1 mm below the seam to lip_h above it; plus four 9 mm bosses from the floor to the seam less four 4.0 mm insert holes ihd deep; plus four 7.2 x 6 mm standoffs less four 4.0 x 5.1 mm holes (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "Top Shell",
+   "volume_mm3": 51242.582,
+   "bbox_min": [
+    -61,
+    -37,
+    30.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "M3 Insert Front Left",
+   "volume_mm3": 54.438,
+   "bbox_min": [
+    -53.4,
+    -29.4,
+    24.3
+   ],
+   "bbox_max": [
+    -48.8,
+    -24.8,
+    30
+   ],
+   "note": "pi/4 x (4.6^2 - 3^2) x 5.7, top flush with the boss at the seam (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "M2.5 Insert Rear Right",
+   "volume_mm3": 46.841,
+   "bbox_min": [
+    16.7,
+    22.2,
+    4.5
+   ],
+   "bbox_max": [
+    21.3,
+    26.8,
+    8.5
+   ],
+   "note": "pi/4 x (4.6^2 - 2.5^2) x 4.0, top flush with the standoff at z 8.5, on the hole at (19, 24.5) (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "Captive Washer Front Right",
+   "volume_mm3": 35.048,
+   "bbox_min": [
+    48.1,
+    -30.1,
+    30.0
+   ],
+   "bbox_max": [
+    54.1,
+    -24.1,
+    31.5
+   ],
+   "note": "pi/4 x (6^2 - washer_id^2) x 1.5, resting on the boss top at the seam (moves with the Top Shell) (hand.py)"
+  },
+  {
+   "case": {},
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    25.0
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    44.0
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "Base Shell",
+   "volume_mm3": 77808.549,
+   "bbox_min": [
+    -61,
+    -37,
+    0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    44
+   ],
+   "note": "L x W x seam_z block, less the (L - 2 wall) x (W - 2 wall) cavity above the floor; plus the lip ring (inside the wall, lip_t thick) from 1 mm below the seam to lip_h above it; plus four 9 mm bosses from the floor to the seam less four 4.0 mm insert holes ihd deep; plus four 7.2 x 6 mm standoffs less four 4.0 x 5.1 mm holes; case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 39204.478,
+   "bbox_min": [
+    -61,
+    -37,
+    40.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "M3 Insert Front Left",
+   "volume_mm3": 54.438,
+   "bbox_min": [
+    -53.4,
+    -29.4,
+    34.3
+   ],
+   "bbox_max": [
+    -48.8,
+    -24.8,
+    40
+   ],
+   "note": "pi/4 x (4.6^2 - 3^2) x 5.7, top flush with the boss at the seam; case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "Captive Washer Front Right",
+   "volume_mm3": 35.048,
+   "bbox_min": [
+    48.1,
+    -30.1,
+    40.0
+   ],
+   "bbox_max": [
+    54.1,
+    -24.1,
+    41.5
+   ],
+   "note": "pi/4 x (6^2 - washer_id^2) x 1.5, resting on the boss top at the seam (moves with the Top Shell); case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    35.0
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    54.0
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "40 mm"
+   },
+   "body": "M2.5 Insert Rear Right",
+   "volume_mm3": 46.841,
+   "bbox_min": [
+    16.7,
+    22.2,
+    4.5
+   ],
+   "bbox_max": [
+    21.3,
+    26.8,
+    8.5
+   ],
+   "note": "pi/4 x (4.6^2 - 2.5^2) x 4.0, top flush with the standoff at z 8.5, on the hole at (19, 24.5); case seam_z 40 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "24 mm"
+   },
+   "body": "Base Shell",
+   "volume_mm3": 55497.045,
+   "bbox_min": [
+    -61,
+    -37,
+    0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    28
+   ],
+   "note": "L x W x seam_z block, less the (L - 2 wall) x (W - 2 wall) cavity above the floor; plus the lip ring (inside the wall, lip_t thick) from 1 mm below the seam to lip_h above it; plus four 9 mm bosses from the floor to the seam less four 4.0 mm insert holes ihd deep; plus four 7.2 x 6 mm standoffs less four 4.0 x 5.1 mm holes; case seam_z 24 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "24 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 58465.444,
+   "bbox_min": [
+    -61,
+    -37,
+    24.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case seam_z 24 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "24 mm"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    19.0
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    38.0
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case seam_z 24 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "41 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 38000.668,
+   "bbox_min": [
+    -61,
+    -37,
+    41.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case seam_z 41 (hand.py)"
+  },
+  {
+   "case": {
+    "seam_z": "41 mm"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    36.0
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    55.0
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case seam_z 41 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "0.25"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 51242.582,
+   "bbox_min": [
+    -61,
+    -37,
+    30.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case sep 0.25 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "0.25"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    30.5
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    49.5
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case sep 0.25 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "0.25"
+   },
+   "body": "Captive Washer Front Right",
+   "volume_mm3": 35.048,
+   "bbox_min": [
+    48.1,
+    -30.1,
+    30.0
+   ],
+   "bbox_max": [
+    54.1,
+    -24.1,
+    31.5
+   ],
+   "note": "pi/4 x (6^2 - washer_id^2) x 1.5, resting on the boss top at the seam (moves with the Top Shell); case sep 0.25 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "1"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 51242.582,
+   "bbox_min": [
+    -61,
+    -37,
+    54.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    80.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case sep 1 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "1"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    54.5
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    73.5
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case sep 1 (hand.py)"
+  },
+  {
+   "case": {
+    "sep": "1"
+   },
+   "body": "Captive Washer Front Right",
+   "volume_mm3": 35.048,
+   "bbox_min": [
+    48.1,
+    -30.1,
+    54.0
+   ],
+   "bbox_max": [
+    54.1,
+    -24.1,
+    55.5
+   ],
+   "note": "pi/4 x (6^2 - washer_id^2) x 1.5, resting on the boss top at the seam (moves with the Top Shell); case sep 1 (hand.py)"
+  },
+  {
+   "case": {
+    "lip_c": "0.3 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 50373.082,
+   "bbox_min": [
+    -61,
+    -37,
+    30.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case lip_c 0.3 (hand.py)"
+  },
+  {
+   "case": {
+    "reach": "4.5 mm"
+   },
+   "body": "Base Shell",
+   "volume_mm3": 63863.859,
+   "bbox_min": [
+    -61,
+    -37,
+    0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    34
+   ],
+   "note": "L x W x seam_z block, less the (L - 2 wall) x (W - 2 wall) cavity above the floor; plus the lip ring (inside the wall, lip_t thick) from 1 mm below the seam to lip_h above it; plus four 9 mm bosses from the floor to the seam less four 4.0 mm insert holes ihd deep; plus four 7.2 x 6 mm standoffs less four 4.0 x 5.1 mm holes; case reach 4.5 (hand.py)"
+  },
+  {
+   "case": {
+    "reach": "4.5 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 51282.873,
+   "bbox_min": [
+    -61,
+    -37,
+    30.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case reach 4.5 (hand.py)"
+  },
+  {
+   "case": {
+    "reach": "4.5 mm"
+   },
+   "body": "M3 Screw",
+   "volume_mm3": 176.589,
+   "bbox_min": [
+    -53.85,
+    -29.85,
+    25.5
+   ],
+   "bbox_max": [
+    -48.35,
+    -24.35,
+    44.5
+   ],
+   "note": "SolidCraft ISO 4762 M3 x 16 part (volume from the reviewed build); head seated on the counterbore floor z_hs, tip reach below the seam; backed off by reach + 0.5 at sep 0.25 and after, carried up with the Top Shell from sep 0.25 to 1; case reach 4.5 (hand.py)"
+  },
+  {
+   "case": {
+    "wfloat": "1.0 mm"
+   },
+   "body": "Top Shell",
+   "volume_mm3": 51202.369,
+   "bbox_min": [
+    -61,
+    -37,
+    30.0
+   ],
+   "bbox_max": [
+    61,
+    37,
+    56.0
+   ],
+   "note": "L x W block from the seam to H, less the cavity lip_c bigger each side than the Base Shell's, up to the roof; plus four 9 mm bosses from the seam to the roof; less, per boss, the 6.1 mm counterbore from H down to z_hs = seam_z + 16 - reach, the 3.4 mm clearance hole down to the pocket and the 6.6 mm pocket washer_t + wfloat tall; case wfloat 1.0 (hand.py)"
+  },
+  {
+   "case": {
+    "washer_id": "2.3 mm"
+   },
+   "body": "Captive Washer Front Right",
+   "volume_mm3": 36.179,
+   "bbox_min": [
+    48.1,
+    -30.1,
+    30.0
+   ],
+   "bbox_max": [
+    54.1,
+    -24.1,
+    31.5
+   ],
+   "note": "pi/4 x (6^2 - washer_id^2) x 1.5, resting on the boss top at the seam (moves with the Top Shell); case washer_id 2.3 (hand.py)"
+  }
+ ],
+ "hardware": [
+  {
+   "part": "m3x16-socket-head-screw",
+   "quantity": 4,
+   "role": "Close the seam: Top Shell into the Base Shell's inserts"
+  },
+  {
+   "part": "m3x5.7-heat-set-insert",
+   "quantity": 4,
+   "role": "In the Base Shell's seam bosses, flush at the seam"
+  },
+  {
+   "part": "m2.5x6-socket-head-screw",
+   "quantity": 4,
+   "role": "Raspberry Pi 4 to its standoffs"
+  },
+  {
+   "part": "m2.5x4-heat-set-insert",
+   "quantity": 4,
+   "role": "In the board standoffs"
+  }
+ ],
+ "sources": [
+  "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+  "Insert boss, counterbore and clearance hole: library/screw-and-insert-bosses (CNC Kitchen M3 Standard table D1 4.6, D3 4.0, L 5.7; ISO 4762 head 5.5 x 3; ISO 273 3.4 mm)",
+  "M3 x 16 DIN 912 (head 5.5 x 3, 2.5 mm hex): hardware/INVENTORY.md, Zoro G5339582 (https://www.zoro.com/zoro-select-m3-050-socket-head-cap-screw-socket-plain-18-8-stainless-steel-16-mm-length-50-pk-m510500300016/i/G5339582/)",
+  "M2.5 x 4 insert (D1 4.6, D3 4.0, L 4.0, wall 1.6): CNC Kitchen M2.5 Standard table (https://3djake.com/cnc-kitchen/threaded-inserts-m25-standard); M2.5 x 6 ISO 4762: Accu SSCF-M2.5-6-A2 (https://accu-components.com/us/metric-cap-head-screws/3804-SSCF-M2-5-6-A2)",
+  "Raspberry Pi 4 Model B mechanical drawing RP-008343-DS-1 (https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf): board 85 x 56, holes 2.7 mm 3.5 mm in at 58 x 49 pitch, 6 mm pads round the holes, tallest connector 16 mm above the board (as electronics-enclosure)",
+  "Assumed: board 1.4 mm thick; the parts envelope 3 mm past every board edge for connector overhang; the captive washer's 2.5 mm bore and 6 x 1.5 mm size; the 2.5 mm and 2 mm hex blades' sizes across corners (2.89 and 2.31 mm, from the ISO 4762 socket sizes)",
+  "Untested: the washer's grip on the thread, the lip's fit, and every screw on any printer; the fit log in print_record is blank until printed"
+ ],
+ "status": "validated_cad",
+ "print_tested": null,
+ "built_with": "solidcraft 0.67.1",
+ "provenance": "original",
+ "created": "2026-12-20",
+ "print_record": {
+  "printer": null,
+  "material": "PETG (proposed)",
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "orientation": {
+   "Base Shell": "on its floor, lip up",
+   "Top Shell": "on its top face (roof down), so the counterbores open on the bed and the washer pockets face up; the 1.35 mm ledge at each head seat bridges a small overhang",
+   "Captive Washer": "flat, four at once; one perimeter more than usual round the bore"
+  },
+  "fit_log": [
+   {
+    "variant": "lip_c 0.1",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "lip_c 0.2 (default)",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "lip_c 0.3",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "washer_id 2.3",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "washer_id 2.5 (default)",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "washer_id 2.7",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "screw undone stays in the Top Shell (captive)",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "screw comes out of the washer when turned on on purpose",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "M3 inserts pull out under tightening",
+    "result": "untested, awaiting print",
+    "notes": ""
+   },
+   {
+    "variant": "Raspberry Pi 4 screws driven with the board in",
+    "result": "untested, awaiting print",
+    "notes": ""
+   }
+  ],
+  "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+ }
+}

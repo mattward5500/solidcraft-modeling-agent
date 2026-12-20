@@ -1,0 +1,2062 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seam_z",
+    "expression": "30 mm",
+    "comment": "Seam height above the bench: where the Base Shell ends and the Top Shell starts. Range 24 to 41 mm (the screw head must stay under the Top Shell's top face).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sep",
+    "expression": "0",
+    "comment": "Opening the joint: 0 closed; 0 to 0.25 the four screws back off out of their inserts; 0.25 to 1 the Top Shell lifts clear with them. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_c",
+    "expression": "0.2 mm",
+    "comment": "Gap each side between the Base Shell's lip and the Top Shell's inside wall. Range 0.1 to 0.3 mm; set from fit-test-coupon. Above 0.2 mm the screws, not the lip, set the position (their holes give 0.2 mm each side)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "reach",
+    "expression": "5 mm",
+    "comment": "How far each M3 screw reaches below the seam into its insert: at least 1.5 d, at most the 5.7 mm insert. Range 4.5 to 5.5 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wfloat",
+    "expression": "0.6 mm",
+    "comment": "Washer pocket's height over the washer: more than one M3 thread pitch (0.5 mm). Range 0.5 to 1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "washer_id",
+    "expression": "2.5 mm",
+    "comment": "Captive washer's bore, under the M3 thread so the screw cuts its way through. Range 2.3 to 2.7 mm; tune with a test print."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "122 mm",
+    "comment": "Fixed constant: Box length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "74 mm",
+    "comment": "Fixed constant: Box width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "56 mm",
+    "comment": "Fixed constant: Box height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Base Shell wall."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Base Shell floor."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "roof_t",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Top Shell roof."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_t",
+    "expression": "1.4 mm",
+    "comment": "Fixed constant: Locating lip thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Locating lip height above the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_od",
+    "expression": "9 mm",
+    "comment": "Fixed constant: Seam boss diameter: the 6.1 mm counterbore with 1.45 mm wall."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_len",
+    "expression": "16 mm",
+    "comment": "Fixed constant: M3 x 16 socket head screw length (DIN 912, hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "head_h",
+    "expression": "3 mm",
+    "comment": "Fixed constant: M3 socket head height (ISO 4762 / DIN 912)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cb_d",
+    "expression": "6.1 mm",
+    "comment": "Fixed constant: Counterbore: M3 head 5.5 mm + 0.3 mm each side (screw-and-insert-bosses)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "3.4 mm",
+    "comment": "Fixed constant: M3 clearance, normal (ISO 273)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_d",
+    "expression": "4.6 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert outer diameter D1 (CNC Kitchen M3 Standard table)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_len",
+    "expression": "5.7 mm",
+    "comment": "Fixed constant: M3 insert length L."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 insert hole D3."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_gap",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Space below the screw tip and past the insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "washer_od",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Captive washer outer diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "washer_t",
+    "expression": "1.5 mm",
+    "comment": "Fixed constant: Captive washer thickness: three M3 thread pitches."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_d",
+    "expression": "6.6 mm",
+    "comment": "Fixed constant: Washer pocket diameter: 0.3 mm round the washer."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bl",
+    "expression": "85 mm",
+    "comment": "Fixed constant: Raspberry Pi 4 board length (mechanical drawing RP-008343-DS-1)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bw",
+    "expression": "56 mm",
+    "comment": "Fixed constant: Raspberry Pi 4 board width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bt",
+    "expression": "1.4 mm",
+    "comment": "Fixed constant: Board thickness (assumed, as electronics-enclosure)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_in",
+    "expression": "3.5 mm",
+    "comment": "Fixed constant: Board mounting holes in from the edges."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_px",
+    "expression": "58 mm",
+    "comment": "Fixed constant: Board mounting holes' pitch along X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_py",
+    "expression": "49 mm",
+    "comment": "Fixed constant: Board mounting holes' pitch along Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "so_h",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Board standoff height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "so_od",
+    "expression": "7.2 mm",
+    "comment": "Fixed constant: Board standoff diameter: M2.5 insert hole 4.0 mm + 1.6 mm wall each side."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "i25_d",
+    "expression": "4.6 mm",
+    "comment": "Fixed constant: M2.5 x 4 insert outer diameter D1 (CNC Kitchen M2.5 Standard table)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "i25_len",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M2.5 insert length L."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "so_hd",
+    "expression": "5.1 mm",
+    "comment": "Fixed constant: Standoff hole depth: M2.5 x 6 screw less the 1.4 mm board, plus 0.5 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Li",
+    "expression": "L/2 - wall",
+    "comment": "Derived: Half the Base Shell's inside length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Wi",
+    "expression": "W/2 - wall",
+    "comment": "Derived: Half the Base Shell's inside width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bx",
+    "expression": "Li - lip_t - 1 mm - boss_od/2",
+    "comment": "Derived: Seam bosses' X: 1 mm inside the lip."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "by",
+    "expression": "Wi - lip_t - 1 mm - boss_od/2",
+    "comment": "Derived: Seam bosses' Y."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ihd",
+    "expression": "max(ins_len + 0.5 mm, reach + tip_gap)",
+    "comment": "Derived: M3 insert hole depth below the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pocket_h",
+    "expression": "washer_t + wfloat",
+    "comment": "Derived: Washer pocket height above the seam."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_hs",
+    "expression": "seam_z + scr_len - reach",
+    "comment": "Derived: Head seat: the counterbore's floor, where each screw head lands."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lift",
+    "expression": "lip_h + 20 mm",
+    "comment": "Derived: Top Shell's travel at sep 1."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back",
+    "expression": "reach + tip_gap",
+    "comment": "Derived: How far each screw backs off: its tip ends 0.5 mm above the insert."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hx0",
+    "expression": "-bl/2 + h_in",
+    "comment": "Derived: Board's first hole column, X."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hy",
+    "expression": "bw/2 - h_in",
+    "comment": "Derived: Board's hole rows, Y (plus and minus)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_so",
+    "expression": "floor_t + so_h",
+    "comment": "Derived: Standoff tops: the board's underside."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Block",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-W/2"
+    ],
+    "p1": [
+     "L/2",
+     "W/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Block",
+    "distance": "seam_z",
+    "name": "Base Block",
+    "body_name": "Base Shell"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Cavity",
+    "offset": "floor_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Li",
+     "-Wi"
+    ],
+    "p1": [
+     "Li",
+     "Wi"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Base Cavity",
+    "distance": "seam_z - floor_t + 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ],
+    "name": "Base Cavity"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Locating Lip",
+    "offset": "seam_z - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Li",
+     "-Wi"
+    ],
+    "p1": [
+     "Li",
+     "Wi"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Locating Lip",
+    "distance": "lip_h + 1 mm",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ],
+    "name": "Locating Lip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Locating Lip Inside",
+    "offset": "seam_z - 2 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Li + lip_t",
+     "-Wi + lip_t"
+    ],
+    "p1": [
+     "Li - lip_t",
+     "Wi - lip_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Locating Lip Inside",
+    "distance": "lip_h + 3 mm",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ],
+    "name": "Locating Lip Inside"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "seam_z - floor_t",
+    "name": "Base Boss Front Left",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - ihd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "ihd + 1 mm",
+    "name": "Insert Hole Front Left",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "seam_z - floor_t",
+    "name": "Base Boss Front Right",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - ihd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "ihd + 1 mm",
+    "name": "Insert Hole Front Right",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "seam_z - floor_t",
+    "name": "Base Boss Rear Left",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - ihd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "ihd + 1 mm",
+    "name": "Insert Hole Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "seam_z - floor_t",
+    "name": "Base Boss Rear Right",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - ihd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "ihd + 1 mm",
+    "name": "Insert Hole Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "-hy",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "so_od",
+    "height": "so_h",
+    "name": "Standoff Front Left",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "-hy",
+     "z_so - so_hd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "so_hd + 1 mm",
+    "name": "Standoff Hole Front Left",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "-hy",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "so_od",
+    "height": "so_h",
+    "name": "Standoff Front Right",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "-hy",
+     "z_so - so_hd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "so_hd + 1 mm",
+    "name": "Standoff Hole Front Right",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "hy",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "so_od",
+    "height": "so_h",
+    "name": "Standoff Rear Left",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "hy",
+     "z_so - so_hd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "so_hd + 1 mm",
+    "name": "Standoff Hole Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "hy",
+     "floor_t"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "so_od",
+    "height": "so_h",
+    "name": "Standoff Rear Right",
+    "operation": "join",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "hy",
+     "z_so - so_hd"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_hole",
+    "height": "so_hd + 1 mm",
+    "name": "Standoff Hole Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Base Shell"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Base Shell",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - ins_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_d",
+    "height": "ins_len",
+    "name": "M3 Insert Front Left",
+    "body_name": "M3 Insert Front Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - ins_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "3 mm",
+    "height": "ins_len + 2 mm",
+    "name": "M3 Insert Bore Front Left",
+    "operation": "cut",
+    "targets": [
+     "M3 Insert Front Left"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - ins_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_d",
+    "height": "ins_len",
+    "name": "M3 Insert Front Right",
+    "body_name": "M3 Insert Front Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - ins_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "3 mm",
+    "height": "ins_len + 2 mm",
+    "name": "M3 Insert Bore Front Right",
+    "operation": "cut",
+    "targets": [
+     "M3 Insert Front Right"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - ins_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_d",
+    "height": "ins_len",
+    "name": "M3 Insert Rear Left",
+    "body_name": "M3 Insert Rear Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - ins_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "3 mm",
+    "height": "ins_len + 2 mm",
+    "name": "M3 Insert Bore Rear Left",
+    "operation": "cut",
+    "targets": [
+     "M3 Insert Rear Left"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - ins_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "ins_d",
+    "height": "ins_len",
+    "name": "M3 Insert Rear Right",
+    "body_name": "M3 Insert Rear Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - ins_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "3 mm",
+    "height": "ins_len + 2 mm",
+    "name": "M3 Insert Bore Rear Right",
+    "operation": "cut",
+    "targets": [
+     "M3 Insert Rear Right"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "-hy",
+     "z_so - i25_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "i25_d",
+    "height": "i25_len",
+    "name": "M2.5 Insert Front Left",
+    "body_name": "M2.5 Insert Front Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "-hy",
+     "z_so - i25_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "2.5 mm",
+    "height": "i25_len + 2 mm",
+    "name": "M2.5 Insert Bore Front Left",
+    "operation": "cut",
+    "targets": [
+     "M2.5 Insert Front Left"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "-hy",
+     "z_so - i25_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "i25_d",
+    "height": "i25_len",
+    "name": "M2.5 Insert Front Right",
+    "body_name": "M2.5 Insert Front Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "-hy",
+     "z_so - i25_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "2.5 mm",
+    "height": "i25_len + 2 mm",
+    "name": "M2.5 Insert Bore Front Right",
+    "operation": "cut",
+    "targets": [
+     "M2.5 Insert Front Right"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "hy",
+     "z_so - i25_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "i25_d",
+    "height": "i25_len",
+    "name": "M2.5 Insert Rear Left",
+    "body_name": "M2.5 Insert Rear Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0",
+     "hy",
+     "z_so - i25_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "2.5 mm",
+    "height": "i25_len + 2 mm",
+    "name": "M2.5 Insert Bore Rear Left",
+    "operation": "cut",
+    "targets": [
+     "M2.5 Insert Rear Left"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "hy",
+     "z_so - i25_len"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "i25_d",
+    "height": "i25_len",
+    "name": "M2.5 Insert Rear Right",
+    "body_name": "M2.5 Insert Rear Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "hx0 + h_px",
+     "hy",
+     "z_so - i25_len - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "2.5 mm",
+    "height": "i25_len + 2 mm",
+    "name": "M2.5 Insert Bore Rear Right",
+    "operation": "cut",
+    "targets": [
+     "M2.5 Insert Rear Right"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Top Block",
+    "offset": "seam_z"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-L/2",
+     "-W/2"
+    ],
+    "p1": [
+     "L/2",
+     "W/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Top Block",
+    "distance": "H - seam_z",
+    "name": "Top Block",
+    "body_name": "Top Shell"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Top Cavity",
+    "offset": "seam_z - 1 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-Li - lip_c",
+     "-Wi - lip_c"
+    ],
+    "p1": [
+     "Li + lip_c",
+     "Wi + lip_c"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Top Cavity",
+    "distance": "H - roof_t - seam_z + 1 mm",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ],
+    "name": "Top Cavity"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "H - roof_t - seam_z",
+    "name": "Top Boss Front Left",
+    "operation": "join",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "z_hs"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "cb_d",
+    "height": "H - z_hs + 1 mm",
+    "name": "Counterbore Front Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "clear_d",
+    "height": "z_hs - seam_z + 1 mm",
+    "name": "Clearance Hole Front Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "pocket_d",
+    "height": "pocket_h + 1 mm",
+    "name": "Washer Pocket Front Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "H - roof_t - seam_z",
+    "name": "Top Boss Front Right",
+    "operation": "join",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "z_hs"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "cb_d",
+    "height": "H - z_hs + 1 mm",
+    "name": "Counterbore Front Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "clear_d",
+    "height": "z_hs - seam_z + 1 mm",
+    "name": "Clearance Hole Front Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "pocket_d",
+    "height": "pocket_h + 1 mm",
+    "name": "Washer Pocket Front Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "H - roof_t - seam_z",
+    "name": "Top Boss Rear Left",
+    "operation": "join",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "z_hs"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "cb_d",
+    "height": "H - z_hs + 1 mm",
+    "name": "Counterbore Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "clear_d",
+    "height": "z_hs - seam_z + 1 mm",
+    "name": "Clearance Hole Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "pocket_d",
+    "height": "pocket_h + 1 mm",
+    "name": "Washer Pocket Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "boss_od",
+    "height": "H - roof_t - seam_z",
+    "name": "Top Boss Rear Right",
+    "operation": "join",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "z_hs"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "cb_d",
+    "height": "H - z_hs + 1 mm",
+    "name": "Counterbore Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "clear_d",
+    "height": "z_hs - seam_z + 1 mm",
+    "name": "Clearance Hole Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "pocket_d",
+    "height": "pocket_h + 1 mm",
+    "name": "Washer Pocket Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Top Shell"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Top Shell",
+    "point": [
+     0,
+     0,
+     56
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_od",
+    "height": "washer_t",
+    "name": "Captive Washer Front Left",
+    "body_name": "Captive Washer Front Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_id",
+    "height": "washer_t + 2 mm",
+    "name": "Captive Washer Bore Front Left",
+    "operation": "cut",
+    "targets": [
+     "Captive Washer Front Left"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Captive Washer Front Left",
+    "point": [
+     -51.1,
+     -24.6,
+     30
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_od",
+    "height": "washer_t",
+    "name": "Captive Washer Front Right",
+    "body_name": "Captive Washer Front Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "-by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_id",
+    "height": "washer_t + 2 mm",
+    "name": "Captive Washer Bore Front Right",
+    "operation": "cut",
+    "targets": [
+     "Captive Washer Front Right"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Captive Washer Front Right",
+    "point": [
+     51.1,
+     -24.6,
+     30
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_od",
+    "height": "washer_t",
+    "name": "Captive Washer Rear Left",
+    "body_name": "Captive Washer Rear Left"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "-bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_id",
+    "height": "washer_t + 2 mm",
+    "name": "Captive Washer Bore Rear Left",
+    "operation": "cut",
+    "targets": [
+     "Captive Washer Rear Left"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Captive Washer Rear Left",
+    "point": [
+     -51.1,
+     29.6,
+     30
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_od",
+    "height": "washer_t",
+    "name": "Captive Washer Rear Right",
+    "body_name": "Captive Washer Rear Right"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "bx",
+     "by",
+     "seam_z - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "diameter": "washer_id",
+    "height": "washer_t + 2 mm",
+    "name": "Captive Washer Bore Rear Right",
+    "operation": "cut",
+    "targets": [
+     "Captive Washer Rear Right"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Captive Washer Rear Right",
+    "point": [
+     51.1,
+     29.6,
+     30
+    ]
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M3",
+    "length": 16,
+    "at": [
+     [
+      -49.4,
+      -27.1,
+      40.5
+     ],
+     [
+      52.800000000000004,
+      -27.1,
+      40.5
+     ],
+     [
+      -49.4,
+      27.1,
+      40.5
+     ],
+     [
+      52.800000000000004,
+      27.1,
+      40.5
+     ]
+    ],
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Body1",
+    "name": "M3 Screw"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top Shell",
+     "Captive Washer Front Left",
+     "Captive Washer Front Right",
+     "Captive Washer Rear Left",
+     "Captive Washer Rear Right"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "lift*max(0, sep - 0.25)/0.75"
+    ],
+    "name": "Top Shell lifted"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat",
+    "offset": "back*min(1, 4*sep)"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 2",
+    "offset": "back*min(1, 4*sep)"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 3",
+    "offset": "back*min(1, 4*sep)"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 4",
+    "offset": "back*min(1, 4*sep)"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Top Shell",
+     "Captive Washer Front Left",
+     "Captive Washer Front Right",
+     "Captive Washer Rear Left",
+     "Captive Washer Rear Right",
+     "M3 Screw",
+     "M3 Screw (M3 Screw:2)",
+     "M3 Screw (M3 Screw:3)",
+     "M3 Screw (M3 Screw:4)"
+    ],
+    "translate": [
+     0,
+     0,
+     70
+    ],
+    "name": "Explode Top Shell"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Captive Washer Front Left",
+     "Captive Washer Front Right",
+     "Captive Washer Rear Left",
+     "Captive Washer Rear Right"
+    ],
+    "translate": [
+     0,
+     0,
+     -14
+    ],
+    "name": "Explode Captive Washers"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "M3 Insert Front Left",
+     "M3 Insert Front Right",
+     "M3 Insert Rear Left",
+     "M3 Insert Rear Right"
+    ],
+    "translate": [
+     0,
+     0,
+     16
+    ],
+    "name": "Explode M3 Inserts"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "M2.5 Insert Front Left",
+     "M2.5 Insert Front Right",
+     "M2.5 Insert Rear Left",
+     "M2.5 Insert Rear Right"
+    ],
+    "translate": [
+     0,
+     0,
+     14
+    ],
+    "name": "Explode M2.5 Inserts"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat",
+    "offset": "30 mm"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 2",
+    "offset": "30 mm"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 3",
+    "offset": "30 mm"
+   }
+  },
+  {
+   "command": "joint.edit",
+   "params": {
+    "joint": "M3 Screw seat 4",
+    "offset": "30 mm"
+   }
+  }
+ ]
+}
