@@ -3112,6 +3112,79 @@
       ]
     },
     {
+      "id": "joinery-fit-test-plate",
+      "name": "Joinery fit-test plate",
+      "summary": "One plate for the printed joinery kit: a row of round holes, a row of flat slots and a row of dovetail grooves, each in six columns from 0.05 to 0.45 mm gap per side, labelled by notches in the edges (columns 1 to 6 along the front, rows 1 to 3 down the left). A round peg, a flat tab and a dovetail key at nominal size try each column, so one print tells you which gap to use for every joint in the kit on that printer, material and orientation.",
+      "teaches": "Choosing printed clearances by test, not by a single number: grade one gap per side across columns, label the columns on the part itself (notches, since a label you can feel survives any slicer), and map each joint's own clearance parameter to the row that tests it, with its conversion (diametral, per side, or square to a flank).",
+      "use_for": [
+        "multi-part-printed-assembly",
+        "electronics-enclosure",
+        "replacement-part"
+      ],
+      "take_from_it": "Print it in the material and orientation you'll use for the joint; read the tightest column that slides or seats by hand without force; enter that column's gap in the joint, converted as the table says.",
+      "related": [
+        "fit-test-coupon",
+        "round-peg-and-slotted-locator",
+        "keyed-tapered-peg",
+        "stepped-lap-seam",
+        "sliding-dovetail-with-removable-stop",
+        "double-ended-spline-key",
+        "tabbed-corner-with-wedge-key",
+        "clevis-with-captive-printed-pin",
+        "replaceable-snap-clip",
+        "split-shell-seam-with-captive-screws",
+        "bonded-scarf-splice",
+        "sectioned-instrument-housing"
+      ],
+      "tags": [
+        "joinery",
+        "fit test",
+        "test plate",
+        "clearance",
+        "tolerance",
+        "calibration",
+        "test coupon",
+        "peg",
+        "hole",
+        "slot",
+        "tab",
+        "dovetail",
+        "labelled",
+        "fdm"
+      ],
+      "interfaces": [
+        "Round row: holes 6 + 2g mm through 8 mm for a 6 mm peg",
+        "Flat row: slots (4 + 2g) x (12 + 2g) mm through 8 mm for a 4 x 12 mm tab",
+        "Dovetail row: grooves offset g square to every face from an 8 mm wide, 4 mm deep, 15 degree key, open at the back edge; g per column 0.05, 0.1, 0.15, 0.2, 0.3, 0.45 mm"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.hole simple",
+        "solid.extrude cut (slots, notches)",
+        "sketch.line closed on the XZ plane (dovetail sections)",
+        "solid.cylinder",
+        "solid.move translate",
+        "body.print_face",
+        "inspect.interference",
+        "inspect.clearance"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/joinery-fit-test-plate",
+      "parameters": [
+        "col",
+        "key_out",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    {
       "id": "keyed-tapered-peg",
       "name": "Keyed tapered peg",
       "summary": "A tapered peg under a seating shoulder on one printed part, in a matching tapered socket in the other. A flat on one side of the peg and socket lets it go in one way only, the shoulder lands on the socket part's face and sets the depth, and a push-out hole from underneath frees it.",

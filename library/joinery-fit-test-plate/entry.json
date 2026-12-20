@@ -1,0 +1,588 @@
+{
+  "id": "joinery-fit-test-plate",
+  "name": "Joinery fit-test plate",
+  "summary": "One plate for the printed joinery kit: a row of round holes, a row of flat slots and a row of dovetail grooves, each in six columns from 0.05 to 0.45 mm gap per side, labelled by notches in the edges (columns 1 to 6 along the front, rows 1 to 3 down the left). A round peg, a flat tab and a dovetail key at nominal size try each column, so one print tells you which gap to use for every joint in the kit on that printer, material and orientation.",
+  "teaches": "Choosing printed clearances by test, not by a single number: grade one gap per side across columns, label the columns on the part itself (notches, since a label you can feel survives any slicer), and map each joint's own clearance parameter to the row that tests it, with its conversion (diametral, per side, or square to a flank).",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "replacement-part"
+  ],
+  "take_from_it": "Print it in the material and orientation you'll use for the joint; read the tightest column that slides or seats by hand without force; enter that column's gap in the joint, converted as the table says.",
+  "related": [
+    "fit-test-coupon",
+    "round-peg-and-slotted-locator",
+    "keyed-tapered-peg",
+    "stepped-lap-seam",
+    "sliding-dovetail-with-removable-stop",
+    "double-ended-spline-key",
+    "tabbed-corner-with-wedge-key",
+    "clevis-with-captive-printed-pin",
+    "replaceable-snap-clip",
+    "split-shell-seam-with-captive-screws",
+    "bonded-scarf-splice",
+    "sectioned-instrument-housing"
+  ],
+  "tags": [
+    "joinery",
+    "fit test",
+    "test plate",
+    "clearance",
+    "tolerance",
+    "calibration",
+    "test coupon",
+    "peg",
+    "hole",
+    "slot",
+    "tab",
+    "dovetail",
+    "labelled",
+    "fdm"
+  ],
+  "interfaces": [
+    "Round row: holes 6 + 2g mm through 8 mm for a 6 mm peg",
+    "Flat row: slots (4 + 2g) x (12 + 2g) mm through 8 mm for a 4 x 12 mm tab",
+    "Dovetail row: grooves offset g square to every face from an 8 mm wide, 4 mm deep, 15 degree key, open at the back edge; g per column 0.05, 0.1, 0.15, 0.2, 0.3, 0.45 mm"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.hole simple",
+    "solid.extrude cut (slots, notches)",
+    "sketch.line closed on the XZ plane (dovetail sections)",
+    "solid.cylinder",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "col",
+      "default": 3.0,
+      "min": 1.0,
+      "max": 6.0,
+      "unit": "",
+      "purpose": "Column the keys sit in.",
+      "source": "Checked in every column"
+    },
+    {
+      "name": "key_out",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Keys drawn out, 0 in to 1 clear.",
+      "source": "Checked at 0, 0.1 and 0.5"
+    },
+    {
+      "name": "c1",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 1's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "c2",
+      "default": 0.1,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 2's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "c3",
+      "default": 0.15,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 3's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "c4",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 4's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "c5",
+      "default": 0.3,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 5's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "c6",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 0.6,
+      "unit": "mm",
+      "purpose": "Column 6's gap per side.",
+      "source": "Kit's clearance ranges (0.05 to 0.45 per side); Prusa: start movable parts at 0.3 mm or more and test"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Test Plate",
+      "volume_mm3": 41056.274,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        104.0,
+        60.0,
+        8.0
+      ],
+      "note": "Defaults: keys in column 3 (0.15 mm). Test Plate: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {},
+      "body": "Round Test Peg",
+      "volume_mm3": 433.54,
+      "bbox_min": [
+        39.0,
+        7.0,
+        1.0
+      ],
+      "bbox_max": [
+        49.0,
+        17.0,
+        11.0
+      ],
+      "note": "Defaults: keys in column 3 (0.15 mm). Round Test Peg: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {},
+      "body": "Flat Test Tab",
+      "volume_mm3": 720.0,
+      "bbox_min": [
+        40.0,
+        22.0,
+        1.0
+      ],
+      "bbox_max": [
+        48.0,
+        38.0,
+        11.0
+      ],
+      "note": "Defaults: keys in column 3 (0.15 mm). Flat Test Tab: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {},
+      "body": "Dovetail Test Key",
+      "volume_mm3": 708.595,
+      "bbox_min": [
+        38.928,
+        44.0,
+        4.0
+      ],
+      "bbox_max": [
+        49.072,
+        60.0,
+        12.0
+      ],
+      "note": "Defaults: keys in column 3 (0.15 mm). Dovetail Test Key: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "1",
+        "key_out": "1"
+      },
+      "body": "Test Plate",
+      "volume_mm3": 41056.274,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        104.0,
+        60.0,
+        8.0
+      ],
+      "note": "Keys over column 1, drawn out. Test Plate: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "1",
+        "key_out": "1"
+      },
+      "body": "Round Test Peg",
+      "volume_mm3": 433.54,
+      "bbox_min": [
+        7.0,
+        7.0,
+        15.0
+      ],
+      "bbox_max": [
+        17.0,
+        17.0,
+        25.0
+      ],
+      "note": "Keys over column 1, drawn out. Round Test Peg: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "1",
+        "key_out": "1"
+      },
+      "body": "Flat Test Tab",
+      "volume_mm3": 720.0,
+      "bbox_min": [
+        8.0,
+        22.0,
+        15.0
+      ],
+      "bbox_max": [
+        16.0,
+        38.0,
+        25.0
+      ],
+      "note": "Keys over column 1, drawn out. Flat Test Tab: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "1",
+        "key_out": "1"
+      },
+      "body": "Dovetail Test Key",
+      "volume_mm3": 708.595,
+      "bbox_min": [
+        6.928,
+        64.0,
+        4.0
+      ],
+      "bbox_max": [
+        17.072,
+        80.0,
+        12.0
+      ],
+      "note": "Keys over column 1, drawn out. Dovetail Test Key: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "6",
+        "key_out": "0.5",
+        "c1": "0.6 mm",
+        "c2": "0.6 mm",
+        "c3": "0.6 mm",
+        "c4": "0.6 mm",
+        "c5": "0.6 mm",
+        "c6": "0.6 mm"
+      },
+      "body": "Test Plate",
+      "volume_mm3": 39143.029,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        104.0,
+        60.0,
+        8.0
+      ],
+      "note": "Every gap at 0.6 mm, keys half out of column 6. Test Plate: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "6",
+        "key_out": "0.5",
+        "c1": "0.6 mm",
+        "c2": "0.6 mm",
+        "c3": "0.6 mm",
+        "c4": "0.6 mm",
+        "c5": "0.6 mm",
+        "c6": "0.6 mm"
+      },
+      "body": "Round Test Peg",
+      "volume_mm3": 433.54,
+      "bbox_min": [
+        87.0,
+        7.0,
+        8.0
+      ],
+      "bbox_max": [
+        97.0,
+        17.0,
+        18.0
+      ],
+      "note": "Every gap at 0.6 mm, keys half out of column 6. Round Test Peg: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "6",
+        "key_out": "0.5",
+        "c1": "0.6 mm",
+        "c2": "0.6 mm",
+        "c3": "0.6 mm",
+        "c4": "0.6 mm",
+        "c5": "0.6 mm",
+        "c6": "0.6 mm"
+      },
+      "body": "Flat Test Tab",
+      "volume_mm3": 720.0,
+      "bbox_min": [
+        88.0,
+        22.0,
+        8.0
+      ],
+      "bbox_max": [
+        96.0,
+        38.0,
+        18.0
+      ],
+      "note": "Every gap at 0.6 mm, keys half out of column 6. Flat Test Tab: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "6",
+        "key_out": "0.5",
+        "c1": "0.6 mm",
+        "c2": "0.6 mm",
+        "c3": "0.6 mm",
+        "c4": "0.6 mm",
+        "c5": "0.6 mm",
+        "c6": "0.6 mm"
+      },
+      "body": "Dovetail Test Key",
+      "volume_mm3": 708.595,
+      "bbox_min": [
+        86.928,
+        54.0,
+        4.0
+      ],
+      "bbox_max": [
+        97.072,
+        70.0,
+        12.0
+      ],
+      "note": "Every gap at 0.6 mm, keys half out of column 6. Dovetail Test Key: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "2",
+        "c1": "0 mm",
+        "c2": "0 mm",
+        "c3": "0 mm",
+        "c4": "0 mm",
+        "c5": "0 mm",
+        "c6": "0 mm"
+      },
+      "body": "Test Plate",
+      "volume_mm3": 42015.816,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        104.0,
+        60.0,
+        8.0
+      ],
+      "note": "Every gap at 0, keys in column 2. Test Plate: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "2",
+        "c1": "0 mm",
+        "c2": "0 mm",
+        "c3": "0 mm",
+        "c4": "0 mm",
+        "c5": "0 mm",
+        "c6": "0 mm"
+      },
+      "body": "Round Test Peg",
+      "volume_mm3": 433.54,
+      "bbox_min": [
+        23.0,
+        7.0,
+        1.0
+      ],
+      "bbox_max": [
+        33.0,
+        17.0,
+        11.0
+      ],
+      "note": "Every gap at 0, keys in column 2. Round Test Peg: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "2",
+        "c1": "0 mm",
+        "c2": "0 mm",
+        "c3": "0 mm",
+        "c4": "0 mm",
+        "c5": "0 mm",
+        "c6": "0 mm"
+      },
+      "body": "Flat Test Tab",
+      "volume_mm3": 720.0,
+      "bbox_min": [
+        24.0,
+        22.0,
+        1.0
+      ],
+      "bbox_max": [
+        32.0,
+        38.0,
+        11.0
+      ],
+      "note": "Every gap at 0, keys in column 2. Flat Test Tab: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    },
+    {
+      "case": {
+        "col": "2",
+        "c1": "0 mm",
+        "c2": "0 mm",
+        "c3": "0 mm",
+        "c4": "0 mm",
+        "c5": "0 mm",
+        "c6": "0 mm"
+      },
+      "body": "Dovetail Test Key",
+      "volume_mm3": 708.595,
+      "bbox_min": [
+        22.928,
+        44.0,
+        4.0
+      ],
+      "bbox_max": [
+        33.072,
+        60.0,
+        12.0
+      ],
+      "note": "Every gap at 0, keys in column 2. Dovetail Test Key: volume and box worked by hand (hand.py: the plate less six holes, six slots, six dovetail trapezoids and 30 notches, each key from cylinders, boxes and a trapezoid)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Builds on library/fit-test-coupon (a ladder of holes and slots); this plate adds the dovetail row, edge labels and the map to each joint in the kit",
+    "Untested: every row and column; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Test Plate": "flat on its bottom face; test from the top face, as the first layer's flare (elephant foot) tightens the bottom edge of every opening",
+      "Round Test Peg": "standing on its grip, shaft up, as the kit's pegs print",
+      "Flat Test Tab": "standing on its grip, blade up",
+      "Dovetail Test Key": "on its wide bottom face, grip up"
+    },
+    "fit_log": [
+      {
+        "variant": "Round, column 1 (0.05 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round, column 2 (0.1 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round, column 3 (0.15 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round, column 4 (0.2 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round, column 5 (0.3 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Round, column 6 (0.45 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 1 (0.05 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 2 (0.1 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 3 (0.15 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 4 (0.2 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 5 (0.3 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Flat, column 6 (0.45 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 1 (0.05 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 2 (0.1 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 3 (0.15 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 4 (0.2 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 5 (0.3 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Dovetail, column 6 (0.45 mm per side)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
