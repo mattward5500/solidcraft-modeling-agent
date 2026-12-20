@@ -1,0 +1,1106 @@
+{
+  "format": "solidcraft/95",
+  "name": "sliding-dovetail-with-removable-stop",
+  "units": "mm",
+  "params": [
+    {
+      "name": "slide",
+      "expr": "0",
+      "unit": "",
+      "comment": "Panel slid out along -X: 0 seated, 1 clear of the groove. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "stop_out",
+      "expr": "0",
+      "unit": "",
+      "comment": "Stop lifted out along +Z: 0 in place, 1 clear. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "ang",
+      "expr": "15 deg",
+      "unit": "deg",
+      "comment": "Dovetail flank angle from vertical. Range 10 to 20 deg.",
+      "model": false
+    },
+    {
+      "name": "dd",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Dovetail depth. Range 4 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "dc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap between the tongue and the groove, across each flank and at the bottom. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "sc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap round the Stop in its pocket and the groove's mouth. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "bl",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base length.",
+      "model": false
+    },
+    {
+      "name": "bw",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base and Panel width.",
+      "model": false
+    },
+    {
+      "name": "bh",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Base height: room under the deepest groove for the Stop's insert.",
+      "model": false
+    },
+    {
+      "name": "gl",
+      "expr": "75 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Groove length, to its blind end.",
+      "model": false
+    },
+    {
+      "name": "wt",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Groove width at its mouth.",
+      "model": false
+    },
+    {
+      "name": "pt",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel plate thickness.",
+      "model": false
+    },
+    {
+      "name": "fl",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel plate's float over the Base.",
+      "model": false
+    },
+    {
+      "name": "sx0",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop's upstream face.",
+      "model": false
+    },
+    {
+      "name": "sx1",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop's downstream face: 8 mm long round a 6 mm counterbore.",
+      "model": false
+    },
+    {
+      "name": "eg",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: End gaps: tongue to Stop and to the groove's blind end.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance, normal (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "head_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 socket head diameter (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "ta",
+      "expr": "sin(ang)/cos(ang)",
+      "unit": "",
+      "comment": "Derived: Flank slope.",
+      "model": false
+    },
+    {
+      "name": "wb",
+      "expr": "wt + 2*dd*ta",
+      "unit": "mm",
+      "comment": "Derived: Groove width at its floor.",
+      "model": false
+    },
+    {
+      "name": "px0",
+      "expr": "sx1 + eg",
+      "unit": "mm",
+      "comment": "Derived: Panel's upstream end, seated.",
+      "model": false
+    },
+    {
+      "name": "px1",
+      "expr": "gl - eg",
+      "unit": "mm",
+      "comment": "Derived: Panel's downstream end, seated.",
+      "model": false
+    },
+    {
+      "name": "trav",
+      "expr": "gl",
+      "unit": "mm",
+      "comment": "Derived: Panel's travel at slide 1.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Block",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-bh"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -25.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-bw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [80.0, -25.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [80.0, 25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "bl",
+              "y": "bw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 25.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Base Block",
+      "suppressed": false,
+      "body_names": [
+        "Base"
+      ],
+      "requested_body_names": [
+        "Base"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bh",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Base Groove",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wt/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wt/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [6.607695154586736, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wb/2",
+              "y": "-dd"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.607695154586736, -6.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wb/2",
+              "y": "-dd"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Base Groove",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "gl",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Base Stop Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-dd - 2 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.8, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sx0 - sc",
+              "y": "-wt/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [9.2, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [9.2, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sx1 + sc",
+              "y": "wt/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.8, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Base Stop Pocket",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Base"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Base Stop Insert",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "face_names": [
+        "F6:start"
+      ],
+      "participants": [
+        "Base"
+      ],
+      "type": "hole",
+      "position": [5.0, 0.0, -8.0],
+      "at": [
+        "(sx0 + sx1)/2",
+        "0 mm",
+        "-dd - 2 mm"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "ins_hole",
+      "depth": "6.5 mm",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Panel Plate",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "fl"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [9.3, -25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "px0",
+              "y": "-bw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [74.7, -25.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [74.7, 25.0],
+            "fixed": true,
+            "exprs": {
+              "x": "px1",
+              "y": "bw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [9.3, 25.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Panel Plate",
+      "suppressed": false,
+      "body_names": [
+        "Panel"
+      ],
+      "requested_body_names": [
+        "Panel"
+      ],
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 8,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "pt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 10,
+      "name": "Panel Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "px0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-4.719615242270663, 0.3],
+            "fixed": true,
+            "exprs": {
+              "x": "-(wt/2 - dc - fl*ta)",
+              "y": "fl"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [4.719615242270663, 0.3],
+            "fixed": true,
+            "exprs": {
+              "x": "wt/2 - dc - fl*ta",
+              "y": "fl"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [6.354105316100512, -5.8],
+            "fixed": true,
+            "exprs": {
+              "x": "wt/2 - dc + (dd - dc)*ta",
+              "y": "-dd + dc"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.354105316100512, -5.8],
+            "fixed": true,
+            "exprs": {
+              "x": "-(wt/2 - dc + (dd - dc)*ta)",
+              "y": "-dd + dc"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Panel Tongue",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "px1 - px0",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Panel"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Stop Block",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-dd - 2 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [1.0, -4.8],
+            "fixed": true,
+            "exprs": {
+              "x": "sx0",
+              "y": "-wt/2 + sc"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [9.0, -4.8],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [9.0, 4.8],
+            "fixed": true,
+            "exprs": {
+              "x": "sx1",
+              "y": "wt/2 - sc"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [1.0, 4.8],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Stop Block",
+      "suppressed": false,
+      "body_names": [
+        "Stop"
+      ],
+      "requested_body_names": [
+        "Stop"
+      ],
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "dd + 4 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 14,
+      "name": "Stop Screw Hole",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "face_names": [
+        "F13:top"
+      ],
+      "participants": [
+        "Stop"
+      ],
+      "type": "hole",
+      "position": [5.0, 0.0, 2.0],
+      "at": [
+        "(sx0 + sx1)/2",
+        "0 mm",
+        "2 mm"
+      ],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "clear_d",
+      "depth": "dd + 4 mm",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "head_d + 0.5 mm",
+        "cb_depth": "dd - 1 mm"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Panel slid out",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "type": "move",
+      "bodies": [
+        "Panel"
+      ],
+      "translate": [
+        "-slide*trav",
+        "0 mm",
+        "0 mm"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Stop lifted out",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "type": "move",
+      "bodies": [
+        "Stop"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "stop_out*(dd + 8 mm)"
+      ]
+    }
+  ],
+  "next_id": 17,
+  "next_component_color_index": 0,
+  "favorites": [
+    "slide",
+    "stop_out"
+  ],
+  "print_faces": {
+    "Base": {
+      "body": "Base",
+      "origin_feature": 2,
+      "name": "F2:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -18.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 1,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Panel": {
+      "body": "Panel",
+      "origin_feature": 9,
+      "name": "F9:cap:high:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, 4.3],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 8,
+        "high": true,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Stop": {
+      "body": "Stop",
+      "origin_feature": 13,
+      "name": "F13:side:l4",
+      "point": [1.0, 0.0, -8.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 12,
+        "curve": "l4"
+      }
+    }
+  }
+}

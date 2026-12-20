@@ -1,0 +1,409 @@
+{
+  "id": "sliding-dovetail-with-removable-stop",
+  "name": "Sliding dovetail with removable stop",
+  "summary": "A Panel slides into a Base along a dovetail groove to the groove's blind end, and a Stop screwed into a pocket across the open end keeps it from sliding out in use; take the Stop out and the Panel slides out the way it came. The space the Panel sweeps through on its way in is modelled as an envelope and checked against both parts.",
+  "teaches": "Designing a sliding joint by the path, not only the final pose: the Panel's cross-section swept along its travel is an envelope that must clear the Base and meet only the Stop. Also: a dovetail whose tongue follows the groove's flanks a set gap inside, a plate that floats so only the flanks bear, and a removable stop located by a pocket and held by one screw whose counterbore depth tracks the groove depth.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "electronics-enclosure",
+    "storage-box"
+  ],
+  "take_from_it": "Sweep the moving part's section along its whole travel and check that envelope, not just the end pose; give the stop its own pocket so the screw only holds; leave the stop a few millimetres proud so it can be lifted out.",
+  "related": [
+    "stepped-lap-seam",
+    "screw-and-insert-bosses",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "joinery",
+    "joint",
+    "dovetail",
+    "sliding dovetail",
+    "slide",
+    "rail",
+    "service panel",
+    "access panel",
+    "stop",
+    "removable",
+    "swept envelope",
+    "clearance envelope",
+    "fdm"
+  ],
+  "interfaces": [
+    "Panel's dovetail tongue (15 degree flanks, 6 mm deep) in the Base's groove with 0.2 mm gap, sliding along X from the open end to the blind end; Stop (8 x 9.6 mm) in a 2 mm pocket across the groove's mouth, one M3 x 10 into an insert"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed on the YZ plane (dovetail sections)",
+    "solid.extrude join and cut",
+    "solid.hole simple and counterbore",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "slide",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Panel slid out along -X, 0 seated to 1 clear.",
+      "source": "Checked at 0.1, 0.25, 0.5, 0.75 and 1"
+    },
+    {
+      "name": "stop_out",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Stop lifted out along +Z, 0 in to 1 clear.",
+      "source": "Checked in and out"
+    },
+    {
+      "name": "ang",
+      "default": 15.0,
+      "min": 10.0,
+      "max": 20.0,
+      "unit": "deg",
+      "purpose": "Dovetail flank angle from vertical.",
+      "source": "Proposed"
+    },
+    {
+      "name": "dd",
+      "default": 6.0,
+      "min": 4.0,
+      "max": 8.0,
+      "unit": "mm",
+      "purpose": "Dovetail depth.",
+      "source": "Proposed"
+    },
+    {
+      "name": "dc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap between tongue and groove.",
+      "source": "fit-test-coupon; Prusa: start movable parts at 0.3 mm or more and test"
+    },
+    {
+      "name": "sc",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Gap round the Stop.",
+      "source": "fit-test-coupon"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Base",
+      "volume_mm3": 66526.856,
+      "bbox_min": [
+        0.0,
+        -25.0,
+        -18.0
+      ],
+      "bbox_max": [
+        80.0,
+        25.0,
+        0.0
+      ],
+      "note": "Defaults: Panel seated, Stop in. Base: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {},
+      "body": "Panel",
+      "volume_mm3": 17497.75,
+      "bbox_min": [
+        9.3,
+        -25.0,
+        -5.8
+      ],
+      "bbox_max": [
+        74.7,
+        25.0,
+        4.3
+      ],
+      "note": "Defaults: Panel seated, Stop in. Panel: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {},
+      "body": "Stop",
+      "volume_mm3": 581.232,
+      "bbox_min": [
+        1.0,
+        -4.8,
+        -8.0
+      ],
+      "bbox_max": [
+        9.0,
+        4.8,
+        2.0
+      ],
+      "note": "Defaults: Panel seated, Stop in. Stop: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0.5",
+        "stop_out": "1"
+      },
+      "body": "Base",
+      "volume_mm3": 66526.856,
+      "bbox_min": [
+        0.0,
+        -25.0,
+        -18.0
+      ],
+      "bbox_max": [
+        80.0,
+        25.0,
+        0.0
+      ],
+      "note": "Stop out, Panel half slid out. Base: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0.5",
+        "stop_out": "1"
+      },
+      "body": "Panel",
+      "volume_mm3": 17497.75,
+      "bbox_min": [
+        -28.2,
+        -25.0,
+        -5.8
+      ],
+      "bbox_max": [
+        37.2,
+        25.0,
+        4.3
+      ],
+      "note": "Stop out, Panel half slid out. Panel: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0.5",
+        "stop_out": "1"
+      },
+      "body": "Stop",
+      "volume_mm3": 581.232,
+      "bbox_min": [
+        1.0,
+        -4.8,
+        6.0
+      ],
+      "bbox_max": [
+        9.0,
+        4.8,
+        16.0
+      ],
+      "note": "Stop out, Panel half slid out. Stop: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "stop_out": "1",
+        "ang": "20 deg",
+        "dd": "8 mm",
+        "dc": "0.4 mm",
+        "sc": "0.4 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 63995.261,
+      "bbox_min": [
+        0.0,
+        -25.0,
+        -18.0
+      ],
+      "bbox_max": [
+        80.0,
+        25.0,
+        0.0
+      ],
+      "note": "Every parameter at its maximum. Base: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "stop_out": "1",
+        "ang": "20 deg",
+        "dd": "8 mm",
+        "dc": "0.4 mm",
+        "sc": "0.4 mm"
+      },
+      "body": "Panel",
+      "volume_mm3": 19206.029,
+      "bbox_min": [
+        -65.7,
+        -25.0,
+        -7.6
+      ],
+      "bbox_max": [
+        -0.3,
+        25.0,
+        4.3
+      ],
+      "note": "Every parameter at its maximum. Panel: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "1",
+        "stop_out": "1",
+        "ang": "20 deg",
+        "dd": "8 mm",
+        "dc": "0.4 mm",
+        "sc": "0.4 mm"
+      },
+      "body": "Stop",
+      "volume_mm3": 639.884,
+      "bbox_min": [
+        1.0,
+        -4.6,
+        6.0
+      ],
+      "bbox_max": [
+        9.0,
+        4.6,
+        18.0
+      ],
+      "note": "Every parameter at its maximum. Stop: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "stop_out": "0",
+        "ang": "10 deg",
+        "dd": "4 mm",
+        "dc": "0.1 mm",
+        "sc": "0.1 mm"
+      },
+      "body": "Base",
+      "volume_mm3": 68542.726,
+      "bbox_min": [
+        0.0,
+        -25.0,
+        -18.0
+      ],
+      "bbox_max": [
+        80.0,
+        25.0,
+        0.0
+      ],
+      "note": "Every parameter at its minimum. Base: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "stop_out": "0",
+        "ang": "10 deg",
+        "dd": "4 mm",
+        "dc": "0.1 mm",
+        "sc": "0.1 mm"
+      },
+      "body": "Panel",
+      "volume_mm3": 15946.225,
+      "bbox_min": [
+        9.3,
+        -25.0,
+        -3.9
+      ],
+      "bbox_max": [
+        74.7,
+        25.0,
+        4.3
+      ],
+      "note": "Every parameter at its minimum. Panel: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    },
+    {
+      "case": {
+        "slide": "0",
+        "stop_out": "0",
+        "ang": "10 deg",
+        "dd": "4 mm",
+        "dc": "0.1 mm",
+        "sc": "0.1 mm"
+      },
+      "body": "Stop",
+      "volume_mm3": 496.981,
+      "bbox_min": [
+        1.0,
+        -4.9,
+        -6.0
+      ],
+      "bbox_max": [
+        9.0,
+        4.9,
+        2.0
+      ],
+      "note": "Every parameter at its minimum. Stop: volume and box worked by hand (hand.py: boxes, trapezoid groove and tongue sections, and the Stop's counterbored hole)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x10-socket-head-screw",
+      "quantity": 1,
+      "role": "Holds the Stop"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 1,
+      "role": "In the Base under the Stop"
+    }
+  ],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Clearances: library/fit-test-coupon; screw and insert from hardware/INVENTORY.md",
+    "Untested: the slide's gap and the stop on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Base": "on its bottom face, groove opening upwards; the undercut flanks lean 15 degrees from vertical, well inside the overhang Prusa says prints cleanly",
+      "Panel": "on the plate's top face, tongue upwards; its flanks also lean 15 degrees out",
+      "Stop": "on its upstream face"
+    },
+    "fit_log": [
+      {
+        "variant": "dc 0.2 (default)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "dc 0.3",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "dc 0.4",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Stop in: Panel held",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Stop out: Panel slides out",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
