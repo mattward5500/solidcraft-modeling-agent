@@ -1,0 +1,1497 @@
+{
+  "format": "solidcraft/95",
+  "name": "tabbed-corner-with-wedge-key",
+  "units": "mm",
+  "params": [
+    {
+      "name": "drive",
+      "expr": "1",
+      "unit": "",
+      "comment": "Wedges driven: 1 home, bearing on both faces; 0 raised 6 mm. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "tc",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap round each tab in Panel A's slot (total). Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "wc",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Gap each side of a Wedge across its tab's slot (total). Range 0.2 to 0.5 mm.",
+      "model": false
+    },
+    {
+      "name": "ext",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Tabs' reach past Panel A's outside face. Range 14 to 24 mm.",
+      "model": false
+    },
+    {
+      "name": "w0",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Wedge thickness at the tab's mid-height when driven. Range 4 to 6 mm.",
+      "model": false
+    },
+    {
+      "name": "t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel thickness.",
+      "model": false
+    },
+    {
+      "name": "pw",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel width along the corner.",
+      "model": false
+    },
+    {
+      "name": "ph",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel A's height and Panel B's depth.",
+      "model": false
+    },
+    {
+      "name": "zb",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Panel B's underside above Panel A's foot.",
+      "model": false
+    },
+    {
+      "name": "ty",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tabs' centres either side of the middle.",
+      "model": false
+    },
+    {
+      "name": "tw",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tab width.",
+      "model": false
+    },
+    {
+      "name": "ww",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wedge width.",
+      "model": false
+    },
+    {
+      "name": "kw",
+      "expr": "1/6",
+      "unit": "",
+      "comment": "Fixed constant: Wedge taper: 1 mm thicker per 6 mm up.",
+      "model": false
+    },
+    {
+      "name": "wl",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Wedge length.",
+      "model": false
+    },
+    {
+      "name": "dr",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Tab slot's inner face inside A's outside face.",
+      "model": false
+    },
+    {
+      "name": "zc",
+      "expr": "zb + t/2",
+      "unit": "mm",
+      "comment": "Derived: Tabs' mid-height.",
+      "model": false
+    },
+    {
+      "name": "zw0",
+      "expr": "zc - wl/2",
+      "unit": "mm",
+      "comment": "Derived: Wedge's lower end when driven.",
+      "model": false
+    },
+    {
+      "name": "rise",
+      "expr": "(1 - drive)*6 mm",
+      "unit": "mm",
+      "comment": "Derived: Wedge raised by.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Panel A Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-pw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "pw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Panel A Plate",
+      "suppressed": false,
+      "body_names": [
+        "Panel A"
+      ],
+      "requested_body_names": [
+        "Panel A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ph",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Panel A Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb - tc/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -21.15],
+            "fixed": true,
+            "exprs": {
+              "y": "-1*ty - (tw + tc)/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -21.15],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, -8.85],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "-1*ty + (tw + tc)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, -8.85],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Panel A Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t + tc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel A"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Panel A Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb - tc/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 8.85],
+            "fixed": true,
+            "exprs": {
+              "y": "1*ty - (tw + tc)/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 8.85],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 21.15],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "1*ty + (tw + tc)/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 21.15],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Panel A Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t + tc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel A"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Panel B Plate",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [6.0, -30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "-pw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [66.0, -30.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [66.0, 30.0],
+            "fixed": true,
+            "exprs": {
+              "x": "t + ph",
+              "y": "pw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [6.0, 30.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Panel B Plate",
+      "suppressed": false,
+      "body_names": [
+        "Panel B"
+      ],
+      "requested_body_names": [
+        "Panel B"
+      ],
+      "param_names": [
+        "d8"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "Panel B Tab Left",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-18.0, -21.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ext",
+              "y": "-1*ty - tw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, -21.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "-1*ty + tw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-18.0, -9.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Panel B Tab Left",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Panel B"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Panel B Wedge Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-1*ty - (ww + wc)/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.5, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dr",
+              "y": "-(zb - 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.5, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dr",
+              "y": "-(zb + t + 1 mm)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-5.666666666666667, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + (zb + t + 1 mm - zc)*kw)",
+              "y": "-(zb + t + 1 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.333333333333333, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + (zb - 1 mm - zc)*kw)",
+              "y": "-(zb - 1 mm)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Panel B Wedge Slot Left",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ww + wc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel B"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Panel B Tab Right",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-18.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ext",
+              "y": "1*ty - tw/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.0, 9.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.0, 21.0],
+            "fixed": true,
+            "exprs": {
+              "x": "t",
+              "y": "1*ty + tw/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-18.0, 21.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Panel B Tab Right",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "t",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Panel B"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Panel B Wedge Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "1*ty - (ww + wc)/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.5, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dr",
+              "y": "-(zb - 1 mm)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.5, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "dr",
+              "y": "-(zb + t + 1 mm)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-5.666666666666667, -17.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + (zb + t + 1 mm - zc)*kw)",
+              "y": "-(zb + t + 1 mm)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.333333333333333, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + (zb - 1 mm - zc)*kw)",
+              "y": "-(zb - 1 mm)"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Panel B Wedge Slot Right",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ww + wc",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Panel B"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Wedge Left Body",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-1*ty - ww/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -2.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-zw0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -24.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-(zw0 + wl)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-6.833333333333333, -24.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + wl/2*kw)",
+              "y": "-(zw0 + wl)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.166666666666667, -2.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 - wl/2*kw)",
+              "y": "-zw0"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Wedge Left Body",
+      "suppressed": false,
+      "body_names": [
+        "Wedge Left"
+      ],
+      "requested_body_names": [
+        "Wedge Left"
+      ],
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ww",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 19,
+      "name": "Wedge Right Body",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "1*ty - ww/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -2.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-zw0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -24.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-(zw0 + wl)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-6.833333333333333, -24.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 + wl/2*kw)",
+              "y": "-(zw0 + wl)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.166666666666667, -2.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(w0 - wl/2*kw)",
+              "y": "-zw0"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Wedge Right Body",
+      "suppressed": false,
+      "body_names": [
+        "Wedge Right"
+      ],
+      "requested_body_names": [
+        "Wedge Right"
+      ],
+      "param_names": [
+        "d20"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ww",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 21,
+      "name": "Wedges raised",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "type": "move",
+      "bodies": [
+        "Wedge Left",
+        "Wedge Right"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "rise"
+      ]
+    }
+  ],
+  "next_id": 22,
+  "next_component_color_index": 0,
+  "favorites": [
+    "drive"
+  ],
+  "print_faces": {
+    "Panel A": {
+      "body": "Panel A",
+      "origin_feature": 2,
+      "name": "F2:side:l4",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l4"
+      }
+    },
+    "Panel B": {
+      "body": "Panel B",
+      "origin_feature": 8,
+      "name": "F8:start",
+      "point": [8.758048651498614, 0.24195134850138622, 10.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Wedge Left": {
+      "body": "Wedge Left",
+      "origin_feature": 18,
+      "name": "F18:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, -18.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 17,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    },
+    "Wedge Right": {
+      "body": "Wedge Right",
+      "origin_feature": 20,
+      "name": "F20:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 12.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 19,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

@@ -1,0 +1,641 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drive",
+    "expression": "1",
+    "comment": "Wedges driven: 1 home, bearing on both faces; 0 raised 6 mm. Range 0 to 1.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tc",
+    "expression": "0.3 mm",
+    "comment": "Gap round each tab in Panel A's slot (total). Range 0.2 to 0.5 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wc",
+    "expression": "0.3 mm",
+    "comment": "Gap each side of a Wedge across its tab's slot (total). Range 0.2 to 0.5 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ext",
+    "expression": "18 mm",
+    "comment": "Tabs' reach past Panel A's outside face. Range 14 to 24 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w0",
+    "expression": "5 mm",
+    "comment": "Wedge thickness at the tab's mid-height when driven. Range 4 to 6 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "t",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Panel thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pw",
+    "expression": "60 mm",
+    "comment": "Fixed constant: Panel width along the corner."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ph",
+    "expression": "60 mm",
+    "comment": "Fixed constant: Panel A's height and Panel B's depth."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Panel B's underside above Panel A's foot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ty",
+    "expression": "15 mm",
+    "comment": "Fixed constant: Tabs' centres either side of the middle."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tw",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Tab width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ww",
+    "expression": "6 mm",
+    "comment": "Fixed constant: Wedge width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "kw",
+    "expression": "1/6",
+    "comment": "Fixed constant: Wedge taper: 1 mm thicker per 6 mm up.",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wl",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Wedge length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dr",
+    "expression": "0.5 mm",
+    "comment": "Fixed constant: Tab slot's inner face inside A's outside face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zc",
+    "expression": "zb + t/2",
+    "comment": "Derived: Tabs' mid-height."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zw0",
+    "expression": "zc - wl/2",
+    "comment": "Derived: Wedge's lower end when driven."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rise",
+    "expression": "(1 - drive)*6 mm",
+    "comment": "Derived: Wedge raised by."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel A Plate",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-pw/2"
+    ],
+    "p1": [
+     "t",
+     "pw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel A Plate",
+    "distance": "ph",
+    "name": "Panel A Plate",
+    "body_name": "Panel A"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel A Slot Left",
+    "offset": "zb - tc/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-1*ty - (tw + tc)/2"
+    ],
+    "p1": [
+     "t",
+     "-1*ty + (tw + tc)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel A Slot Left",
+    "distance": "t + tc",
+    "operation": "cut",
+    "targets": [
+     "Panel A"
+    ],
+    "name": "Panel A Slot Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel A Slot Right",
+    "offset": "zb - tc/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "1*ty - (tw + tc)/2"
+    ],
+    "p1": [
+     "t",
+     "1*ty + (tw + tc)/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel A Slot Right",
+    "distance": "t + tc",
+    "operation": "cut",
+    "targets": [
+     "Panel A"
+    ],
+    "name": "Panel A Slot Right"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Panel A",
+    "point": [
+     0,
+     0,
+     55
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel B Plate",
+    "offset": "zb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "t",
+     "-pw/2"
+    ],
+    "p1": [
+     "t + ph",
+     "pw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel B Plate",
+    "distance": "t",
+    "name": "Panel B Plate",
+    "body_name": "Panel B"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel B Tab Left",
+    "offset": "zb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ext",
+     "-1*ty - tw/2"
+    ],
+    "p1": [
+     "t",
+     "-1*ty + tw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel B Tab Left",
+    "distance": "t",
+    "operation": "join",
+    "targets": [
+     "Panel B"
+    ],
+    "name": "Panel B Tab Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Panel B Wedge Slot Left",
+    "offset": "-1*ty - (ww + wc)/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "dr",
+      "-(zb - 1 mm)"
+     ],
+     [
+      "dr",
+      "-(zb + t + 1 mm)"
+     ],
+     [
+      "-(w0 + (zb + t + 1 mm - zc)*kw)",
+      "-(zb + t + 1 mm)"
+     ],
+     [
+      "-(w0 + (zb - 1 mm - zc)*kw)",
+      "-(zb - 1 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel B Wedge Slot Left",
+    "distance": "ww + wc",
+    "operation": "cut",
+    "targets": [
+     "Panel B"
+    ],
+    "name": "Panel B Wedge Slot Left"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Panel B Tab Right",
+    "offset": "zb"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-ext",
+     "1*ty - tw/2"
+    ],
+    "p1": [
+     "t",
+     "1*ty + tw/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel B Tab Right",
+    "distance": "t",
+    "operation": "join",
+    "targets": [
+     "Panel B"
+    ],
+    "name": "Panel B Tab Right"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Panel B Wedge Slot Right",
+    "offset": "1*ty - (ww + wc)/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "dr",
+      "-(zb - 1 mm)"
+     ],
+     [
+      "dr",
+      "-(zb + t + 1 mm)"
+     ],
+     [
+      "-(w0 + (zb + t + 1 mm - zc)*kw)",
+      "-(zb + t + 1 mm)"
+     ],
+     [
+      "-(w0 + (zb - 1 mm - zc)*kw)",
+      "-(zb - 1 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Panel B Wedge Slot Right",
+    "distance": "ww + wc",
+    "operation": "cut",
+    "targets": [
+     "Panel B"
+    ],
+    "name": "Panel B Wedge Slot Right"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Panel B",
+    "point": [
+     36.0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Wedge Left Body",
+    "offset": "-1*ty - ww/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm",
+      "-zw0"
+     ],
+     [
+      "0 mm",
+      "-(zw0 + wl)"
+     ],
+     [
+      "-(w0 + wl/2*kw)",
+      "-(zw0 + wl)"
+     ],
+     [
+      "-(w0 - wl/2*kw)",
+      "-zw0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Wedge Left Body",
+    "distance": "ww",
+    "name": "Wedge Left Body",
+    "body_name": "Wedge Left"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Wedge Left",
+    "point": [
+     -2,
+     -18.0,
+     13.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Wedge Right Body",
+    "offset": "1*ty - ww/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "0 mm",
+      "-zw0"
+     ],
+     [
+      "0 mm",
+      "-(zw0 + wl)"
+     ],
+     [
+      "-(w0 + wl/2*kw)",
+      "-(zw0 + wl)"
+     ],
+     [
+      "-(w0 - wl/2*kw)",
+      "-zw0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Wedge Right Body",
+    "distance": "ww",
+    "name": "Wedge Right Body",
+    "body_name": "Wedge Right"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Wedge Right",
+    "point": [
+     -2,
+     12.0,
+     13.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Wedge Left",
+     "Wedge Right"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "rise"
+    ],
+    "name": "Wedges raised"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Wedge Left",
+     "Wedge Right"
+    ],
+    "translate": [
+     0,
+     0,
+     40
+    ],
+    "name": "Explode Wedge Left"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Panel B"
+    ],
+    "translate": [
+     40,
+     0,
+     0
+    ],
+    "name": "Explode Panel B"
+   }
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+  "id": "tabbed-corner-with-wedge-key",
+  "name": "Tabbed corner with wedge key",
+  "summary": "A flat-pack 90 degree corner: Panel B's two tabs pass through slots in upright Panel A and stand out past its outside face, and a 1 in 6 tapered Wedge dropped through a slot in each tab bears on A's outside face and the slot's sloped outer face, so driving it down pulls B's shoulder tight against A (a tusk tenon). No glue or screws; knock the Wedges up to take it apart.",
+  "teaches": "Locating with tabs and pulling tight with a taper: the tabs and slots set position, and the Wedge turns a downward tap into a pull along the tab, about 1/6 of its travel. Also: setting the tab slot's inner face inside the other panel's outside face so the Wedge can only bear where it pulls, and sizing the Wedge so its home position is exact contact.",
+  "use_for": [
+    "multi-part-printed-assembly",
+    "organizer-system",
+    "storage-box"
+  ],
+  "take_from_it": "Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out.",
+  "related": [
+    "double-ended-spline-key",
+    "stepped-lap-seam",
+    "fit-test-coupon"
+  ],
+  "tags": [
+    "joinery",
+    "joint",
+    "tusk tenon",
+    "wedge",
+    "taper",
+    "tab and slot",
+    "mortise",
+    "flat pack",
+    "knock-down",
+    "corner",
+    "90 degree",
+    "box",
+    "frame",
+    "no fasteners",
+    "fdm"
+  ],
+  "interfaces": [
+    "Panel B's 12 x 6 mm tabs through Panel A's slots (0.3 mm gap), 18 mm past A's outside face; a 6 mm wide Wedge, 1 in 6 taper, 5 mm thick at the tab's mid-height, in a slot through each tab; Wedge driven along -Z"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line closed on the XZ plane (Wedge and sloped slot)",
+    "solid.extrude join and cut",
+    "solid.move translate",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance"
+  ],
+  "parameters": [
+    {
+      "name": "drive",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "unit": "",
+      "purpose": "Wedges driven: 1 home, 0 raised 6 mm.",
+      "source": "Checked at 0, 0.5 and 1, and 1 mm past home"
+    },
+    {
+      "name": "tc",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap round each tab in Panel A's slot.",
+      "source": "fit-test-coupon; Prusa: test first"
+    },
+    {
+      "name": "wc",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "mm",
+      "purpose": "Gap across each Wedge in its slot.",
+      "source": "fit-test-coupon"
+    },
+    {
+      "name": "ext",
+      "default": 18.0,
+      "min": 14.0,
+      "max": 24.0,
+      "unit": "mm",
+      "purpose": "Tabs' reach past Panel A.",
+      "source": "Proposed; leaves 7 mm or more of tab past the Wedge"
+    },
+    {
+      "name": "w0",
+      "default": 5.0,
+      "min": 4.0,
+      "max": 6.0,
+      "unit": "mm",
+      "purpose": "Wedge thickness at the tab's mid-height.",
+      "source": "Proposed"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Panel A",
+      "volume_mm3": 20670.12,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        6.0,
+        30.0,
+        60.0
+      ],
+      "note": "Defaults: Wedges driven home. Panel A: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {},
+      "body": "Panel B",
+      "volume_mm3": 24640.2,
+      "bbox_min": [
+        -18.0,
+        -30.0,
+        10.0
+      ],
+      "bbox_max": [
+        66.0,
+        30.0,
+        16.0
+      ],
+      "note": "Defaults: Wedges driven home. Panel B: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {},
+      "body": "Wedge Left",
+      "volume_mm3": 660.0,
+      "bbox_min": [
+        -6.833,
+        -18.0,
+        2.0
+      ],
+      "bbox_max": [
+        0.0,
+        -12.0,
+        24.0
+      ],
+      "note": "Defaults: Wedges driven home. Wedge Left: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {},
+      "body": "Wedge Right",
+      "volume_mm3": 660.0,
+      "bbox_min": [
+        -6.833,
+        12.0,
+        2.0
+      ],
+      "bbox_max": [
+        0.0,
+        18.0,
+        24.0
+      ],
+      "note": "Defaults: Wedges driven home. Wedge Right: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0.5"
+      },
+      "body": "Panel A",
+      "volume_mm3": 20670.12,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        6.0,
+        30.0,
+        60.0
+      ],
+      "note": "Wedges half raised. Panel A: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0.5"
+      },
+      "body": "Panel B",
+      "volume_mm3": 24640.2,
+      "bbox_min": [
+        -18.0,
+        -30.0,
+        10.0
+      ],
+      "bbox_max": [
+        66.0,
+        30.0,
+        16.0
+      ],
+      "note": "Wedges half raised. Panel B: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0.5"
+      },
+      "body": "Wedge Left",
+      "volume_mm3": 660.0,
+      "bbox_min": [
+        -6.833,
+        -18.0,
+        5.0
+      ],
+      "bbox_max": [
+        0.0,
+        -12.0,
+        27.0
+      ],
+      "note": "Wedges half raised. Wedge Left: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0.5"
+      },
+      "body": "Wedge Right",
+      "volume_mm3": 660.0,
+      "bbox_min": [
+        -6.833,
+        12.0,
+        5.0
+      ],
+      "bbox_max": [
+        0.0,
+        18.0,
+        27.0
+      ],
+      "note": "Wedges half raised. Wedge Right: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "1",
+        "tc": "0.5 mm",
+        "wc": "0.5 mm",
+        "ext": "24 mm",
+        "w0": "6 mm"
+      },
+      "body": "Panel A",
+      "volume_mm3": 20625.0,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        6.0,
+        30.0,
+        60.0
+      ],
+      "note": "Every parameter at its maximum. Panel A: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "1",
+        "tc": "0.5 mm",
+        "wc": "0.5 mm",
+        "ext": "24 mm",
+        "w0": "6 mm"
+      },
+      "body": "Panel B",
+      "volume_mm3": 25413.0,
+      "bbox_min": [
+        -24.0,
+        -30.0,
+        10.0
+      ],
+      "bbox_max": [
+        66.0,
+        30.0,
+        16.0
+      ],
+      "note": "Every parameter at its maximum. Panel B: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "1",
+        "tc": "0.5 mm",
+        "wc": "0.5 mm",
+        "ext": "24 mm",
+        "w0": "6 mm"
+      },
+      "body": "Wedge Left",
+      "volume_mm3": 792.0,
+      "bbox_min": [
+        -7.833,
+        -18.0,
+        2.0
+      ],
+      "bbox_max": [
+        0.0,
+        -12.0,
+        24.0
+      ],
+      "note": "Every parameter at its maximum. Wedge Left: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "1",
+        "tc": "0.5 mm",
+        "wc": "0.5 mm",
+        "ext": "24 mm",
+        "w0": "6 mm"
+      },
+      "body": "Wedge Right",
+      "volume_mm3": 792.0,
+      "bbox_min": [
+        -7.833,
+        12.0,
+        2.0
+      ],
+      "bbox_max": [
+        0.0,
+        18.0,
+        24.0
+      ],
+      "note": "Every parameter at its maximum. Wedge Right: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0",
+        "tc": "0.2 mm",
+        "wc": "0.2 mm",
+        "ext": "14 mm",
+        "w0": "4 mm"
+      },
+      "body": "Panel A",
+      "volume_mm3": 20692.32,
+      "bbox_min": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max": [
+        6.0,
+        30.0,
+        60.0
+      ],
+      "note": "Every parameter at its minimum. Panel A: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0",
+        "tc": "0.2 mm",
+        "wc": "0.2 mm",
+        "ext": "14 mm",
+        "w0": "4 mm"
+      },
+      "body": "Panel B",
+      "volume_mm3": 24145.2,
+      "bbox_min": [
+        -14.0,
+        -30.0,
+        10.0
+      ],
+      "bbox_max": [
+        66.0,
+        30.0,
+        16.0
+      ],
+      "note": "Every parameter at its minimum. Panel B: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0",
+        "tc": "0.2 mm",
+        "wc": "0.2 mm",
+        "ext": "14 mm",
+        "w0": "4 mm"
+      },
+      "body": "Wedge Left",
+      "volume_mm3": 528.0,
+      "bbox_min": [
+        -5.833,
+        -18.0,
+        8.0
+      ],
+      "bbox_max": [
+        0.0,
+        -12.0,
+        30.0
+      ],
+      "note": "Every parameter at its minimum. Wedge Left: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    },
+    {
+      "case": {
+        "drive": "0",
+        "tc": "0.2 mm",
+        "wc": "0.2 mm",
+        "ext": "14 mm",
+        "w0": "4 mm"
+      },
+      "body": "Wedge Right",
+      "volume_mm3": 528.0,
+      "bbox_min": [
+        -5.833,
+        12.0,
+        8.0
+      ],
+      "bbox_max": [
+        0.0,
+        18.0,
+        30.0
+      ],
+      "note": "Every parameter at its minimum. Wedge Right: volume and box worked by hand (hand.py: plates, tabs and slots as boxes; the tapered Wedge and its slot as trapezoids whose mean width is w0)."
+    }
+  ],
+  "hardware": [],
+  "sources": [
+    "Prusa Knowledge Base, Modeling with 3D printing in mind (https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): no universal clearance, it depends on size, orientation, interlocking geometry, calibration, settings and material; start movable parts at 0.3 mm or more; make test prints before calling a fit final",
+    "Clearances: library/fit-test-coupon",
+    "Untested: the Wedge's grip, the pull it gives and the tab's strength on any printer; the fit log in print_record is blank until printed"
+  ],
+  "print_record": {
+    "printer": null,
+    "material": "PETG (proposed)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "orientation": {
+      "Panel A": "on its outside face, slots printing as vertical holes",
+      "Panel B": "on its underside, tabs flat, so each tab's length lies along the layers and the sloped slot face leans 9.5 degrees",
+      "Wedges": "on a side face, so the taper prints in the layer plane"
+    },
+    "fit_log": [
+      {
+        "variant": "tc 0.3, wc 0.3 (default)",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Wedge tapped home: corner tight",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Wedge 1 mm past home: tab holds",
+        "result": "untested, awaiting print",
+        "notes": ""
+      },
+      {
+        "variant": "Knocked out and refitted 5 times",
+        "result": "untested, awaiting print",
+        "notes": ""
+      }
+    ],
+    "fit_log_key": "Fill each result with slid, seated, snapped or cracked once printed; never before."
+  },
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
