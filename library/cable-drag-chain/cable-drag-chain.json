@@ -1,0 +1,4363 @@
+{
+  "format": "solidcraft/95",
+  "name": "cable-drag-chain",
+  "units": "mm",
+  "params": [
+    {
+      "name": "n_links",
+      "expr": "8",
+      "unit": "",
+      "comment": "Links in the chain. Range 4 to 16.",
+      "model": false
+    },
+    {
+      "name": "cw",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Cable bundle width: the channel's width between the front plates. Range 10 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "pitch",
+      "expr": "25 mm",
+      "unit": "mm",
+      "comment": "Link pitch, pivot to pivot. Range 22 to 32 mm.",
+      "model": false
+    },
+    {
+      "name": "bend_r",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "Minimum bend radius, to the pivots' line. Range 40 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "side_c",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Gap between a link's front plates and the next link's back plates. Range 0.1 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_c",
+      "expr": "0.3 mm",
+      "unit": "mm",
+      "comment": "Diametral gap round each pin in its hole and each peg in its slot. Range 0.2 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "chh",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Channel height between the bars.",
+      "model": false
+    },
+    {
+      "name": "tb",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bar thickness.",
+      "model": false
+    },
+    {
+      "name": "ts",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Side plate thickness.",
+      "model": false
+    },
+    {
+      "name": "bw",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bar width along the chain.",
+      "model": false
+    },
+    {
+      "name": "jl",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Half length of the joint where a link's back plates meet its front plates.",
+      "model": false
+    },
+    {
+      "name": "pin_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Snap pin diameter.",
+      "model": false
+    },
+    {
+      "name": "lead",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pin's lead-in chamfer, so the back plates ride over it.",
+      "model": false
+    },
+    {
+      "name": "peg_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop peg diameter.",
+      "model": false
+    },
+    {
+      "name": "rs",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop peg's distance from the pivot.",
+      "model": false
+    },
+    {
+      "name": "mlen",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Mount length from its pivot.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_dp",
+      "expr": "6.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm.",
+      "model": false
+    },
+    {
+      "name": "rr",
+      "expr": "chh/2 + tb",
+      "unit": "mm",
+      "comment": "Derived: Side plates' half height, and the radius of their rounded ends.",
+      "model": false
+    },
+    {
+      "name": "xj",
+      "expr": "pitch/2",
+      "unit": "mm",
+      "comment": "Derived: Where the back plates give way to the front plates.",
+      "model": false
+    },
+    {
+      "name": "yi",
+      "expr": "cw/2",
+      "unit": "mm",
+      "comment": "Derived: Front plates' inner face.",
+      "model": false
+    },
+    {
+      "name": "yo",
+      "expr": "cw/2 + ts",
+      "unit": "mm",
+      "comment": "Derived: Back plates' inner face.",
+      "model": false
+    },
+    {
+      "name": "ye",
+      "expr": "cw/2 + 2*ts",
+      "unit": "mm",
+      "comment": "Derived: Back plates' outer face, the chain's half width.",
+      "model": false
+    },
+    {
+      "name": "th_s",
+      "expr": "2*asin(pitch/(2*bend_r))",
+      "unit": "deg",
+      "comment": "Derived: Each joint's bend stop: the turn per link that puts the pivots on a circle of bend_r.",
+      "model": false
+    },
+    {
+      "name": "sw",
+      "expr": "peg_d + pin_c",
+      "unit": "mm",
+      "comment": "Derived: Slot width.",
+      "model": false
+    },
+    {
+      "name": "ro",
+      "expr": "rs + sw/2",
+      "unit": "mm",
+      "comment": "Derived: Slot's outer radius.",
+      "model": false
+    },
+    {
+      "name": "ri",
+      "expr": "rs - sw/2",
+      "unit": "mm",
+      "comment": "Derived: Slot's inner radius.",
+      "model": false
+    },
+    {
+      "name": "d4",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d11",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d20",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d27",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d56",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d63",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d86",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d93",
+      "expr": "2*rr",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Link 1 Back Strip R",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + jl",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Link 1 Back Strip R",
+      "suppressed": false,
+      "body_names": [
+        "Link 1"
+      ],
+      "requested_body_names": [
+        "Link 1"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Link 1 Back Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d4"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Link 1 Back Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Link 1 Joint R",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo - side_c"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - jl",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + jl",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Link 1 Joint R",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Link 1 Front Strip R",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yi"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - jl",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [25.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [25.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Link 1 Front Strip R",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Link 1 Front Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yi"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [25.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d11"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Link 1 Front Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 9,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Link 1 Top Bar",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "chh/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [8.5, -15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - bw/2",
+              "y": "-ye"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.5, -15.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [16.5, 15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + bw/2",
+              "y": "ye"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [8.5, 15.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Link 1 Top Bar",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "extrude",
+      "sketch": 11,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Link 1 Bottom Bar",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-(chh/2 + tb)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [8.5, -15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - bw/2",
+              "y": "-ye"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [16.5, -15.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [16.5, 15.0],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + bw/2",
+              "y": "ye"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [8.5, 15.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Link 1 Bottom Bar",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "extrude",
+      "sketch": 13,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "tb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Link 1 Back Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + jl",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Link 1 Back Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Link 1 Back Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d20"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Link 1 Back Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "extrude",
+      "sketch": 17,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Link 1 Joint L",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - jl",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj + jl",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Link 1 Joint L",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "extrude",
+      "sketch": 19,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Link 1 Front Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(yo - side_c)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [11.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "xj - jl",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [25.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [25.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [11.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "Link 1 Front Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "extrude",
+      "sketch": 21,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Link 1 Front Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(yo - side_c)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [25.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "pitch"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d27"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 24,
+      "name": "Link 1 Front Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 23,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Link 1 Pin R",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        "pitch",
+        "yo - side_c",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "height": "ts + side_c - lead",
+      "operation": "join"
+    },
+    {
+      "id": 26,
+      "name": "Link 1 Pin Lead-in R",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cone",
+      "base": [
+        "pitch",
+        "ye - lead",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "top_radius": "(pin_d - 2*lead) / 2",
+      "height": "lead",
+      "operation": "join"
+    },
+    {
+      "id": 27,
+      "name": "Link 1 Peg R",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        "pitch",
+        "yo - side_c",
+        "-rs"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(peg_d) / 2",
+      "height": "ts + side_c",
+      "operation": "join"
+    },
+    {
+      "id": 28,
+      "name": "Link 1 Pin L",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        "pitch",
+        "-(yo - side_c)",
+        "0 mm"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "height": "ts + side_c - lead",
+      "operation": "join"
+    },
+    {
+      "id": 29,
+      "name": "Link 1 Pin Lead-in L",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39",
+        "d40"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cone",
+      "base": [
+        "pitch",
+        "-(ye - lead)",
+        "0 mm"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "top_radius": "(pin_d - 2*lead) / 2",
+      "height": "lead",
+      "operation": "join"
+    },
+    {
+      "id": 30,
+      "name": "Link 1 Peg L",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        "pitch",
+        "-(yo - side_c)",
+        "-rs"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(peg_d) / 2",
+      "height": "ts + side_c",
+      "operation": "join"
+    },
+    {
+      "id": 31,
+      "name": "Link 1 Pivot Hole R",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "face_names": [
+        "F2:top"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "hole",
+      "position": [0.0, 15.0, 0.0],
+      "at": [
+        "0 mm",
+        "ye",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "pin_d + pin_c",
+      "depth": "ts",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 32,
+      "name": "Link 1 Pivot Hole L",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "face_names": [
+        "F12:side:l1"
+      ],
+      "participants": [
+        "Link 1"
+      ],
+      "type": "hole",
+      "position": [0.0, -15.0, 0.0],
+      "at": [
+        "0 mm",
+        "-ye",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "pin_d + pin_c",
+      "depth": "ts",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 33,
+      "name": "Link 1 Stop Slot R",
+      "suppressed": false,
+      "param_names": [
+        "d47"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [1.7875, 6.922957731345758],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s/2)",
+              "y": "(ro)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.106426050517599, 4.0136971848447205],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+              "y": "rs*cos(th_s) - sw/2*sin(th_s)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [2.662676050517599, 4.8125],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.9625, 3.727746470724639],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s/2)",
+              "y": "(ri)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-1.65, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - sw/2",
+              "y": "rs"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [4.710277376051327e-16, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 2,
+            "b": 1,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 5,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 16,
+            "a": 14,
+            "b": 13,
+            "construction": false,
+            "reversed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 7,
+            "c": 1
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 2
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 12
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 15,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 6,
+          "p": 12
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Link 1 Stop Slot R",
+      "suppressed": false,
+      "param_names": [
+        "d48"
+      ],
+      "type": "extrude",
+      "sketch": 33,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Link 1 Stop Slot L",
+      "suppressed": false,
+      "param_names": [
+        "d49"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [1.7875, 6.922957731345758],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s/2)",
+              "y": "(ro)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.106426050517599, 4.0136971848447205],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+              "y": "rs*cos(th_s) - sw/2*sin(th_s)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [2.662676050517599, 4.8125],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.9625, 3.727746470724639],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s/2)",
+              "y": "(ri)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-1.65, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - sw/2",
+              "y": "rs"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [4.710277376051327e-16, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 2,
+            "b": 1,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 5,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 16,
+            "a": 14,
+            "b": 13,
+            "construction": false,
+            "reversed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 7,
+            "c": 1
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 2
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 12
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 15,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 6,
+          "p": 12
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Link 1 Stop Slot L",
+      "suppressed": false,
+      "param_names": [
+        "d50"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Link 1"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Links",
+      "suppressed": false,
+      "body_names": [
+        "Link 2",
+        "Link 3",
+        "Link 4",
+        "Link 5",
+        "Link 6",
+        "Link 7",
+        "Link 8"
+      ],
+      "param_names": [
+        "d51",
+        "d52"
+      ],
+      "type": "pattern",
+      "body_name_template": "Link {i}",
+      "body_name_start": 2,
+      "features": [],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "n_links",
+        "spacing1": "pitch"
+      },
+      "bodies": [
+        "Link 1"
+      ],
+      "blend_copies_together": true
+    },
+    {
+      "id": 38,
+      "name": "Fixed Mount Front Strip R",
+      "suppressed": false,
+      "param_names": [
+        "d53"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yi"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-24.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-mlen",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-24.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 39,
+      "name": "Fixed Mount Front Strip R",
+      "suppressed": false,
+      "body_names": [
+        "Fixed Mount"
+      ],
+      "requested_body_names": [
+        "Fixed Mount"
+      ],
+      "param_names": [
+        "d54"
+      ],
+      "type": "extrude",
+      "sketch": 38,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 40,
+      "name": "Fixed Mount Front Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d55"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yi"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d56"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 41,
+      "name": "Fixed Mount Front Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d57"
+      ],
+      "type": "extrude",
+      "sketch": 40,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Fixed Mount"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Fixed Mount Block",
+      "suppressed": false,
+      "param_names": [
+        "d58"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(yo - side_c)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-24.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-mlen",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-14.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-14.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-mlen + 10 mm",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-24.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 43,
+      "name": "Fixed Mount Block",
+      "suppressed": false,
+      "param_names": [
+        "d59"
+      ],
+      "type": "extrude",
+      "sketch": 42,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*(yo - side_c)",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Fixed Mount"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Fixed Mount Front Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d60"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(yo - side_c)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-24.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-mlen",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-24.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 45,
+      "name": "Fixed Mount Front Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d61"
+      ],
+      "type": "extrude",
+      "sketch": 44,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Fixed Mount"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Fixed Mount Front Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d62"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(yo - side_c)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d63"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 47,
+      "name": "Fixed Mount Front Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d64"
+      ],
+      "type": "extrude",
+      "sketch": 46,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts - side_c",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Fixed Mount"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Fixed Mount Pin R",
+      "suppressed": false,
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "yo - side_c",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "height": "ts + side_c - lead",
+      "operation": "join"
+    },
+    {
+      "id": 49,
+      "name": "Fixed Mount Pin Lead-in R",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68",
+        "d69"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cone",
+      "base": [
+        "0 mm",
+        "ye - lead",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "top_radius": "(pin_d - 2*lead) / 2",
+      "height": "lead",
+      "operation": "join"
+    },
+    {
+      "id": 50,
+      "name": "Fixed Mount Peg R",
+      "suppressed": false,
+      "param_names": [
+        "d70",
+        "d71"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "yo - side_c",
+        "-rs"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(peg_d) / 2",
+      "height": "ts + side_c",
+      "operation": "join"
+    },
+    {
+      "id": 51,
+      "name": "Fixed Mount Pin L",
+      "suppressed": false,
+      "param_names": [
+        "d72",
+        "d73"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-(yo - side_c)",
+        "0 mm"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "height": "ts + side_c - lead",
+      "operation": "join"
+    },
+    {
+      "id": 52,
+      "name": "Fixed Mount Pin Lead-in L",
+      "suppressed": false,
+      "param_names": [
+        "d74",
+        "d75",
+        "d76"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cone",
+      "base": [
+        "0 mm",
+        "-(ye - lead)",
+        "0 mm"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(pin_d) / 2",
+      "top_radius": "(pin_d - 2*lead) / 2",
+      "height": "lead",
+      "operation": "join"
+    },
+    {
+      "id": 53,
+      "name": "Fixed Mount Peg L",
+      "suppressed": false,
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-(yo - side_c)",
+        "-rs"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(peg_d) / 2",
+      "height": "ts + side_c",
+      "operation": "join"
+    },
+    {
+      "id": 54,
+      "name": "Fixed Mount Insert R",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "face_names": [
+        "F39:side:l4"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "hole",
+      "position": [-24.0, 8.8, 0.0],
+      "at": [
+        "-mlen",
+        "yo - side_c - 3.5 mm",
+        "0 mm"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 55,
+      "name": "Fixed Mount Insert L",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "face_names": [
+        "F39:side:l4"
+      ],
+      "participants": [
+        "Fixed Mount"
+      ],
+      "type": "hole",
+      "position": [-24.0, -8.8, 0.0],
+      "at": [
+        "-mlen",
+        "-(yo - side_c - 3.5 mm)",
+        "0 mm"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 56,
+      "name": "Moving Mount Back Strip R",
+      "suppressed": false,
+      "param_names": [
+        "d83"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [24.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "mlen",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 57,
+      "name": "Moving Mount Back Strip R",
+      "suppressed": false,
+      "body_names": [
+        "Moving Mount"
+      ],
+      "requested_body_names": [
+        "Moving Mount"
+      ],
+      "param_names": [
+        "d84"
+      ],
+      "type": "extrude",
+      "sketch": 56,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 58,
+      "name": "Moving Mount Back Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d85"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d86"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 59,
+      "name": "Moving Mount Back Disc R",
+      "suppressed": false,
+      "param_names": [
+        "d87"
+      ],
+      "type": "extrude",
+      "sketch": 58,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Moving Mount Block",
+      "suppressed": false,
+      "param_names": [
+        "d88"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [14.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "mlen - 10 mm",
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [24.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "mlen",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [14.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 61,
+      "name": "Moving Mount Block",
+      "suppressed": false,
+      "param_names": [
+        "d89"
+      ],
+      "type": "extrude",
+      "sketch": 60,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2*ye",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Moving Mount Back Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d90"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -8.5],
+            "fixed": true,
+            "exprs": {
+              "y": "-rr"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, -8.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [24.0, 8.5],
+            "fixed": true,
+            "exprs": {
+              "x": "mlen",
+              "y": "rr"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 8.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 63,
+      "name": "Moving Mount Back Strip L",
+      "suppressed": false,
+      "param_names": [
+        "d91"
+      ],
+      "type": "extrude",
+      "sketch": 62,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Moving Mount Back Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d92"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 8.5,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 17.0,
+            "param": "d93"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 65,
+      "name": "Moving Mount Back Disc L",
+      "suppressed": false,
+      "param_names": [
+        "d94"
+      ],
+      "type": "extrude",
+      "sketch": 64,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Moving Mount Pivot Hole R",
+      "suppressed": false,
+      "param_names": [
+        "d95",
+        "d96"
+      ],
+      "face_names": [
+        "F57:top"
+      ],
+      "participants": [
+        "Moving Mount"
+      ],
+      "type": "hole",
+      "position": [0.0, 15.0, 0.0],
+      "at": [
+        "0 mm",
+        "ye",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "pin_d + pin_c",
+      "depth": "ts",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 67,
+      "name": "Moving Mount Pivot Hole L",
+      "suppressed": false,
+      "param_names": [
+        "d97",
+        "d98"
+      ],
+      "face_names": [
+        "F61:start"
+      ],
+      "participants": [
+        "Moving Mount"
+      ],
+      "type": "hole",
+      "position": [0.0, -15.0, 0.0],
+      "at": [
+        "0 mm",
+        "-ye",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "pin_d + pin_c",
+      "depth": "ts",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 68,
+      "name": "Moving Mount Stop Slot R",
+      "suppressed": false,
+      "param_names": [
+        "d99"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "yo"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [1.7875, 6.922957731345758],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s/2)",
+              "y": "(ro)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.106426050517599, 4.0136971848447205],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+              "y": "rs*cos(th_s) - sw/2*sin(th_s)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [2.662676050517599, 4.8125],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.9625, 3.727746470724639],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s/2)",
+              "y": "(ri)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-1.65, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - sw/2",
+              "y": "rs"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [4.710277376051327e-16, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 2,
+            "b": 1,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 5,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 16,
+            "a": 14,
+            "b": 13,
+            "construction": false,
+            "reversed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 7,
+            "c": 1
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 2
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 12
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 15,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 6,
+          "p": 12
+        }
+      }
+    },
+    {
+      "id": 69,
+      "name": "Moving Mount Stop Slot R",
+      "suppressed": false,
+      "param_names": [
+        "d100"
+      ],
+      "type": "extrude",
+      "sketch": 68,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Moving Mount Stop Slot L",
+      "suppressed": false,
+      "param_names": [
+        "d101"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-ye"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [1.7875, 6.922957731345758],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s/2)",
+              "y": "(ro)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.461478865672879, 6.2562500000000005],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(th_s)",
+              "y": "(ro)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.106426050517599, 4.0136971848447205],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+              "y": "rs*cos(th_s) - sw/2*sin(th_s)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [2.662676050517599, 4.8125],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [1.8638732353623195, 3.36875],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s)",
+              "y": "(ri)*cos(th_s)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.9625, 3.727746470724639],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(th_s/2)",
+              "y": "(ri)*cos(th_s/2)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [0.0, 3.85],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ri)*sin(0 deg)",
+              "y": "(ri)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [0.0, 7.15],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm + (ro)*sin(0 deg)",
+              "y": "(ro)*cos(0 deg)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-1.65, 5.5],
+            "fixed": true,
+            "exprs": {
+              "x": "0 mm - sw/2",
+              "y": "rs"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [4.710277376051327e-16, 5.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 2,
+            "b": 1,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 6,
+            "b": 5,
+            "construction": false,
+            "reversed": true
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 16,
+            "a": 14,
+            "b": 13,
+            "construction": false,
+            "reversed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 0
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 7,
+            "c": 1
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 2
+          },
+          {
+            "id": "k5",
+            "type": "coincident",
+            "p": 0,
+            "q": 12
+          },
+          {
+            "id": "k6",
+            "type": "point_on_curve",
+            "p": 15,
+            "c": 3
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 6,
+          "p": 12
+        }
+      }
+    },
+    {
+      "id": 71,
+      "name": "Moving Mount Stop Slot L",
+      "suppressed": false,
+      "param_names": [
+        "d102"
+      ],
+      "type": "extrude",
+      "sketch": 70,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ts",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Moving Mount"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Moving Mount Insert R",
+      "suppressed": false,
+      "param_names": [
+        "d103",
+        "d104"
+      ],
+      "face_names": [
+        "F57:side:l2"
+      ],
+      "participants": [
+        "Moving Mount"
+      ],
+      "type": "hole",
+      "position": [24.0, 11.5, 0.0],
+      "at": [
+        "mlen",
+        "ye - 3.5 mm",
+        "0 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 73,
+      "name": "Moving Mount Insert L",
+      "suppressed": false,
+      "param_names": [
+        "d105",
+        "d106"
+      ],
+      "face_names": [
+        "F57:side:l2"
+      ],
+      "participants": [
+        "Moving Mount"
+      ],
+      "type": "hole",
+      "position": [24.0, -11.5, 0.0],
+      "at": [
+        "mlen",
+        "-(ye - 3.5 mm)",
+        "0 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "ins_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 74,
+      "name": "Moving Mount to the chain's end",
+      "suppressed": false,
+      "param_names": [
+        "d107",
+        "d108",
+        "d109"
+      ],
+      "type": "move",
+      "bodies": [
+        "Moving Mount"
+      ],
+      "translate": [
+        "n_links*pitch",
+        "0 mm",
+        "0 mm"
+      ]
+    }
+  ],
+  "next_id": 75,
+  "next_component_color_index": 0,
+  "favorites": [
+    "bend_r",
+    "cw",
+    "n_links",
+    "pitch"
+  ],
+  "print_faces": {
+    "Fixed Mount": {
+      "body": "Fixed Mount",
+      "origin_feature": 39,
+      "name": "F39:side:l3",
+      "point": [0.0, 10.0, -8.5],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Link 1": {
+      "body": "Link 1",
+      "origin_feature": 2,
+      "name": "F2:side:l3",
+      "point": [14.0, 12.5, -8.5],
+      "certificate": {
+        "kind": "lineage"
+      }
+    },
+    "Moving Mount": {
+      "body": "Moving Mount",
+      "origin_feature": 57,
+      "name": "F57:side:l3",
+      "point": [24.0, 12.5, -8.5],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

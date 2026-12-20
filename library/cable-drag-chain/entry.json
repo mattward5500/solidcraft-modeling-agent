@@ -1,0 +1,538 @@
+{
+  "id": "cable-drag-chain",
+  "name": "Cable drag chain",
+  "summary": "A printed cable drag chain (energy chain): identical links that snap together on pins, each joint stopped straight one way and at a set bend the other, so the chain can only roll over itself at its minimum bend radius. A fixed and a moving end mount take M3 screws into heat-set inserts.",
+  "teaches": "Making a chain link parametric so its neighbours always fit: back plates outside and front plates inside, the same rounded end round each pivot, a snap pin with a lead-in, and a stop peg riding in an arc slot whose two ends are the straight stop and the bend stop; the stop angle comes from the pitch and the minimum bend radius (2 asin(pitch / 2 bend_r)), so the bend radius holds whatever the link count or bundle width. Also: one link patterned by an expression count for the straight pose, and pose scripts that turn each link by its angle and move it to the last one's pivot.",
+  "use_for": [
+    "cable-management",
+    "multi-part-printed-assembly",
+    "motorized-product"
+  ],
+  "take_from_it": "Nest a link's front plates inside the next link's back plates with a side gap; round both ends on the pivot so the plates clear at any angle; put a pin and a peg on the front plates and a hole and an arc slot in the back plates; set the slot's sweep from the minimum bend radius; pattern the link by an expression count and move the end mount by count times pitch; check neighbours straight, in a U-bend and curled at the stops.",
+  "related": [
+    "cable-clip",
+    "desk-cable-grommet",
+    "motorized-camera-slider",
+    "living-hinge-flip-top-cap",
+    "fit-test-coupon",
+    "screw-and-insert-bosses"
+  ],
+  "tags": [
+    "drag chain",
+    "energy chain",
+    "cable chain",
+    "cable carrier",
+    "links",
+    "snap fit",
+    "pin",
+    "bend stop",
+    "bend radius",
+    "pattern",
+    "cable management",
+    "cnc",
+    "3d printer",
+    "assembly",
+    "exploded",
+    "subassemblies",
+    "fdm"
+  ],
+  "interfaces": [
+    "Link: pitch pivot to pivot, channel cw wide (between the front plates) and 12 mm high, 2 x (cw/2 + 5 mm) wide and 17 mm high overall",
+    "Joint: 4 mm snap pin with a 0.6 mm lead-in in a 4.3 mm hole, 3 mm stop peg 5.5 mm below the pivot in a 3.3 mm arc slot; side gap side_c between the plates",
+    "Bend: each joint turns 0 to 2 asin(pitch / 2 bend_r) one way only, 29 degrees at the defaults, so the pivots curl on a circle of bend_r",
+    "Fixed Mount and Moving Mount: a link's front and back halves on a 10 mm block, each with two M3 x 5.7 inserts in its end face for M3 screws from the machine"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "solid.pattern.rectangular with an expression count and a body name template",
+    "solid.cylinder and solid.cone joined (pins with a lead-in)",
+    "sketch.arc.three_point with expression points (arc slots)",
+    "parameter expressions with asin, sin and cos",
+    "solid.extrude join and cut on XZ and XY planes",
+    "solid.hole",
+    "solid.move rotate and translate (poses, the moving mount)",
+    "body.print_face",
+    "inspect.interference",
+    "inspect.clearance",
+    "file.save of each subassembly"
+  ],
+  "parameters": [
+    {
+      "name": "n_links",
+      "default": 8.0,
+      "min": 4.0,
+      "max": 16.0,
+      "unit": "",
+      "purpose": "Links in the chain.",
+      "source": "Chain test runs 4, 8 and 16"
+    },
+    {
+      "name": "cw",
+      "default": 20.0,
+      "min": 10.0,
+      "max": 40.0,
+      "unit": "mm",
+      "purpose": "Cable bundle width: the channel's width between the front plates.",
+      "source": "Chain test runs 10, 20 and 40 mm"
+    },
+    {
+      "name": "pitch",
+      "default": 25.0,
+      "min": 22.0,
+      "max": 32.0,
+      "unit": "mm",
+      "purpose": "Link pitch, pivot to pivot.",
+      "source": "Proposed; the back and front plates of neighbouring links need 2 x 8.5 mm + 3 mm + clearance, so 22 mm is the least"
+    },
+    {
+      "name": "bend_r",
+      "default": 50.0,
+      "min": 40.0,
+      "max": 100.0,
+      "unit": "mm",
+      "purpose": "Minimum bend radius, to the pivots' line.",
+      "source": "Proposed; sets the stop angle, 29 degrees per link at the defaults"
+    },
+    {
+      "name": "side_c",
+      "default": 0.2,
+      "min": 0.1,
+      "max": 0.3,
+      "unit": "mm",
+      "purpose": "Gap between a link's front plates and the next link's back plates.",
+      "source": "fit-test-coupon sliding fit"
+    },
+    {
+      "name": "pin_c",
+      "default": 0.3,
+      "min": 0.2,
+      "max": 0.4,
+      "unit": "mm",
+      "purpose": "Diametral gap round each pin in its hole and each peg in its slot.",
+      "source": "fit-test-coupon running fit"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Link 1",
+      "volume_mm3": 4265.425,
+      "bbox_min": [
+        -8.5,
+        -15.0,
+        -8.5
+      ],
+      "bbox_max": [
+        33.5,
+        15.0,
+        8.5
+      ],
+      "note": "Defaults (8 links, 20 mm bundle). Link 1: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {},
+      "body": "Link 8",
+      "volume_mm3": 4265.425,
+      "bbox_min": [
+        166.5,
+        -15.0,
+        -8.5
+      ],
+      "bbox_max": [
+        208.5,
+        15.0,
+        8.5
+      ],
+      "note": "Defaults (8 links, 20 mm bundle). Link 8: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {},
+      "body": "Fixed Mount",
+      "volume_mm3": 5737.449,
+      "bbox_min": [
+        -24.0,
+        -15.0,
+        -8.5
+      ],
+      "bbox_max": [
+        8.5,
+        15.0,
+        8.5
+      ],
+      "note": "Defaults (8 links, 20 mm bundle). Fixed Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {},
+      "body": "Moving Mount",
+      "volume_mm3": 6532.851,
+      "bbox_min": [
+        191.5,
+        -15.0,
+        -8.5
+      ],
+      "bbox_max": [
+        224.0,
+        15.0,
+        8.5
+      ],
+      "note": "Defaults (8 links, 20 mm bundle). Moving Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm"
+      },
+      "body": "Link 1",
+      "volume_mm3": 3865.425,
+      "bbox_min": [
+        -8.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        33.5,
+        10.0,
+        8.5
+      ],
+      "note": "Chain test: 4 links, 10 mm bundle. Link 1: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm"
+      },
+      "body": "Link 4",
+      "volume_mm3": 3865.425,
+      "bbox_min": [
+        66.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        108.5,
+        10.0,
+        8.5
+      ],
+      "note": "Chain test: 4 links, 10 mm bundle. Link 4: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm"
+      },
+      "body": "Fixed Mount",
+      "volume_mm3": 4037.449,
+      "bbox_min": [
+        -24.0,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        8.5,
+        10.0,
+        8.5
+      ],
+      "note": "Chain test: 4 links, 10 mm bundle. Fixed Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm"
+      },
+      "body": "Moving Mount",
+      "volume_mm3": 4832.851,
+      "bbox_min": [
+        91.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        124.0,
+        10.0,
+        8.5
+      ],
+      "note": "Chain test: 4 links, 10 mm bundle. Moving Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm"
+      },
+      "body": "Link 1",
+      "volume_mm3": 5065.425,
+      "bbox_min": [
+        -8.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        33.5,
+        25.0,
+        8.5
+      ],
+      "note": "Chain test: 16 links, 40 mm bundle. Link 1: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm"
+      },
+      "body": "Link 16",
+      "volume_mm3": 5065.425,
+      "bbox_min": [
+        366.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        408.5,
+        25.0,
+        8.5
+      ],
+      "note": "Chain test: 16 links, 40 mm bundle. Link 16: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm"
+      },
+      "body": "Fixed Mount",
+      "volume_mm3": 9137.449,
+      "bbox_min": [
+        -24.0,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        8.5,
+        25.0,
+        8.5
+      ],
+      "note": "Chain test: 16 links, 40 mm bundle. Fixed Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm"
+      },
+      "body": "Moving Mount",
+      "volume_mm3": 9932.851,
+      "bbox_min": [
+        391.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        424.0,
+        25.0,
+        8.5
+      ],
+      "note": "Chain test: 16 links, 40 mm bundle. Moving Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm",
+        "pitch": "32 mm",
+        "bend_r": "100 mm",
+        "side_c": "0.3 mm",
+        "pin_c": "0.4 mm"
+      },
+      "body": "Link 1",
+      "volume_mm3": 5580.819,
+      "bbox_min": [
+        -8.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        40.5,
+        25.0,
+        8.5
+      ],
+      "note": "Every parameter at its maximum. Link 1: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm",
+        "pitch": "32 mm",
+        "bend_r": "100 mm",
+        "side_c": "0.3 mm",
+        "pin_c": "0.4 mm"
+      },
+      "body": "Link 16",
+      "volume_mm3": 5580.819,
+      "bbox_min": [
+        471.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        520.5,
+        25.0,
+        8.5
+      ],
+      "note": "Every parameter at its maximum. Link 16: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm",
+        "pitch": "32 mm",
+        "bend_r": "100 mm",
+        "side_c": "0.3 mm",
+        "pin_c": "0.4 mm"
+      },
+      "body": "Fixed Mount",
+      "volume_mm3": 9037.078,
+      "bbox_min": [
+        -24.0,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        8.5,
+        25.0,
+        8.5
+      ],
+      "note": "Every parameter at its maximum. Fixed Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "16",
+        "cw": "40 mm",
+        "pitch": "32 mm",
+        "bend_r": "100 mm",
+        "side_c": "0.3 mm",
+        "pin_c": "0.4 mm"
+      },
+      "body": "Moving Mount",
+      "volume_mm3": 9942.616,
+      "bbox_min": [
+        503.5,
+        -25.0,
+        -8.5
+      ],
+      "bbox_max": [
+        536.0,
+        25.0,
+        8.5
+      ],
+      "note": "Every parameter at its maximum. Moving Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm",
+        "pitch": "22 mm",
+        "bend_r": "40 mm",
+        "side_c": "0.1 mm",
+        "pin_c": "0.2 mm"
+      },
+      "body": "Link 1",
+      "volume_mm3": 3671.916,
+      "bbox_min": [
+        -8.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        30.5,
+        10.0,
+        8.5
+      ],
+      "note": "Every parameter at its minimum. Link 1: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm",
+        "pitch": "22 mm",
+        "bend_r": "40 mm",
+        "side_c": "0.1 mm",
+        "pin_c": "0.2 mm"
+      },
+      "body": "Link 4",
+      "volume_mm3": 3671.916,
+      "bbox_min": [
+        57.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        96.5,
+        10.0,
+        8.5
+      ],
+      "note": "Every parameter at its minimum. Link 4: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm",
+        "pitch": "22 mm",
+        "bend_r": "40 mm",
+        "side_c": "0.1 mm",
+        "pin_c": "0.2 mm"
+      },
+      "body": "Fixed Mount",
+      "volume_mm3": 4137.82,
+      "bbox_min": [
+        -24.0,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        8.5,
+        10.0,
+        8.5
+      ],
+      "note": "Every parameter at its minimum. Fixed Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    },
+    {
+      "case": {
+        "n_links": "4",
+        "cw": "10 mm",
+        "pitch": "22 mm",
+        "bend_r": "40 mm",
+        "side_c": "0.1 mm",
+        "pin_c": "0.2 mm"
+      },
+      "body": "Moving Mount",
+      "volume_mm3": 4835.571,
+      "bbox_min": [
+        79.5,
+        -10.0,
+        -8.5
+      ],
+      "bbox_max": [
+        112.0,
+        10.0,
+        8.5
+      ],
+      "note": "Every parameter at its minimum. Moving Mount: volume and box worked by hand (hand.py: plates as strips and half discs, the bars less where they overlap the plates, pins as cylinder and cone, less the holes and arc slots)."
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 4,
+      "role": "Two in each end mount's end face"
+    }
+  ],
+  "sources": [
+    "Drag chain layout (links with outer and inner side plates on pins, stops limiting the turn each way, a minimum bend radius set by the stops): the common energy-chain arrangement; this link's dimensions are original",
+    "Stop angle per link for pivots on a circle of radius R at pitch p: 2 asin(p / 2R), a chord of the circle",
+    "M3 x 5.7 heat-set inserts from hardware/INVENTORY.md; side and pin gaps from fit-test-coupon",
+    "Assumed: 2.5 mm plates and bars, 4 mm pins with a 0.6 mm lead-in, 3 mm pegs on a 5.5 mm radius, a 12 mm channel height; the moving and fixed mounts' screws are the machine's, M3 of a length for its part",
+    "Untested: whether the back plates spring over the pins without cracking in a given material, how well the pins hold, wear at the pins and pegs, the chain's sag over an unsupported span, and the cables' own bend radius (keep bend_r at or above the cables' rating)"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}

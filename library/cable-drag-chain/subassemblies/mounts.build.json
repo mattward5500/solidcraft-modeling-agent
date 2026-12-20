@@ -1,0 +1,1063 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "n_links",
+    "expression": "8",
+    "comment": "Links in the chain. Range 4 to 16.",
+    "unit": "",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cw",
+    "expression": "20 mm",
+    "comment": "Cable bundle width: the channel's width between the front plates. Range 10 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pitch",
+    "expression": "25 mm",
+    "comment": "Link pitch, pivot to pivot. Range 22 to 32 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bend_r",
+    "expression": "50 mm",
+    "comment": "Minimum bend radius, to the pivots' line. Range 40 to 100 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "side_c",
+    "expression": "0.2 mm",
+    "comment": "Gap between a link's front plates and the next link's back plates. Range 0.1 to 0.3 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_c",
+    "expression": "0.3 mm",
+    "comment": "Diametral gap round each pin in its hole and each peg in its slot. Range 0.2 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chh",
+    "expression": "12 mm",
+    "comment": "Fixed constant: Channel height between the bars."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tb",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Bar thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ts",
+    "expression": "2.5 mm",
+    "comment": "Fixed constant: Side plate thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bw",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Bar width along the chain."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "jl",
+    "expression": "1.5 mm",
+    "comment": "Fixed constant: Half length of the joint where a link's back plates meet its front plates."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Snap pin diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lead",
+    "expression": "0.6 mm",
+    "comment": "Fixed constant: Pin's lead-in chamfer, so the back plates ride over it."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "peg_d",
+    "expression": "3 mm",
+    "comment": "Fixed constant: Stop peg diameter."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rs",
+    "expression": "5.5 mm",
+    "comment": "Fixed constant: Stop peg's distance from the pivot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mlen",
+    "expression": "24 mm",
+    "comment": "Fixed constant: Mount length from its pivot."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_dp",
+    "expression": "6.5 mm",
+    "comment": "Fixed constant: Insert hole depth: 5.7 mm insert and 0.8 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rr",
+    "expression": "chh/2 + tb",
+    "comment": "Derived: Side plates' half height, and the radius of their rounded ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xj",
+    "expression": "pitch/2",
+    "comment": "Derived: Where the back plates give way to the front plates."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yi",
+    "expression": "cw/2",
+    "comment": "Derived: Front plates' inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "yo",
+    "expression": "cw/2 + ts",
+    "comment": "Derived: Back plates' inner face."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ye",
+    "expression": "cw/2 + 2*ts",
+    "comment": "Derived: Back plates' outer face, the chain's half width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "th_s",
+    "expression": "2*asin(pitch/(2*bend_r))",
+    "comment": "Derived: Each joint's bend stop: the turn per link that puts the pivots on a circle of bend_r."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sw",
+    "expression": "peg_d + pin_c",
+    "comment": "Derived: Slot width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ro",
+    "expression": "rs + sw/2",
+    "comment": "Derived: Slot's outer radius."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ri",
+    "expression": "rs - sw/2",
+    "comment": "Derived: Slot's inner radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Fixed Mount Front Strip R",
+    "offset": "yi"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-mlen",
+     "-rr"
+    ],
+    "p1": [
+     "0 mm",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Fixed Mount Front Strip R",
+    "distance": "ts - side_c",
+    "name": "Fixed Mount Front Strip R",
+    "body_name": "Fixed Mount"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Fixed Mount Front Disc R",
+    "offset": "yi"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*rr"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Fixed Mount Front Disc R",
+    "distance": "ts - side_c",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Front Disc R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Fixed Mount Block",
+    "offset": "-(yo - side_c)"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-mlen",
+     "-rr"
+    ],
+    "p1": [
+     "-mlen + 10 mm",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Fixed Mount Block",
+    "distance": "2*(yo - side_c)",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Block"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Fixed Mount Front Strip L",
+    "offset": "-(yo - side_c)"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-mlen",
+     "-rr"
+    ],
+    "p1": [
+     "0 mm",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Fixed Mount Front Strip L",
+    "distance": "ts - side_c",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Front Strip L"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Fixed Mount Front Disc L",
+    "offset": "-(yo - side_c)"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*rr"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Fixed Mount Front Disc L",
+    "distance": "ts - side_c",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Front Disc L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "yo - side_c",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "ts + side_c - lead",
+    "diameter": "pin_d",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Pin R"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "0 mm",
+     "ye - lead",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "lead",
+    "diameter": "pin_d",
+    "top_diameter": "pin_d - 2*lead",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Pin Lead-in R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "yo - side_c",
+     "-rs"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "ts + side_c",
+    "diameter": "peg_d",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Peg R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "-(yo - side_c)",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "height": "ts + side_c - lead",
+    "diameter": "pin_d",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Pin L"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     "0 mm",
+     "-(ye - lead)",
+     "0 mm"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "height": "lead",
+    "diameter": "pin_d",
+    "top_diameter": "pin_d - 2*lead",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Pin Lead-in L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     "0 mm",
+     "-(yo - side_c)",
+     "-rs"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "height": "ts + side_c",
+    "diameter": "peg_d",
+    "operation": "join",
+    "targets": [
+     "Fixed Mount"
+    ],
+    "name": "Fixed Mount Peg L"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-mlen",
+     "yo - side_c - 3.5 mm",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Fixed Mount Insert R",
+    "targets": [
+     "Fixed Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-mlen",
+     "-(yo - side_c - 3.5 mm)",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Fixed Mount Insert L",
+    "targets": [
+     "Fixed Mount"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Fixed Mount",
+    "point": [
+     -19,
+     0,
+     -8.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Back Strip R",
+    "offset": "yo"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-rr"
+    ],
+    "p1": [
+     "mlen",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Back Strip R",
+    "distance": "ts",
+    "name": "Moving Mount Back Strip R",
+    "body_name": "Moving Mount"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Back Disc R",
+    "offset": "yo"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*rr"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Back Disc R",
+    "distance": "ts",
+    "operation": "join",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Back Disc R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Block",
+    "offset": "-ye"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "mlen - 10 mm",
+     "-rr"
+    ],
+    "p1": [
+     "mlen",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Block",
+    "distance": "2*ye",
+    "operation": "join",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Block"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Back Strip L",
+    "offset": "-ye"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "-rr"
+    ],
+    "p1": [
+     "mlen",
+     "rr"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Back Strip L",
+    "distance": "ts",
+    "operation": "join",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Back Strip L"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Back Disc L",
+    "offset": "-ye"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "2*rr"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Back Disc L",
+    "distance": "ts",
+    "operation": "join",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Back Disc L"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "ye",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pin_c",
+    "depth": "ts",
+    "type": "simple",
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Moving Mount Pivot Hole R",
+    "targets": [
+     "Moving Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-ye",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pin_c",
+    "depth": "ts",
+    "type": "simple",
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Moving Mount Pivot Hole L",
+    "targets": [
+     "Moving Mount"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Stop Slot R",
+    "offset": "yo"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ro)*sin(0 deg)",
+     "(ro)*cos(0 deg)"
+    ],
+    "end": [
+     "0 mm + (ro)*sin(th_s)",
+     "(ro)*cos(th_s)"
+    ],
+    "through": [
+     "0 mm + (ro)*sin(th_s/2)",
+     "(ro)*cos(th_s/2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ro)*sin(th_s)",
+     "(ro)*cos(th_s)"
+    ],
+    "end": [
+     "0 mm + (ri)*sin(th_s)",
+     "(ri)*cos(th_s)"
+    ],
+    "through": [
+     "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+     "rs*cos(th_s) - sw/2*sin(th_s)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ri)*sin(th_s)",
+     "(ri)*cos(th_s)"
+    ],
+    "end": [
+     "0 mm + (ri)*sin(0 deg)",
+     "(ri)*cos(0 deg)"
+    ],
+    "through": [
+     "0 mm + (ri)*sin(th_s/2)",
+     "(ri)*cos(th_s/2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ri)*sin(0 deg)",
+     "(ri)*cos(0 deg)"
+    ],
+    "end": [
+     "0 mm + (ro)*sin(0 deg)",
+     "(ro)*cos(0 deg)"
+    ],
+    "through": [
+     "0 mm - sw/2",
+     "rs"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Stop Slot R",
+    "distance": "ts",
+    "operation": "cut",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Stop Slot R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Moving Mount Stop Slot L",
+    "offset": "-ye"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ro)*sin(0 deg)",
+     "(ro)*cos(0 deg)"
+    ],
+    "end": [
+     "0 mm + (ro)*sin(th_s)",
+     "(ro)*cos(th_s)"
+    ],
+    "through": [
+     "0 mm + (ro)*sin(th_s/2)",
+     "(ro)*cos(th_s/2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ro)*sin(th_s)",
+     "(ro)*cos(th_s)"
+    ],
+    "end": [
+     "0 mm + (ri)*sin(th_s)",
+     "(ri)*cos(th_s)"
+    ],
+    "through": [
+     "0 mm + rs*sin(th_s) + sw/2*cos(th_s)",
+     "rs*cos(th_s) - sw/2*sin(th_s)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ri)*sin(th_s)",
+     "(ri)*cos(th_s)"
+    ],
+    "end": [
+     "0 mm + (ri)*sin(0 deg)",
+     "(ri)*cos(0 deg)"
+    ],
+    "through": [
+     "0 mm + (ri)*sin(th_s/2)",
+     "(ri)*cos(th_s/2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "0 mm + (ri)*sin(0 deg)",
+     "(ri)*cos(0 deg)"
+    ],
+    "end": [
+     "0 mm + (ro)*sin(0 deg)",
+     "(ro)*cos(0 deg)"
+    ],
+    "through": [
+     "0 mm - sw/2",
+     "rs"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Moving Mount Stop Slot L",
+    "distance": "ts",
+    "operation": "cut",
+    "targets": [
+     "Moving Mount"
+    ],
+    "name": "Moving Mount Stop Slot L"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "mlen",
+     "ye - 3.5 mm",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "name": "Moving Mount Insert R",
+    "targets": [
+     "Moving Mount"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "mlen",
+     "-(ye - 3.5 mm)",
+     "0 mm"
+    ],
+    "diameter": "ins_hole",
+    "depth": "ins_dp",
+    "type": "simple",
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "name": "Moving Mount Insert L",
+    "targets": [
+     "Moving Mount"
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Moving Mount",
+    "point": [
+     19,
+     0,
+     -8.5
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Moving Mount"
+    ],
+    "translate": [
+     "n_links*pitch",
+     "0 mm",
+     "0 mm"
+    ],
+    "name": "Moving Mount to the chain's end"
+   }
+  }
+ ]
+}
