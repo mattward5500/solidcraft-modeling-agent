@@ -1,0 +1,1293 @@
+{
+  "format": "solidcraft/95",
+  "name": "adjustable-friction-hinge",
+  "units": "mm",
+  "params": [
+    {
+      "name": "w",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Leaf width along the pivot. Range 24 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "nsp",
+      "expr": "4",
+      "unit": "",
+      "comment": "Disc springs in the stack (in series, alternating). Range 2 to 6.",
+      "model": false
+    },
+    {
+      "name": "ang",
+      "expr": "110 deg",
+      "unit": "deg",
+      "comment": "Angle between the leaves: 45 closed (stop), 180 flat (stop). Range 45 to 180 deg.",
+      "model": false
+    },
+    {
+      "name": "pc",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "Pivot holes' diameter over the 4 mm shoulder. Range 0.05 to 0.3 mm.",
+      "model": false
+    },
+    {
+      "name": "sh_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shoulder screw: 4 mm shoulder, 20 mm long, M3 x 4.5 thread, head 6 x 3 (Zoro STR601M4X20).",
+      "model": false
+    },
+    {
+      "name": "sh_l",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Shoulder length.",
+      "model": false
+    },
+    {
+      "name": "ds_h0",
+      "expr": "0.6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Disc spring free height: 8 x 4.2 x 0.4 mm, DIN 2093 A (Zoro M36300.084.0004).",
+      "model": false
+    },
+    {
+      "name": "ds_od",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Disc spring outer diameter.",
+      "model": false
+    },
+    {
+      "name": "rk",
+      "expr": "7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Knuckle and cheek radius (over the 8 mm springs and the 6 mm head).",
+      "model": false
+    },
+    {
+      "name": "kb",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Leaf B's knuckle length.",
+      "model": false
+    },
+    {
+      "name": "tp",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Leaf thickness.",
+      "model": false
+    },
+    {
+      "name": "la",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Leaf length from the pivot.",
+      "model": false
+    },
+    {
+      "name": "clr",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Radial gap where a leaf passes the other's knuckle (at the closed stop Leaf B's face crosses Leaf A's at 7.84 mm from the pivot).",
+      "model": false
+    },
+    {
+      "name": "wr",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Stop web's radial depth.",
+      "model": false
+    },
+    {
+      "name": "amin",
+      "expr": "45 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Closed stop: least angle between the leaves.",
+      "model": false
+    },
+    {
+      "name": "nut_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Thumb Nut diameter.",
+      "model": false
+    },
+    {
+      "name": "nut_h",
+      "expr": "9 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Thumb Nut height.",
+      "model": false
+    },
+    {
+      "name": "nut_cb",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Thumb Nut's bottom recess, for the shoulder's rise as the springs compress (at most 6 x 0.15 mm).",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ins_l",
+      "expr": "5.7 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 insert length.",
+      "model": false
+    },
+    {
+      "name": "clear_d",
+      "expr": "3.4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 clearance (ISO 273).",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Counterbore for an M3 socket head (ISO 4762).",
+      "model": false
+    },
+    {
+      "name": "stk",
+      "expr": "nsp*ds_h0",
+      "unit": "mm",
+      "comment": "Derived: Spring stack's free height.",
+      "model": false
+    },
+    {
+      "name": "kk",
+      "expr": "sh_l - stk",
+      "unit": "mm",
+      "comment": "Derived: Knuckle stack: cheek, knuckle, cheek (the shoulder ends flush with the top cheek).",
+      "model": false
+    },
+    {
+      "name": "cw",
+      "expr": "(kk - kb)/2",
+      "unit": "mm",
+      "comment": "Derived: Each cheek's length.",
+      "model": false
+    },
+    {
+      "name": "z0",
+      "expr": "kk/2 - w/2",
+      "unit": "mm",
+      "comment": "Derived: Leaves' bottom edge.",
+      "model": false
+    },
+    {
+      "name": "r1",
+      "expr": "rk + clr",
+      "unit": "mm",
+      "comment": "Derived: Inner radius where a leaf passes the other's knuckle.",
+      "model": false
+    },
+    {
+      "name": "r2",
+      "expr": "r1 + wr",
+      "unit": "mm",
+      "comment": "Derived: Stop web's outer radius.",
+      "model": false
+    },
+    {
+      "name": "ac",
+      "expr": "180 deg - amin",
+      "unit": "deg",
+      "comment": "Derived: Leaf B's direction at the closed stop.",
+      "model": false
+    },
+    {
+      "name": "bx0",
+      "expr": "-(tp/2)*sin(ac) - (tp/2)*(1 + cos(ac))/sin(ac)*cos(ac)",
+      "unit": "mm",
+      "comment": "Derived: Stop wedge's apex (X).",
+      "model": false
+    },
+    {
+      "name": "d4",
+      "expr": "2*r2",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d51",
+      "expr": "nut_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Leaf A Plate",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-40.0, -3.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-la",
+              "y": "-tp/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [0.0, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [0.0, 3.0],
+            "fixed": true,
+            "exprs": {
+              "y": "tp/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-40.0, 3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Leaf A Plate",
+      "suppressed": false,
+      "body_names": [
+        "Leaf A"
+      ],
+      "requested_body_names": [
+        "Leaf A"
+      ],
+      "param_names": [
+        "d2"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Stop Web",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "cw"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 12.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 24.0,
+            "param": "d4"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Stop Web",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Leaf A"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Leaf A Clear Below",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "z0"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*r1) / 2",
+      "height": "-z0",
+      "operation": "cut"
+    },
+    {
+      "id": 6,
+      "name": "Leaf A Clear Knuckle",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "cw"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*r1) / 2",
+      "height": "kb",
+      "operation": "cut"
+    },
+    {
+      "id": 7,
+      "name": "Leaf A Clear Above",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "kk"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*r1) / 2",
+      "height": "w/2 - kk/2",
+      "operation": "cut"
+    },
+    {
+      "id": 8,
+      "name": "Bottom Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d12",
+        "d13"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*rk) / 2",
+      "height": "cw",
+      "operation": "join"
+    },
+    {
+      "id": 9,
+      "name": "Top Cheek",
+      "suppressed": false,
+      "param_names": [
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "kk - cw"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*rk) / 2",
+      "height": "cw",
+      "operation": "join"
+    },
+    {
+      "id": 10,
+      "name": "Stop Wedge",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "cw"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-1.2426406871192852, -3.0],
+            "fixed": true,
+            "exprs": {
+              "x": "bx0",
+              "y": "-tp/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [120.0, -3.0],
+            "fixed": true,
+            "exprs": {
+              "x": "3*la",
+              "y": "-tp/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [120.0, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "3*la",
+              "y": "3*la"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-120.0, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-3*la",
+              "y": "3*la"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-124.24264068711928, 120.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(tp/2)*sin(ac) + (3*la - (tp/2)*cos(ac))/sin(ac)*cos(ac)",
+              "y": "3*la"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 5,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Stop Wedge",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "extrude",
+      "sketch": 10,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "kb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Leaf A"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Leaf A Pivot Hole",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "face_names": [
+        "F7:bottom"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 17.6],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "kk"
+      ],
+      "direction": [4.0978500423130643e-16, 2.0489250211565322e-16, -1.0],
+      "diameter": "sh_d + pc",
+      "depth": "kk",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Leaf A Mounting Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21",
+        "d22",
+        "d23"
+      ],
+      "face_names": [
+        "F2:side:l3"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "hole",
+      "position": [-32.0, 3.0, -0.1999999999999993],
+      "at": [
+        "-(la - 8 mm)",
+        "tp/2",
+        "kk/2 - (w/2 - 6 mm)"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "tp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Leaf A Mounting Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d24",
+        "d25",
+        "d26",
+        "d27"
+      ],
+      "face_names": [
+        "F2:side:l3"
+      ],
+      "participants": [
+        "Leaf A"
+      ],
+      "type": "hole",
+      "position": [-32.0, 3.0, 17.8],
+      "at": [
+        "-(la - 8 mm)",
+        "tp/2",
+        "kk/2 + (w/2 - 6 mm)"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "tp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Leaf B Plate",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "z0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, -3.0],
+            "fixed": true,
+            "exprs": {
+              "y": "-tp/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [40.0, -3.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [40.0, 3.0],
+            "fixed": true,
+            "exprs": {
+              "x": "la",
+              "y": "tp/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 3.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Leaf B Plate",
+      "suppressed": false,
+      "body_names": [
+        "Leaf B"
+      ],
+      "requested_body_names": [
+        "Leaf B"
+      ],
+      "param_names": [
+        "d29"
+      ],
+      "type": "extrude",
+      "sketch": 15,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "w",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 17,
+      "name": "Leaf B Clear Below",
+      "suppressed": false,
+      "param_names": [
+        "d30",
+        "d31"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "z0"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*r1) / 2",
+      "height": "cw - z0",
+      "operation": "cut"
+    },
+    {
+      "id": 18,
+      "name": "Leaf B Clear Above",
+      "suppressed": false,
+      "param_names": [
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "kk - cw"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*r1) / 2",
+      "height": "w/2 + kk/2 - (kk - cw)",
+      "operation": "cut"
+    },
+    {
+      "id": 19,
+      "name": "Leaf B Knuckle",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "cw"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(2*rk) / 2",
+      "height": "kb",
+      "operation": "join"
+    },
+    {
+      "id": 20,
+      "name": "Leaf B Pivot Hole",
+      "suppressed": false,
+      "param_names": [
+        "d36",
+        "d37"
+      ],
+      "face_names": [
+        "F18:bottom"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 12.8],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "kk - cw"
+      ],
+      "direction": [3.073387531734798e-16, 1.0244625105782661e-16, -1.0],
+      "diameter": "sh_d + pc",
+      "depth": "kb",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Leaf B Mounting Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39",
+        "d40",
+        "d41"
+      ],
+      "face_names": [
+        "F16:side:l3"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "hole",
+      "position": [32.0, 3.0, -0.1999999999999993],
+      "at": [
+        "la - 8 mm",
+        "tp/2",
+        "kk/2 - (w/2 - 6 mm)"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "tp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Leaf B Mounting Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43",
+        "d44",
+        "d45"
+      ],
+      "face_names": [
+        "F16:side:l3"
+      ],
+      "participants": [
+        "Leaf B"
+      ],
+      "type": "hole",
+      "position": [32.0, 3.0, 17.8],
+      "at": [
+        "la - 8 mm",
+        "tp/2",
+        "kk/2 + (w/2 - 6 mm)"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "clear_d",
+      "depth": "tp",
+      "hole": {
+        "type": "counterbore",
+        "cb_diameter": "cb_d",
+        "cb_depth": "3.5 mm"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Leaf B to ang",
+      "suppressed": false,
+      "param_names": [
+        "d46",
+        "d47",
+        "d48",
+        "d49"
+      ],
+      "type": "move",
+      "bodies": [
+        "Leaf B"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 0.0, 1.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "180 deg - ang"
+    },
+    {
+      "id": 24,
+      "name": "Thumb Nut",
+      "suppressed": false,
+      "param_names": [
+        "d50"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 7.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 14.0,
+            "param": "d51"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "Thumb Nut",
+      "suppressed": false,
+      "body_names": [
+        "Thumb Nut"
+      ],
+      "requested_body_names": [
+        "Thumb Nut"
+      ],
+      "param_names": [
+        "d52"
+      ],
+      "type": "extrude",
+      "sketch": 24,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "nut_h",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 26,
+      "name": "Thumb Nut Recess",
+      "suppressed": false,
+      "param_names": [
+        "d53",
+        "d54"
+      ],
+      "participants": [
+        "Thumb Nut"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(sh_d + 0.6 mm) / 2",
+      "height": "nut_cb",
+      "operation": "cut"
+    },
+    {
+      "id": 27,
+      "name": "Thumb Nut Insert Hole",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56"
+      ],
+      "participants": [
+        "Thumb Nut"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "nut_cb"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(ins_hole) / 2",
+      "height": "ins_l",
+      "operation": "cut"
+    },
+    {
+      "id": 28,
+      "name": "Thumb Nut onto the top cheek",
+      "suppressed": false,
+      "param_names": [
+        "d57",
+        "d58",
+        "d59"
+      ],
+      "type": "move",
+      "bodies": [
+        "Thumb Nut"
+      ],
+      "translate": [
+        "0 mm",
+        "0 mm",
+        "kk"
+      ]
+    }
+  ],
+  "next_id": 29,
+  "next_component_color_index": 0,
+  "favorites": [
+    "ang",
+    "nsp",
+    "w"
+  ],
+  "print_faces": {
+    "Leaf A": {
+      "body": "Leaf A",
+      "origin_feature": 2,
+      "name": "F2:side:l3",
+      "point": [0.0, 3.0, -6.199999999999999],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 1,
+        "curve": "l3"
+      }
+    },
+    "Leaf B": {
+      "body": "Leaf B",
+      "origin_feature": 16,
+      "name": "F16:side:l3",
+      "point": [0.0, 3.0, -6.199999999999999],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 15,
+        "curve": "l3"
+      }
+    },
+    "Thumb Nut": {
+      "body": "Thumb Nut",
+      "origin_feature": 25,
+      "name": "F25:cap:low:7413f52a973aff7f96f4640d0279843de057931afd8c2eb678e06607c9d37214",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 24,
+        "high": false,
+        "outer": [
+          "c1"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

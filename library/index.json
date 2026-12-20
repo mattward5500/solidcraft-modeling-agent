@@ -3,6 +3,72 @@
   "description": "Our own parametric reference models, built from scratch in SolidCraft. Human-readable copy: CATALOG.md.",
   "entries": [
     {
+      "id": "adjustable-friction-hinge",
+      "name": "Adjustable friction hinge",
+      "summary": "A stand-style hinge that holds any angle from 45 to 180 degrees: Leaf A's two cheeks clasp Leaf B's knuckle on a 4 mm shoulder screw, a stack of disc springs under the screw's head presses them together, and a Thumb Nut on the screw's M3 thread sets the friction.",
+      "teaches": "Keeping a hinge's pivot and stops fixed while its width and spring stack change: the shoulder screw's 20 mm shoulder ends flush with the top cheek, so the knuckle stack is 20 mm less the springs' free height and the cheeks take up the difference; the stops are a web on Leaf A whose faces are the planes Leaf B's faces reach at 45 and 180 degrees, cut as an annulus less a wedge between those planes.",
+      "use_for": [
+        "device-stand",
+        "multi-part-printed-assembly",
+        "replacement-part"
+      ],
+      "take_from_it": "Put the friction springs where the stack height cannot move the pivot or the stops; draw stop faces as the planes the moving part's faces reach at each limit, not as sector edges; size the gap where a leaf passes the other's knuckle from where their faces cross at the closed stop.",
+      "related": [
+        "desk-lamp-with-hinged-arm",
+        "hinged-box-with-latch",
+        "flip-up-desk-display",
+        "device-stand",
+        "knob-on-shaft",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "friction hinge",
+        "torque hinge",
+        "stand hinge",
+        "hinge",
+        "disc spring",
+        "belleville washer",
+        "shoulder screw",
+        "thumb nut",
+        "adjustable",
+        "stop",
+        "mechanism",
+        "assembly",
+        "exploded",
+        "subassemblies",
+        "fdm"
+      ],
+      "interfaces": [
+        "Pivot: a 4 x 20 mm shoulder screw (M3 x 4.5 thread) through 4.1 mm holes in both cheeks and the knuckle, on the Z axis",
+        "Friction: nsp disc springs (8 x 4.2 x 0.4 mm) under the screw's head against Leaf A's bottom cheek; the Thumb Nut's M3 insert on the thread against the top cheek",
+        "Mounting: two counterbored M3 holes through each leaf, 32 mm from the pivot"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "parameter expressions (sin, cos)",
+        "sketch.line closed wedge with expression points",
+        "solid.extrude join and cut",
+        "solid.cylinder join and cut",
+        "solid.hole simple and counterbore",
+        "solid.move rotate by a parameter expression and translate",
+        "body.print_face before a move",
+        "inspect.interference",
+        "inspect.clearance",
+        "file.save of each subassembly"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/adjustable-friction-hinge",
+      "parameters": [
+        "w",
+        "nsp",
+        "ang",
+        "pc"
+      ]
+    },
+    {
       "id": "arca-quick-release-plate",
       "name": "Arca quick-release plate",
       "summary": "An Arca-Swiss-type dovetail camera plate and a screw clamp: the plate's section is the published profile (38.1 mm across, 45 degree bevels), the clamp's fixed jaw and Moving Jaw hook over the bevels and a 1/4-20 screw into a captive nut pulls them tight, and two M3 safety stops under the plate's ends catch on the clamp's ends.",
