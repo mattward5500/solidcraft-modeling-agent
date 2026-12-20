@@ -27,6 +27,7 @@ Boxes, trays and cases with lift-off or sliding lids, dividers and inserts.
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Split-shell seam with captive screws](split-shell-seam-with-captive-screws/) | Derive the head seat from the seam and the screw (z_hs = seam + screw length - reach) rather than a fixed counterbore; locate the shell with a lip whose gap is no bigger than the screws' radial clearance; make screws captive with a printed washer in a pocket a thread pitch taller than it; check a hex blade down every counterbore and over every board screw. | validated_cad |
 | [Tabbed corner with wedge key](tabbed-corner-with-wedge-key/) | Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out. | validated_cad |
+| [Undulating catchall tray](undulating-catchall-tray/) | To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness. | validated_cad |
 
 ### Hinged box or case
 
@@ -70,6 +71,7 @@ Gridfinity-compatible bins and baseplates, pegboard and wall-panel accessories, 
 | [Pegboard hook](pegboard-hook/) | For any pegboard accessory, put the board's front face at Y = 0, size pins as 6.35 mm minus a fit clearance on a 25.4 mm pattern, hook the top pin behind the board, and cut round pins to the part's width so it prints flat. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Tabbed corner with wedge key](tabbed-corner-with-wedge-key/) | Put the tab slot's inner face 0.5 mm inside the mating panel's outside face; taper the Wedge about 1 in 6 so it locks by friction; leave the Wedge long enough above and below to drive further and to knock out. | validated_cad |
+| [Undulating catchall tray](undulating-catchall-tray/) | To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness. | validated_cad |
 
 ### Electronics enclosure
 
@@ -317,6 +319,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
 | [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
+| [Undulating catchall tray](undulating-catchall-tray/) | To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness. | validated_cad |
 
 ### Planter or garden product
 
@@ -1556,6 +1559,20 @@ A flat-pack 90 degree corner: Panel B's two tabs pass through slots in upright P
 - **Related:** double-ended-spline-key, stepped-lap-seam, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [tabbed-corner-with-wedge-key/](tabbed-corner-with-wedge-key/)
+
+### Undulating catchall tray
+
+Folder and id: `undulating-catchall-tray`
+
+A printed catchall tray with a lobed, nonplanar rim: three high points and three low points, each its own height parameter, on a revolved wall that leaves a flat upright foot band curvature-continuously, with three seats for clear stick-on bumpers.
+
+- **Teaches:** Driving a nonplanar rim from independent node heights: cut a revolved, shelled wall from above with two lofts through upright section rectangles every 15 deg, each section's height a smootherstep blend of its two nearest nodes so a node's parameter moves only the sections within 60 deg of it, and the lofts' g2 end continuity joins them without a crease.
+- **Use for:** freeform-product-shell, organizer-system, storage-box
+- **Parameters:** `hi_1`, `hi_2`, `hi_3`, `lo_1`, `lo_2`, `lo_3`, `foot_r`, `foot_h`, `rise`, `bowl_r`, `bowl_z`, `top_r`, `wall`, `edge_r`, `pad_d`, `pad_depth`
+- **SolidCraft features:** solid.revolve of a control-point spline, sketch.spline.control_point with three collinear first points (G2 to a line), solid.fillet, solid.shell, solid.loft cut through upright section sketches, continuity g2 at both ends, solid.extrude cut, body.print_face, inspect.continuity, inspect.thickness (ball), inspect.curvature_comb, inspect.interference
+- **Related:** lofted-freeform-shell, spline-profile-bottle-with-cap, mug-with-swept-handle, screw-top-jar, ergonomic-tool-handle
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [undulating-catchall-tray/](undulating-catchall-tray/)
 
 ### Universal joint coupling
 

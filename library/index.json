@@ -5963,6 +5963,91 @@
       ]
     },
     {
+      "id": "undulating-catchall-tray",
+      "name": "Undulating catchall tray",
+      "summary": "A printed catchall tray with a lobed, nonplanar rim: three high points and three low points, each its own height parameter, on a revolved wall that leaves a flat upright foot band curvature-continuously, with three seats for clear stick-on bumpers.",
+      "teaches": "Driving a nonplanar rim from independent node heights: cut a revolved, shelled wall from above with two lofts through upright section rectangles every 15 deg, each section's height a smootherstep blend of its two nearest nodes so a node's parameter moves only the sections within 60 deg of it, and the lofts' g2 end continuity joins them without a crease.",
+      "use_for": [
+        "freeform-product-shell",
+        "organizer-system",
+        "storage-box"
+      ],
+      "take_from_it": "To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness.",
+      "related": [
+        "lofted-freeform-shell",
+        "spline-profile-bottle-with-cap",
+        "mug-with-swept-handle",
+        "screw-top-jar",
+        "ergonomic-tool-handle"
+      ],
+      "tags": [
+        "tray",
+        "catchall",
+        "bowl",
+        "dish",
+        "valet tray",
+        "freeform",
+        "surfacing",
+        "nonplanar rim",
+        "undulating",
+        "lobes",
+        "wavy rim",
+        "loft",
+        "section",
+        "smootherstep",
+        "g2",
+        "curvature continuous",
+        "continuity",
+        "zebra",
+        "thickness",
+        "bumper",
+        "bumpon",
+        "revolve",
+        "shell"
+      ],
+      "interfaces": [
+        "Foot: flat bottom, footprint a circle of radius foot_r - edge_r (57 mm at the defaults), standing on three 3M Bumpon SJ5302 bumpers in 8.4 x 0.8 mm seats at r = foot_r - 9 (49 mm), 90, 210 and 330 deg",
+        "Rim: six driven heights at fixed angles, hi_1 90 deg, lo_1 150, hi_2 210, lo_2 270, hi_3 330, lo_3 30 (anticlockwise from +X seen from above)"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.revolve of a control-point spline",
+        "sketch.spline.control_point with three collinear first points (G2 to a line)",
+        "solid.fillet",
+        "solid.shell",
+        "solid.loft cut through upright section sketches, continuity g2 at both ends",
+        "solid.extrude cut",
+        "body.print_face",
+        "inspect.continuity",
+        "inspect.thickness (ball)",
+        "inspect.curvature_comb",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/undulating-catchall-tray",
+      "parameters": [
+        "hi_1",
+        "hi_2",
+        "hi_3",
+        "lo_1",
+        "lo_2",
+        "lo_3",
+        "foot_r",
+        "foot_h",
+        "rise",
+        "bowl_r",
+        "bowl_z",
+        "top_r",
+        "wall",
+        "edge_r",
+        "pad_d",
+        "pad_depth"
+      ]
+    },
+    {
       "id": "universal-joint-coupling",
       "name": "Universal joint coupling",
       "summary": "A single Cardan joint for two shafts of different sizes: a printed Spider carries four 4 x 12 mm dowel pins, two in each yoke's ears, a printed clip over each ear covers the pin's end, and each yoke's hub grips its shaft with an M3 cup-point set screw in an M3 insert. Working angle 30 degrees; the yokes clear each other by 2.1 mm there.",
