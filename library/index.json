@@ -5603,6 +5603,71 @@
       ]
     },
     {
+      "id": "soft-square-to-round-lamp-diffuser",
+      "name": "Soft-square-to-round lamp diffuser",
+      "summary": "A printed pendant lamp diffuser whose rounded-square opening blends into a circular mounting collar, built in a curvature-continuous (G2) version to print and a tangent-only (G1) study beside it, hung by three M3 screws from a printed plate clamped on an E27 lampholder.",
+      "teaches": "Blending two unlike profiles without a kink: a circle drawn as eight arcs whose joints match the rounded square's, lofted with end continuity g1 or g2 into straight collar and rim walls, with G2 corners made from degree-5 Bezier control points fixed by expressions; and measuring the seams (inspect.continuity) instead of trusting the zebra picture.",
+      "use_for": [
+        "freeform-product-shell",
+        "multi-part-printed-assembly"
+      ],
+      "take_from_it": "Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range.",
+      "related": [
+        "lofted-freeform-shell",
+        "spline-profile-bottle-with-cap",
+        "screw-and-insert-bosses",
+        "desk-lamp-with-hinged-arm"
+      ],
+      "tags": [
+        "loft",
+        "freeform",
+        "transition",
+        "square to round",
+        "G1",
+        "G2",
+        "tangent",
+        "curvature continuous",
+        "zebra",
+        "continuity",
+        "diffuser",
+        "lamp",
+        "pendant",
+        "E27",
+        "Bezier"
+      ],
+      "interfaces": [
+        "E27 lampholder shade thread 40 x 2.5 (IEC 60399) through the Mounting Plate",
+        "three M3 screws into heat-set inserts, plate to diffuser flange",
+        "open rounded-square rim"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.arc.three_point on expressions (circle as eight arcs)",
+        "sketch.spline.control_point degree 5 on expressions (G2 corners)",
+        "solid.loft continuity g1 and g2 at both ends",
+        "solid.extrude",
+        "solid.combine cut",
+        "solid.hole",
+        "solid.move",
+        "parts.insert socket_head_cap_screw",
+        "body.print_face",
+        "inspect.continuity",
+        "inspect.zebra",
+        "inspect.overhang.report"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/soft-square-to-round-lamp-diffuser",
+      "parameters": [
+        "open_w",
+        "corner_s",
+        "trans_h",
+        "wall"
+      ]
+    },
+    {
       "id": "speaker-driver-mount",
       "name": "Speaker driver mount",
       "summary": "A square baffle that carries a purchased full-range speaker driver: a flush recess for the square flange, a round cutout, and four heat-set insert bosses behind the baffle on the driver's bolt circle. A driver envelope body shows fit and clearance.",
@@ -5960,6 +6025,93 @@
         "wc",
         "ext",
         "w0"
+      ]
+    },
+    {
+      "id": "twisted-ribbon-desk-light",
+      "name": "Twisted ribbon desk light",
+      "summary": "A desk light whose arm is one ribbon: lofted through twelve elliptical sections that change width and thickness, it rises from a printed base, bends over on a 90 deg arc and runs out as a head that twists along its length; under the head a helical T-slot holds a 10 mm LED strip and a printed translucent diffuser that screws out of the tip, and a wire bore runs up inside the riser and bend.",
+      "teaches": "Bending, tapering and twisting one body with a loft through changing sections kept square to a line-arc-line spine (the centerline option), and making a removable part follow a twisted body: sweep the slot and the part along a straight line with one twist rate, so the slot is a helicoid and the part leaves it by a screw motion that a single solid.move (turn plus slide) drives and an interference sweep can check.",
+      "use_for": [
+        "freeform-product-shell",
+        "multi-part-printed-assembly",
+        "electronics-enclosure"
+      ],
+      "take_from_it": "Put a sliding part's channel on a straight stretch and sweep channel and part with the same twist rate, so the part comes out by a screw motion at any twist; keep the twist off the riser so the base interface never moves; route wires in an untwisted round bore along the spine; check the insertion path by stepping the screw motion with inspect.clearance and include a translate-only control that must clash.",
+      "related": [
+        "lofted-freeform-shell",
+        "desk-lamp-with-hinged-arm",
+        "ergonomic-tool-handle",
+        "screw-and-insert-bosses",
+        "fit-test-coupon"
+      ],
+      "tags": [
+        "lamp",
+        "desk light",
+        "led",
+        "led strip",
+        "neopixel",
+        "ribbon",
+        "twist",
+        "helix",
+        "helicoid",
+        "loft",
+        "centerline",
+        "spine",
+        "taper",
+        "bend",
+        "freeform",
+        "surfacing",
+        "diffuser",
+        "t-slot",
+        "screw motion",
+        "insertion path",
+        "wire bore",
+        "cable",
+        "base",
+        "tenon",
+        "heat-set insert"
+      ],
+      "interfaces": [
+        "Base to ribbon: the Back's 24 x 10 x 10 mm tenon in a 24.4 x 10.4 mm socket; two M3 x 10 from under the base into M3 x 5.7 inserts in the tenon, at x = -55, y = +-7",
+        "Diffuser: T-section (stem 10.6 x 2.3, flange 13.6 x 1.4) in the slot with 0.2 mm all round; leaves through the tip by turning twist/L_h per mm while sliding along the head",
+        "LED strip: Adafruit 2541 with its sleeve removed, 10 mm wide, on the slot's roof; its leads come up the 5 mm bore from the base and enter the slot's closed end",
+        "Cable: 6 mm hole through the socket floor, then a 5 x 5 mm groove under the base to its back edge"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "solid.loft through sketch.ellipse sections with a centerline (line, arc, line)",
+        "solid.sweep with twist (cut and new body)",
+        "solid.sweep along a line-arc-line path (wire bore)",
+        "solid.move with axis, angle and translate (screw motion)",
+        "solid.extrude join and cut",
+        "solid.fillet",
+        "body.print_face",
+        "inspect.clearance",
+        "inspect.thickness (ball)",
+        "inspect.interference"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/twisted-ribbon-desk-light",
+      "parameters": [
+        "twist",
+        "dif_out",
+        "L_r",
+        "R_b",
+        "L_h",
+        "w0",
+        "t0",
+        "w_m",
+        "t_m",
+        "w1",
+        "t1",
+        "w2",
+        "t2",
+        "w3",
+        "t3"
       ]
     },
     {

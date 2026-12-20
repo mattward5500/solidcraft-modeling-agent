@@ -1,0 +1,566 @@
+{
+  "id": "soft-square-to-round-lamp-diffuser",
+  "name": "Soft-square-to-round lamp diffuser",
+  "summary": "A printed pendant lamp diffuser whose rounded-square opening blends into a circular mounting collar, built in a curvature-continuous (G2) version to print and a tangent-only (G1) study beside it, hung by three M3 screws from a printed plate clamped on an E27 lampholder.",
+  "teaches": "Blending two unlike profiles without a kink: a circle drawn as eight arcs whose joints match the rounded square's, lofted with end continuity g1 or g2 into straight collar and rim walls, with G2 corners made from degree-5 Bezier control points fixed by expressions; and measuring the seams (inspect.continuity) instead of trusting the zebra picture.",
+  "use_for": [
+    "freeform-product-shell",
+    "multi-part-printed-assembly"
+  ],
+  "take_from_it": "Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range.",
+  "related": [
+    "lofted-freeform-shell",
+    "spline-profile-bottle-with-cap",
+    "screw-and-insert-bosses",
+    "desk-lamp-with-hinged-arm"
+  ],
+  "tags": [
+    "loft",
+    "freeform",
+    "transition",
+    "square to round",
+    "G1",
+    "G2",
+    "tangent",
+    "curvature continuous",
+    "zebra",
+    "continuity",
+    "diffuser",
+    "lamp",
+    "pendant",
+    "E27",
+    "Bezier"
+  ],
+  "interfaces": [
+    "E27 lampholder shade thread 40 x 2.5 (IEC 60399) through the Mounting Plate",
+    "three M3 screws into heat-set inserts, plate to diffuser flange",
+    "open rounded-square rim"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.arc.three_point on expressions (circle as eight arcs)",
+    "sketch.spline.control_point degree 5 on expressions (G2 corners)",
+    "solid.loft continuity g1 and g2 at both ends",
+    "solid.extrude",
+    "solid.combine cut",
+    "solid.hole",
+    "solid.move",
+    "parts.insert socket_head_cap_screw",
+    "body.print_face",
+    "inspect.continuity",
+    "inspect.zebra",
+    "inspect.overhang.report"
+  ],
+  "parameters": [
+    {
+      "name": "open_w",
+      "default": 130,
+      "min": 100,
+      "max": 160,
+      "unit": "mm",
+      "purpose": "Opening width across the flats, outside",
+      "source": "Proposed default"
+    },
+    {
+      "name": "corner_s",
+      "default": 25,
+      "min": 10,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Corner softness: how far each corner curve runs along the sides from the sharp corner (the arc radius on the tangent study)",
+      "source": "Proposed default"
+    },
+    {
+      "name": "trans_h",
+      "default": 110,
+      "min": 90,
+      "max": 140,
+      "unit": "mm",
+      "purpose": "Transition height, collar to rim",
+      "source": "Proposed default"
+    },
+    {
+      "name": "wall",
+      "default": 1.6,
+      "min": 1.2,
+      "max": 2.4,
+      "unit": "mm",
+      "purpose": "Wall thickness",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Diffuser",
+      "volume_mm3": 80347.594,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {},
+      "body": "Diffuser Tangent",
+      "volume_mm3": 79471.532,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "open_w": "100 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 68791.628,
+      "bbox_min": [
+        -50.0,
+        -50.0,
+        -128
+      ],
+      "bbox_max": [
+        50.0,
+        50.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "open_w": "100 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 67958.481,
+      "bbox_min": [
+        170.0,
+        -50.0,
+        -128
+      ],
+      "bbox_max": [
+        270.0,
+        50.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "open_w": "160 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 91919.222,
+      "bbox_min": [
+        -80.0,
+        -80.0,
+        -128
+      ],
+      "bbox_max": [
+        80.0,
+        80.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "open_w": "160 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 90958.947,
+      "bbox_min": [
+        140.0,
+        -80.0,
+        -128
+      ],
+      "bbox_max": [
+        300.0,
+        80.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "corner_s": "10 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 82177.193,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "corner_s": "10 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 81703.039,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "corner_s": "40 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 78470.156,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "corner_s": "40 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 77146.152,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "open_w": "150 mm",
+        "corner_s": "35 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 86820.573,
+      "bbox_min": [
+        -75.0,
+        -75.0,
+        -128
+      ],
+      "bbox_max": [
+        75.0,
+        75.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "open_w": "150 mm",
+        "corner_s": "35 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 85616.882,
+      "bbox_min": [
+        145.0,
+        -75.0,
+        -128
+      ],
+      "bbox_max": [
+        295.0,
+        75.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "trans_h": "90 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 68570.538,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -108
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "trans_h": "90 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 67833.87,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -108
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "trans_h": "140 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 98015.075,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -158
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "trans_h": "140 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 96928.65,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -158
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "wall": "1.2 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 62252.981,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "wall": "1.2 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 61591.261,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {
+        "wall": "2.4 mm"
+      },
+      "body": "Diffuser",
+      "volume_mm3": 116148.148,
+      "bbox_min": [
+        -65.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        65.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly"
+    },
+    {
+      "case": {
+        "wall": "2.4 mm"
+      },
+      "body": "Diffuser Tangent",
+      "volume_mm3": 114852.717,
+      "bbox_min": [
+        155.0,
+        -65.0,
+        -128
+      ],
+      "bbox_max": [
+        285.0,
+        65.0,
+        0
+      ],
+      "rel_tol": 0.001,
+      "note": "Volume from the reviewed build (the loft has no closed form). The box is worked by hand: x and y are +-open_w/2 (the rim's straight sides), z runs from -(collar_h + trans_h + rim_h) to the flange top at 0. fit.py checks the collar region and the rim slab of the same build against hand.py exactly; the study sits study_dx = 220 mm along X"
+    },
+    {
+      "case": {},
+      "body": "Mounting Plate",
+      "volume_mm3": 33527.077,
+      "bbox_min": [
+        -42,
+        -42,
+        0
+      ],
+      "bbox_max": [
+        42,
+        42,
+        8
+      ],
+      "rel_tol": 0.0002,
+      "note": "Hand: pi*(42^2 - 20.5^2)*8 less three insert holes pi*2^2*6.5 = 10672*pi (hand.py). Fixed: the same at every opening"
+    },
+    {
+      "case": {
+        "open_w": "160 mm",
+        "corner_s": "10 mm"
+      },
+      "body": "Mounting Plate",
+      "volume_mm3": 33527.077,
+      "bbox_min": [
+        -42,
+        -42,
+        0
+      ],
+      "bbox_max": [
+        42,
+        42,
+        8
+      ],
+      "rel_tol": 0.0002,
+      "note": "Hand: pi*(42^2 - 20.5^2)*8 less three insert holes pi*2^2*6.5 = 10672*pi (hand.py). Fixed: the same at every opening"
+    },
+    {
+      "case": {},
+      "body": "Flange Screw 1",
+      "volume_mm3": 120.04,
+      "bbox_min": [
+        -2.75,
+        33.25,
+        -6
+      ],
+      "bbox_max": [
+        2.75,
+        38.75,
+        5
+      ],
+      "rel_tol": 0.001,
+      "note": "SolidCraft's ISO 4762 M3 x 8 standard part; box by hand: head 5.5 across under the flange (z -6 to -3), tip at -3 + 8 = 5, centred on (0, 36)"
+    }
+  ],
+  "hardware": [
+    {
+      "part": "m3x8-socket-head-screw",
+      "quantity": 3,
+      "role": "Diffuser flange to Mounting Plate"
+    },
+    {
+      "part": "m3x5.7-heat-set-insert",
+      "quantity": 3,
+      "role": "In the Mounting Plate's underside"
+    },
+    {
+      "part": "e27-lampholder-40x2.5-shade-thread",
+      "quantity": 1,
+      "role": "Lamp socket the Mounting Plate fits over (reference)"
+    },
+    {
+      "part": "e27-shade-ring-55",
+      "quantity": 1,
+      "role": "Clamps the Mounting Plate on the lampholder (reference)"
+    },
+    {
+      "part": "a60-e27-led-bulb",
+      "quantity": 1,
+      "role": "Lamp the flange hole clears (reference)"
+    }
+  ],
+  "sources": [
+    "https://res.cloudinary.com/sonepar-fr/raw/upload/s--05GAZsFa--/v1/documents/1106/0184.pdf",
+    "https://www.vimar.com/en/int/catalog/product/download-pdf/code/02109?type=.pdf",
+    "https://www.signify.com/api/assets/v1/file/Signify/content/929003543502_EU.en_AA.PROF.FP/Localized_commercial_leaflet_929003543502_en_AA.pdf",
+    "https://3djake.com/cnc-kitchen/threaded-inserts-m3-standard"
+  ],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-20"
+}
