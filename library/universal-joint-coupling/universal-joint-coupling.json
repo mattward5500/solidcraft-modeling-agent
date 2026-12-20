@@ -1,0 +1,3344 @@
+{
+  "format": "solidcraft/95",
+  "name": "universal-joint-coupling",
+  "units": "mm",
+  "params": [
+    {
+      "name": "d1",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Input shaft diameter. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "d2",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Output shaft diameter. Range 4 to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "ax",
+      "expr": "0 deg",
+      "unit": "deg",
+      "comment": "Bend about the input pins (X). Range -30 to 30 deg.",
+      "model": false
+    },
+    {
+      "name": "ay",
+      "expr": "0 deg",
+      "unit": "deg",
+      "comment": "Bend about the output pins (the Spider's Y). Range -30 to 30 deg.",
+      "model": false
+    },
+    {
+      "name": "sc",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Bores' diameter over the shaft. Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "ec",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "Ear holes' diameter over the 4 mm pins (they turn there). Range 0.1 to 0.4 mm.",
+      "model": false
+    },
+    {
+      "name": "pc",
+      "expr": "0 mm",
+      "unit": "mm",
+      "comment": "Spider holes' diameter over the pins (0 is a press fit). Range -0.05 to 0.1 mm.",
+      "model": false
+    },
+    {
+      "name": "pin_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Dowel pin: 4 x 12 mm, DIN 6325 / ISO 8734 m6 (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "pin_dp",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Pins' depth in the Spider: the X and Y holes meet only at a corner.",
+      "model": false
+    },
+    {
+      "name": "sp",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Spider cube.",
+      "model": false
+    },
+    {
+      "name": "ri",
+      "expr": "7.5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Ears' inner face: 0.5 mm off the Spider.",
+      "model": false
+    },
+    {
+      "name": "ro",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Ears' outer face: flush with the pins' ends.",
+      "model": false
+    },
+    {
+      "name": "ew",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Ear and bridge width.",
+      "model": false
+    },
+    {
+      "name": "zb",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bridges' inner face: the other yoke's ear tips clear it at 30 deg.",
+      "model": false
+    },
+    {
+      "name": "bt",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Bridge thickness.",
+      "model": false
+    },
+    {
+      "name": "hub_d",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hub diameter: an M3 insert's 5.7 mm fits the wall for shafts up to 10 mm.",
+      "model": false
+    },
+    {
+      "name": "hub_l",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Hub length.",
+      "model": false
+    },
+    {
+      "name": "ins_hole",
+      "expr": "4.0 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md).",
+      "model": false
+    },
+    {
+      "name": "ct",
+      "expr": "1.2 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clip thickness.",
+      "model": false
+    },
+    {
+      "name": "ch",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clip height, over the pin.",
+      "model": false
+    },
+    {
+      "name": "ca",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Fixed constant: Clip arms' length along the ear.",
+      "model": false
+    },
+    {
+      "name": "amax",
+      "expr": "30 deg",
+      "unit": "deg",
+      "comment": "Fixed constant: Working angle: the largest bend checked clear in every direction.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Input Yoke Bridge",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-(zb + bt)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-14.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ro",
+              "y": "-ew/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ro",
+              "y": "ew/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-14.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Input Yoke Bridge",
+      "suppressed": false,
+      "body_names": [
+        "Input Yoke"
+      ],
+      "requested_body_names": [
+        "Input Yoke"
+      ],
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Input Yoke Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-14.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ro",
+              "y": "-ew/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-7.5, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-7.5, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ri",
+              "y": "ew/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-14.0, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Input Yoke Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Yoke"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Input Yoke Ear 1 Round",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-1*ri",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [-1.0, 0.0, 0.0],
+      "radius": "(ew) / 2",
+      "height": "ro - ri",
+      "operation": "join"
+    },
+    {
+      "id": 6,
+      "name": "Input Yoke Ear 1 Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "face_names": [
+        "F2:side:l4"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "hole",
+      "position": [-14.0, 0.0, 0.0],
+      "at": [
+        "-1*ro",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "pin_d + ec",
+      "depth": "ro - ri",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Input Yoke Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [7.5, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*ri",
+              "y": "-ew/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ro",
+              "y": "ew/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [7.5, 5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Input Yoke Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "extrude",
+      "sketch": 7,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Yoke"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Input Yoke Ear 2 Round",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "1*ri",
+        "0 mm",
+        "0 mm"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(ew) / 2",
+      "height": "ro - ri",
+      "operation": "join"
+    },
+    {
+      "id": 10,
+      "name": "Input Yoke Ear 2 Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d15",
+        "d16"
+      ],
+      "face_names": [
+        "F2:side:l2"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "hole",
+      "position": [14.0, 0.0, 0.0],
+      "at": [
+        "1*ro",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "pin_d + ec",
+      "depth": "ro - ri",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Input Yoke Hub",
+      "suppressed": false,
+      "param_names": [
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "-(zb + bt + hub_l)"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(hub_d) / 2",
+      "height": "hub_l",
+      "operation": "join"
+    },
+    {
+      "id": 12,
+      "name": "Input Yoke Bore",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20"
+      ],
+      "face_names": [
+        "F11:bottom"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, -33.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "-(zb + bt + hub_l)"
+      ],
+      "direction": [0.0, 0.0, 1.0],
+      "diameter": "d1 + sc",
+      "depth": "hub_l",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Input Yoke Set Screw Insert",
+      "suppressed": false,
+      "param_names": [
+        "d21",
+        "d22"
+      ],
+      "face_names": [
+        "F11:side"
+      ],
+      "participants": [
+        "Input Yoke"
+      ],
+      "type": "hole",
+      "position": [0.0, -11.0, -26.0],
+      "at": [
+        "0 mm",
+        "-hub_d/2",
+        "-(zb + bt + hub_l/2)"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "hub_d/2",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Input Clip 1 Plate",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [14.0, -6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "1*ro",
+              "y": "-(ew/2 + ct)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.2, -6.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [15.2, 6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(ro + ct)",
+              "y": "ew/2 + ct"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [14.0, 6.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Input Clip 1 Plate",
+      "suppressed": false,
+      "body_names": [
+        "Input Clip 1"
+      ],
+      "requested_body_names": [
+        "Input Clip 1"
+      ],
+      "param_names": [
+        "d24"
+      ],
+      "type": "extrude",
+      "sketch": 14,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 16,
+      "name": "Input Clip 1 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [10.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(ro - ca)",
+              "y": "ew/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, 5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, 6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "ro",
+              "y": "ew/2 + ct"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [10.0, 6.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Input Clip 1 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "type": "extrude",
+      "sketch": 16,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Clip 1"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Input Clip 1 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [10.0, -6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "1*(ro - ca)",
+              "y": "-(ew/2 + ct)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, -6.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [14.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ro",
+              "y": "-ew/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [10.0, -5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Input Clip 1 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d28"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Clip 1"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Input Clip 2 Plate",
+      "suppressed": false,
+      "param_names": [
+        "d29"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-15.2, -6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ro + ct)",
+              "y": "-(ew/2 + ct)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-14.0, -6.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-14.0, 6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-ro",
+              "y": "ew/2 + ct"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-15.2, 6.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Input Clip 2 Plate",
+      "suppressed": false,
+      "body_names": [
+        "Input Clip 2"
+      ],
+      "requested_body_names": [
+        "Input Clip 2"
+      ],
+      "param_names": [
+        "d30"
+      ],
+      "type": "extrude",
+      "sketch": 20,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 22,
+      "name": "Input Clip 2 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d31"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-14.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ro",
+              "y": "ew/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-10.0, 5.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-10.0, 6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ro - ca)",
+              "y": "ew/2 + ct"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-14.0, 6.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Input Clip 2 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d32"
+      ],
+      "type": "extrude",
+      "sketch": 22,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Clip 2"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Input Clip 2 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d33"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-14.0, -6.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-ro",
+              "y": "-(ew/2 + ct)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-10.0, -6.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-10.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ro - ca)",
+              "y": "-ew/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-14.0, -5.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "Input Clip 2 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "type": "extrude",
+      "sketch": 24,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Input Clip 2"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Spider",
+      "suppressed": false,
+      "param_names": [
+        "d35"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-sp/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-7.0, -7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-sp/2",
+              "y": "-sp/2"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [7.0, -7.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [7.0, 7.0],
+            "fixed": true,
+            "exprs": {
+              "x": "sp/2",
+              "y": "sp/2"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.0, 7.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "Spider",
+      "suppressed": false,
+      "body_names": [
+        "Spider"
+      ],
+      "requested_body_names": [
+        "Spider"
+      ],
+      "param_names": [
+        "d36"
+      ],
+      "type": "extrude",
+      "sketch": 26,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "sp",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 28,
+      "name": "Spider Pin Hole 1",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38"
+      ],
+      "face_names": [
+        "F27:side:l2"
+      ],
+      "participants": [
+        "Spider"
+      ],
+      "type": "hole",
+      "position": [7.0, 0.0, 0.0],
+      "at": [
+        "7*sp/14",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "pin_d + pc",
+      "depth": "pin_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Spider Pin Hole 2",
+      "suppressed": false,
+      "param_names": [
+        "d39",
+        "d40"
+      ],
+      "face_names": [
+        "F27:side:l4"
+      ],
+      "participants": [
+        "Spider"
+      ],
+      "type": "hole",
+      "position": [-7.0, 0.0, 0.0],
+      "at": [
+        "-7*sp/14",
+        "0 mm",
+        "0 mm"
+      ],
+      "direction": [1.0, 0.0, 0.0],
+      "diameter": "pin_d + pc",
+      "depth": "pin_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 30,
+      "name": "Spider Pin Hole 3",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42"
+      ],
+      "face_names": [
+        "F27:side:l3"
+      ],
+      "participants": [
+        "Spider"
+      ],
+      "type": "hole",
+      "position": [0.0, 7.0, 0.0],
+      "at": [
+        "0 mm",
+        "7*sp/14",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "pin_d + pc",
+      "depth": "pin_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 31,
+      "name": "Spider Pin Hole 4",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "face_names": [
+        "F27:side:l1"
+      ],
+      "participants": [
+        "Spider"
+      ],
+      "type": "hole",
+      "position": [0.0, -7.0, 0.0],
+      "at": [
+        "0 mm",
+        "-7*sp/14",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "pin_d + pc",
+      "depth": "pin_dp",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 32,
+      "name": "Spider to ax",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46",
+        "d47",
+        "d48"
+      ],
+      "type": "move",
+      "bodies": [
+        "Spider"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "ax"
+    },
+    {
+      "id": 33,
+      "name": "Output Yoke Bridge",
+      "suppressed": false,
+      "param_names": [
+        "d49"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "zb"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.0, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ew/2",
+              "y": "-ro"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, -14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2",
+              "y": "ro"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.0, 14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "Output Yoke Bridge",
+      "suppressed": false,
+      "body_names": [
+        "Output Yoke"
+      ],
+      "requested_body_names": [
+        "Output Yoke"
+      ],
+      "param_names": [
+        "d50"
+      ],
+      "type": "extrude",
+      "sketch": 33,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "bt",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 35,
+      "name": "Output Yoke Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d51"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.0, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ew/2",
+              "y": "-ro"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, -14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, -7.5],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2",
+              "y": "-ri"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.0, -7.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Output Yoke Ear 1",
+      "suppressed": false,
+      "param_names": [
+        "d52"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Yoke"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Output Yoke Ear 1 Round",
+      "suppressed": false,
+      "param_names": [
+        "d53",
+        "d54"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "-1*ri",
+        "0 mm"
+      ],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(ew) / 2",
+      "height": "ro - ri",
+      "operation": "join"
+    },
+    {
+      "id": 38,
+      "name": "Output Yoke Ear 1 Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56"
+      ],
+      "face_names": [
+        "F34:side:l1"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "hole",
+      "position": [0.0, -14.0, 0.0],
+      "at": [
+        "0 mm",
+        "-1*ro",
+        "0 mm"
+      ],
+      "direction": [0.0, 1.0, 0.0],
+      "diameter": "pin_d + ec",
+      "depth": "ro - ri",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 39,
+      "name": "Output Yoke Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d57"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "0 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-5.0, 7.5],
+            "fixed": true,
+            "exprs": {
+              "x": "-ew/2",
+              "y": "1*ri"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [5.0, 7.5],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [5.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2",
+              "y": "ro"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.0, 14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 40,
+      "name": "Output Yoke Ear 2",
+      "suppressed": false,
+      "param_names": [
+        "d58"
+      ],
+      "type": "extrude",
+      "sketch": 39,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "zb",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Yoke"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Output Yoke Ear 2 Round",
+      "suppressed": false,
+      "param_names": [
+        "d59",
+        "d60"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "1*ri",
+        "0 mm"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(ew) / 2",
+      "height": "ro - ri",
+      "operation": "join"
+    },
+    {
+      "id": 42,
+      "name": "Output Yoke Ear 2 Pin Hole",
+      "suppressed": false,
+      "param_names": [
+        "d61",
+        "d62"
+      ],
+      "face_names": [
+        "F34:side:l3"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "hole",
+      "position": [0.0, 14.0, 0.0],
+      "at": [
+        "0 mm",
+        "1*ro",
+        "0 mm"
+      ],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "pin_d + ec",
+      "depth": "ro - ri",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 43,
+      "name": "Output Yoke Hub",
+      "suppressed": false,
+      "param_names": [
+        "d63",
+        "d64"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "cylinder",
+      "base": [
+        "0 mm",
+        "0 mm",
+        "zb + bt"
+      ],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(hub_d) / 2",
+      "height": "hub_l",
+      "operation": "join"
+    },
+    {
+      "id": 44,
+      "name": "Output Yoke Bore",
+      "suppressed": false,
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "face_names": [
+        "F43:top"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "hole",
+      "position": [0.0, 0.0, 33.0],
+      "at": [
+        "0 mm",
+        "0 mm",
+        "zb + bt + hub_l"
+      ],
+      "direction": [0.0, 0.0, -1.0],
+      "diameter": "d2 + sc",
+      "depth": "hub_l",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 45,
+      "name": "Output Yoke Set Screw Insert",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68"
+      ],
+      "face_names": [
+        "F43:side"
+      ],
+      "participants": [
+        "Output Yoke"
+      ],
+      "type": "hole",
+      "position": [11.0, 0.0, 26.0],
+      "at": [
+        "hub_d/2",
+        "0 mm",
+        "zb + bt + hub_l/2"
+      ],
+      "direction": [-1.0, 0.0, 0.0],
+      "diameter": "ins_hole",
+      "depth": "hub_d/2",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 46,
+      "name": "Output Clip 1 Plate",
+      "suppressed": false,
+      "param_names": [
+        "d69"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.2, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ew/2 + ct)",
+              "y": "1*ro"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.2, 14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.2, 15.2],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2 + ct",
+              "y": "1*(ro + ct)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.2, 15.2],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 47,
+      "name": "Output Clip 1 Plate",
+      "suppressed": false,
+      "body_names": [
+        "Output Clip 1"
+      ],
+      "requested_body_names": [
+        "Output Clip 1"
+      ],
+      "param_names": [
+        "d70"
+      ],
+      "type": "extrude",
+      "sketch": 46,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 48,
+      "name": "Output Clip 1 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d71"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [5.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2",
+              "y": "1*(ro - ca)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.2, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.2, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2 + ct",
+              "y": "ro"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [5.0, 14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 49,
+      "name": "Output Clip 1 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d72"
+      ],
+      "type": "extrude",
+      "sketch": 48,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Clip 1"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Output Clip 1 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d73"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.2, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ew/2 + ct)",
+              "y": "1*(ro - ca)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-5.0, 10.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-5.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ew/2",
+              "y": "ro"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.2, 14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 51,
+      "name": "Output Clip 1 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d74"
+      ],
+      "type": "extrude",
+      "sketch": 50,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Clip 1"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Output Clip 2 Plate",
+      "suppressed": false,
+      "param_names": [
+        "d75"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.2, -15.2],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ew/2 + ct)",
+              "y": "-(ro + ct)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.2, -15.2],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.2, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2 + ct",
+              "y": "-ro"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.2, -14.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 53,
+      "name": "Output Clip 2 Plate",
+      "suppressed": false,
+      "body_names": [
+        "Output Clip 2"
+      ],
+      "requested_body_names": [
+        "Output Clip 2"
+      ],
+      "param_names": [
+        "d76"
+      ],
+      "type": "extrude",
+      "sketch": 52,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 54,
+      "name": "Output Clip 2 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d77"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [5.0, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2",
+              "y": "-ro"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [6.2, -14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [6.2, -10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "ew/2 + ct",
+              "y": "-(ro - ca)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [5.0, -10.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 55,
+      "name": "Output Clip 2 Arm 1",
+      "suppressed": false,
+      "param_names": [
+        "d78"
+      ],
+      "type": "extrude",
+      "sketch": 54,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Clip 2"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Output Clip 2 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d79"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-ch/2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.2, -14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-(ew/2 + ct)",
+              "y": "-ro"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-5.0, -14.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-5.0, -10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-ew/2",
+              "y": "-(ro - ca)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-6.2, -10.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          }
+        ],
+        "counters": {
+          "k": 4,
+          "l": 4,
+          "p": 4
+        }
+      }
+    },
+    {
+      "id": 57,
+      "name": "Output Clip 2 Arm 2",
+      "suppressed": false,
+      "param_names": [
+        "d80"
+      ],
+      "type": "extrude",
+      "sketch": 56,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "ch",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Output Clip 2"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Output Yoke to ay",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82",
+        "d83",
+        "d84"
+      ],
+      "type": "move",
+      "bodies": [
+        "Output Yoke",
+        "Output Clip 1",
+        "Output Clip 2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [0.0, 1.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "ay"
+    },
+    {
+      "id": 59,
+      "name": "Output Yoke to ax",
+      "suppressed": false,
+      "param_names": [
+        "d85",
+        "d86",
+        "d87",
+        "d88"
+      ],
+      "type": "move",
+      "bodies": [
+        "Output Yoke",
+        "Output Clip 1",
+        "Output Clip 2"
+      ],
+      "translate": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotate_axis": [1.0, 0.0, 0.0],
+      "origin": [0.0, 0.0, 0.0],
+      "angle": "ax"
+    }
+  ],
+  "next_id": 60,
+  "next_component_color_index": 0,
+  "favorites": [
+    "ax",
+    "ay",
+    "d1",
+    "d2"
+  ],
+  "print_faces": {
+    "Input Clip 1": {
+      "body": "Input Clip 1",
+      "origin_feature": 15,
+      "name": "F15:side:l2",
+      "point": [15.2, 0.0, -4.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 14,
+        "curve": "l2"
+      }
+    },
+    "Input Clip 2": {
+      "body": "Input Clip 2",
+      "origin_feature": 21,
+      "name": "F21:side:l4",
+      "point": [-15.2, 0.0, -4.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 20,
+        "curve": "l4"
+      }
+    },
+    "Input Yoke": {
+      "body": "Input Yoke",
+      "origin_feature": 11,
+      "name": "F11:bottom",
+      "point": [0.0, 0.0, -33.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    },
+    "Output Clip 1": {
+      "body": "Output Clip 1",
+      "origin_feature": 47,
+      "name": "F47:side:l3",
+      "point": [0.0, 15.2, -4.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 46,
+        "curve": "l3"
+      }
+    },
+    "Output Clip 2": {
+      "body": "Output Clip 2",
+      "origin_feature": 53,
+      "name": "F53:side:l1",
+      "point": [0.0, -15.2, -4.0],
+      "certificate": {
+        "kind": "extrude_side",
+        "sketch": 52,
+        "curve": "l1"
+      }
+    },
+    "Output Yoke": {
+      "body": "Output Yoke",
+      "origin_feature": 43,
+      "name": "F43:top",
+      "point": [0.0, 0.0, 33.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": true
+      }
+    },
+    "Spider": {
+      "body": "Spider",
+      "origin_feature": 27,
+      "name": "F27:cap:low:ed6121d9bed14d3fd103f347231990d103349f33b7874ad292d3c4d3539266c3",
+      "point": [0.0, 0.0, -7.0],
+      "certificate": {
+        "kind": "extrude_cap",
+        "sketch": 26,
+        "high": false,
+        "outer": [
+          "l1",
+          "l2",
+          "l3",
+          "l4"
+        ],
+        "holes": []
+      }
+    }
+  }
+}

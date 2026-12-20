@@ -1,0 +1,337 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d1",
+    "expression": "8 mm",
+    "comment": "Input shaft diameter. Range 4 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "d2",
+    "expression": "5 mm",
+    "comment": "Output shaft diameter. Range 4 to 10 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ax",
+    "expression": "0 deg",
+    "comment": "Bend about the input pins (X). Range -30 to 30 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ay",
+    "expression": "0 deg",
+    "comment": "Bend about the output pins (the Spider's Y). Range -30 to 30 deg.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sc",
+    "expression": "0.2 mm",
+    "comment": "Bores' diameter over the shaft. Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ec",
+    "expression": "0.2 mm",
+    "comment": "Ear holes' diameter over the 4 mm pins (they turn there). Range 0.1 to 0.4 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pc",
+    "expression": "0 mm",
+    "comment": "Spider holes' diameter over the pins (0 is a press fit). Range -0.05 to 0.1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Dowel pin: 4 x 12 mm, DIN 6325 / ISO 8734 m6 (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_dp",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Pins' depth in the Spider: the X and Y holes meet only at a corner."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Spider cube."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ri",
+    "expression": "7.5 mm",
+    "comment": "Fixed constant: Ears' inner face: 0.5 mm off the Spider."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ro",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Ears' outer face: flush with the pins' ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ew",
+    "expression": "10 mm",
+    "comment": "Fixed constant: Ear and bridge width."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zb",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Bridges' inner face: the other yoke's ear tips clear it at 30 deg."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bt",
+    "expression": "5 mm",
+    "comment": "Fixed constant: Bridge thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "22 mm",
+    "comment": "Fixed constant: Hub diameter: an M3 insert's 5.7 mm fits the wall for shafts up to 10 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_l",
+    "expression": "14 mm",
+    "comment": "Fixed constant: Hub length."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_hole",
+    "expression": "4.0 mm",
+    "comment": "Fixed constant: M3 x 5.7 insert hole (hardware/INVENTORY.md)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ct",
+    "expression": "1.2 mm",
+    "comment": "Fixed constant: Clip thickness."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ch",
+    "expression": "8 mm",
+    "comment": "Fixed constant: Clip height, over the pin."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ca",
+    "expression": "4 mm",
+    "comment": "Fixed constant: Clip arms' length along the ear."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "amax",
+    "expression": "30 deg",
+    "comment": "Fixed constant: Working angle: the largest bend checked clear in every direction."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Spider",
+    "offset": "-sp/2"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "-sp/2",
+     "-sp/2"
+    ],
+    "p1": [
+     "sp/2",
+     "sp/2"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Spider",
+    "distance": "sp",
+    "name": "Spider",
+    "body_name": "Spider"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "7*sp/14",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pc",
+    "depth": "pin_dp",
+    "type": "simple",
+    "name": "Spider Pin Hole 1",
+    "targets": [
+     "Spider"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-7*sp/14",
+     "0 mm",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pc",
+    "depth": "pin_dp",
+    "type": "simple",
+    "name": "Spider Pin Hole 2",
+    "targets": [
+     "Spider"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "7*sp/14",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pc",
+    "depth": "pin_dp",
+    "type": "simple",
+    "name": "Spider Pin Hole 3",
+    "targets": [
+     "Spider"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "0 mm",
+     "-7*sp/14",
+     "0 mm"
+    ],
+    "diameter": "pin_d + pc",
+    "depth": "pin_dp",
+    "type": "simple",
+    "name": "Spider Pin Hole 4",
+    "targets": [
+     "Spider"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Spider",
+    "point": [
+     0,
+     0,
+     -7
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Spider"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "ax",
+    "name": "Spider to ax"
+   }
+  }
+ ]
+}
