@@ -1,0 +1,183 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "100 mm",
+    "comment": "Overall length from the head's far point to the tail's far point. Range 80 to 130 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "55 mm",
+    "comment": "Head diameter, which is also the widest station. Range 40 to 70 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tail_width",
+    "expression": "16 mm",
+    "comment": "Tail diameter, the width of the tail end. Range 12 to 28 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "12 mm",
+    "comment": "Puck height. Range 8 to 18 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "edge_r",
+    "expression": "2.5 mm",
+    "comment": "Radius of the one round on the top edge. Range 0.5 to 4 mm; keep it under H and under tail_width/2."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "D",
+    "expression": "L - W/2 - tail_width/2",
+    "comment": "Derived: distance from the head centre to the tail centre."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sin_t",
+    "expression": "(W/2 - tail_width/2)/D",
+    "comment": "Derived: sine of the tangent line's lean angle.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cos_t",
+    "expression": "sqrt(1 - sin_t^2)",
+    "comment": "Derived: cosine of the tangent line's lean angle.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Footprint"
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "W/2*sin_t",
+     "-W/2*cos_t"
+    ],
+    "through": [
+     "-W/2",
+     "0 mm"
+    ],
+    "end": [
+     "W/2*sin_t",
+     "W/2*cos_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "W/2*sin_t",
+      "W/2*cos_t"
+     ],
+     [
+      "D + tail_width/2*sin_t",
+      "tail_width/2*cos_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "D + tail_width/2*sin_t",
+     "tail_width/2*cos_t"
+    ],
+    "through": [
+     "D + tail_width/2",
+     "0 mm"
+    ],
+    "end": [
+     "D + tail_width/2*sin_t",
+     "-tail_width/2*cos_t"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "D + tail_width/2*sin_t",
+      "-tail_width/2*cos_t"
+     ],
+     [
+      "W/2*sin_t",
+      "-W/2*cos_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Footprint",
+    "distance": "H",
+    "name": "Puck Body",
+    "body_name": "Puck"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -27.5,
+      0,
+      12
+     ]
+    ],
+    "radius": "edge_r",
+    "name": "Top Edge Round"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Puck",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
