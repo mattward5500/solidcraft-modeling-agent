@@ -1,0 +1,4238 @@
+{
+  "format": "solidcraft/95",
+  "name": "crown-wedge",
+  "units": "mm",
+  "params": [
+    {
+      "name": "L",
+      "expr": "120 mm",
+      "unit": "mm",
+      "comment": "Overall length along X. Range 90 to 150 mm.",
+      "model": false
+    },
+    {
+      "name": "W",
+      "expr": "56 mm",
+      "unit": "mm",
+      "comment": "Overall width of the base outline. Range 40 to 80 mm.",
+      "model": false
+    },
+    {
+      "name": "crest_h",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Height of the single crest above the base. Range 16 to 32 mm.",
+      "model": false
+    },
+    {
+      "name": "end_h",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Height of the profile at both ends. Range 4 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "crest_x",
+      "expr": "55.2 mm",
+      "unit": "mm",
+      "comment": "Crest position measured from the tail end (0.46 L at the defaults). Range 0.42 L to 0.54 L (50.4 to 64.8 mm at L = 120).",
+      "model": false
+    },
+    {
+      "name": "rise",
+      "expr": "0.12",
+      "unit": "none",
+      "comment": "Slope of the side profile at the tail end, as rise over run. Range 0 to 0.5.",
+      "model": false
+    },
+    {
+      "name": "fall",
+      "expr": "0.35",
+      "unit": "none",
+      "comment": "Slope of the side profile at the nose end, as fall over run. Range 0 to 0.6.",
+      "model": false
+    },
+    {
+      "name": "arch_n",
+      "expr": "2.4",
+      "unit": "none",
+      "comment": "Squareness of every arch section (2 is an ellipse). Range 2 to 3.5.",
+      "model": false
+    },
+    {
+      "name": "plan_n",
+      "expr": "2.8",
+      "unit": "none",
+      "comment": "Squareness of the plan outline (2 is an ellipse). Range 2 to 4.",
+      "model": false
+    },
+    {
+      "name": "tip_w",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "Half-width of the pinpoint section that closes each end. Range 0.3 to 1 mm.",
+      "model": false
+    },
+    {
+      "name": "z_0",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 0, x = -1.0 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_0",
+      "expr": "tip_w",
+      "unit": "mm",
+      "comment": "Derived: half-width of the pinpoint closing section at station 0.",
+      "model": false
+    },
+    {
+      "name": "z_1",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 1, x = -0.993333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_1",
+      "expr": "W/2*(1 - 0.993333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 1 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_2",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 2, x = -0.98 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_2",
+      "expr": "W/2*(1 - 0.98^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 2 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_3",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 3, x = -0.956667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_3",
+      "expr": "W/2*(1 - 0.956667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 3 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_4",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 4, x = -0.916667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_4",
+      "expr": "W/2*(1 - 0.916667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 4 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_5",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 5, x = -0.858333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_5",
+      "expr": "W/2*(1 - 0.858333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 5 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_6",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 6, x = -0.783333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_6",
+      "expr": "W/2*(1 - 0.783333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 6 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_7",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 7, x = -0.683333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_7",
+      "expr": "W/2*(1 - 0.683333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 7 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_8",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 8, x = -0.55 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_8",
+      "expr": "W/2*(1 - 0.55^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 8 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_9",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 9, x = -0.416667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_9",
+      "expr": "W/2*(1 - 0.416667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 9 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_10",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 10, x = -0.283333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_10",
+      "expr": "W/2*(1 - 0.283333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 10 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_11",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 11, x = -0.15 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_11",
+      "expr": "W/2*(1 - 0.15^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 11 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_12",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 12, x = 0.0 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_12",
+      "expr": "W/2*(1 - 0.0^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 12 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_13",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 13, x = 0.15 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_13",
+      "expr": "W/2*(1 - 0.15^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 13 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_14",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 14, x = 0.283333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_14",
+      "expr": "W/2*(1 - 0.283333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 14 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_15",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 15, x = 0.416667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_15",
+      "expr": "W/2*(1 - 0.416667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 15 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_16",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 16, x = 0.55 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_16",
+      "expr": "W/2*(1 - 0.55^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 16 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_17",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 17, x = 0.683333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_17",
+      "expr": "W/2*(1 - 0.683333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 17 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_18",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 18, x = 0.783333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_18",
+      "expr": "W/2*(1 - 0.783333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 18 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_19",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 19, x = 0.858333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_19",
+      "expr": "W/2*(1 - 0.858333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 19 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_20",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 20, x = 0.916667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_20",
+      "expr": "W/2*(1 - 0.916667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 20 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_21",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 21, x = 0.956667 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_21",
+      "expr": "W/2*(1 - 0.956667^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 21 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_22",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 22, x = 0.98 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_22",
+      "expr": "W/2*(1 - 0.98^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 22 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_23",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 23, x = 0.993333 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_23",
+      "expr": "W/2*(1 - 0.993333^plan_n)^(1/plan_n)",
+      "unit": "mm",
+      "comment": "Derived: half-width at station 23 from the superellipse plan outline.",
+      "model": false
+    },
+    {
+      "name": "z_24",
+      "expr": "((end_h)*(2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+      "unit": "mm",
+      "comment": "Derived: crown height at station 24, x = 1.0 of the half length (left piece, then right piece; each is monotone, so there is one crest).",
+      "model": false
+    },
+    {
+      "name": "h_24",
+      "expr": "tip_w",
+      "unit": "mm",
+      "comment": "Derived: half-width of the pinpoint closing section at station 24.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Section 1",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-1.0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-0.45, 4.284467888518675],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*0.9",
+              "y": "z_0*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-0.36, 6.214395331825818],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*0.72",
+              "y": "z_0*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-0.225, 7.486701833058278],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*0.45",
+              "y": "z_0*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*0.0",
+              "y": "z_0*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [0.225, 7.486701833058278],
+            "fixed": true,
+            "exprs": {
+              "x": "h_0*0.45",
+              "y": "z_0*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.36, 6.214395331825818],
+            "fixed": true,
+            "exprs": {
+              "x": "h_0*0.72",
+              "y": "z_0*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.45, 4.284467888518675],
+            "fixed": true,
+            "exprs": {
+              "x": "h_0*0.9",
+              "y": "z_0*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_0*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_0*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_0*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Section 2",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.993333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-6.067367868342774, 4.3111482083633605],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*0.9",
+              "y": "z_1*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-4.853894294674219, 6.253093732516074],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*0.72",
+              "y": "z_1*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.033683934171387, 7.533323164968143],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*0.45",
+              "y": "z_1*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.049817752008238],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*0.0",
+              "y": "z_1*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [3.033683934171387, 7.533323164968143],
+            "fixed": true,
+            "exprs": {
+              "x": "h_1*0.45",
+              "y": "z_1*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [4.853894294674219, 6.253093732516074],
+            "fixed": true,
+            "exprs": {
+              "x": "h_1*0.72",
+              "y": "z_1*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [6.067367868342774, 4.3111482083633605],
+            "fixed": true,
+            "exprs": {
+              "x": "h_1*0.9",
+              "y": "z_1*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_1*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_1*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_1*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Section 3",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.98"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-8.94381253871785, 4.370244400542554],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*0.9",
+              "y": "z_2*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-7.155050030974279, 6.3388096511231895],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*0.72",
+              "y": "z_2*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.471906269358925, 7.636588163522656],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*0.45",
+              "y": "z_2*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.160162735267527],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*0.0",
+              "y": "z_2*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.471906269358925, 7.636588163522656],
+            "fixed": true,
+            "exprs": {
+              "x": "h_2*0.45",
+              "y": "z_2*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [7.155050030974279, 6.3388096511231895],
+            "fixed": true,
+            "exprs": {
+              "x": "h_2*0.72",
+              "y": "z_2*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [8.94381253871785, 4.370244400542554],
+            "fixed": true,
+            "exprs": {
+              "x": "h_2*0.9",
+              "y": "z_2*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_2*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_2*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_2*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Section 4",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.956667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-11.699090537435662, 4.491431088313425],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*0.9",
+              "y": "z_3*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-9.359272429948529, 6.514584567952619],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*0.72",
+              "y": "z_3*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.849545268717831, 7.8483504222404195],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*0.45",
+              "y": "z_3*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.38644369416209],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*0.0",
+              "y": "z_3*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [5.849545268717831, 7.8483504222404195],
+            "fixed": true,
+            "exprs": {
+              "x": "h_3*0.45",
+              "y": "z_3*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [9.359272429948529, 6.514584567952619],
+            "fixed": true,
+            "exprs": {
+              "x": "h_3*0.72",
+              "y": "z_3*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [11.699090537435662, 4.491431088313425],
+            "fixed": true,
+            "exprs": {
+              "x": "h_3*0.9",
+              "y": "z_3*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_3*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_3*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_3*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Section 5",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.916667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-14.583627301735337, 4.748403909097345],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*0.9",
+              "y": "z_4*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-11.666901841388269, 6.8873101290812455],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*0.72",
+              "y": "z_4*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.2918136508676685, 8.297386087454449],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*0.45",
+              "y": "z_4*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.866265837719368],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*0.0",
+              "y": "z_4*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [7.2918136508676685, 8.297386087454449],
+            "fixed": true,
+            "exprs": {
+              "x": "h_4*0.45",
+              "y": "z_4*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [11.666901841388269, 6.8873101290812455],
+            "fixed": true,
+            "exprs": {
+              "x": "h_4*0.72",
+              "y": "z_4*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [14.583627301735337, 4.748403909097345],
+            "fixed": true,
+            "exprs": {
+              "x": "h_4*0.9",
+              "y": "z_4*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_4*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_4*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_4*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Section 6",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.858333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-17.285678118941597, 5.222431766155953],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*0.9",
+              "y": "z_5*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-13.828542495153275, 7.574862604373317],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*0.72",
+              "y": "z_5*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.642839059470798, 9.125704870253957],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*0.45",
+              "y": "z_5*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 9.75137525040305],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*0.0",
+              "y": "z_5*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [8.642839059470798, 9.125704870253957],
+            "fixed": true,
+            "exprs": {
+              "x": "h_5*0.45",
+              "y": "z_5*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [13.828542495153275, 7.574862604373317],
+            "fixed": true,
+            "exprs": {
+              "x": "h_5*0.72",
+              "y": "z_5*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [17.285678118941597, 5.222431766155953],
+            "fixed": true,
+            "exprs": {
+              "x": "h_5*0.9",
+              "y": "z_5*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_5*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_5*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_5*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Section 7",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.783333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-19.607348750274372, 5.974699204945187],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*0.9",
+              "y": "z_6*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-15.685879000219497, 8.66598695902747],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*0.72",
+              "y": "z_6*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-9.803674375137186, 10.440220968746793],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*0.45",
+              "y": "z_6*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 11.15601630896741],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*0.0",
+              "y": "z_6*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [9.803674375137186, 10.440220968746793],
+            "fixed": true,
+            "exprs": {
+              "x": "h_6*0.45",
+              "y": "z_6*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [15.685879000219497, 8.66598695902747],
+            "fixed": true,
+            "exprs": {
+              "x": "h_6*0.72",
+              "y": "z_6*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [19.607348750274372, 5.974699204945187],
+            "fixed": true,
+            "exprs": {
+              "x": "h_6*0.9",
+              "y": "z_6*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_6*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_6*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_6*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Section 8",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.683333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-21.673636714092904, 7.156372689763542],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*0.9",
+              "y": "z_7*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-17.338909371274323, 10.37994219894793],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*0.72",
+              "y": "z_7*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-10.836818357046452, 12.505083461606946],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*0.45",
+              "y": "z_7*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 13.362448501837754],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*0.0",
+              "y": "z_7*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [10.836818357046452, 12.505083461606946],
+            "fixed": true,
+            "exprs": {
+              "x": "h_7*0.45",
+              "y": "z_7*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [17.338909371274323, 10.37994219894793],
+            "fixed": true,
+            "exprs": {
+              "x": "h_7*0.72",
+              "y": "z_7*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [21.673636714092904, 7.156372689763542],
+            "fixed": true,
+            "exprs": {
+              "x": "h_7*0.9",
+              "y": "z_7*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_7*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_7*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_7*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Section 9",
+      "suppressed": false,
+      "param_names": [
+        "d9"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.55"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-23.398791426303298, 8.882115233335218],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*0.9",
+              "y": "z_8*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-18.719033141042637, 12.883040993419918],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*0.72",
+              "y": "z_8*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-11.699395713151649, 15.5206551032961],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*0.45",
+              "y": "z_8*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 16.58477171858305],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*0.0",
+              "y": "z_8*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [11.699395713151649, 15.5206551032961],
+            "fixed": true,
+            "exprs": {
+              "x": "h_8*0.45",
+              "y": "z_8*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [18.719033141042637, 12.883040993419918],
+            "fixed": true,
+            "exprs": {
+              "x": "h_8*0.72",
+              "y": "z_8*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [23.398791426303298, 8.882115233335218],
+            "fixed": true,
+            "exprs": {
+              "x": "h_8*0.9",
+              "y": "z_8*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_8*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_8*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_8*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Section 10",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.416667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-24.401813492193114, 10.551961954677177],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*0.9",
+              "y": "z_9*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-19.52145079375449, 15.305065837573883],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*0.72",
+              "y": "z_9*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.200906746096557, 18.438554089795343],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*0.45",
+              "y": "z_9*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 19.70272571388172],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*0.0",
+              "y": "z_9*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.200906746096557, 18.438554089795343],
+            "fixed": true,
+            "exprs": {
+              "x": "h_9*0.45",
+              "y": "z_9*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [19.52145079375449, 15.305065837573883],
+            "fixed": true,
+            "exprs": {
+              "x": "h_9*0.72",
+              "y": "z_9*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [24.401813492193114, 10.551961954677177],
+            "fixed": true,
+            "exprs": {
+              "x": "h_9*0.9",
+              "y": "z_9*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_9*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_9*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_9*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Section 11",
+      "suppressed": false,
+      "param_names": [
+        "d11"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.283333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-24.93404531734892, 11.917704753368755],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*0.9",
+              "y": "z_10*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-19.947236253879137, 17.286003936189925],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*0.72",
+              "y": "z_10*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.46702265867446, 20.825060274577503],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*0.45",
+              "y": "z_10*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 22.252853915054956],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*0.0",
+              "y": "z_10*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.46702265867446, 20.825060274577503],
+            "fixed": true,
+            "exprs": {
+              "x": "h_10*0.45",
+              "y": "z_10*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [19.947236253879137, 17.286003936189925],
+            "fixed": true,
+            "exprs": {
+              "x": "h_10*0.72",
+              "y": "z_10*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [24.93404531734892, 11.917704753368755],
+            "fixed": true,
+            "exprs": {
+              "x": "h_10*0.9",
+              "y": "z_10*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_10*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_10*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_10*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Section 12",
+      "suppressed": false,
+      "param_names": [
+        "d12"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*-0.15"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-25.155538113596062, 12.73110500953988],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*0.9",
+              "y": "z_11*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-20.12443049087685, 18.465798227191932],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*0.72",
+              "y": "z_11*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.577769056798031, 22.246400181268204],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*0.45",
+              "y": "z_11*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 23.771642763211972],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*0.0",
+              "y": "z_11*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.577769056798031, 22.246400181268204],
+            "fixed": true,
+            "exprs": {
+              "x": "h_11*0.45",
+              "y": "z_11*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [20.12443049087685, 18.465798227191932],
+            "fixed": true,
+            "exprs": {
+              "x": "h_11*0.72",
+              "y": "z_11*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [25.155538113596062, 12.73110500953988],
+            "fixed": true,
+            "exprs": {
+              "x": "h_11*0.9",
+              "y": "z_11*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_11*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_11*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_11*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Section 13",
+      "suppressed": false,
+      "param_names": [
+        "d13"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-28.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-25.2, 12.781027220251321],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*0.9",
+              "y": "z_12*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-20.16, 18.538207768183234],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*0.72",
+              "y": "z_12*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.6, 22.3336345161188],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*0.45",
+              "y": "z_12*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 23.864857999288724],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*0.0",
+              "y": "z_12*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.6, 22.3336345161188],
+            "fixed": true,
+            "exprs": {
+              "x": "h_12*0.45",
+              "y": "z_12*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [20.16, 18.538207768183234],
+            "fixed": true,
+            "exprs": {
+              "x": "h_12*0.72",
+              "y": "z_12*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [25.2, 12.781027220251321],
+            "fixed": true,
+            "exprs": {
+              "x": "h_12*0.9",
+              "y": "z_12*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [28.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_12*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [28.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_12*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-28.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_12*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Section 14",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.15"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-25.155538113596062, 12.286608264153848],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*0.9",
+              "y": "z_13*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-20.12443049087685, 17.821079076199823],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*0.72",
+              "y": "z_13*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.577769056798031, 21.46968421908588],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*0.45",
+              "y": "z_13*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 22.941674128689726],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*0.0",
+              "y": "z_13*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.577769056798031, 21.46968421908588],
+            "fixed": true,
+            "exprs": {
+              "x": "h_13*0.45",
+              "y": "z_13*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [20.12443049087685, 17.821079076199823],
+            "fixed": true,
+            "exprs": {
+              "x": "h_13*0.72",
+              "y": "z_13*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [25.155538113596062, 12.286608264153848],
+            "fixed": true,
+            "exprs": {
+              "x": "h_13*0.9",
+              "y": "z_13*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_13*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_13*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.950597903995625, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_13*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Section 15",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.283333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-24.93404531734892, 11.50872004656996],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*0.9",
+              "y": "z_14*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-19.947236253879137, 16.6927931294222],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*0.72",
+              "y": "z_14*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.46702265867446, 20.11039823631399],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*0.45",
+              "y": "z_14*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 21.489193703443107],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*0.0",
+              "y": "z_14*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.46702265867446, 20.11039823631399],
+            "fixed": true,
+            "exprs": {
+              "x": "h_14*0.45",
+              "y": "z_14*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [19.947236253879137, 16.6927931294222],
+            "fixed": true,
+            "exprs": {
+              "x": "h_14*0.72",
+              "y": "z_14*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [24.93404531734892, 11.50872004656996],
+            "fixed": true,
+            "exprs": {
+              "x": "h_14*0.9",
+              "y": "z_14*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_14*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_14*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.704494797054355, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_14*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Section 16",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.416667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-24.401813492193114, 10.471024978797438],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*0.9",
+              "y": "z_15*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-19.52145079375449, 15.187671010919448],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*0.72",
+              "y": "z_15*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-12.200906746096557, 18.297124390367596],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*0.45",
+              "y": "z_15*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 19.551599407445153],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*0.0",
+              "y": "z_15*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [12.200906746096557, 18.297124390367596],
+            "fixed": true,
+            "exprs": {
+              "x": "h_15*0.45",
+              "y": "z_15*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [19.52145079375449, 15.187671010919448],
+            "fixed": true,
+            "exprs": {
+              "x": "h_15*0.72",
+              "y": "z_15*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [24.401813492193114, 10.471024978797438],
+            "fixed": true,
+            "exprs": {
+              "x": "h_15*0.9",
+              "y": "z_15*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_15*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_15*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-27.11312610243679, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_15*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Section 17",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.55"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-23.398791426303298, 9.229891811401853],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*0.9",
+              "y": "z_16*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-18.719033141042637, 13.387472628687204],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*0.72",
+              "y": "z_16*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-11.699395713151649, 16.12836173391025],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*0.45",
+              "y": "z_16*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 17.234143518518515],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*0.0",
+              "y": "z_16*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [11.699395713151649, 16.12836173391025],
+            "fixed": true,
+            "exprs": {
+              "x": "h_16*0.45",
+              "y": "z_16*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [18.719033141042637, 13.387472628687204],
+            "fixed": true,
+            "exprs": {
+              "x": "h_16*0.72",
+              "y": "z_16*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [23.398791426303298, 9.229891811401853],
+            "fixed": true,
+            "exprs": {
+              "x": "h_16*0.9",
+              "y": "z_16*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_16*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_16*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-25.998657140336995, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_16*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Section 18",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.683333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-21.673636714092904, 7.841666498523437],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*0.9",
+              "y": "z_17*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-17.338909371274323, 11.373924825705119],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*0.72",
+              "y": "z_17*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-10.836818357046452, 13.702569485011374],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*0.45",
+              "y": "z_17*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 14.642035748779321],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*0.0",
+              "y": "z_17*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [10.836818357046452, 13.702569485011374],
+            "fixed": true,
+            "exprs": {
+              "x": "h_17*0.45",
+              "y": "z_17*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [17.338909371274323, 11.373924825705119],
+            "fixed": true,
+            "exprs": {
+              "x": "h_17*0.72",
+              "y": "z_17*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [21.673636714092904, 7.841666498523437],
+            "fixed": true,
+            "exprs": {
+              "x": "h_17*0.9",
+              "y": "z_17*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_17*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_17*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-24.081818571214338, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_17*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Section 19",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.783333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-19.607348750274372, 6.737865241006786],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*0.9",
+              "y": "z_18*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-15.685879000219497, 9.772919155816309],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*0.72",
+              "y": "z_18*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-9.803674375137186, 11.773781333715624],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*0.45",
+              "y": "z_18*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 12.581007334073135],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*0.0",
+              "y": "z_18*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [9.803674375137186, 11.773781333715624],
+            "fixed": true,
+            "exprs": {
+              "x": "h_18*0.45",
+              "y": "z_18*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [15.685879000219497, 9.772919155816309],
+            "fixed": true,
+            "exprs": {
+              "x": "h_18*0.72",
+              "y": "z_18*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [19.607348750274372, 6.737865241006786],
+            "fixed": true,
+            "exprs": {
+              "x": "h_18*0.9",
+              "y": "z_18*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_18*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_18*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-21.785943055860415, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_18*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Section 20",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.858333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-17.285678118941597, 5.8908201286330035],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*0.9",
+              "y": "z_19*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-13.828542495153275, 8.544324770434777],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*0.72",
+              "y": "z_19*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-8.642839059470798, 10.293650227473535],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*0.45",
+              "y": "z_19*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 10.999396484065542],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*0.0",
+              "y": "z_19*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [8.642839059470798, 10.293650227473535],
+            "fixed": true,
+            "exprs": {
+              "x": "h_19*0.45",
+              "y": "z_19*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [13.828542495153275, 8.544324770434777],
+            "fixed": true,
+            "exprs": {
+              "x": "h_19*0.72",
+              "y": "z_19*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [17.285678118941597, 5.8908201286330035],
+            "fixed": true,
+            "exprs": {
+              "x": "h_19*0.9",
+              "y": "z_19*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_19*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_19*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-19.206309021046216, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_19*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Section 21",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.916667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-14.583627301735337, 5.227816273698516],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*0.9",
+              "y": "z_20*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-11.666901841388269, 7.582672549367036],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*0.72",
+              "y": "z_20*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-7.2918136508676685, 9.135113787192521],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*0.45",
+              "y": "z_20*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 9.761429255115267],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*0.0",
+              "y": "z_20*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [7.2918136508676685, 9.135113787192521],
+            "fixed": true,
+            "exprs": {
+              "x": "h_20*0.45",
+              "y": "z_20*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [11.666901841388269, 7.582672549367036],
+            "fixed": true,
+            "exprs": {
+              "x": "h_20*0.72",
+              "y": "z_20*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [14.583627301735337, 5.227816273698516],
+            "fixed": true,
+            "exprs": {
+              "x": "h_20*0.9",
+              "y": "z_20*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_20*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_20*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-16.204030335261486, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_20*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "Section 22",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.956667"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-11.699090537435662, 4.773776102202896],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*0.9",
+              "y": "z_21*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-9.359272429948529, 6.924111160736972],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*0.72",
+              "y": "z_21*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-5.849545268717831, 8.341721591786518],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*0.45",
+              "y": "z_21*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.913641042791703],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*0.0",
+              "y": "z_21*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [5.849545268717831, 8.341721591786518],
+            "fixed": true,
+            "exprs": {
+              "x": "h_21*0.45",
+              "y": "z_21*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [9.359272429948529, 6.924111160736972],
+            "fixed": true,
+            "exprs": {
+              "x": "h_21*0.72",
+              "y": "z_21*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [11.699090537435662, 4.773776102202896],
+            "fixed": true,
+            "exprs": {
+              "x": "h_21*0.9",
+              "y": "z_21*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_21*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_21*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-12.998989486039624, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_21*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "Section 23",
+      "suppressed": false,
+      "param_names": [
+        "d23"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.98"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-8.94381253871785, 4.509855621724758],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*0.9",
+              "y": "z_22*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-7.155050030974279, 6.541308384632231],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*0.72",
+              "y": "z_22*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-4.471906269358925, 7.880545549302408],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*0.45",
+              "y": "z_22*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.420846161662347],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*0.0",
+              "y": "z_22*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [4.471906269358925, 7.880545549302408],
+            "fixed": true,
+            "exprs": {
+              "x": "h_22*0.45",
+              "y": "z_22*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [7.155050030974279, 6.541308384632231],
+            "fixed": true,
+            "exprs": {
+              "x": "h_22*0.72",
+              "y": "z_22*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [8.94381253871785, 4.509855621724758],
+            "fixed": true,
+            "exprs": {
+              "x": "h_22*0.9",
+              "y": "z_22*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_22*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_22*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-9.937569487464277, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_22*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 24,
+      "name": "Section 24",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*0.993333"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-6.067367868342774, 4.359502530858563],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*0.9",
+              "y": "z_23*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-4.853894294674219, 6.323229134112394],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*0.72",
+              "y": "z_23*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-3.033683934171387, 7.6178177636629405],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*0.45",
+              "y": "z_23*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.1401054119994],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*0.0",
+              "y": "z_23*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [3.033683934171387, 7.6178177636629405],
+            "fixed": true,
+            "exprs": {
+              "x": "h_23*0.45",
+              "y": "z_23*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [4.853894294674219, 6.323229134112394],
+            "fixed": true,
+            "exprs": {
+              "x": "h_23*0.72",
+              "y": "z_23*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [6.067367868342774, 4.359502530858563],
+            "fixed": true,
+            "exprs": {
+              "x": "h_23*0.9",
+              "y": "z_23*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_23*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_23*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-6.741519853714193, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_23*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "Section 25",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "L/2*1.0"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*1"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [-0.45, 4.284467888518675],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*0.9",
+              "y": "z_24*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-0.36, 6.214395331825818],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*0.72",
+              "y": "z_24*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [-0.225, 7.486701833058278],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*0.45",
+              "y": "z_24*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [-0.0, 8.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*0.0",
+              "y": "z_24*(1 - 0.0^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [0.225, 7.486701833058278],
+            "fixed": true,
+            "exprs": {
+              "x": "h_24*0.45",
+              "y": "z_24*(1 - 0.45^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.36, 6.214395331825818],
+            "fixed": true,
+            "exprs": {
+              "x": "h_24*0.72",
+              "y": "z_24*(1 - 0.72^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.45, 4.284467888518675],
+            "fixed": true,
+            "exprs": {
+              "x": "h_24*0.9",
+              "y": "z_24*(1 - 0.9^arch_n)^(1/arch_n)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_24*1"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "h_24*1"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-0.5, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-h_24*1"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "degree": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 1,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Wedge Loft",
+      "suppressed": false,
+      "body_names": [
+        "Wedge"
+      ],
+      "requested_body_names": [
+        "Wedge"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 4,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 5,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 6,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 7,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 8,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 9,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 10,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 11,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 12,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 13,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 14,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 15,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 16,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 17,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 18,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 19,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 20,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 21,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 22,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 23,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 24,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 25,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 27,
+  "next_component_color_index": 0,
+  "favorites": [
+    "L",
+    "W",
+    "crest_h",
+    "crest_x"
+  ],
+  "print_faces": {
+    "Wedge": {
+      "body": "Wedge",
+      "origin_feature": 26,
+      "name": "F26:side:l1",
+      "point": [-0.0034462885074262317, 0.0, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

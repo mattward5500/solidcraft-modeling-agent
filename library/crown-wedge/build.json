@@ -1,0 +1,2587 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "L",
+    "expression": "120 mm",
+    "comment": "Overall length along X. Range 90 to 150 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "56 mm",
+    "comment": "Overall width of the base outline. Range 40 to 80 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crest_h",
+    "expression": "24 mm",
+    "comment": "Height of the single crest above the base. Range 16 to 32 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_h",
+    "expression": "8 mm",
+    "comment": "Height of the profile at both ends. Range 4 to 12 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crest_x",
+    "expression": "55.2 mm",
+    "comment": "Crest position measured from the tail end (0.46 L at the defaults). Range 0.42 L to 0.54 L (50.4 to 64.8 mm at L = 120).",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rise",
+    "expression": "0.12",
+    "comment": "Slope of the side profile at the tail end, as rise over run. Range 0 to 0.5.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fall",
+    "expression": "0.35",
+    "comment": "Slope of the side profile at the nose end, as fall over run. Range 0 to 0.6.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arch_n",
+    "expression": "2.4",
+    "comment": "Squareness of every arch section (2 is an ellipse). Range 2 to 3.5.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plan_n",
+    "expression": "2.8",
+    "comment": "Squareness of the plan outline (2 is an ellipse). Range 2 to 4.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tip_w",
+    "expression": "0.5 mm",
+    "comment": "Half-width of the pinpoint section that closes each end. Range 0.3 to 1 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_0",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -1.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -1.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 0, x = -1.0 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_0",
+    "expression": "tip_w",
+    "comment": "Derived: half-width of the pinpoint closing section at station 0."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_1",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.993333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.993333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 1, x = -0.993333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_1",
+    "expression": "W/2*(1 - 0.993333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 1 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_2",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.98))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.98)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 2, x = -0.98 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_2",
+    "expression": "W/2*(1 - 0.98^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 2 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_3",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.956667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.956667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 3, x = -0.956667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_3",
+    "expression": "W/2*(1 - 0.956667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 3 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_4",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.916667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.916667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 4, x = -0.916667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_4",
+    "expression": "W/2*(1 - 0.916667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 4 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_5",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.858333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.858333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 5, x = -0.858333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_5",
+    "expression": "W/2*(1 - 0.858333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 5 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_6",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.783333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.783333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 6, x = -0.783333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_6",
+    "expression": "W/2*(1 - 0.783333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 6 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_7",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.683333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.683333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 7, x = -0.683333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_7",
+    "expression": "W/2*(1 - 0.683333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 7 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_8",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.55))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.55)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 8, x = -0.55 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_8",
+    "expression": "W/2*(1 - 0.55^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 8 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_9",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.416667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.416667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 9, x = -0.416667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_9",
+    "expression": "W/2*(1 - 0.416667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 9 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_10",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.283333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.283333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 10, x = -0.283333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_10",
+    "expression": "W/2*(1 - 0.283333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 10 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_11",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2+(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^3-(min(max((L/2*(1 + -0.15))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + -0.15)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 11, x = -0.15 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_11",
+    "expression": "W/2*(1 - 0.15^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 11 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_12",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 12, x = 0.0 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_12",
+    "expression": "W/2*(1 - 0.0^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 12 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_13",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.15))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.15)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 13, x = 0.15 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_13",
+    "expression": "W/2*(1 - 0.15^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 13 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_14",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.283333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.283333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 14, x = 0.283333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_14",
+    "expression": "W/2*(1 - 0.283333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 14 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_15",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.416667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.416667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 15, x = 0.416667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_15",
+    "expression": "W/2*(1 - 0.416667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 15 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_16",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.55))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.55)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 16, x = 0.55 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_16",
+    "expression": "W/2*(1 - 0.55^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 16 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_17",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.683333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.683333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 17, x = 0.683333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_17",
+    "expression": "W/2*(1 - 0.683333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 17 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_18",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.783333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.783333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 18, x = 0.783333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_18",
+    "expression": "W/2*(1 - 0.783333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 18 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_19",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.858333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.858333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 19, x = 0.858333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_19",
+    "expression": "W/2*(1 - 0.858333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 19 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_20",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.916667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.916667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 20, x = 0.916667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_20",
+    "expression": "W/2*(1 - 0.916667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 20 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_21",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.956667))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.956667)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 21, x = 0.956667 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_21",
+    "expression": "W/2*(1 - 0.956667^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 21 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_22",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.98))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.98)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 22, x = 0.98 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_22",
+    "expression": "W/2*(1 - 0.98^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 22 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_23",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 0.993333))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 0.993333)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 23, x = 0.993333 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_23",
+    "expression": "W/2*(1 - 0.993333^plan_n)^(1/plan_n)",
+    "comment": "Derived: half-width at station 23 from the superellipse plan outline."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_24",
+    "expression": "((end_h)*(2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-3*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2+1) + (crest_h)*(-2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3+3*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2) + (rise*crest_x)*((min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-2*(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2+(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))) + (0 mm)*((min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^3-(min(max((L/2*(1 + 1.0))/crest_x, 0), 1))^2)) + ((crest_h)*(2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-3*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2+1) + (end_h)*(-2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3+3*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2) + (0 mm)*((min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-2*(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2+(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))) + (-fall*(L - crest_x))*((min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^3-(min(max(((L/2*(1 + 1.0)) - crest_x)/(L - crest_x), 0), 1))^2)) - crest_h",
+    "comment": "Derived: crown height at station 24, x = 1.0 of the half length (left piece, then right piece; each is monotone, so there is one crest)."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "h_24",
+    "expression": "tip_w",
+    "comment": "Derived: half-width of the pinpoint closing section at station 24."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 1",
+    "offset": "L/2*-1.0"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_0*1",
+      "0 mm"
+     ],
+     [
+      "-h_0*0.9",
+      "z_0*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_0*0.72",
+      "z_0*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_0*0.45",
+      "z_0*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_0*0.0",
+      "z_0*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_0*0.45",
+      "z_0*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_0*0.72",
+      "z_0*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_0*0.9",
+      "z_0*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_0*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_0*1",
+      "0 mm"
+     ],
+     [
+      "-h_0*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 2",
+    "offset": "L/2*-0.993333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_1*1",
+      "0 mm"
+     ],
+     [
+      "-h_1*0.9",
+      "z_1*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_1*0.72",
+      "z_1*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_1*0.45",
+      "z_1*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_1*0.0",
+      "z_1*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_1*0.45",
+      "z_1*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_1*0.72",
+      "z_1*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_1*0.9",
+      "z_1*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_1*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_1*1",
+      "0 mm"
+     ],
+     [
+      "-h_1*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 3",
+    "offset": "L/2*-0.98"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_2*1",
+      "0 mm"
+     ],
+     [
+      "-h_2*0.9",
+      "z_2*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_2*0.72",
+      "z_2*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_2*0.45",
+      "z_2*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_2*0.0",
+      "z_2*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_2*0.45",
+      "z_2*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_2*0.72",
+      "z_2*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_2*0.9",
+      "z_2*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_2*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_2*1",
+      "0 mm"
+     ],
+     [
+      "-h_2*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 4",
+    "offset": "L/2*-0.956667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_3*1",
+      "0 mm"
+     ],
+     [
+      "-h_3*0.9",
+      "z_3*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_3*0.72",
+      "z_3*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_3*0.45",
+      "z_3*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_3*0.0",
+      "z_3*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_3*0.45",
+      "z_3*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_3*0.72",
+      "z_3*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_3*0.9",
+      "z_3*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_3*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_3*1",
+      "0 mm"
+     ],
+     [
+      "-h_3*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 5",
+    "offset": "L/2*-0.916667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_4*1",
+      "0 mm"
+     ],
+     [
+      "-h_4*0.9",
+      "z_4*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_4*0.72",
+      "z_4*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_4*0.45",
+      "z_4*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_4*0.0",
+      "z_4*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_4*0.45",
+      "z_4*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_4*0.72",
+      "z_4*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_4*0.9",
+      "z_4*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_4*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_4*1",
+      "0 mm"
+     ],
+     [
+      "-h_4*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 6",
+    "offset": "L/2*-0.858333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_5*1",
+      "0 mm"
+     ],
+     [
+      "-h_5*0.9",
+      "z_5*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_5*0.72",
+      "z_5*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_5*0.45",
+      "z_5*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_5*0.0",
+      "z_5*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_5*0.45",
+      "z_5*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_5*0.72",
+      "z_5*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_5*0.9",
+      "z_5*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_5*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_5*1",
+      "0 mm"
+     ],
+     [
+      "-h_5*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 7",
+    "offset": "L/2*-0.783333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_6*1",
+      "0 mm"
+     ],
+     [
+      "-h_6*0.9",
+      "z_6*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_6*0.72",
+      "z_6*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_6*0.45",
+      "z_6*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_6*0.0",
+      "z_6*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_6*0.45",
+      "z_6*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_6*0.72",
+      "z_6*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_6*0.9",
+      "z_6*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_6*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_6*1",
+      "0 mm"
+     ],
+     [
+      "-h_6*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 8",
+    "offset": "L/2*-0.683333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_7*1",
+      "0 mm"
+     ],
+     [
+      "-h_7*0.9",
+      "z_7*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_7*0.72",
+      "z_7*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_7*0.45",
+      "z_7*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_7*0.0",
+      "z_7*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_7*0.45",
+      "z_7*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_7*0.72",
+      "z_7*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_7*0.9",
+      "z_7*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_7*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_7*1",
+      "0 mm"
+     ],
+     [
+      "-h_7*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 9",
+    "offset": "L/2*-0.55"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_8*1",
+      "0 mm"
+     ],
+     [
+      "-h_8*0.9",
+      "z_8*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_8*0.72",
+      "z_8*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_8*0.45",
+      "z_8*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_8*0.0",
+      "z_8*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_8*0.45",
+      "z_8*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_8*0.72",
+      "z_8*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_8*0.9",
+      "z_8*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_8*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_8*1",
+      "0 mm"
+     ],
+     [
+      "-h_8*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 10",
+    "offset": "L/2*-0.416667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_9*1",
+      "0 mm"
+     ],
+     [
+      "-h_9*0.9",
+      "z_9*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_9*0.72",
+      "z_9*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_9*0.45",
+      "z_9*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_9*0.0",
+      "z_9*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_9*0.45",
+      "z_9*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_9*0.72",
+      "z_9*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_9*0.9",
+      "z_9*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_9*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_9*1",
+      "0 mm"
+     ],
+     [
+      "-h_9*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 11",
+    "offset": "L/2*-0.283333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_10*1",
+      "0 mm"
+     ],
+     [
+      "-h_10*0.9",
+      "z_10*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_10*0.72",
+      "z_10*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_10*0.45",
+      "z_10*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_10*0.0",
+      "z_10*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_10*0.45",
+      "z_10*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_10*0.72",
+      "z_10*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_10*0.9",
+      "z_10*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_10*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_10*1",
+      "0 mm"
+     ],
+     [
+      "-h_10*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 12",
+    "offset": "L/2*-0.15"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_11*1",
+      "0 mm"
+     ],
+     [
+      "-h_11*0.9",
+      "z_11*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_11*0.72",
+      "z_11*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_11*0.45",
+      "z_11*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_11*0.0",
+      "z_11*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_11*0.45",
+      "z_11*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_11*0.72",
+      "z_11*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_11*0.9",
+      "z_11*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_11*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_11*1",
+      "0 mm"
+     ],
+     [
+      "-h_11*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 13",
+    "offset": "L/2*0.0"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_12*1",
+      "0 mm"
+     ],
+     [
+      "-h_12*0.9",
+      "z_12*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_12*0.72",
+      "z_12*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_12*0.45",
+      "z_12*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_12*0.0",
+      "z_12*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_12*0.45",
+      "z_12*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_12*0.72",
+      "z_12*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_12*0.9",
+      "z_12*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_12*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_12*1",
+      "0 mm"
+     ],
+     [
+      "-h_12*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 14",
+    "offset": "L/2*0.15"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_13*1",
+      "0 mm"
+     ],
+     [
+      "-h_13*0.9",
+      "z_13*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_13*0.72",
+      "z_13*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_13*0.45",
+      "z_13*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_13*0.0",
+      "z_13*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_13*0.45",
+      "z_13*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_13*0.72",
+      "z_13*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_13*0.9",
+      "z_13*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_13*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_13*1",
+      "0 mm"
+     ],
+     [
+      "-h_13*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 15",
+    "offset": "L/2*0.283333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_14*1",
+      "0 mm"
+     ],
+     [
+      "-h_14*0.9",
+      "z_14*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_14*0.72",
+      "z_14*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_14*0.45",
+      "z_14*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_14*0.0",
+      "z_14*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_14*0.45",
+      "z_14*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_14*0.72",
+      "z_14*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_14*0.9",
+      "z_14*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_14*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_14*1",
+      "0 mm"
+     ],
+     [
+      "-h_14*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 16",
+    "offset": "L/2*0.416667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_15*1",
+      "0 mm"
+     ],
+     [
+      "-h_15*0.9",
+      "z_15*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_15*0.72",
+      "z_15*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_15*0.45",
+      "z_15*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_15*0.0",
+      "z_15*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_15*0.45",
+      "z_15*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_15*0.72",
+      "z_15*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_15*0.9",
+      "z_15*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_15*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_15*1",
+      "0 mm"
+     ],
+     [
+      "-h_15*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 17",
+    "offset": "L/2*0.55"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_16*1",
+      "0 mm"
+     ],
+     [
+      "-h_16*0.9",
+      "z_16*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_16*0.72",
+      "z_16*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_16*0.45",
+      "z_16*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_16*0.0",
+      "z_16*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_16*0.45",
+      "z_16*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_16*0.72",
+      "z_16*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_16*0.9",
+      "z_16*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_16*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_16*1",
+      "0 mm"
+     ],
+     [
+      "-h_16*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 18",
+    "offset": "L/2*0.683333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_17*1",
+      "0 mm"
+     ],
+     [
+      "-h_17*0.9",
+      "z_17*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_17*0.72",
+      "z_17*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_17*0.45",
+      "z_17*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_17*0.0",
+      "z_17*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_17*0.45",
+      "z_17*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_17*0.72",
+      "z_17*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_17*0.9",
+      "z_17*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_17*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_17*1",
+      "0 mm"
+     ],
+     [
+      "-h_17*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 19",
+    "offset": "L/2*0.783333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_18*1",
+      "0 mm"
+     ],
+     [
+      "-h_18*0.9",
+      "z_18*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_18*0.72",
+      "z_18*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_18*0.45",
+      "z_18*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_18*0.0",
+      "z_18*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_18*0.45",
+      "z_18*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_18*0.72",
+      "z_18*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_18*0.9",
+      "z_18*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_18*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_18*1",
+      "0 mm"
+     ],
+     [
+      "-h_18*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 20",
+    "offset": "L/2*0.858333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_19*1",
+      "0 mm"
+     ],
+     [
+      "-h_19*0.9",
+      "z_19*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_19*0.72",
+      "z_19*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_19*0.45",
+      "z_19*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_19*0.0",
+      "z_19*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_19*0.45",
+      "z_19*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_19*0.72",
+      "z_19*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_19*0.9",
+      "z_19*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_19*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_19*1",
+      "0 mm"
+     ],
+     [
+      "-h_19*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 21",
+    "offset": "L/2*0.916667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_20*1",
+      "0 mm"
+     ],
+     [
+      "-h_20*0.9",
+      "z_20*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_20*0.72",
+      "z_20*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_20*0.45",
+      "z_20*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_20*0.0",
+      "z_20*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_20*0.45",
+      "z_20*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_20*0.72",
+      "z_20*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_20*0.9",
+      "z_20*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_20*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_20*1",
+      "0 mm"
+     ],
+     [
+      "-h_20*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 22",
+    "offset": "L/2*0.956667"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_21*1",
+      "0 mm"
+     ],
+     [
+      "-h_21*0.9",
+      "z_21*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_21*0.72",
+      "z_21*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_21*0.45",
+      "z_21*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_21*0.0",
+      "z_21*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_21*0.45",
+      "z_21*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_21*0.72",
+      "z_21*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_21*0.9",
+      "z_21*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_21*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_21*1",
+      "0 mm"
+     ],
+     [
+      "-h_21*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 23",
+    "offset": "L/2*0.98"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_22*1",
+      "0 mm"
+     ],
+     [
+      "-h_22*0.9",
+      "z_22*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_22*0.72",
+      "z_22*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_22*0.45",
+      "z_22*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_22*0.0",
+      "z_22*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_22*0.45",
+      "z_22*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_22*0.72",
+      "z_22*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_22*0.9",
+      "z_22*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_22*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_22*1",
+      "0 mm"
+     ],
+     [
+      "-h_22*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 24",
+    "offset": "L/2*0.993333"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_23*1",
+      "0 mm"
+     ],
+     [
+      "-h_23*0.9",
+      "z_23*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_23*0.72",
+      "z_23*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_23*0.45",
+      "z_23*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_23*0.0",
+      "z_23*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_23*0.45",
+      "z_23*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_23*0.72",
+      "z_23*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_23*0.9",
+      "z_23*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_23*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_23*1",
+      "0 mm"
+     ],
+     [
+      "-h_23*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Section 25",
+    "offset": "L/2*1.0"
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      "-h_24*1",
+      "0 mm"
+     ],
+     [
+      "-h_24*0.9",
+      "z_24*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_24*0.72",
+      "z_24*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_24*0.45",
+      "z_24*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "-h_24*0.0",
+      "z_24*(1 - 0.0^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_24*0.45",
+      "z_24*(1 - 0.45^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_24*0.72",
+      "z_24*(1 - 0.72^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_24*0.9",
+      "z_24*(1 - 0.9^arch_n)^(1/arch_n)"
+     ],
+     [
+      "h_24*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "h_24*1",
+      "0 mm"
+     ],
+     [
+      "-h_24*1",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "s1",
+     "l1"
+    ],
+    "fixed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Section 1"
+     },
+     {
+      "sketch": "Section 2"
+     },
+     {
+      "sketch": "Section 3"
+     },
+     {
+      "sketch": "Section 4"
+     },
+     {
+      "sketch": "Section 5"
+     },
+     {
+      "sketch": "Section 6"
+     },
+     {
+      "sketch": "Section 7"
+     },
+     {
+      "sketch": "Section 8"
+     },
+     {
+      "sketch": "Section 9"
+     },
+     {
+      "sketch": "Section 10"
+     },
+     {
+      "sketch": "Section 11"
+     },
+     {
+      "sketch": "Section 12"
+     },
+     {
+      "sketch": "Section 13"
+     },
+     {
+      "sketch": "Section 14"
+     },
+     {
+      "sketch": "Section 15"
+     },
+     {
+      "sketch": "Section 16"
+     },
+     {
+      "sketch": "Section 17"
+     },
+     {
+      "sketch": "Section 18"
+     },
+     {
+      "sketch": "Section 19"
+     },
+     {
+      "sketch": "Section 20"
+     },
+     {
+      "sketch": "Section 21"
+     },
+     {
+      "sketch": "Section 22"
+     },
+     {
+      "sketch": "Section 23"
+     },
+     {
+      "sketch": "Section 24"
+     },
+     {
+      "sketch": "Section 25"
+     }
+    ],
+    "name": "Wedge Loft",
+    "body_name": "Wedge"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Wedge",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
