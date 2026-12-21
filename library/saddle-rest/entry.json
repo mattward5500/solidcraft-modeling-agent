@@ -1,0 +1,225 @@
+{
+  "id": "saddle-rest",
+  "name": "Saddle rest",
+  "summary": "A 100 x 44 mm rest on a flat base: three lofted cross-sections, each upright sides under a soft arch, high at both ends and lowered at the middle, so the top dips along the length and arches across it.",
+  "teaches": "Deepening a lofted saddle without moving its ends, footprint or base: build three sections that are the same outline lowered by saddle_depth at the middle, so every point of the loft runs along one parabola, and pin the arch with connectors so the loft pairs its points by the same fraction on every section.",
+  "use_for": [
+    "organic-shape-study",
+    "freeform-product-shell"
+  ],
+  "take_from_it": "Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly.",
+  "related": [
+    "undulating-catchall-tray",
+    "lofted-freeform-shell",
+    "offset-cap-pod"
+  ],
+  "tags": [
+    "saddle",
+    "rest",
+    "cradle",
+    "loft",
+    "connectors",
+    "arch",
+    "bezier",
+    "organic",
+    "shape study",
+    "dip"
+  ],
+  "interfaces": [
+    "Base: flat len x wid rectangle at Z 0, fixed for every saddle_depth"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.spline.control_knots (degree-4 Bezier arch) with expression control points",
+    "sketch.line",
+    "sketch on an offset YZ plane",
+    "solid.loft through three sections with connectors",
+    "body.print_face",
+    "inspect.curvature_comb",
+    "inspect.silhouette",
+    "inspect.continuity",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "len",
+      "default": 100,
+      "min": 80,
+      "max": 120,
+      "unit": "mm",
+      "purpose": "Footprint length, end face to end face",
+      "source": "Study brief 6"
+    },
+    {
+      "name": "wid",
+      "default": 44,
+      "min": 36,
+      "max": 56,
+      "unit": "mm",
+      "purpose": "Footprint width",
+      "source": "Study brief 6"
+    },
+    {
+      "name": "end_h",
+      "default": 22,
+      "min": 18,
+      "max": 28,
+      "unit": "mm",
+      "purpose": "Crown height at both ends",
+      "source": "Proposed default"
+    },
+    {
+      "name": "arch_rise",
+      "default": 8,
+      "min": 4,
+      "max": 12,
+      "unit": "mm",
+      "purpose": "Height of the arch across the width, crown above shoulders, the same at every section",
+      "source": "Proposed default"
+    },
+    {
+      "name": "saddle_depth",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "unit": "mm",
+      "purpose": "How far the middle section sits below the ends (change test 4 to 7)",
+      "source": "Study brief 6"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Saddle",
+      "volume_mm3": 78601.361,
+      "bbox_min": [
+        -50.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        22.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 903.347 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "saddle_depth": "7 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 69801.361,
+      "bbox_min": [
+        -50.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        22.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 903.347 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "saddle_depth": "2 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 84468.027,
+      "bbox_min": [
+        -50.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        22.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 903.347 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "len": "120 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 94321.633,
+      "bbox_min": [
+        -60.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        60.0,
+        22.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 903.347 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "wid": "56 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 100038.095,
+      "bbox_min": [
+        -50.0,
+        -28.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        28.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 1149.714 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "end_h": "18 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 61001.361,
+      "bbox_min": [
+        -50.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        22.0,
+        18
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 727.347 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    },
+    {
+      "case": {
+        "arch_rise": "12 mm"
+      },
+      "body": "Saddle",
+      "volume_mm3": 75368.707,
+      "bbox_min": [
+        -50.0,
+        -22.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        22.0,
+        22.0
+      ],
+      "note": "By hand (hand.py): len x end area - wid x (2/3) saddle_depth x len, end area = wid x (end_h - arch_rise) + (40/49) wid arch_rise = 871.02 mm2; the build is 0.0004 to 0.009 % under (the loft is a fitted surface, qa.py), inside the 0.02 % tolerance. Box: the footprint, base at 0, the end crowns are the highest points"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}

@@ -1,0 +1,436 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "len",
+    "expression": "100 mm",
+    "comment": "Footprint length, end face to end face. Range 80 to 120 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wid",
+    "expression": "44 mm",
+    "comment": "Footprint width. Range 36 to 56 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_h",
+    "expression": "22 mm",
+    "comment": "Crown height at both ends: the top of the arch on the end faces. Range 18 to 28 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arch_rise",
+    "expression": "8 mm",
+    "comment": "Soft arch across the width: how far the crown stands above the shoulders, the same at every section. Range 4 to 12 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "saddle_depth",
+    "expression": "4 mm",
+    "comment": "How far the middle section sits below the ends. Range 2 to 8 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_h",
+    "expression": "end_h - arch_rise",
+    "comment": "Derived: shoulder (side wall) height at the ends."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "waist_h",
+    "expression": "end_h - arch_rise - saddle_depth",
+    "comment": "Derived: shoulder height at the middle section."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-len / 2",
+    "name": "End Section A"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "shoulder_h"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_knots",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "shoulder_h"
+     ],
+     [
+      "wid / 2",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "0 * wid",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "shoulder_h"
+     ]
+    ],
+    "degree": 4,
+    "knots": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "shoulder_h"
+     ],
+     [
+      "-wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "0 * len",
+    "name": "Waist Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "waist_h"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_knots",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "waist_h"
+     ],
+     [
+      "wid / 2",
+      "waist_h + arch_rise * 8 / 7"
+     ],
+     [
+      "0 * wid",
+      "waist_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "waist_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "waist_h"
+     ]
+    ],
+    "degree": 4,
+    "knots": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "waist_h"
+     ],
+     [
+      "-wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "len / 2",
+    "name": "End Section B"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "0 * wid"
+     ],
+     [
+      "wid / 2",
+      "shoulder_h"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_knots",
+   "params": {
+    "points": [
+     [
+      "wid / 2",
+      "shoulder_h"
+     ],
+     [
+      "wid / 2",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "0 * wid",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "shoulder_h + arch_rise * 8 / 7"
+     ],
+     [
+      "-wid / 2",
+      "shoulder_h"
+     ]
+    ],
+    "degree": 4,
+    "knots": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-wid / 2",
+      "shoulder_h"
+     ],
+     [
+      "-wid / 2",
+      "0 * wid"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "End Section A"
+     },
+     {
+      "sketch": "Waist Section"
+     },
+     {
+      "sketch": "End Section B"
+     }
+    ],
+    "connectors": [
+     [
+      {
+       "curve": "s1",
+       "at": 0.25
+      },
+      {
+       "curve": "s1",
+       "at": 0.25
+      },
+      {
+       "curve": "s1",
+       "at": 0.25
+      }
+     ],
+     [
+      {
+       "curve": "s1",
+       "at": 0.5
+      },
+      {
+       "curve": "s1",
+       "at": 0.5
+      },
+      {
+       "curve": "s1",
+       "at": 0.5
+      }
+     ],
+     [
+      {
+       "curve": "s1",
+       "at": 0.75
+      },
+      {
+       "curve": "s1",
+       "at": 0.75
+      },
+      {
+       "curve": "s1",
+       "at": 0.75
+      }
+     ]
+    ],
+    "name": "Saddle Loft",
+    "body_name": "Saddle"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "visible": false,
+    "folder": "sketches"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Saddle",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
