@@ -278,6 +278,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Soft dial](soft-dial/) | Copy the profile recipe for any knob, cap, button or dome: tangent corner arc, then one control-point cubic with a vertical first segment and a horizontal last segment, revolved about Z, with the analytic revolved-volume check. | validated_cad |
 | [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
 | [Teardrop puck](teardrop-puck/) | Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check. | validated_cad |
 | [Universal joint coupling](universal-joint-coupling/) | Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range. | validated_cad |
@@ -294,6 +295,7 @@ Speaker enclosures, driver mounts, grilles and audio-gear controls.
 | [Over-ear headphones](over-ear-headphones/) | Copy the head-to-product chain: head_w sets the pad face, the pad thickness sets the cup rim, the cup sets the pivot and the slider axis, and the band arc is derived through the crown and the slider axis, so a new head width moves the cups and reshapes only the band. Copy the driver pocket plus ring retainer and the pad tongue-in-groove. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
+| [Soft dial](soft-dial/) | Copy the profile recipe for any knob, cap, button or dome: tangent corner arc, then one control-point cubic with a vertical first segment and a horizontal last segment, revolved about Z, with the analytic revolved-volume check. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 
 ### Sensor or monitoring product
@@ -392,6 +394,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
+| [Soft dial](soft-dial/) | Copy the profile recipe for any knob, cap, button or dome: tangent corner arc, then one control-point cubic with a vertical first segment and a horizontal last segment, revolved about Z, with the analytic revolved-volume check. | validated_cad |
 | [Teardrop puck](teardrop-puck/) | Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check. | validated_cad |
 | [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 
@@ -1573,6 +1576,20 @@ A cantilever snap-fit arm on a printed base that clips a lid panel down onto two
 - **Related:** fit-test-coupon, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [snap-fit-latch/](snap-fit-latch/)
+
+### Soft dial
+
+Folder and id: `soft-dial`
+
+A 56 mm maximum-diameter, 19 mm high dial on a 48 mm flat base, revolved from one half-profile with a base corner arc and a single Bezier shoulder that rises into the crown.
+
+- **Teaches:** Raising a domed top without moving the base or the maximum diameter: put the crown in the revolved profile (a G1 corner arc into one convex cubic Bezier) instead of a giant edge fillet, so the shoulder cannot pinch as the crown height changes.
+- **Use for:** organic-shape-study, replacement-part, audio-product
+- **Parameters:** `base_d`, `max_od`, `crown_height`, `crown_flat`, `shoulder_pull`
+- **SolidCraft features:** sketch.arc.three_point and sketch.spline.control_point with expression points, solid.revolve, body.print_face, inspect.silhouette, inspect.zebra
+- **Related:** crown-wedge, teardrop-puck
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [soft-dial/](soft-dial/)
 
 ### Soft-square-to-round lamp diffuser
 

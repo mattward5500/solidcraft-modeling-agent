@@ -1,0 +1,159 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_d",
+    "expression": "48 mm",
+    "comment": "Base registration diameter, fixed. Range 36 to 52 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "max_od",
+    "expression": "56 mm",
+    "comment": "Maximum outside diameter, reached just above the base corner. Range 52 to 70 mm; keep it above base_d.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crown_height",
+    "expression": "19 mm",
+    "comment": "Overall height from the flat base to the crown. Range 14 to 26 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crown_flat",
+    "expression": "8 mm",
+    "comment": "Radius at which the dome meets the horizontal at the crown centre. Range 3 to 14 mm."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shoulder_pull",
+    "expression": "0.5",
+    "comment": "How far the shoulder rises before it turns in, as a share of the height above the base corner. Range 0.3 to 0.8.",
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rc",
+    "expression": "(max_od - base_d)/2",
+    "comment": "Derived: base corner radius."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Dial Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm",
+      "0 mm"
+     ],
+     [
+      "base_d/2",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "base_d/2",
+     "0 mm"
+    ],
+    "through": [
+     "base_d/2 + rc*sin(45 deg)",
+     "rc - rc*cos(45 deg)"
+    ],
+    "end": [
+     "max_od/2",
+     "rc"
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.control_point",
+   "params": {
+    "points": [
+     [
+      "max_od/2",
+      "rc"
+     ],
+     [
+      "max_od/2",
+      "rc + shoulder_pull*(crown_height - rc)"
+     ],
+     [
+      "crown_flat",
+      "crown_height"
+     ],
+     [
+      "0 mm",
+      "crown_height"
+     ]
+    ],
+    "degree": 3
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "0 mm",
+      "crown_height"
+     ],
+     [
+      "0 mm",
+      "0 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "Dial Profile",
+    "axis": "Z",
+    "angle": "360 deg",
+    "name": "Dial Revolve",
+    "body_name": "Dial"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Dial",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

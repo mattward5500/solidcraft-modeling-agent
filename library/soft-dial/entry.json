@@ -1,0 +1,151 @@
+{
+  "id": "soft-dial",
+  "name": "Soft dial",
+  "summary": "A 56 mm maximum-diameter, 19 mm high dial on a 48 mm flat base, revolved from one half-profile with a base corner arc and a single Bezier shoulder that rises into the crown.",
+  "teaches": "Raising a domed top without moving the base or the maximum diameter: put the crown in the revolved profile (a G1 corner arc into one convex cubic Bezier) instead of a giant edge fillet, so the shoulder cannot pinch as the crown height changes.",
+  "use_for": [
+    "organic-shape-study",
+    "replacement-part",
+    "audio-product"
+  ],
+  "take_from_it": "Copy the profile recipe for any knob, cap, button or dome: tangent corner arc, then one control-point cubic with a vertical first segment and a horizontal last segment, revolved about Z, with the analytic revolved-volume check.",
+  "related": [
+    "crown-wedge",
+    "teardrop-puck"
+  ],
+  "tags": [
+    "dial",
+    "knob",
+    "dome",
+    "revolve",
+    "profile",
+    "bezier",
+    "organic",
+    "shape study",
+    "crown"
+  ],
+  "interfaces": [
+    "flat 48 mm base registration face"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.arc.three_point and sketch.spline.control_point with expression points",
+    "solid.revolve",
+    "body.print_face",
+    "inspect.silhouette",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "base_d",
+      "default": 48,
+      "min": 36,
+      "max": 52,
+      "unit": "mm",
+      "purpose": "Base registration diameter, held fixed by the change test",
+      "source": "Organic-Shape-Studies build brief 3"
+    },
+    {
+      "name": "max_od",
+      "default": 56,
+      "min": 52,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Maximum outside diameter",
+      "source": "Organic-Shape-Studies build brief 3"
+    },
+    {
+      "name": "crown_height",
+      "default": 19,
+      "min": 14,
+      "max": 26,
+      "unit": "mm",
+      "purpose": "Overall height",
+      "source": "Organic-Shape-Studies build brief 3"
+    },
+    {
+      "name": "crown_flat",
+      "default": 8,
+      "min": 3,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Radius where the dome meets the horizontal at the crown centre",
+      "source": "Proposed default"
+    },
+    {
+      "name": "shoulder_pull",
+      "default": 0.5,
+      "min": 0.3,
+      "max": 0.8,
+      "unit": "",
+      "purpose": "How far the shoulder rises before turning in, as a share of the height above the base corner",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Dial",
+      "volume_mm3": 30630.065,
+      "bbox_min": [
+        -28.0,
+        -28.0,
+        0.0
+      ],
+      "bbox_max": [
+        28.0,
+        28.0,
+        19.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "V = pi * integral of r(z)^2 dz over the profile (corner arc, then the Bezier shoulder), 30630.065 mm3, integrated by hand to 1e-8"
+    },
+    {
+      "case": {
+        "crown_height": "23 mm"
+      },
+      "body": "Dial",
+      "volume_mm3": 36326.82,
+      "bbox_min": [
+        -28.0,
+        -28.0,
+        0.0
+      ],
+      "bbox_max": [
+        28.0,
+        28.0,
+        23.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "Crown raised to 23 mm, same integral: 36326.820 mm3. Base diameter 48 mm, maximum diameter 56 mm unchanged"
+    },
+    {
+      "case": {
+        "crown_height": "14 mm"
+      },
+      "body": "Dial",
+      "volume_mm3": 23509.122,
+      "bbox_min": [
+        -28.0,
+        -28.0,
+        0.0
+      ],
+      "bbox_max": [
+        28.0,
+        28.0,
+        14.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "Crown lowered to 14 mm, same integral: 23509.122 mm3"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}
