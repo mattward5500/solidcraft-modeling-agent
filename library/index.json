@@ -6164,6 +6164,61 @@
       ]
     },
     {
+      "id": "twist-coupon",
+      "name": "Twist coupon",
+      "summary": "A single-body shape study: a 68 mm long loft from a 48 x 18 mm rounded rectangle to a 36 x 12 mm rounded rectangle clocked about the length axis, with matching corners and one clocked middle section.",
+      "teaches": "Twisting the end of a lofted bar without pinching the middle or swapping corners: identical corner-by-corner section construction, the end turned by an angle parameter through rotated point expressions, and a middle section clocked by half the angle at the average size so the twist runs evenly and the section never shrinks below the straight taper.",
+      "use_for": [
+        "freeform-product-shell",
+        "organic-shape-study"
+      ],
+      "take_from_it": "Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations.",
+      "related": [
+        "lofted-freeform-shell",
+        "twisted-ribbon-desk-light",
+        "offset-cap-pod"
+      ],
+      "tags": [
+        "loft",
+        "twist",
+        "clocking",
+        "rounded rectangle",
+        "coupon",
+        "organic",
+        "section",
+        "shape study",
+        "zebra",
+        "hourglass"
+      ],
+      "interfaces": [
+        "flat rounded-rectangle end faces"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.line and sketch.arc.three_point with rotated expression points (cos, sin of an angle parameter)",
+        "solid.loft through three sections",
+        "body.print_face",
+        "inspect.continuity",
+        "inspect.silhouette",
+        "inspect.zebra"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/twist-coupon",
+      "parameters": [
+        "coupon_l",
+        "base_w",
+        "base_d",
+        "base_r",
+        "end_w",
+        "end_d",
+        "end_r",
+        "cap_twist"
+      ]
+    },
+    {
       "id": "twisted-ribbon-desk-light",
       "name": "Twisted ribbon desk light",
       "summary": "A desk light whose arm is one ribbon: lofted through twelve elliptical sections that change width and thickness, it rises from a printed base, bends over on a 90 deg arc and runs out as a head that twists along its length; under the head a helical T-slot holds a 10 mm LED strip and a printed translucent diffuser that screws out of the tip, and a wire bore runs up inside the riser and bend.",

@@ -1,0 +1,1074 @@
+{
+  "format": "solidcraft/95",
+  "name": "twist-coupon",
+  "units": "mm",
+  "params": [
+    {
+      "name": "coupon_l",
+      "expr": "68 mm",
+      "unit": "mm",
+      "comment": "Length from the base section to the end section, along Z. Range 50 to 90 mm.",
+      "model": false
+    },
+    {
+      "name": "base_w",
+      "expr": "48 mm",
+      "unit": "mm",
+      "comment": "Base rounded rectangle width along X. Range 36 to 60 mm.",
+      "model": false
+    },
+    {
+      "name": "base_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "Base rounded rectangle depth along Y. Range 12 to 24 mm.",
+      "model": false
+    },
+    {
+      "name": "base_r",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Base corner radius. Range 2 to 6 mm, under base_d/2.",
+      "model": false
+    },
+    {
+      "name": "end_w",
+      "expr": "36 mm",
+      "unit": "mm",
+      "comment": "End rounded rectangle width, before the twist. Range 24 to 48 mm.",
+      "model": false
+    },
+    {
+      "name": "end_d",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "End rounded rectangle depth, before the twist. Range 8 to 18 mm.",
+      "model": false
+    },
+    {
+      "name": "end_r",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "End corner radius. Range 1.5 to 5 mm, under end_d/2.",
+      "model": false
+    },
+    {
+      "name": "cap_twist",
+      "expr": "10 deg",
+      "unit": "deg",
+      "comment": "Clocking of the end section about the length axis, counterclockwise seen from the end. Range 0 to 30 deg.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-20.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r) + base_w * 0",
+              "y": "(-base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [20.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r) + base_w * 0",
+              "y": "(-base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [20.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r) + base_w * 0",
+              "y": "(-base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [24.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2) + base_w * 0",
+              "y": "(-base_d / 2 + base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [22.82842712474619, -7.82842712474619],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r * (1 - 0.70710678118654752)) + base_w * 0",
+              "y": "(-base_d / 2 + base_r * (1 - 0.70710678118654752)) + base_d * 0"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [20.000000000000004, -5.000000000000002],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [24.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2) + base_w * 0",
+              "y": "(-base_d / 2 + base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [24.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2) + base_w * 0",
+              "y": "(base_d / 2 - base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [24.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2) + base_w * 0",
+              "y": "(base_d / 2 - base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [20.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r) + base_w * 0",
+              "y": "(base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [22.82842712474619, 7.82842712474619],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r * (1 - 0.70710678118654752)) + base_w * 0",
+              "y": "(base_d / 2 - base_r * (1 - 0.70710678118654752)) + base_d * 0"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [20.000000000000004, 5.000000000000003],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [20.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(base_w / 2 - base_r) + base_w * 0",
+              "y": "(base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-20.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r) + base_w * 0",
+              "y": "(base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-20.0, 9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r) + base_w * 0",
+              "y": "(base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-24.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2) + base_w * 0",
+              "y": "(base_d / 2 - base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [-22.82842712474619, 7.82842712474619],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r * (1 - 0.70710678118654752)) + base_w * 0",
+              "y": "(base_d / 2 - base_r * (1 - 0.70710678118654752)) + base_d * 0"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [-20.000000000000004, 5.000000000000002],
+            "fixed": false
+          },
+          {
+            "id": "p16",
+            "pos": [-24.0, 5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2) + base_w * 0",
+              "y": "(base_d / 2 - base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [-24.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2) + base_w * 0",
+              "y": "(-base_d / 2 + base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [-24.0, -5.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2) + base_w * 0",
+              "y": "(-base_d / 2 + base_r) + base_d * 0"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [-20.0, -9.0],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r) + base_w * 0",
+              "y": "(-base_d / 2) + base_d * 0"
+            }
+          },
+          {
+            "id": "p20",
+            "pos": [-22.82842712474619, -7.82842712474619],
+            "fixed": true,
+            "exprs": {
+              "x": "(-base_w / 2 + base_r * (1 - 0.70710678118654752)) + base_w * 0",
+              "y": "(-base_d / 2 + base_r * (1 - 0.70710678118654752)) + base_d * 0"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [-20.000000000000004, -5.000000000000003],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 18,
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 24,
+            "a": 21,
+            "b": 22,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 3
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 17,
+            "c": 5
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 23,
+            "c": 7
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 4,
+          "l": 4,
+          "p": 20
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Mid Section",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "coupon_l / 2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-16.77973914599811, -8.99668573377211],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [18.087075287212986, -5.946234737604074],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [18.087075287212986, -5.946234737604074],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [21.268711630917288, -2.1545081946661604],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [20.463185738512603, -4.709309928185852],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [17.782030187596177, -2.459553294282964],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [21.268711630917288, -2.1545081946661604],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [20.571465688936023, 5.815049390067804],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [20.571465688936023, 5.815049390067804],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [16.77973914599811, 8.99668573377211],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [19.3345408795178, 8.191159841367423],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [17.084784245614916, 5.5100042904510005],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [16.77973914599811, 8.99668573377211],
+            "fixed": true,
+            "exprs": {
+              "x": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-18.087075287212986, 5.946234737604074],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-18.087075287212986, 5.946234737604074],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-21.268711630917288, 2.1545081946661604],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [-20.463185738512603, 4.709309928185852],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [-17.782030187596177, 2.459553294282964],
+            "fixed": false
+          },
+          {
+            "id": "p16",
+            "pos": [-21.268711630917288, 2.1545081946661604],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [-20.571465688936023, -5.815049390067804],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [-20.571465688936023, -5.815049390067804],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [-16.77973914599811, -8.99668573377211],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "p20",
+            "pos": [-19.3345408795178, -8.191159841367423],
+            "fixed": true,
+            "exprs": {
+              "x": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+              "y": "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [-17.084784245614916, -5.5100042904510005],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 18,
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 24,
+            "a": 21,
+            "b": 22,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 3
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 17,
+            "c": 5
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 23,
+            "c": 7
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 4,
+          "l": 4,
+          "p": 20
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "End Section",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "coupon_l"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-13.730227229181539, -8.513569183077202],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [15.814005361184703, -3.304123853069293],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [15.814005361184703, -3.304123853069293],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [18.247484087220535, 0.17124393896812196],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+              "y": "(end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [17.750516961050888, -2.0704299030858078],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [15.293060828183913, -0.3497005940326705],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [18.247484087220535, 0.17124393896812196],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+              "y": "(end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [17.205595021218954, 6.08009045704137],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+              "y": "(end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [17.205595021218954, 6.08009045704137],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+              "y": "(end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [13.730227229181539, 8.513569183077202],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [15.971901071235468, 8.016602056907555],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (end_d / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (end_d / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "a2.center",
+            "pos": [14.251171762182333, 5.559145924040583],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [13.730227229181539, 8.513569183077202],
+            "fixed": true,
+            "exprs": {
+              "x": "(end_w / 2 - end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+              "y": "(end_w / 2 - end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p12",
+            "pos": [-15.814005361184703, 3.304123853069293],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p13",
+            "pos": [-15.814005361184703, 3.304123853069293],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p14",
+            "pos": [-18.247484087220535, -0.17124393896812196],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+              "y": "(-end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p15",
+            "pos": [-17.750516961050888, 2.0704299030858078],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (end_d / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (end_d / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "a3.center",
+            "pos": [-15.293060828183913, 0.3497005940326705],
+            "fixed": false
+          },
+          {
+            "id": "p16",
+            "pos": [-18.247484087220535, -0.17124393896812196],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+              "y": "(-end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p17",
+            "pos": [-17.205595021218954, -6.08009045704137],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+              "y": "(-end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p18",
+            "pos": [-17.205595021218954, -6.08009045704137],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+              "y": "(-end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p19",
+            "pos": [-13.730227229181539, -8.513569183077202],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "p20",
+            "pos": [-15.971901071235468, -8.016602056907555],
+            "fixed": true,
+            "exprs": {
+              "x": "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+              "y": "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+            }
+          },
+          {
+            "id": "a4.center",
+            "pos": [-14.251171762182333, -5.559145924040583],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 18,
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 19,
+            "b": 20,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 24,
+            "a": 21,
+            "b": 22,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 11,
+            "c": 3
+          },
+          {
+            "id": "k3",
+            "type": "point_on_curve",
+            "p": 17,
+            "c": 5
+          },
+          {
+            "id": "k4",
+            "type": "point_on_curve",
+            "p": 23,
+            "c": 7
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 4,
+          "l": 4,
+          "p": 20
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Coupon Loft",
+      "suppressed": false,
+      "body_names": [
+        "Coupon"
+      ],
+      "requested_body_names": [
+        "Coupon"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "favorites": [
+    "base_d",
+    "base_r",
+    "base_w",
+    "cap_twist",
+    "coupon_l",
+    "end_d",
+    "end_r",
+    "end_w"
+  ],
+  "print_faces": {
+    "Coupon": {
+      "body": "Coupon",
+      "origin_feature": 4,
+      "name": "F4:start",
+      "point": [28.195212359547856, -28.19521235954786, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
