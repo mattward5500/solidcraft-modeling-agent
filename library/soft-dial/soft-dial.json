@@ -1,0 +1,267 @@
+{
+  "format": "solidcraft/95",
+  "name": "soft-dial",
+  "units": "mm",
+  "params": [
+    {
+      "name": "base_d",
+      "expr": "48 mm",
+      "unit": "mm",
+      "comment": "Base registration diameter, fixed. Range 36 to 52 mm.",
+      "model": false
+    },
+    {
+      "name": "max_od",
+      "expr": "56 mm",
+      "unit": "mm",
+      "comment": "Maximum outside diameter, reached just above the base corner. Range 52 to 70 mm; keep it above base_d.",
+      "model": false
+    },
+    {
+      "name": "crown_height",
+      "expr": "19 mm",
+      "unit": "mm",
+      "comment": "Overall height from the flat base to the crown. Range 14 to 26 mm.",
+      "model": false
+    },
+    {
+      "name": "crown_flat",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Radius at which the dome meets the horizontal at the crown centre. Range 3 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "shoulder_pull",
+      "expr": "0.5",
+      "unit": "none",
+      "comment": "How far the shoulder rises before it turns in, as a share of the height above the base corner. Range 0.3 to 0.8.",
+      "model": false
+    },
+    {
+      "name": "rc",
+      "expr": "(max_od - base_d)/2",
+      "unit": "mm",
+      "comment": "Derived: base corner radius.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Dial Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [24.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_d/2"
+            }
+          },
+          {
+            "id": "l1.start",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_d/2"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [28.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "max_od/2",
+              "y": "rc"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [26.82842712474619, 1.1715728752538097],
+            "fixed": true,
+            "exprs": {
+              "x": "base_d/2 + rc*sin(45 deg)",
+              "y": "rc - rc*cos(45 deg)"
+            }
+          },
+          {
+            "id": "a1.center",
+            "pos": [24.000000000000004, 3.999999999999997],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [28.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "max_od/2",
+              "y": "rc"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [28.0, 11.5],
+            "fixed": true,
+            "exprs": {
+              "x": "max_od/2",
+              "y": "rc + shoulder_pull*(crown_height - rc)"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [8.0, 19.0],
+            "fixed": true,
+            "exprs": {
+              "x": "crown_flat",
+              "y": "crown_height"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [0.0, 19.0],
+            "fixed": true,
+            "exprs": {
+              "y": "crown_height"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [0.0, 19.0],
+            "fixed": true,
+            "exprs": {
+              "y": "crown_height"
+            }
+          },
+          {
+            "id": "l2.end",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 2,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 6,
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [7, 8, 9, 10],
+            "control": true,
+            "degree": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 2
+          },
+          {
+            "id": "k2",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 1
+          },
+          {
+            "id": "k3",
+            "type": "coincident",
+            "p": 0,
+            "q": 12
+          }
+        ],
+        "counters": {
+          "a": 1,
+          "k": 3,
+          "l": 2,
+          "p": 9,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Dial Revolve",
+      "suppressed": false,
+      "body_names": [
+        "Dial"
+      ],
+      "requested_body_names": [
+        "Dial"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "revolve",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "axis": {
+        "type": "world",
+        "axis": "Z"
+      },
+      "angle": "360 deg",
+      "operation": "new_body",
+      "convention": "sketch_normal",
+      "join_profile_arcs": true,
+      "join_profile_curves": true
+    }
+  ],
+  "next_id": 3,
+  "next_component_color_index": 0,
+  "favorites": [
+    "base_d",
+    "crown_height",
+    "max_od"
+  ],
+  "print_faces": {
+    "Dial": {
+      "body": "Dial",
+      "origin_feature": 2,
+      "name": "F2:side:l1",
+      "point": [-37.33523804664972, -37.335238046649714, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
