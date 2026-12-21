@@ -1,0 +1,170 @@
+{
+  "id": "s-curve-handle",
+  "name": "S-curve handle",
+  "summary": "A 12 mm round grip swept along a planar S path whose ends are 125 mm apart and leave along the span line; one control, sweep_offset, sets how far the S swings to each side.",
+  "teaches": "Deepening an S sweep while its ends, end tangents and grip stay fixed: a six-point cubic B-spline path whose inner control points carry all of the offset, so the whole S scales sideways, its crests land exactly on the parameter (inner offset = 169/72 of it) and its bends can't gain a reversal.",
+  "use_for": [
+    "organic-shape-study",
+    "freeform-product-shell"
+  ],
+  "take_from_it": "Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb.",
+  "related": [
+    "mug-with-swept-handle",
+    "ergonomic-tool-handle",
+    "twisted-ribbon-desk-light"
+  ],
+  "tags": [
+    "handle",
+    "grip",
+    "s-curve",
+    "sweep",
+    "spline",
+    "b-spline",
+    "control point",
+    "organic",
+    "shape study",
+    "curvature comb"
+  ],
+  "interfaces": [
+    "End faces: \u00d8 grip_d discs square to X at (0, 0, 0) and (span, 0, 0), fixed for every sweep_offset"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.spline.control_knots (degree 3, clamped knots) with expression control points",
+    "sketch.circle.center",
+    "solid.sweep along a spline path",
+    "inspect.curvature_comb",
+    "inspect.minimum_radius",
+    "inspect.silhouette",
+    "inspect.continuity",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "span",
+      "default": 125,
+      "min": 110,
+      "max": 150,
+      "unit": "mm",
+      "purpose": "Straight distance between the path's end points",
+      "source": "Study brief 5"
+    },
+    {
+      "name": "sweep_offset",
+      "default": 15,
+      "min": 10,
+      "max": 25,
+      "unit": "mm",
+      "purpose": "How far the S swings to each side of the span line, at its two crests (change test 15 to 22)",
+      "source": "Study brief 5"
+    },
+    {
+      "name": "grip_d",
+      "default": 12,
+      "min": 10,
+      "max": 14,
+      "unit": "mm",
+      "purpose": "Diameter of the circular grip section",
+      "source": "Study brief 5"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Handle",
+      "volume_mm3": 15946.329,
+      "bbox_min": [
+        0.0,
+        -21.0,
+        -6.0
+      ],
+      "bbox_max": [
+        125,
+        21.0,
+        6.0
+      ],
+      "note": "By hand (hand.py): pi/4 x 12^2 x path length 140.997 mm (Pappus; the path's tightest bend, 16.36 mm, is wider than the grip's 6.0 mm radius, so the sweep never folds). Box: X 0 to span, Y +/-(sweep_offset + grip_d/2) because the crests sit exactly at sweep_offset, Z +/-grip_d/2"
+    },
+    {
+      "case": {
+        "sweep_offset": "22 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 17738.484,
+      "bbox_min": [
+        0.0,
+        -28.0,
+        -6.0
+      ],
+      "bbox_max": [
+        125,
+        28.0,
+        6.0
+      ],
+      "note": "By hand (hand.py): pi/4 x 12^2 x path length 156.843 mm (Pappus; the path's tightest bend, 11.16 mm, is wider than the grip's 6.0 mm radius, so the sweep never folds). Box: X 0 to span, Y +/-(sweep_offset + grip_d/2) because the crests sit exactly at sweep_offset, Z +/-grip_d/2"
+    },
+    {
+      "case": {
+        "sweep_offset": "10 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 14978.589,
+      "bbox_min": [
+        0.0,
+        -16.0,
+        -6.0
+      ],
+      "bbox_max": [
+        125,
+        16.0,
+        6.0
+      ],
+      "note": "By hand (hand.py): pi/4 x 12^2 x path length 132.44 mm (Pappus; the path's tightest bend, 24.54 mm, is wider than the grip's 6.0 mm radius, so the sweep never folds). Box: X 0 to span, Y +/-(sweep_offset + grip_d/2) because the crests sit exactly at sweep_offset, Z +/-grip_d/2"
+    },
+    {
+      "case": {
+        "span": "150 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 18509.089,
+      "bbox_min": [
+        0.0,
+        -21.0,
+        -6.0
+      ],
+      "bbox_max": [
+        150,
+        21.0,
+        6.0
+      ],
+      "note": "By hand (hand.py): pi/4 x 12^2 x path length 163.656 mm (Pappus; the path's tightest bend, 23.56 mm, is wider than the grip's 6.0 mm radius, so the sweep never folds). Box: X 0 to span, Y +/-(sweep_offset + grip_d/2) because the crests sit exactly at sweep_offset, Z +/-grip_d/2"
+    },
+    {
+      "case": {
+        "grip_d": "14 mm"
+      },
+      "body": "Handle",
+      "volume_mm3": 21704.725,
+      "bbox_min": [
+        0.0,
+        -22.0,
+        -7.0
+      ],
+      "bbox_max": [
+        125,
+        22.0,
+        7.0
+      ],
+      "note": "By hand (hand.py): pi/4 x 14^2 x path length 140.997 mm (Pappus; the path's tightest bend, 16.36 mm, is wider than the grip's 7.0 mm radius, so the sweep never folds). Box: X 0 to span, Y +/-(sweep_offset + grip_d/2) because the crests sit exactly at sweep_offset, Z +/-grip_d/2"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}

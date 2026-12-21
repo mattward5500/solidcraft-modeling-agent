@@ -1,0 +1,150 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "span",
+    "expression": "125 mm",
+    "comment": "End span: the straight distance between the path's two end points. Range 110 to 150 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sweep_offset",
+    "expression": "15 mm",
+    "comment": "How far the S sweeps to each side of the span line, measured at the path's two crests. Range 10 to 25 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grip_d",
+    "expression": "12 mm",
+    "comment": "Grip diameter: the circular section swept along the path. Range 10 to 14 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lead_x",
+    "expression": "span * 0.112",
+    "comment": "Fixed share: second control point's distance along the span from each end; with the end point it fixes the end tangent along the span line."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bow_x",
+    "expression": "span * 0.252",
+    "comment": "Fixed share: third control point's distance along the span from each end."
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bow_y",
+    "expression": "sweep_offset * 169 / 72",
+    "comment": "Derived: the inner control points' offset. The path's offset is 72/169 of it at its crests (t = 4/13 and 9/13), so the crests sit exactly at sweep_offset."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Handle Path"
+   }
+  },
+  {
+   "command": "sketch.spline.control_knots",
+   "params": {
+    "points": [
+     [
+      "0 * span",
+      "0 * span"
+     ],
+     [
+      "lead_x",
+      "0 * span"
+     ],
+     [
+      "bow_x",
+      "bow_y"
+     ],
+     [
+      "span - bow_x",
+      "-bow_y"
+     ],
+     [
+      "span - lead_x",
+      "0 * span"
+     ],
+     [
+      "span",
+      "0 * span"
+     ]
+    ],
+    "degree": 3,
+    "knots": [
+     0,
+     0,
+     0,
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Grip Section"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 * span",
+     "0 * span"
+    ],
+    "diameter": "grip_d"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.sweep",
+   "params": {
+    "sketch": "Grip Section",
+    "path_sketch": "Handle Path",
+    "path": [
+     "s1"
+    ],
+    "name": "Grip Sweep",
+    "body_name": "Handle"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "visible": false,
+    "folder": "sketches"
+   }
+  }
+ ]
+}

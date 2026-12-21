@@ -5119,6 +5119,58 @@
       ]
     },
     {
+      "id": "s-curve-handle",
+      "name": "S-curve handle",
+      "summary": "A 12 mm round grip swept along a planar S path whose ends are 125 mm apart and leave along the span line; one control, sweep_offset, sets how far the S swings to each side.",
+      "teaches": "Deepening an S sweep while its ends, end tangents and grip stay fixed: a six-point cubic B-spline path whose inner control points carry all of the offset, so the whole S scales sideways, its crests land exactly on the parameter (inner offset = 169/72 of it) and its bends can't gain a reversal.",
+      "use_for": [
+        "organic-shape-study",
+        "freeform-product-shell"
+      ],
+      "take_from_it": "Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb.",
+      "related": [
+        "mug-with-swept-handle",
+        "ergonomic-tool-handle",
+        "twisted-ribbon-desk-light"
+      ],
+      "tags": [
+        "handle",
+        "grip",
+        "s-curve",
+        "sweep",
+        "spline",
+        "b-spline",
+        "control point",
+        "organic",
+        "shape study",
+        "curvature comb"
+      ],
+      "interfaces": [
+        "End faces: \u00d8 grip_d discs square to X at (0, 0, 0) and (span, 0, 0), fixed for every sweep_offset"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.spline.control_knots (degree 3, clamped knots) with expression control points",
+        "sketch.circle.center",
+        "solid.sweep along a spline path",
+        "inspect.curvature_comb",
+        "inspect.minimum_radius",
+        "inspect.silhouette",
+        "inspect.continuity",
+        "inspect.zebra"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/s-curve-handle",
+      "parameters": [
+        "span",
+        "sweep_offset",
+        "grip_d"
+      ]
+    },
+    {
       "id": "scissor-lift-platform",
       "name": "Scissor lift platform",
       "summary": "A single-stage scissor lift: two pairs of crossed links, fixed pivots on the Base and the Platform at one end, sliding pivots on two sliders running in slots at the other, raised by turning an M5 rod with a knob. The Platform rises from 45 to 112 mm (pivots, 120 mm links) over a 47 mm stroke.",

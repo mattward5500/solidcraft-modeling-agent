@@ -323,6 +323,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
+| [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Soft-square-to-round lamp diffuser](soft-square-to-round-lamp-diffuser/) | Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
@@ -384,6 +385,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
+| [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 
 ### Test fixture or jig
@@ -1396,6 +1398,20 @@ Two printed parts meet at a flat seam and are located by two round pegs on one p
 - **Related:** fit-test-coupon, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [round-peg-and-slotted-locator/](round-peg-and-slotted-locator/)
+
+### S-curve handle
+
+Folder and id: `s-curve-handle`
+
+A 12 mm round grip swept along a planar S path whose ends are 125 mm apart and leave along the span line; one control, sweep_offset, sets how far the S swings to each side.
+
+- **Teaches:** Deepening an S sweep while its ends, end tangents and grip stay fixed: a six-point cubic B-spline path whose inner control points carry all of the offset, so the whole S scales sideways, its crests land exactly on the parameter (inner offset = 169/72 of it) and its bends can't gain a reversal.
+- **Use for:** organic-shape-study, freeform-product-shell
+- **Parameters:** `span`, `sweep_offset`, `grip_d`
+- **SolidCraft features:** sketch.spline.control_knots (degree 3, clamped knots) with expression control points, sketch.circle.center, solid.sweep along a spline path, inspect.curvature_comb, inspect.minimum_radius, inspect.silhouette, inspect.continuity, inspect.zebra
+- **Related:** mug-with-swept-handle, ergonomic-tool-handle, twisted-ribbon-desk-light
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [s-curve-handle/](s-curve-handle/)
 
 ### Scissor lift platform
 
