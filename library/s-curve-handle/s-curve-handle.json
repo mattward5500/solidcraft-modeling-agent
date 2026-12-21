@@ -1,0 +1,235 @@
+{
+  "format": "solidcraft/95",
+  "name": "s-curve-handle",
+  "units": "mm",
+  "params": [
+    {
+      "name": "span",
+      "expr": "125 mm",
+      "unit": "mm",
+      "comment": "End span: the straight distance between the path's two end points. Range 110 to 150 mm.",
+      "model": false
+    },
+    {
+      "name": "sweep_offset",
+      "expr": "15 mm",
+      "unit": "mm",
+      "comment": "How far the S sweeps to each side of the span line, measured at the path's two crests. Range 10 to 25 mm.",
+      "model": false
+    },
+    {
+      "name": "grip_d",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "Grip diameter: the circular section swept along the path. Range 10 to 14 mm.",
+      "model": false
+    },
+    {
+      "name": "lead_x",
+      "expr": "span * 0.112",
+      "unit": "mm",
+      "comment": "Fixed share: second control point's distance along the span from each end; with the end point it fixes the end tangent along the span line.",
+      "model": false
+    },
+    {
+      "name": "bow_x",
+      "expr": "span * 0.252",
+      "unit": "mm",
+      "comment": "Fixed share: third control point's distance along the span from each end.",
+      "model": false
+    },
+    {
+      "name": "bow_y",
+      "expr": "sweep_offset * 169 / 72",
+      "unit": "mm",
+      "comment": "Derived: the inner control points' offset. The path's offset is 72/169 of it at its crests (t = 4/13 and 9/13), so the crests sit exactly at sweep_offset.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "grip_d",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Handle Path",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * span",
+              "y": "0 * span"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [14.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "lead_x",
+              "y": "0 * span"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [31.5, 35.208333333333336],
+            "fixed": true,
+            "exprs": {
+              "x": "bow_x",
+              "y": "bow_y"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [93.5, -35.208333333333336],
+            "fixed": true,
+            "exprs": {
+              "x": "span - bow_x",
+              "y": "-bow_y"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [111.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "span - lead_x",
+              "y": "0 * span"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [125.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "span",
+              "y": "0 * span"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [1, 2, 3, 4, 5, 6],
+            "control": true,
+            "degree": 3,
+            "nurbs": {
+              "knots": [0.0, 0.0, 0.0, 0.0, 0.3333333333333333, 0.6666666666666666, 1.0, 1.0, 1.0, 1.0]
+            },
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "p": 6,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Grip Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "YZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * span",
+              "y": "0 * span"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 6.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "diameter",
+            "c": 0,
+            "value": 12.0,
+            "param": "d1"
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 1,
+          "p": 1
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Grip Sweep",
+      "suppressed": false,
+      "body_names": [
+        "Handle"
+      ],
+      "requested_body_names": [
+        "Handle"
+      ],
+      "type": "sweep",
+      "sketch": 2,
+      "profiles": {
+        "type": "all"
+      },
+      "path_sketch": 1,
+      "path": [
+        "s1"
+      ],
+      "operation": "new_body",
+      "whole_curves": true
+    }
+  ],
+  "next_id": 4,
+  "next_component_color_index": 0,
+  "favorites": [
+    "grip_d",
+    "span",
+    "sweep_offset"
+  ],
+  "visibility": {
+    "hidden_bodies": [],
+    "hidden_occurrences": [],
+    "hidden_origin": [],
+    "hidden_sketches": [1, 2],
+    "shown_sketches": []
+  }
+}
