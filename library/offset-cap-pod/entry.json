@@ -1,0 +1,224 @@
+{
+  "id": "offset-cap-pod",
+  "name": "Offset-cap pod",
+  "summary": "A single-body shape study: an 80 x 52 mm elliptic base rising 24 mm to a flat 48 x 28 mm elliptic cap that is shifted along the short axis without turning, lofted through three ellipses.",
+  "teaches": "Shifting the top of a lofted body sideways without denting the flanks or moving the base: three section ellipses, the middle one placed along the straight path from base to cap, so the flanks stay convex and lean in at every offset.",
+  "use_for": [
+    "freeform-product-shell",
+    "organic-shape-study"
+  ],
+  "take_from_it": "Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test.",
+  "related": [
+    "lofted-freeform-shell",
+    "soft-square-to-round-lamp-diffuser"
+  ],
+  "tags": [
+    "loft",
+    "ellipse",
+    "offset",
+    "pod",
+    "cap",
+    "flank",
+    "organic",
+    "section",
+    "shape study",
+    "zebra",
+    "overhang"
+  ],
+  "interfaces": [
+    "flat elliptic cap face, parallel to the base"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.ellipse with axes off and expression centre, major end and minor radius",
+    "parameters.add with a derived section parameter",
+    "solid.loft through three sections",
+    "body.print_face",
+    "inspect.continuity",
+    "inspect.curvature_comb",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "base_l",
+      "default": 80,
+      "min": 60,
+      "max": 100,
+      "unit": "mm",
+      "purpose": "Base ellipse length along X",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "base_w",
+      "default": 52,
+      "min": 40,
+      "max": 64,
+      "unit": "mm",
+      "purpose": "Base ellipse width along Y, the short axis",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "top_l",
+      "default": 48,
+      "min": 30,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Cap ellipse length along X",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "top_w",
+      "default": 28,
+      "min": 16,
+      "max": 36,
+      "unit": "mm",
+      "purpose": "Cap ellipse width along Y",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "pod_h",
+      "default": 24,
+      "min": 16,
+      "max": 32,
+      "unit": "mm",
+      "purpose": "Height from the flat base to the flat cap",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "cap_offset_y",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "unit": "mm",
+      "purpose": "Shift of the cap along +Y without turning it (change test 4 to 8 mm). Keep it at least 2 mm under (base_w - top_w)/2",
+      "source": "Organic-Shape-Studies build brief 7"
+    },
+    {
+      "name": "fullness",
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "purpose": "Flank fullness: 0 straight flanks, 1 an upright foot rolling over into the cap",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Pod",
+      "volume_mm3": 56875.573,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "Reviewed build at the defaults (cap_offset_y 4, fullness 0.8). Box by hand: the base ellipse is the widest section, so the box is the base, 80 x 52, and the 24 mm height"
+    },
+    {
+      "case": {
+        "cap_offset_y": "8 mm"
+      },
+      "body": "Pod",
+      "volume_mm3": 56885.675,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "Reviewed build, edited end of the change test. Box unchanged by hand: base fixed, the +Y flank still inside the base at 26 mm"
+    },
+    {
+      "case": {
+        "cap_offset_y": "0 mm"
+      },
+      "body": "Pod",
+      "volume_mm3": 56872.453,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "Reviewed build, centred cap. Box unchanged"
+    },
+    {
+      "case": {
+        "fullness": "1"
+      },
+      "body": "Pod",
+      "volume_mm3": 58883.385,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "Reviewed build, upright foot. Box unchanged"
+    },
+    {
+      "case": {
+        "fullness": "0"
+      },
+      "body": "Pod",
+      "volume_mm3": 49461.235,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "By hand: with the mid section halfway, the loft is ruled, so the area is pi*a(t)*b(t) with a and b straight from 40, 26 to 24, 14: V = 24*pi*(40*26 + (40*-12 + 26*-16)/2 + 16*12/3) = 24*pi*656 = 49461.235 mm3"
+    },
+    {
+      "case": {
+        "fullness": "0",
+        "cap_offset_y": "8 mm"
+      },
+      "body": "Pod",
+      "volume_mm3": 49461.235,
+      "bbox_min": [
+        -40.0,
+        -26.0,
+        0.0
+      ],
+      "bbox_max": [
+        40.0,
+        26.0,
+        24.0
+      ],
+      "note": "By hand: shifting the cap only shears the ruled body, so the volume is the same 24*pi*656 mm3 (Cavalieri)"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}

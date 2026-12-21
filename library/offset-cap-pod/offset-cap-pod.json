@@ -1,0 +1,335 @@
+{
+  "format": "solidcraft/95",
+  "name": "offset-cap-pod",
+  "units": "mm",
+  "params": [
+    {
+      "name": "base_l",
+      "expr": "80 mm",
+      "unit": "mm",
+      "comment": "Base ellipse length along X. Range 60 to 100 mm.",
+      "model": false
+    },
+    {
+      "name": "base_w",
+      "expr": "52 mm",
+      "unit": "mm",
+      "comment": "Base ellipse width along Y, the short axis. Range 40 to 64 mm.",
+      "model": false
+    },
+    {
+      "name": "top_l",
+      "expr": "48 mm",
+      "unit": "mm",
+      "comment": "Cap ellipse length along X. Range 30 to 60 mm.",
+      "model": false
+    },
+    {
+      "name": "top_w",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Cap ellipse width along Y. Range 16 to 36 mm.",
+      "model": false
+    },
+    {
+      "name": "pod_h",
+      "expr": "24 mm",
+      "unit": "mm",
+      "comment": "Height from the flat base to the flat cap. Range 16 to 32 mm.",
+      "model": false
+    },
+    {
+      "name": "cap_offset_y",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "Shift of the cap ellipse along +Y, the short axis, without turning it. Range 0 to 10 mm. Keep it at least 2 mm under (base_w - top_w)/2 so the +Y flank still leans in.",
+      "model": false
+    },
+    {
+      "name": "fullness",
+      "expr": "0.8",
+      "unit": "none",
+      "comment": "Flank fullness: 0 gives straight flanks, 1 an upright foot that rolls over into the cap. Range 0 to 1.",
+      "model": false
+    },
+    {
+      "name": "mid_t",
+      "expr": "0.5 - 0.25 * fullness",
+      "unit": "none",
+      "comment": "Derived: how far the mid-height section has moved from the base section toward the cap section (0.25 to 0.5).",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "base_w / 2",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d3",
+      "expr": "base_w / 2 + (top_w / 2 - base_w / 2) * mid_t",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d5",
+      "expr": "top_w / 2",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Section",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l * 0",
+              "y": "base_w * 0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [40.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l / 2",
+              "y": "base_w * 0"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 26.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 26.0,
+            "param": "d1"
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 1,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Mid Section",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "pod_h / 2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 1.2],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l * 0",
+              "y": "cap_offset_y * mid_t"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [35.2, 1.2],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l / 2 + (top_l / 2 - base_l / 2) * mid_t",
+              "y": "cap_offset_y * mid_t"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 22.4,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 22.4,
+            "param": "d3"
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 1,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cap Section",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "pod_h"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_l * 0",
+              "y": "cap_offset_y"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, 4.0],
+            "fixed": true,
+            "exprs": {
+              "x": "top_l / 2",
+              "y": "cap_offset_y"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 14.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 14.0,
+            "param": "d5"
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 1,
+          "p": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Pod Loft",
+      "suppressed": false,
+      "body_names": [
+        "Pod"
+      ],
+      "requested_body_names": [
+        "Pod"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "favorites": [
+    "base_l",
+    "base_w",
+    "cap_offset_y",
+    "fullness",
+    "pod_h",
+    "top_l",
+    "top_w"
+  ],
+  "print_faces": {
+    "Pod": {
+      "body": "Pod",
+      "origin_feature": 4,
+      "name": "F4:start",
+      "point": [52.478185944256886, -52.478185944256886, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
