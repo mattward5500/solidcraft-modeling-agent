@@ -250,6 +250,7 @@ Phone, tablet, headphone, controller and tool stands.
 | [Kinematic magnetic mount](kinematic-magnetic-mount/) | Put the grooves on radii through the centre at 120 degrees; derive each ball's seat height and its pocket depth from the groove depth and the wanted gap; size the gap so the balls hold past their pockets' equator; put the magnets between the grooves so they pull the plates square; check the seat with sphere reference bodies. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Motorized camera slider](motorized-camera-slider/) | Put the origin at the end whose interface must not move and derive everything else from it; check a moving part at both ends of its travel at both ends of the travel parameter; trap a bearing between a printed axle on one part and a cap on another, with spacers that touch only its inner ring. | validated_cad |
+| [Oval-to-round collar](oval-to-round-collar/) | Copy the section pairing (ellipse and circle both start at +X, centres on the loft axis, expression centre so the ellipse sits at 0 dof) and the closed-form volume and slab-area checks for any transition piece, duct adapter or oval-to-round neck. | validated_cad |
 | [Scissor lift platform](scissor-lift-platform/) | Put the links on two planes per side and let ears and sliders borrow the other link's plane at the end where it never goes; derive slot lengths from the angle range, not by hand; pin every joint with one screw size into inserts; drive the bottom slider with a fine thread (M5 x 0.8) so the lift holds its height without a brake. | validated_cad |
 | [Screw and insert bosses](screw-and-insert-bosses/) | Copy the boss (insert hole D3, wall at least the maker's minimum), the counterbored clearance hole made by solid.hole with clearance M3 and head ISO 4762, and the derived hole depth. Use the insert boss for joints opened more than a few times and the pilot boss for ones that rarely open. | validated_cad |
 
@@ -272,6 +273,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [Keyed tapered peg](keyed-tapered-peg/) | Let a shoulder, not the taper, set depth; key the peg with a flat off its axis so a half turn can't go in; leave the socket deeper than the peg and give it a push-out hole from behind. | validated_cad |
 | [Knob on shaft](knob-on-shaft/) | Cut a round bore and join a key rectangle that runs past the bore into solid material for any D or keyed bore; offset a patterned feature by half a pitch so a marker always lands between copies. | validated_cad |
 | [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
+| [Oval-to-round collar](oval-to-round-collar/) | Copy the section pairing (ellipse and circle both start at +X, centres on the loft axis, expression centre so the ellipse sits at 0 dof) and the closed-form volume and slab-area checks for any transition piece, duct adapter or oval-to-round neck. | validated_cad |
 | [Ratchet cable winch](ratchet-cable-winch/) | Cut one tooth gap from expressions and pattern the cut feature with count N; build the pawl from the same tooth (its end on the locking face from the root up, its underside a clearance over the back flank of the tooth before, then level) so it fits any N; keep the pivot above the locking face's tip; check held (contact, and an overlap when the wheel is turned back), released (clear of a disc on the tip circle) and the spring between solid and free length. | validated_cad |
 | [Replaceable snap clip](replaceable-snap-clip/) | Copy the clip as one closed YZ profile with expression points (bridge, legs, hooks), the notch sized hook_d + fit_c deep and n_h = hook top + snap_g high, the bridge resting on the rib as the stop, and a tool slot through the wall spanning exactly from the leg's inner face to the notch's end so a blade meets the hook's ramp; keep insert_strain_pct in view and make rib_h tall enough for it. | validated_cad |
 | [Round peg and slotted locator](round-peg-and-slotted-locator/) | Use one round hole and one slot, the slot's long axis on the line through both pegs, slot_ext at least the spacing error your printer makes over that distance; give pegs a lead-in chamfer and the holes 0.5 mm of depth past the tips; add retention separately. | validated_cad |
@@ -392,6 +394,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | --- | --- | --- |
 | [Crown wedge](crown-wedge/) | Copy the silhouette-first station recipe for any hump: a Hermite side profile with zero slope at the crest, a superellipse plan outline, one derived crown and half-width parameter per station, pinpoint end sections, and the shape_qa silhouette and slice checks for the change test. | validated_cad |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
+| [Oval-to-round collar](oval-to-round-collar/) | Copy the section pairing (ellipse and circle both start at +X, centres on the loft axis, expression centre so the ellipse sits at 0 dof) and the closed-form volume and slab-area checks for any transition piece, duct adapter or oval-to-round neck. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
 | [Soft dial](soft-dial/) | Copy the profile recipe for any knob, cap, button or dome: tangent corner arc, then one control-point cubic with a vertical first segment and a horizontal last segment, revolved about Z, with the analytic revolved-volume check. | validated_cad |
@@ -1268,6 +1271,20 @@ A single-body shape study: an 80 x 52 mm elliptic base rising 24 mm to a flat 48
 - **Related:** lofted-freeform-shell, soft-square-to-round-lamp-diffuser
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [offset-cap-pod/](offset-cap-pod/)
+
+### Oval-to-round collar
+
+Folder and id: `oval-to-round-collar`
+
+A 28 mm solid collar lofted from a 72 x 43 mm oval base to a 30 mm round top face, with no bore or wall.
+
+- **Teaches:** Widening an oval base without twisting the transition or moving the round top: a two-section loft between centred, axis-aligned sections that start at the same angle, with a section-area check that proves every intermediate section is an untwisted ellipse.
+- **Use for:** organic-shape-study, replacement-part, device-stand
+- **Parameters:** `base_major`, `base_minor`, `top_d`, `H`
+- **SolidCraft features:** sketch.ellipse with expression centre and major end, sketch.circle.center, solid.loft between two sections, body.print_face, inspect.silhouette, inspect.zebra
+- **Related:** lofted-freeform-shell, crown-wedge
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [oval-to-round-collar/](oval-to-round-collar/)
 
 ### Over-ear headphones
 

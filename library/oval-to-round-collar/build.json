@@ -1,0 +1,113 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_major",
+    "expression": "72 mm",
+    "comment": "Oval base length along X (the major axis). Range 60 to 90 mm; keep it above base_minor.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_minor",
+    "expression": "43 mm",
+    "comment": "Oval base width along Y (the minor axis). Range 30 to 55 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_d",
+    "expression": "30 mm",
+    "comment": "Diameter of the round top face. Range 20 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "28 mm",
+    "comment": "Collar height. Range 18 to 40 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Oval"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "base_minor*0",
+     "base_minor*0"
+    ],
+    "major": [
+     "base_major/2",
+     "base_minor*0"
+    ],
+    "minor_radius": "base_minor/2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Top Circle",
+    "offset": "H"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "0 mm",
+     "0 mm"
+    ],
+    "radius": "top_d/2"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Base Oval"
+     },
+     {
+      "sketch": "Top Circle"
+     }
+    ],
+    "name": "Collar Loft",
+    "body_name": "Collar"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Collar",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
