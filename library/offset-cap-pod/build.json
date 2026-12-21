@@ -1,0 +1,187 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_l",
+    "expression": "80 mm",
+    "comment": "Base ellipse length along X. Range 60 to 100 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_w",
+    "expression": "52 mm",
+    "comment": "Base ellipse width along Y, the short axis. Range 40 to 64 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_l",
+    "expression": "48 mm",
+    "comment": "Cap ellipse length along X. Range 30 to 60 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_w",
+    "expression": "28 mm",
+    "comment": "Cap ellipse width along Y. Range 16 to 36 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pod_h",
+    "expression": "24 mm",
+    "comment": "Height from the flat base to the flat cap. Range 16 to 32 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_offset_y",
+    "expression": "4 mm",
+    "comment": "Shift of the cap ellipse along +Y, the short axis, without turning it. Range 0 to 10 mm. Keep it at least 2 mm under (base_w - top_w)/2 so the +Y flank still leans in.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fullness",
+    "expression": "0.8",
+    "comment": "Flank fullness: 0 gives straight flanks, 1 an upright foot that rolls over into the cap. Range 0 to 1.",
+    "favorite": true,
+    "unit": "none"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mid_t",
+    "expression": "0.5 - 0.25 * fullness",
+    "unit": "none",
+    "favorite": false,
+    "comment": "Derived: how far the mid-height section has moved from the base section toward the cap section (0.25 to 0.5)."
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Section"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "base_l * 0",
+     "base_w * 0"
+    ],
+    "major": [
+     "base_l / 2",
+     "base_w * 0"
+    ],
+    "minor_radius": "base_w / 2",
+    "axes": false
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Mid Section",
+    "offset": "pod_h / 2"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "base_l * 0",
+     "cap_offset_y * mid_t"
+    ],
+    "major": [
+     "base_l / 2 + (top_l / 2 - base_l / 2) * mid_t",
+     "cap_offset_y * mid_t"
+    ],
+    "minor_radius": "base_w / 2 + (top_w / 2 - base_w / 2) * mid_t",
+    "axes": false
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Cap Section",
+    "offset": "pod_h"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     "base_l * 0",
+     "cap_offset_y"
+    ],
+    "major": [
+     "top_l / 2",
+     "cap_offset_y"
+    ],
+    "minor_radius": "top_w / 2",
+    "axes": false
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Base Section"
+     },
+     {
+      "sketch": "Mid Section"
+     },
+     {
+      "sketch": "Cap Section"
+     }
+    ],
+    "name": "Pod Loft",
+    "body_name": "Pod"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Pod",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

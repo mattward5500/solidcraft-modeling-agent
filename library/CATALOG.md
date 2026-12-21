@@ -321,6 +321,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Graphite handheld console](handheld-console-graphite/) | The section-sketch loft, inset cavity loft, offset envelope that trims the shoulder caps, and M3 insert closure from the back. | validated_cad |
 | [Lofted freeform shell](lofted-freeform-shell/) | Drive each section's size and position from named parameters (fractions of height for section heights, a depth ratio for every section), loft through them in order, and flex the shape parameters, not just the overall size, when validating. | validated_cad |
 | [Mug with swept handle](mug-with-swept-handle/) | Anchor a feature that needs edge picks (a fillet, a chamfer) where the picked edges don't move when parameters change, and move the result into place afterwards; start and end a sweep path with straight runs tangent to its spline so the profile sketch can sit square to the path; bury the path's ends in the wall, short of the inside, so the join overlaps and nothing reaches the cavity. | validated_cad |
+| [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [Soft-square-to-round lamp diffuser](soft-square-to-round-lamp-diffuser/) | Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
@@ -374,6 +375,14 @@ Dispensers, spoolers and feeders for labels, tape, film and filament: roll cradl
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Desktop label dispenser](desktop-label-dispenser/) | Anchor a feed path on two fixed datums (the roll's lowest point for height, the web's centre line for X), derive every guide, sensor and cheek position from them plus a width parameter, check the clearances to a thin reference web in a before/after test, and keep a bought slot sensor's pocket (alignment) apart from its clamp (retention). | validated_cad |
+
+### Organic shape study
+
+Single-body lofted or revolved forms that each prove one edit (moving a crest, widening a tail, raising a dome, reshaping a transition) without a second hump, pinch or twist.
+
+| Model | Take from it | Status |
+| --- | --- | --- |
+| [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 
 ### Test fixture or jig
 
@@ -456,7 +465,7 @@ A right-hand mouse whose shell is lofted through eight driven YZ sections, with 
 
 - **Teaches:** Driving a freeform shell from sections whose points are parameter expressions: a Gaussian weight in each section's height moves the hump's peak between fixed section stations, another in the thumb-side point digs the scoop, and only the palm sections carry them. Also: hollowing a loft with an inner loft instead of a shell, trimming bosses, webs and posts to the inside skin by intersecting them with that inner loft so they follow any shape, splitting the skin into top, buttons and base with planes, and measuring surface quality (minimum radius, curvature combs, continuity, control net) instead of judging it by eye.
 - **Use for:** electronics-enclosure, multi-part-printed-assembly, freeform-product-shell
-- **Parameters:** `hump_h`, `hump_x`, `hump_y`, `scoop_d`, `scoop_x`, `bgap`, `open`
+- **Parameters:** `palm_peak_z`, `palm_peak_x`, `heel_full_z`, `heel_full_w`, `palm_width`, `shoulder`, `hump_y`, `scoop_d`, `scoop_x`, `bgap`, `open`
 - **SolidCraft features:** sketch.spline.fit_point with parameter-expression points, fixed, solid.loft through eight sections (outer) and eight (inner), solid.split_body by planes, solid.combine cut, intersect and join (bosses trimmed to the inner skin), solid.hole simple and counterbore, solid.cylinder, solid.move, body.print_face, inspect.interference, inspect.holes, inspect.continuity, inspect.minimum_radius, inspect.curvature_comb, inspect.control_net_check, inspect.classify_points
 - **Related:** lofted-freeform-shell, handheld-console-graphite, usb-foot-pedal, screw-and-insert-bosses
 - **Status:** validated_cad (solidcraft 0.67.1)
@@ -1217,6 +1226,20 @@ A printed single-stage planetary gearbox on the face of a NEMA 17: the housing t
 - **Related:** motorized-display-turntable, bearing-pillow-block, screw-and-insert-bosses, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [nema17-planetary-gearbox/](nema17-planetary-gearbox/)
+
+### Offset-cap pod
+
+Folder and id: `offset-cap-pod`
+
+A single-body shape study: an 80 x 52 mm elliptic base rising 24 mm to a flat 48 x 28 mm elliptic cap that is shifted along the short axis without turning, lofted through three ellipses.
+
+- **Teaches:** Shifting the top of a lofted body sideways without denting the flanks or moving the base: three section ellipses, the middle one placed along the straight path from base to cap, so the flanks stay convex and lean in at every offset.
+- **Use for:** freeform-product-shell, organic-shape-study
+- **Parameters:** `base_l`, `base_w`, `top_l`, `top_w`, `pod_h`, `cap_offset_y`, `fullness`
+- **SolidCraft features:** sketch.ellipse with axes off and expression centre, major end and minor radius, parameters.add with a derived section parameter, solid.loft through three sections, body.print_face, inspect.continuity, inspect.curvature_comb, inspect.zebra
+- **Related:** lofted-freeform-shell, soft-square-to-round-lamp-diffuser
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [offset-cap-pod/](offset-cap-pod/)
 
 ### Over-ear headphones
 

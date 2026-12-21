@@ -351,8 +351,12 @@
       "built_with": "solidcraft 0.67.1",
       "folder": "library/asymmetric-ergonomic-mouse",
       "parameters": [
-        "hump_h",
-        "hump_x",
+        "palm_peak_z",
+        "palm_peak_x",
+        "heel_full_z",
+        "heel_full_w",
+        "palm_width",
+        "shoulder",
         "hump_y",
         "scoop_d",
         "scoop_x",
@@ -4180,6 +4184,61 @@
         "brg_clear",
         "axle_clear",
         "wall"
+      ]
+    },
+    {
+      "id": "offset-cap-pod",
+      "name": "Offset-cap pod",
+      "summary": "A single-body shape study: an 80 x 52 mm elliptic base rising 24 mm to a flat 48 x 28 mm elliptic cap that is shifted along the short axis without turning, lofted through three ellipses.",
+      "teaches": "Shifting the top of a lofted body sideways without denting the flanks or moving the base: three section ellipses, the middle one placed along the straight path from base to cap, so the flanks stay convex and lean in at every offset.",
+      "use_for": [
+        "freeform-product-shell",
+        "organic-shape-study"
+      ],
+      "take_from_it": "Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test.",
+      "related": [
+        "lofted-freeform-shell",
+        "soft-square-to-round-lamp-diffuser"
+      ],
+      "tags": [
+        "loft",
+        "ellipse",
+        "offset",
+        "pod",
+        "cap",
+        "flank",
+        "organic",
+        "section",
+        "shape study",
+        "zebra",
+        "overhang"
+      ],
+      "interfaces": [
+        "flat elliptic cap face, parallel to the base"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.ellipse with axes off and expression centre, major end and minor radius",
+        "parameters.add with a derived section parameter",
+        "solid.loft through three sections",
+        "body.print_face",
+        "inspect.continuity",
+        "inspect.curvature_comb",
+        "inspect.zebra"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/offset-cap-pod",
+      "parameters": [
+        "base_l",
+        "base_w",
+        "top_l",
+        "top_w",
+        "pod_h",
+        "cap_offset_y",
+        "fullness"
       ]
     },
     {
