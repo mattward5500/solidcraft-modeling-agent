@@ -1,0 +1,525 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupon_l",
+    "expression": "68 mm",
+    "comment": "Length from the base section to the end section, along Z. Range 50 to 90 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_w",
+    "expression": "48 mm",
+    "comment": "Base rounded rectangle width along X. Range 36 to 60 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_d",
+    "expression": "18 mm",
+    "comment": "Base rounded rectangle depth along Y. Range 12 to 24 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_r",
+    "expression": "4 mm",
+    "comment": "Base corner radius. Range 2 to 6 mm, under base_d/2.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_w",
+    "expression": "36 mm",
+    "comment": "End rounded rectangle width, before the twist. Range 24 to 48 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_d",
+    "expression": "12 mm",
+    "comment": "End rounded rectangle depth, before the twist. Range 8 to 18 mm.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "end_r",
+    "expression": "3 mm",
+    "comment": "End corner radius. Range 1.5 to 5 mm, under end_d/2.",
+    "favorite": true
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_twist",
+    "expression": "10 deg",
+    "comment": "Clocking of the end section about the length axis, counterclockwise seen from the end. Range 0 to 30 deg.",
+    "favorite": true,
+    "unit": "deg"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Base Section"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-base_w / 2 + base_r) + base_w * 0",
+      "(-base_d / 2) + base_d * 0"
+     ],
+     [
+      "(base_w / 2 - base_r) + base_w * 0",
+      "(-base_d / 2) + base_d * 0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(base_w / 2 - base_r) + base_w * 0",
+     "(-base_d / 2) + base_d * 0"
+    ],
+    "end": [
+     "(base_w / 2) + base_w * 0",
+     "(-base_d / 2 + base_r) + base_d * 0"
+    ],
+    "through": [
+     "(base_w / 2 - base_r * (1 - 0.70710678118654752)) + base_w * 0",
+     "(-base_d / 2 + base_r * (1 - 0.70710678118654752)) + base_d * 0"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(base_w / 2) + base_w * 0",
+      "(-base_d / 2 + base_r) + base_d * 0"
+     ],
+     [
+      "(base_w / 2) + base_w * 0",
+      "(base_d / 2 - base_r) + base_d * 0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(base_w / 2) + base_w * 0",
+     "(base_d / 2 - base_r) + base_d * 0"
+    ],
+    "end": [
+     "(base_w / 2 - base_r) + base_w * 0",
+     "(base_d / 2) + base_d * 0"
+    ],
+    "through": [
+     "(base_w / 2 - base_r * (1 - 0.70710678118654752)) + base_w * 0",
+     "(base_d / 2 - base_r * (1 - 0.70710678118654752)) + base_d * 0"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(base_w / 2 - base_r) + base_w * 0",
+      "(base_d / 2) + base_d * 0"
+     ],
+     [
+      "(-base_w / 2 + base_r) + base_w * 0",
+      "(base_d / 2) + base_d * 0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-base_w / 2 + base_r) + base_w * 0",
+     "(base_d / 2) + base_d * 0"
+    ],
+    "end": [
+     "(-base_w / 2) + base_w * 0",
+     "(base_d / 2 - base_r) + base_d * 0"
+    ],
+    "through": [
+     "(-base_w / 2 + base_r * (1 - 0.70710678118654752)) + base_w * 0",
+     "(base_d / 2 - base_r * (1 - 0.70710678118654752)) + base_d * 0"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-base_w / 2) + base_w * 0",
+      "(base_d / 2 - base_r) + base_d * 0"
+     ],
+     [
+      "(-base_w / 2) + base_w * 0",
+      "(-base_d / 2 + base_r) + base_d * 0"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-base_w / 2) + base_w * 0",
+     "(-base_d / 2 + base_r) + base_d * 0"
+    ],
+    "end": [
+     "(-base_w / 2 + base_r) + base_w * 0",
+     "(-base_d / 2) + base_d * 0"
+    ],
+    "through": [
+     "(-base_w / 2 + base_r * (1 - 0.70710678118654752)) + base_w * 0",
+     "(-base_d / 2 + base_r * (1 - 0.70710678118654752)) + base_d * 0"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Mid Section",
+    "offset": "coupon_l / 2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+      "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+     ],
+     [
+      "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+      "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+    ],
+    "end": [
+     "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+    ],
+    "through": [
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+      "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+     ],
+     [
+      "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+      "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "((base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+    ],
+    "end": [
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+    ],
+    "through": [
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+     "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+      "((base_w + end_w) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+     ],
+     [
+      "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+      "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+    ],
+    "end": [
+     "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+    ],
+    "through": [
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * sin(cap_twist / 2)",
+      "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + ((base_d + end_d) / 2 / 2 - (base_r + end_r) / 2) * cos(cap_twist / 2)"
+     ],
+     [
+      "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+      "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-(base_w + end_w) / 2 / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2)"
+    ],
+    "end": [
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2) * cos(cap_twist / 2)"
+    ],
+    "through": [
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2) - (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2)",
+     "(-(base_w + end_w) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * sin(cap_twist / 2) + (-(base_d + end_d) / 2 / 2 + (base_r + end_r) / 2 * (1 - 0.70710678118654752)) * cos(cap_twist / 2)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "End Section",
+    "offset": "coupon_l"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-end_w / 2 + end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+      "(-end_w / 2 + end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+     ],
+     [
+      "(end_w / 2 - end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+      "(end_w / 2 - end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(end_w / 2 - end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+     "(end_w / 2 - end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+    ],
+    "end": [
+     "(end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+     "(end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+    ],
+    "through": [
+     "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+     "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+      "(end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+     ],
+     [
+      "(end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+      "(end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+     "(end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+    ],
+    "end": [
+     "(end_w / 2 - end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+     "(end_w / 2 - end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+    ],
+    "through": [
+     "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (end_d / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+     "(end_w / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (end_d / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(end_w / 2 - end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+      "(end_w / 2 - end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+     ],
+     [
+      "(-end_w / 2 + end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+      "(-end_w / 2 + end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-end_w / 2 + end_r) * cos(cap_twist) - (end_d / 2) * sin(cap_twist)",
+     "(-end_w / 2 + end_r) * sin(cap_twist) + (end_d / 2) * cos(cap_twist)"
+    ],
+    "end": [
+     "(-end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+     "(-end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+    ],
+    "through": [
+     "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (end_d / 2 - end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+     "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (end_d / 2 - end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(-end_w / 2) * cos(cap_twist) - (end_d / 2 - end_r) * sin(cap_twist)",
+      "(-end_w / 2) * sin(cap_twist) + (end_d / 2 - end_r) * cos(cap_twist)"
+     ],
+     [
+      "(-end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+      "(-end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(-end_w / 2) * cos(cap_twist) - (-end_d / 2 + end_r) * sin(cap_twist)",
+     "(-end_w / 2) * sin(cap_twist) + (-end_d / 2 + end_r) * cos(cap_twist)"
+    ],
+    "end": [
+     "(-end_w / 2 + end_r) * cos(cap_twist) - (-end_d / 2) * sin(cap_twist)",
+     "(-end_w / 2 + end_r) * sin(cap_twist) + (-end_d / 2) * cos(cap_twist)"
+    ],
+    "through": [
+     "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist) - (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist)",
+     "(-end_w / 2 + end_r * (1 - 0.70710678118654752)) * sin(cap_twist) + (-end_d / 2 + end_r * (1 - 0.70710678118654752)) * cos(cap_twist)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.loft",
+   "params": {
+    "sections": [
+     {
+      "sketch": "Base Section"
+     },
+     {
+      "sketch": "Mid Section"
+     },
+     {
+      "sketch": "End Section"
+     }
+    ],
+    "name": "Coupon Loft",
+    "body_name": "Coupon"
+   }
+  },
+  {
+   "command": "body.print_face",
+   "params": {
+    "body": "Coupon",
+    "point": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

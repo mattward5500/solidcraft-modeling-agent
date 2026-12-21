@@ -327,6 +327,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
 | [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
+| [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 | [Twisted ribbon desk light](twisted-ribbon-desk-light/) | Put a sliding part's channel on a straight stretch and sweep channel and part with the same twist rate, so the part comes out by a screw motion at any twist; keep the twist off the riser so the base interface never moves; route wires in an untwisted round bore along the spine; check the insertion path by stepping the screw motion with inspect.clearance and include a translate-only control that must clash. | validated_cad |
 | [Undulating catchall tray](undulating-catchall-tray/) | To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness. | validated_cad |
 
@@ -383,6 +384,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
+| [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 
 ### Test fixture or jig
 
@@ -1618,6 +1620,20 @@ A flat-pack 90 degree corner: Panel B's two tabs pass through slots in upright P
 - **Related:** double-ended-spline-key, stepped-lap-seam, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [tabbed-corner-with-wedge-key/](tabbed-corner-with-wedge-key/)
+
+### Twist coupon
+
+Folder and id: `twist-coupon`
+
+A single-body shape study: a 68 mm long loft from a 48 x 18 mm rounded rectangle to a 36 x 12 mm rounded rectangle clocked about the length axis, with matching corners and one clocked middle section.
+
+- **Teaches:** Twisting the end of a lofted bar without pinching the middle or swapping corners: identical corner-by-corner section construction, the end turned by an angle parameter through rotated point expressions, and a middle section clocked by half the angle at the average size so the twist runs evenly and the section never shrinks below the straight taper.
+- **Use for:** freeform-product-shell, organic-shape-study
+- **Parameters:** `coupon_l`, `base_w`, `base_d`, `base_r`, `end_w`, `end_d`, `end_r`, `cap_twist`
+- **SolidCraft features:** sketch.line and sketch.arc.three_point with rotated expression points (cos, sin of an angle parameter), solid.loft through three sections, body.print_face, inspect.continuity, inspect.silhouette, inspect.zebra
+- **Related:** lofted-freeform-shell, twisted-ribbon-desk-light, offset-cap-pod
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [twist-coupon/](twist-coupon/)
 
 ### Twisted ribbon desk light
 

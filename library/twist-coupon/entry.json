@@ -1,0 +1,195 @@
+{
+  "id": "twist-coupon",
+  "name": "Twist coupon",
+  "summary": "A single-body shape study: a 68 mm long loft from a 48 x 18 mm rounded rectangle to a 36 x 12 mm rounded rectangle clocked about the length axis, with matching corners and one clocked middle section.",
+  "teaches": "Twisting the end of a lofted bar without pinching the middle or swapping corners: identical corner-by-corner section construction, the end turned by an angle parameter through rotated point expressions, and a middle section clocked by half the angle at the average size so the twist runs evenly and the section never shrinks below the straight taper.",
+  "use_for": [
+    "freeform-product-shell",
+    "organic-shape-study"
+  ],
+  "take_from_it": "Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations.",
+  "related": [
+    "lofted-freeform-shell",
+    "twisted-ribbon-desk-light",
+    "offset-cap-pod"
+  ],
+  "tags": [
+    "loft",
+    "twist",
+    "clocking",
+    "rounded rectangle",
+    "coupon",
+    "organic",
+    "section",
+    "shape study",
+    "zebra",
+    "hourglass"
+  ],
+  "interfaces": [
+    "flat rounded-rectangle end faces"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.line and sketch.arc.three_point with rotated expression points (cos, sin of an angle parameter)",
+    "solid.loft through three sections",
+    "body.print_face",
+    "inspect.continuity",
+    "inspect.silhouette",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "coupon_l",
+      "default": 68,
+      "min": 50,
+      "max": 90,
+      "unit": "mm",
+      "purpose": "Length from the base section to the end section, along Z",
+      "source": "Organic-Shape-Studies build brief 8"
+    },
+    {
+      "name": "base_w",
+      "default": 48,
+      "min": 36,
+      "max": 60,
+      "unit": "mm",
+      "purpose": "Base width along X",
+      "source": "Organic-Shape-Studies build brief 8"
+    },
+    {
+      "name": "base_d",
+      "default": 18,
+      "min": 12,
+      "max": 24,
+      "unit": "mm",
+      "purpose": "Base depth along Y",
+      "source": "Organic-Shape-Studies build brief 8"
+    },
+    {
+      "name": "base_r",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "unit": "mm",
+      "purpose": "Base corner radius",
+      "source": "Proposed default"
+    },
+    {
+      "name": "end_w",
+      "default": 36,
+      "min": 24,
+      "max": 48,
+      "unit": "mm",
+      "purpose": "End width before the twist",
+      "source": "Organic-Shape-Studies build brief 8"
+    },
+    {
+      "name": "end_d",
+      "default": 12,
+      "min": 8,
+      "max": 18,
+      "unit": "mm",
+      "purpose": "End depth before the twist",
+      "source": "Organic-Shape-Studies build brief 8"
+    },
+    {
+      "name": "end_r",
+      "default": 3,
+      "min": 1.5,
+      "max": 5,
+      "unit": "mm",
+      "purpose": "End corner radius",
+      "source": "Proposed default"
+    },
+    {
+      "name": "cap_twist",
+      "default": 10,
+      "min": 0,
+      "max": 30,
+      "unit": "deg",
+      "purpose": "Clocking of the end section about the length axis, counterclockwise seen from the end (change test 10 to 20 deg)",
+      "source": "Organic-Shape-Studies build brief 8"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Coupon",
+      "volume_mm3": 42526.748,
+      "bbox_min": [
+        -24.0,
+        -9.062,
+        0.0
+      ],
+      "bbox_max": [
+        24.0,
+        9.062,
+        68.0
+      ],
+      "note": "Reviewed build at 10 deg. Box: X \u00b124 and Z 0 to 68 by hand (base section and length); Y 9.062 from the build, where the corners swinging round the axis pass just outside the base's 9 mm half depth"
+    },
+    {
+      "case": {
+        "cap_twist": "20 deg"
+      },
+      "body": "Coupon",
+      "volume_mm3": 42521.781,
+      "bbox_min": [
+        -24.0,
+        -10.95,
+        0.0
+      ],
+      "bbox_max": [
+        24.0,
+        10.95,
+        68.0
+      ],
+      "note": "Reviewed build, edited end of the change test. Y by hand from the end section: arc centre (15, 3) turned 20 deg gives 15 sin 20 + 3 cos 20 + 3 = 10.949 mm"
+    },
+    {
+      "case": {
+        "cap_twist": "30 deg"
+      },
+      "body": "Coupon",
+      "volume_mm3": 42510.33,
+      "bbox_min": [
+        -24.0,
+        -13.098,
+        0.0
+      ],
+      "bbox_max": [
+        24.0,
+        13.098,
+        68.0
+      ],
+      "note": "Reviewed build. Y by hand: 15 sin 30 + 3 cos 30 + 3 = 13.098 mm"
+    },
+    {
+      "case": {
+        "cap_twist": "0 deg"
+      },
+      "body": "Coupon",
+      "volume_mm3": 42528.082,
+      "bbox_min": [
+        -24.0,
+        -9.0,
+        0.0
+      ],
+      "bbox_max": [
+        24.0,
+        9.0,
+        68.0
+      ],
+      "note": "By hand: untwisted, width, depth and radius run straight from 48, 18, 4 to 36, 12, 3, so the area is w d - (4 - pi) r^2 and V = 68 * (636 - (4 - pi) * 37/3) = 42528.082 mm3"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}
