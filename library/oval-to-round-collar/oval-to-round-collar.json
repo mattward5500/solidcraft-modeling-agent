@@ -1,0 +1,269 @@
+{
+  "format": "solidcraft/95",
+  "name": "oval-to-round-collar",
+  "units": "mm",
+  "params": [
+    {
+      "name": "base_major",
+      "expr": "72 mm",
+      "unit": "mm",
+      "comment": "Oval base length along X (the major axis). Range 60 to 90 mm; keep it above base_minor.",
+      "model": false
+    },
+    {
+      "name": "base_minor",
+      "expr": "43 mm",
+      "unit": "mm",
+      "comment": "Oval base width along Y (the minor axis). Range 30 to 55 mm.",
+      "model": false
+    },
+    {
+      "name": "top_d",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "Diameter of the round top face. Range 20 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "H",
+      "expr": "28 mm",
+      "unit": "mm",
+      "comment": "Collar height. Range 18 to 40 mm.",
+      "model": false
+    },
+    {
+      "name": "d1",
+      "expr": "base_minor/2",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d3",
+      "expr": "top_d/2",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base Oval",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_minor*0",
+              "y": "base_minor*0"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [36.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "base_major/2",
+              "y": "base_minor*0"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [-36.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 21.5],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -21.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "e1",
+            "type": "ellipse",
+            "c": 1,
+            "m": 2,
+            "r": 21.5,
+            "construction": false
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 3,
+            "b": 2,
+            "construction": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 4,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 21.5,
+            "param": "d1"
+          },
+          {
+            "id": "k2",
+            "type": "midpoint",
+            "p": 1,
+            "l": 1
+          },
+          {
+            "id": "k3",
+            "type": "midpoint",
+            "p": 1,
+            "l": 2
+          },
+          {
+            "id": "k4",
+            "type": "perpendicular",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k5",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 0
+          }
+        ],
+        "counters": {
+          "e": 1,
+          "k": 5,
+          "l": 2,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Top Circle",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "H"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 15.0,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "radius",
+            "c": 0,
+            "value": 15.0,
+            "param": "d3"
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 1
+          }
+        ],
+        "counters": {
+          "c": 1,
+          "k": 2
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Collar Loft",
+      "suppressed": false,
+      "body_names": [
+        "Collar"
+      ],
+      "requested_body_names": [
+        "Collar"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 4,
+  "next_component_color_index": 0,
+  "favorites": [
+    "H",
+    "base_major",
+    "base_minor",
+    "top_d"
+  ],
+  "print_faces": {
+    "Collar": {
+      "body": "Collar",
+      "origin_feature": 3,
+      "name": "F3:start",
+      "point": [46.124640920011515, -46.124640920011515, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "oval-to-round-collar",
+  "name": "Oval-to-round collar",
+  "summary": "A 28 mm solid collar lofted from a 72 x 43 mm oval base to a 30 mm round top face, with no bore or wall.",
+  "teaches": "Widening an oval base without twisting the transition or moving the round top: a two-section loft between centred, axis-aligned sections that start at the same angle, with a section-area check that proves every intermediate section is an untwisted ellipse.",
+  "use_for": [
+    "organic-shape-study",
+    "replacement-part",
+    "device-stand"
+  ],
+  "take_from_it": "Copy the section pairing (ellipse and circle both start at +X, centres on the loft axis, expression centre so the ellipse sits at 0 dof) and the closed-form volume and slab-area checks for any transition piece, duct adapter or oval-to-round neck.",
+  "related": [
+    "lofted-freeform-shell",
+    "crown-wedge"
+  ],
+  "tags": [
+    "loft",
+    "transition",
+    "oval",
+    "ellipse",
+    "circle",
+    "collar",
+    "adapter",
+    "organic",
+    "shape study",
+    "twist"
+  ],
+  "interfaces": [
+    "round top face (30 mm)",
+    "oval base face"
+  ],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.ellipse with expression centre and major end",
+    "sketch.circle.center",
+    "solid.loft between two sections",
+    "body.print_face",
+    "inspect.silhouette",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "base_major",
+      "default": 72,
+      "min": 60,
+      "max": 90,
+      "unit": "mm",
+      "purpose": "Oval base length along X",
+      "source": "Organic-Shape-Studies build brief 4"
+    },
+    {
+      "name": "base_minor",
+      "default": 43,
+      "min": 30,
+      "max": 55,
+      "unit": "mm",
+      "purpose": "Oval base width along Y",
+      "source": "Organic-Shape-Studies build brief 4"
+    },
+    {
+      "name": "top_d",
+      "default": 30,
+      "min": 20,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Round top diameter",
+      "source": "Organic-Shape-Studies build brief 4"
+    },
+    {
+      "name": "H",
+      "default": 28,
+      "min": 18,
+      "max": 40,
+      "unit": "mm",
+      "purpose": "Collar height",
+      "source": "Organic-Shape-Studies build brief 4"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Collar",
+      "volume_mm3": 41937.12,
+      "bbox_min": [
+        -36.0,
+        -21.5,
+        0.0
+      ],
+      "bbox_max": [
+        36.0,
+        21.5,
+        28.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "Loft of an ellipse to a circle with matching angle parameters: every section is an ellipse with semi-axes (1-t)a + t r and (1-t)b + t r, so V = pi H [ab/3 + r(a+b)/6 + r^2/3] = 41937.120 mm3"
+    },
+    {
+      "case": {
+        "base_major": "84 mm"
+      },
+      "body": "Collar",
+      "volume_mm3": 47039.067,
+      "bbox_min": [
+        -42.0,
+        -21.5,
+        0.0
+      ],
+      "bbox_max": [
+        42.0,
+        21.5,
+        28.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "Change test end: base 84 x 43, same closed form with a = 42: 47039.067 mm3. Minor axis, top circle and height unchanged"
+    },
+    {
+      "case": {
+        "base_major": "60 mm"
+      },
+      "body": "Collar",
+      "volume_mm3": 36835.174,
+      "bbox_min": [
+        -30.0,
+        -21.5,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        21.5,
+        28.0
+      ],
+      "rel_tol": 0.0002,
+      "note": "Narrowest base, a = 30, same closed form: 36835.174 mm3"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}
