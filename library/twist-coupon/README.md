@@ -71,7 +71,7 @@ None. The form is original to this entry.
 
 ## Print test
 
-Not printed. Print on the base (print face set). The end leans in on every side at the tested angles except where the corners swing round the axis: at 10° the body reaches 9.06 mm in Y, 0.06 mm past the base's half depth, so a few layers near the corners overhang very slightly.
+Not printed. Print on the base (print face set). The sections shrink toward the end, but the corners swing round the axis as they rise: at 10° the body's box reaches 9.06 mm in Y, 0.06 mm past the base's half depth, so the corners lean very slightly outward low down. The overhang angle was not measured.
 
 ## Known limits
 
