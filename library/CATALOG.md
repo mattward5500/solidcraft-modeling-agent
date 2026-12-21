@@ -314,6 +314,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | Model | Take from it | Status |
 | --- | --- | --- |
 | [Asymmetric ergonomic mouse](asymmetric-ergonomic-mouse/) | Put shape parameters only in the sections they should move and keep every internal on fixed constants; trim anything that meets the skin against the inner loft so it follows the shape; check the fixed features by measuring them at the shape's extremes, not by looking. | validated_cad |
+| [Crown wedge](crown-wedge/) | Copy the silhouette-first station recipe for any hump: a Hermite side profile with zero slope at the crest, a superellipse plan outline, one derived crown and half-width parameter per station, pinpoint end sections, and the shape_qa silhouette and slice checks for the change test. | validated_cad |
 | [Desk lamp with hinged arm](desk-lamp-with-hinged-arm/) | Copy the layered lap hinge (each link on its own X layer with a hinge_gap between layers, counterbore on the outer face, insert on the lower layer), the head built straight down and turned about the pivot with solid.move so one angle parameter drives it, the weight pocket with a screw-on cover, and the exploded build with the declared press-fit pairs. | validated_cad |
 | [Desktop Bluetooth speaker](desktop-bluetooth-speaker/) | Draw each part of a round stack as one closed half-section and revolve it; put a spigot ring with radial inserts on the lower part of every joint; keep bought-part dimensions you couldn't confirm as named parameters with the word UNCONFIRMED in their source. | validated_cad |
 | [Double-ended spline key](double-ended-spline-key/) | Use a bow-tie key in dovetail grooves when panels must neither step nor part; pick the flank spread for the play you can accept; print keys short and standing on end so the neck isn't a layer line; add glue if the joint must have no play at all. | validated_cad |
@@ -385,6 +386,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 
 | Model | Take from it | Status |
 | --- | --- | --- |
+| [Crown wedge](crown-wedge/) | Copy the silhouette-first station recipe for any hump: a Hermite side profile with zero slope at the crest, a superellipse plan outline, one derived crown and half-width parameter per station, pinpoint end sections, and the shape_qa silhouette and slice checks for the change test. | validated_cad |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
@@ -630,6 +632,20 @@ A compact bench scale in four printed parts around a bar load cell: a base with 
 - **Related:** smart-sensor-node, desktop-air-quality-monitor, screw-and-insert-bosses, fit-test-coupon, desktop-label-dispenser
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [compact-bench-scale/](compact-bench-scale/)
+
+### Crown wedge
+
+Folder and id: `crown-wedge`
+
+A single-body shape study: a 120 x 56 mm base outline under one broad crest (24 mm) that falls to 8 mm at both ends, lofted through arch sections that follow a side profile and a plan outline.
+
+- **Teaches:** Moving one broad crest along a lofted body without a second hump: draw the side profile (monotone either side of the crest, zero slope on it) and the plan outline first, then drive every arch section from those two curves and close both ends in a pinpoint.
+- **Use for:** freeform-product-shell, organic-shape-study
+- **Parameters:** `L`, `W`, `crest_h`, `end_h`, `crest_x`, `rise`, `fall`, `arch_n`, `plan_n`, `tip_w`
+- **SolidCraft features:** parameters.add with derived station parameters, sketch.spline.fit_point with expression points, sketch.constraint.fix, solid.loft through 25 YZ sections, body.print_face, inspect.silhouette, inspect.zebra
+- **Related:** asymmetric-ergonomic-mouse, lofted-freeform-shell
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [crown-wedge/](crown-wedge/)
 
 ### Desk cable grommet
 
