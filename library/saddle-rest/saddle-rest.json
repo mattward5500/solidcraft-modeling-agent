@@ -1,0 +1,663 @@
+{
+  "format": "solidcraft/95",
+  "name": "saddle-rest",
+  "units": "mm",
+  "params": [
+    {
+      "name": "len",
+      "expr": "100 mm",
+      "unit": "mm",
+      "comment": "Footprint length, end face to end face. Range 80 to 120 mm.",
+      "model": false
+    },
+    {
+      "name": "wid",
+      "expr": "44 mm",
+      "unit": "mm",
+      "comment": "Footprint width. Range 36 to 56 mm.",
+      "model": false
+    },
+    {
+      "name": "end_h",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "Crown height at both ends: the top of the arch on the end faces. Range 18 to 28 mm.",
+      "model": false
+    },
+    {
+      "name": "arch_rise",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "Soft arch across the width: how far the crown stands above the shoulders, the same at every section. Range 4 to 12 mm.",
+      "model": false
+    },
+    {
+      "name": "saddle_depth",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "How far the middle section sits below the ends. Range 2 to 8 mm.",
+      "model": false
+    },
+    {
+      "name": "shoulder_h",
+      "expr": "end_h - arch_rise",
+      "unit": "mm",
+      "comment": "Derived: shoulder (side wall) height at the ends.",
+      "model": false
+    },
+    {
+      "name": "waist_h",
+      "expr": "end_h - arch_rise - saddle_depth",
+      "unit": "mm",
+      "comment": "Derived: shoulder height at the middle section.",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "End Section A",
+      "suppressed": false,
+      "param_names": [
+        "d1"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-len / 2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [22.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * wid",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-22.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [5, 6, 7, 8, 9],
+            "control": true,
+            "degree": 4,
+            "nurbs": {
+              "knots": [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+            },
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Waist Section",
+      "suppressed": false,
+      "param_names": [
+        "d2"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "0 * len"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [22.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "waist_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [22.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "waist_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [22.0, 19.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "waist_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, 19.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * wid",
+              "y": "waist_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-22.0, 19.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "waist_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-22.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "waist_h"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-22.0, 10.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "waist_h"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [5, 6, 7, 8, 9],
+            "control": true,
+            "degree": 4,
+            "nurbs": {
+              "knots": [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+            },
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "End Section B",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "len / 2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p2",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p3",
+            "pos": [22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "0 * wid"
+            }
+          },
+          {
+            "id": "p4",
+            "pos": [22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p5",
+            "pos": [22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p6",
+            "pos": [22.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "wid / 2",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p7",
+            "pos": [0.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "0 * wid",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p8",
+            "pos": [-22.0, 23.142857142857142],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h + arch_rise * 8 / 7"
+            }
+          },
+          {
+            "id": "p9",
+            "pos": [-22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p10",
+            "pos": [-22.0, 14.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "shoulder_h"
+            }
+          },
+          {
+            "id": "p11",
+            "pos": [-22.0, 0.0],
+            "fixed": true,
+            "exprs": {
+              "x": "-wid / 2",
+              "y": "0 * wid"
+            }
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "s1",
+            "type": "spline",
+            "pts": [5, 6, 7, 8, 9],
+            "control": true,
+            "degree": 4,
+            "nurbs": {
+              "knots": [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+            },
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 3,
+          "p": 11,
+          "s": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Saddle Loft",
+      "suppressed": false,
+      "body_names": [
+        "Saddle"
+      ],
+      "requested_body_names": [
+        "Saddle"
+      ],
+      "type": "loft",
+      "sections": [
+        {
+          "sketch": 1,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 2,
+          "profiles": {
+            "type": "all"
+          }
+        },
+        {
+          "sketch": 3,
+          "profiles": {
+            "type": "all"
+          }
+        }
+      ],
+      "operation": "new_body",
+      "connectors": [
+        {
+          "points": [
+            {
+              "curve": "s1",
+              "at": 0.25
+            },
+            {
+              "curve": "s1",
+              "at": 0.25
+            },
+            {
+              "curve": "s1",
+              "at": 0.25
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "curve": "s1",
+              "at": 0.5
+            },
+            {
+              "curve": "s1",
+              "at": 0.5
+            },
+            {
+              "curve": "s1",
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "curve": "s1",
+              "at": 0.75
+            },
+            {
+              "curve": "s1",
+              "at": 0.75
+            },
+            {
+              "curve": "s1",
+              "at": 0.75
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0,
+  "favorites": [
+    "arch_rise",
+    "end_h",
+    "len",
+    "saddle_depth",
+    "wid"
+  ],
+  "print_faces": {
+    "Saddle": {
+      "body": "Saddle",
+      "origin_feature": 4,
+      "name": "F4:side:l1",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  },
+  "visibility": {
+    "hidden_bodies": [],
+    "hidden_occurrences": [],
+    "hidden_origin": [],
+    "hidden_sketches": [1, 2, 3],
+    "shown_sketches": []
+  }
+}

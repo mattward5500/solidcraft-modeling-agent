@@ -5171,6 +5171,61 @@
       ]
     },
     {
+      "id": "saddle-rest",
+      "name": "Saddle rest",
+      "summary": "A 100 x 44 mm rest on a flat base: three lofted cross-sections, each upright sides under a soft arch, high at both ends and lowered at the middle, so the top dips along the length and arches across it.",
+      "teaches": "Deepening a lofted saddle without moving its ends, footprint or base: build three sections that are the same outline lowered by saddle_depth at the middle, so every point of the loft runs along one parabola, and pin the arch with connectors so the loft pairs its points by the same fraction on every section.",
+      "use_for": [
+        "organic-shape-study",
+        "freeform-product-shell"
+      ],
+      "take_from_it": "Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly.",
+      "related": [
+        "undulating-catchall-tray",
+        "lofted-freeform-shell",
+        "offset-cap-pod"
+      ],
+      "tags": [
+        "saddle",
+        "rest",
+        "cradle",
+        "loft",
+        "connectors",
+        "arch",
+        "bezier",
+        "organic",
+        "shape study",
+        "dip"
+      ],
+      "interfaces": [
+        "Base: flat len x wid rectangle at Z 0, fixed for every saddle_depth"
+      ],
+      "process": [
+        "fdm"
+      ],
+      "native_features": [
+        "sketch.spline.control_knots (degree-4 Bezier arch) with expression control points",
+        "sketch.line",
+        "sketch on an offset YZ plane",
+        "solid.loft through three sections with connectors",
+        "body.print_face",
+        "inspect.curvature_comb",
+        "inspect.silhouette",
+        "inspect.continuity",
+        "inspect.zebra"
+      ],
+      "status": "validated_cad",
+      "built_with": "solidcraft 0.67.1",
+      "folder": "library/saddle-rest",
+      "parameters": [
+        "len",
+        "wid",
+        "end_h",
+        "arch_rise",
+        "saddle_depth"
+      ]
+    },
+    {
       "id": "scissor-lift-platform",
       "name": "Scissor lift platform",
       "summary": "A single-stage scissor lift: two pairs of crossed links, fixed pivots on the Base and the Platform at one end, sliding pivots on two sliders running in slots at the other, raised by turning an M5 rod with a knob. The Platform rises from 45 to 112 mm (pivots, 120 mm links) over a 47 mm stroke.",

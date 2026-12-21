@@ -324,6 +324,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [Parametric planter with reservoir](parametric-planter-with-reservoir/) | Copy the nested pots (inner radius = outer pot's inside radius at that height less nest_gap, same taper), the floor holes with seating collars that locate dropped-in parts by gravity, the off-axis tower built on the axis then solid.move'd by a derived fill_x, and the derived float_vol and float_draft that turn a buoyancy assumption into a checked number. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
+| [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
 | [Soft-square-to-round lamp diffuser](soft-square-to-round-lamp-diffuser/) | Split the round section into as many arcs as the other section has curves, at matching angles, so the loft pairs the joints; set loft continuity at both ends against straight extrusions of the end sections; make G2 corners as degree-5 Bezier control points on expressions (three on each side's line) so the sketch stays at 0 dof; check every seam with inspect.continuity and a tightened curvature tolerance, and check the fixed end with a probe volume across the parameter range. | validated_cad |
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
@@ -386,6 +387,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | --- | --- | --- |
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
+| [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
 | [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 
 ### Test fixture or jig
@@ -1412,6 +1414,20 @@ A 12 mm round grip swept along a planar S path whose ends are 125 mm apart and l
 - **Related:** mug-with-swept-handle, ergonomic-tool-handle, twisted-ribbon-desk-light
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [s-curve-handle/](s-curve-handle/)
+
+### Saddle rest
+
+Folder and id: `saddle-rest`
+
+A 100 x 44 mm rest on a flat base: three lofted cross-sections, each upright sides under a soft arch, high at both ends and lowered at the middle, so the top dips along the length and arches across it.
+
+- **Teaches:** Deepening a lofted saddle without moving its ends, footprint or base: build three sections that are the same outline lowered by saddle_depth at the middle, so every point of the loft runs along one parabola, and pin the arch with connectors so the loft pairs its points by the same fraction on every section.
+- **Use for:** organic-shape-study, freeform-product-shell
+- **Parameters:** `len`, `wid`, `end_h`, `arch_rise`, `saddle_depth`
+- **SolidCraft features:** sketch.spline.control_knots (degree-4 Bezier arch) with expression control points, sketch.line, sketch on an offset YZ plane, solid.loft through three sections with connectors, body.print_face, inspect.curvature_comb, inspect.silhouette, inspect.continuity, inspect.zebra
+- **Related:** undulating-catchall-tray, lofted-freeform-shell, offset-cap-pod
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [saddle-rest/](saddle-rest/)
 
 ### Scissor lift platform
 
