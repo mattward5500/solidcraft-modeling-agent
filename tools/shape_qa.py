@@ -54,6 +54,13 @@ def peaks(env, prom):
     return found
 
 
+def upward_bend(env, span_mm=2.0):
+    """largest amount (mm) by which the upper envelope bends the wrong way for a convex outline: env[i-k] + env[i+k] - 2 env[i]
+    over a span of span_mm. A convex outline gives <= 0 (plus about one pixel of noise); a dip or an inflection gives a positive value."""
+    step = max(1, int(round(span_mm / (env[1][0] - env[0][0]))))
+    return max((env[i - step][1] + env[i + step][1] - 2 * env[i][1] for i in range(step, len(env) - step)), default=0.0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("entry")
@@ -74,7 +81,8 @@ def main():
         env = envelope(res)
         pk = peaks(env, a.prom)
         m = max(v for _, v in env)
-        report[view] = {"extent_mm": [round(env[0][0], 2), round(env[-1][0], 2)], "max_mm": round(max(v for _, v in env), 2), "peaks": pk, "peak_count": len(pk),
+        report[view] = {"extent_mm": [round(env[0][0], 2), round(env[-1][0], 2)], "max_mm": round(max(v for _, v in env), 2), "peaks": pk, "peak_count": len(pk), "max_upward_bend_mm": round(upward_bend(env), 3),
+                        "min_mm": round(min(v for _, v in env), 2),
                         "crest_centre_mm": round(sum(u for u, v in env if v >= m - 0.1) / sum(1 for u, v in env if v >= m - 0.1), 2)}
     for spec in a.slice:
         axis, vals = spec.split("=")

@@ -1,0 +1,149 @@
+{
+  "id": "teardrop-puck",
+  "name": "Teardrop puck",
+  "summary": "A 100 x 55 mm, 12 mm high puck whose footprint is a round head and a narrow round tail joined by tangent shoulders, with one constant round on the top edge.",
+  "teaches": "Widening a tail without touching the shoulder station, length or height: build the footprint from two circles and their outer tangent lines so the outline is convex and a shoulder cannot gain an inflection, then round the top edge once.",
+  "use_for": [
+    "organic-shape-study",
+    "freeform-product-shell",
+    "replacement-part"
+  ],
+  "take_from_it": "Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check.",
+  "related": [
+    "crown-wedge"
+  ],
+  "tags": [
+    "teardrop",
+    "puck",
+    "footprint",
+    "tangent",
+    "extrude",
+    "fillet",
+    "organic",
+    "shape study",
+    "convex"
+  ],
+  "interfaces": [],
+  "process": [
+    "fdm"
+  ],
+  "native_features": [
+    "sketch.arc.three_point and sketch.line with expression points",
+    "solid.extrude",
+    "solid.fillet on a tangent chain",
+    "body.print_face",
+    "inspect.silhouette",
+    "inspect.zebra"
+  ],
+  "parameters": [
+    {
+      "name": "L",
+      "default": 100,
+      "min": 80,
+      "max": 130,
+      "unit": "mm",
+      "purpose": "Overall length, head far point to tail far point",
+      "source": "Organic-Shape-Studies build brief 2"
+    },
+    {
+      "name": "W",
+      "default": 55,
+      "min": 40,
+      "max": 70,
+      "unit": "mm",
+      "purpose": "Head diameter; the widest station sits at the head centre",
+      "source": "Organic-Shape-Studies build brief 2"
+    },
+    {
+      "name": "tail_width",
+      "default": 16,
+      "min": 12,
+      "max": 28,
+      "unit": "mm",
+      "purpose": "Tail diameter (width of the tail end)",
+      "source": "Organic-Shape-Studies build brief 2"
+    },
+    {
+      "name": "H",
+      "default": 12,
+      "min": 8,
+      "max": 18,
+      "unit": "mm",
+      "purpose": "Puck height",
+      "source": "Organic-Shape-Studies build brief 2"
+    },
+    {
+      "name": "edge_r",
+      "default": 2.5,
+      "min": 0.5,
+      "max": 4,
+      "unit": "mm",
+      "purpose": "Top edge round",
+      "source": "Proposed default"
+    }
+  ],
+  "checks": [
+    {
+      "case": {},
+      "body": "Puck",
+      "volume_mm3": 43878.023,
+      "bbox_min": [
+        -27.5,
+        -27.5,
+        0.0
+      ],
+      "bbox_max": [
+        72.5,
+        27.5,
+        12.0
+      ],
+      "rel_tol": 0.0005,
+      "note": "Footprint area 3683.658 mm2 x 12 mm minus the 2.5 mm top-edge round, (1 - pi/4) r^2 (P - 2 pi d) with the outline perimeter P = 246.468 mm and the removed corner's centroid depth d: 43878.023 mm3, hand-computed and equal to the measured value to 8 digits"
+    },
+    {
+      "case": {
+        "tail_width": "24 mm"
+      },
+      "body": "Puck",
+      "volume_mm3": 46263.326,
+      "bbox_min": [
+        -27.5,
+        -27.5,
+        0.0
+      ],
+      "bbox_max": [
+        72.5,
+        27.5,
+        12.0
+      ],
+      "rel_tol": 0.0005,
+      "note": "Tail widened to 24 mm: area 3882.726 mm2 and perimeter 249.086 mm, same method: 46263.326 mm3. Length (100 mm), head width (55 mm) and height (12 mm) are unchanged"
+    },
+    {
+      "case": {
+        "tail_width": "12 mm"
+      },
+      "body": "Puck",
+      "volume_mm3": 42752.061,
+      "bbox_min": [
+        -27.5,
+        -27.5,
+        0.0
+      ],
+      "bbox_max": [
+        72.5,
+        27.5,
+        12.0
+      ],
+      "rel_tol": 0.001,
+      "note": "Narrowest tail, regression value"
+    }
+  ],
+  "hardware": [],
+  "sources": [],
+  "status": "validated_cad",
+  "print_tested": null,
+  "built_with": "solidcraft 0.67.1",
+  "provenance": "original",
+  "created": "2026-12-21"
+}

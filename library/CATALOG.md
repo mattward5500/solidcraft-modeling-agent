@@ -279,6 +279,7 @@ Knobs, handles, caps, bushings and other parts matched to an existing product.
 | [Screw-top jar](screw-top-jar/) | Model threads as an expression-driven tooth section swept by solid.coil, derive the mating tooth from the groove less a named clearance (radial at crest and root, clr/cos(flank) axially), and keep that clearance on the part you reprint. | validated_cad |
 | [Snap-fit latch](snap-fit-latch/) | Copy the arm-and-hook profile (one closed polyline with expression points), the derived insert_strain_pct check, the slot sized as arm plus slot_clear with hook_depth of room behind it for release, and stops that set the lid height so the hook only holds and never carries the push. Print the arm lying down. | validated_cad |
 | [Spring-loaded push button](spring-loaded-push-button/) | Put the spring's free length, solid height, diameter and rod limit in as fixed parameters from the datasheet and derive every pocket depth from them and the travel; cut flexing arms from a tube with slits rather than adding separate cantilevers; place the hooks' windows so the hooks rest against their tops under preload, and the detent ridges at half the travel below the bumps; check retention by pulling the plunger 5% of the travel up (hooks overlap the windows' tops), the stop by pressing 5% past it (the cap overlaps the flange), and the click by the bumps' known overlap at half travel. | validated_cad |
+| [Teardrop puck](teardrop-puck/) | Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check. | validated_cad |
 | [Universal joint coupling](universal-joint-coupling/) | Set the pins' depth in the spider so the crossing holes meet only at a corner; make the ears' outer faces flush with the pins' ends so a clip can cover them; derive the bridges' distance from the working angle; give each hub's wall the insert's length so one hub diameter serves the whole shaft range. | validated_cad |
 
 ### Speaker or audio product
@@ -330,6 +331,7 @@ Products whose outer shape comes from a sketch or freeform model: speakers, lamp
 | [Speaker driver mount](speaker-driver-mount/) | Put the datasheet dimensions in named parameters with their source in the comment, derive hole positions from the bolt circle, recess the flange flush, and add an envelope body of the real part so interference and clearances can be checked. | validated_cad |
 | [Spline-profile bottle with cap](spline-profile-bottle-with-cap/) | Put the datum where the mating part sits (the finish top) and grow the product away from it; drive length from capacity with V = k * h + v_top, measuring k and v_top once from two builds; loft the shoulder between circles with continuity g1 so it meets the body and neck without a crease; place the cap thread half a pitch below the bottle's and check it by lifting the cap by just under and just over the flank gap. | validated_cad |
 | [Stepped lap seam](stepped-lap-seam/) | Set the outer size first and every inner face as an inset from it; split the wall into tongue and skin of t/2 - gap/2 each; leave an end gap so the tongue never bottoms before the faces meet; add locating pegs and retention separately. | validated_cad |
+| [Teardrop puck](teardrop-puck/) | Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check. | validated_cad |
 | [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 | [Twisted ribbon desk light](twisted-ribbon-desk-light/) | Put a sliding part's channel on a straight stretch and sweep channel and part with the same twist rate, so the part comes out by a screw motion at any twist; keep the twist off the riser so the base interface never moves; route wires in an untwisted round bore along the spine; check the insertion path by stepping the screw motion with inspect.clearance and include a translate-only control that must clash. | validated_cad |
 | [Undulating catchall tray](undulating-catchall-tray/) | To make an edge or rim follow independent heights, cut it with a loft through upright sections whose heights are expressions that blend only neighbouring nodes with a curve flat at both ends (smootherstep), split the loop into two lofts that meet at nodes with continuity g2, and measure the result: node heights, extrema count along the edge, seam continuity, ball thickness. | validated_cad |
@@ -390,6 +392,7 @@ Single-body lofted or revolved forms that each prove one edit (moving a crest, w
 | [Offset-cap pod](offset-cap-pod/) | Copy the three-section recipe for any offset cap, boss or button top: base and cap ellipses on fixed datums, one mid-height ellipse interpolated from them by a single fullness control (no corners, no axes, so the side is one face with no seams), and the slice-by-slice flank check for the change test. | validated_cad |
 | [S-curve handle](s-curve-handle/) | Put the path's end points and their tangent neighbours on the span line and drive only the inner control points, scaled by a constant worked out from the basis (169/72 here), so an offset parameter is exact and the curvature's sign pattern can't change; check the inside of the tightest bend against grip_d / 2 with the curvature comb. | validated_cad |
 | [Saddle rest](saddle-rest/) | Make every loft section the same outline moved, not resized, drawn in the same curve order; pin a long arch with connectors at matching fractions (here 0.25, 0.5, 0.75); check sections between the stations against the parabola the stations imply, because a loft that pairs points unevenly sags between stations while passing every station exactly. | validated_cad |
+| [Teardrop puck](teardrop-puck/) | Copy the convex-hull footprint (head circle, tail circle, tangent lines from expression points with a derived lean angle) for any teardrop, pebble or tapered grip plan, and the analytic round-edge volume check. | validated_cad |
 | [Twist coupon](twist-coupon/) | Copy the rotated-expression rounded rectangle (four lines and four three-point arcs, every point (x cos a - y sin a, x sin a + y cos a)) drawn in the same order in every section, the half-angle middle section, and the slab check of orientation, area, width and depth between stations. | validated_cad |
 
 ### Test fixture or jig
@@ -1668,6 +1671,20 @@ A flat-pack 90 degree corner: Panel B's two tabs pass through slots in upright P
 - **Related:** double-ended-spline-key, stepped-lap-seam, fit-test-coupon
 - **Status:** validated_cad (solidcraft 0.67.1)
 - **Files:** [tabbed-corner-with-wedge-key/](tabbed-corner-with-wedge-key/)
+
+### Teardrop puck
+
+Folder and id: `teardrop-puck`
+
+A 100 x 55 mm, 12 mm high puck whose footprint is a round head and a narrow round tail joined by tangent shoulders, with one constant round on the top edge.
+
+- **Teaches:** Widening a tail without touching the shoulder station, length or height: build the footprint from two circles and their outer tangent lines so the outline is convex and a shoulder cannot gain an inflection, then round the top edge once.
+- **Use for:** organic-shape-study, freeform-product-shell, replacement-part
+- **Parameters:** `L`, `W`, `tail_width`, `H`, `edge_r`
+- **SolidCraft features:** sketch.arc.three_point and sketch.line with expression points, solid.extrude, solid.fillet on a tangent chain, body.print_face, inspect.silhouette, inspect.zebra
+- **Related:** crown-wedge
+- **Status:** validated_cad (solidcraft 0.67.1)
+- **Files:** [teardrop-puck/](teardrop-puck/)
 
 ### Twist coupon
 
