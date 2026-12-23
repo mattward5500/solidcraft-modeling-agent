@@ -15,6 +15,7 @@ Turn design intent, sketches, reference images, freeform geometry and functional
 - Build the whole model parametrically, including the outer shell and every visible surface (see "Fully parametric requirement").
 - Include realistic internal components and mechanical connections.
 - Design for assembly, maintenance and the intended manufacturing process.
+- For every applicable model, make ergonomic human-contact surfaces a mandatory design requirement: eliminate unintended sharp exposed edges and default to proportional, parametric fillets. Follow [docs/human-factors.md](docs/human-factors.md).
 - Produce models that still work when key dimensions change.
 - Verify engineering decisions with measurements, not visual plausibility.
 
@@ -51,6 +52,7 @@ Also use, in this order:
 3. The patterns in [docs/design-patterns.md](docs/design-patterns.md).
 4. Manufacturer CAD models and dimensional drawings.
 5. [docs/manufacturing.md](docs/manufacturing.md).
+6. [docs/human-factors.md](docs/human-factors.md) for human-contact products, controls, grips and accessible edges.
 
 Never invent component dimensions, material properties, engineering specifications or validation results.
 
@@ -69,6 +71,7 @@ Follow [docs/modeling-workflow.md](docs/modeling-workflow.md). Use [docs/modelin
 - Analyze the sketches, images and geometry supplied.
 - Identify primary forms, proportions, dimensions and functional requirements.
 - Separate fixed constraints from flexible design decisions.
+- Identify how the intended user presses, grips, handles or wears the product; mark exposed high-touch surfaces and read [docs/human-factors.md](docs/human-factors.md) when applicable.
 - List missing information and record assumptions.
 
 ### Phase 2: Engineering planning
@@ -118,6 +121,7 @@ Without a live SolidCraft session, deliver a command script and say that constru
 - Measure critical dimensions and clearances against the expected values.
 - Walk each driving parameter to both ends of its range and back, including outer-shape parameters.
 - Check that the assembly order works, not just the final positions.
+- Apply the human-contact edge check (V13) in [docs/validation-checklist.md](docs/validation-checklist.md); record physical ergonomic testing separately from CAD checks.
 - List manufacturing limits.
 - Compare the result with the design intent and report deviation from any freeform reference.
 

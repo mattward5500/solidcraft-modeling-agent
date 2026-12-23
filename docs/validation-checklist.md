@@ -17,6 +17,7 @@ Mark each check `PASS`, `FAIL`, `NOT_RUN` or `N/A` with a reason. A pass needs e
 | V10 | Physical performance | Structural, thermal, acoustic, sealing or durability evidence against the required conditions. Record load cases, material data and test or simulation results. CAD checks do not cover this. |
 | V11 | Export and reopen | The saved design reopens and rebuilds (`solidcraft-cli eval design.json`). Exported STEP matches the design's volume. Drawings match the released model. |
 | V12 | Fully parametric construction | Every body, including the outer shell, is driven by named user parameters through fully constrained sketches and native features. No Form, mesh or imported bodies remain in final geometry. Report measured deviation of the rebuilt shell from any freeform reference. `N/A` only when the user explicitly asked for a quick freeform or shape-only model. |
+| V13 | Human-contact edge treatment and usability | Identify accessible high-touch surfaces; inspect section profiles and actual exposed contact perimeter for unintended sharp edges. Record intended and measured fillet/chamfer geometry, feature rebuild at nominal and range limits, remaining wall thickness, clearances, and control travel. Preserve mating interfaces. Mark physical comfort/force/tactile testing NOT_RUN unless tested; N/A only with reason when no applicable contact interface exists. See [human-factors.md](human-factors.md). |
 
 ## Evidence record for each check
 

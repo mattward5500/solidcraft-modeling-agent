@@ -16,6 +16,7 @@ Starting points for common product features. Size each feature from the actual p
 | Panel openings | Size cutouts for the mating plug's overmold, not just the socket, from the connector drawing. | Check plug insertion with the panel thickness and any recess. | `electronics-enclosure` |
 | Purchased driver or module mount | Drive cutout, bolt circle, bolt count and gasket land from the datasheet. | Check flange seating, gasket compression and screw access. | `speaker-driver-mount` |
 | Shaft and knob | Drive the D-flat or knurl bore, panel thickness and nut clearance from the part drawing. | Check knob clearance to the shell and panel nut access. | `knob-on-d-shaft` |
+| High-touch controls and grips | Identify contact perimeter and actuating/locating geometry separately. Drive a proportional top-edge fillet or justified chamfer with a named radius parameter. Keep stems, retention features and mating datums functional. | Inspect contact profile, radius, wall thickness, travel and assembly clearance at nominal and parameter limits; physical comfort needs prototype evidence. See [human-factors.md](human-factors.md). | `spring-loaded-push-button`, `detent-rotary-selector-knob`, `ergonomic-tool-handle` |
 | Freeform outer shell | Rebuild the silhouette from driven section sketches and rails, then loft. Shell with a smaller loft cut if `solid.shell` refuses lofted faces. | Flex section parameters, not just overall size, and report deviation from the freeform reference. | `lofted-freeform-shell` |
 ## Example starting plan
 

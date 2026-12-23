@@ -17,6 +17,7 @@ Rules:
 - `build.json` is the source. Never hand-edit the committed `<folder name>.json`, `.step` or `preview.png`: regenerate them with `--export`.
 - Every parameter has `min`, `max` and `default` in `entry.json`, and the same range in its SolidCraft comment.
 - Every check's expected value is worked out by hand or from a reviewed build, with a `note` saying how.
+- For new or revised entries with human-contact surfaces, apply [human-factors.md](docs/human-factors.md) and document V13 edge-treatment and clearance evidence in the entry README. Do not claim physical comfort based only on CAD checks.
 - Status moves `draft` → `validated_cad` (check_entry passes) → `print_tested` (a print was measured; record the results in the README). Never skip a step.
 - Record the SolidCraft version in `built_with`. After a SolidCraft upgrade, run `python3 tools/check_entry.py --all` and fix what breaks.
 

@@ -9,7 +9,7 @@ The agent turns a brief, a sketch or a freeform reference into an editable Solid
 | Path | Contents |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | The agent's role, rules and phases 0 to 6. Use it as the project instructions. |
-| [docs/](docs) | Modeling workflow, standards, design patterns, manufacturing, validation checklist, SolidCraft reference, rendering handoff |
+| [docs/](docs) | Modeling workflow, standards, design patterns, manufacturing, [human factors and ergonomics](docs/human-factors.md), validation checklist, SolidCraft reference, rendering handoff |
 | [library/](library) | Our own parametric reference models, one folder per entry. [CATALOG.md](library/CATALOG.md) says which models fit which kinds of build. |
 | [hardware/](hardware) | Inventory of purchased parts (screws, inserts) with supplier part numbers and links. [INVENTORY.md](hardware/INVENTORY.md); supplier STEP files are downloaded locally into `hardware/cad/`, never committed. |
 | [tools/](tools) | Set up, scaffold an entry, check entries, rebuild the catalogue, package the release zip |

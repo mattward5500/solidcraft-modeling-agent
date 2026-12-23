@@ -30,6 +30,10 @@ Raise conflicts between controlled requirements before modeling the affected int
 - Record cross-part links deliberately and keep them one way: a shared parameter source drives both parts, never each other.
 - Keep the original design unchanged and stage significant changes in a separate file or branch. Record the revision, major parameter changes, linked designs and any intentionally broken links.
 
+## Human-contact surfaces
+
+Human factors are a required part of modeling standards. Follow [human-factors.md](human-factors.md) for every applicable product, including buttons, triggers, grips and enclosure rims. A nominal sharp 90-degree edge at an exposed high-touch perimeter fails this requirement; default to a proportionate, parameter-driven roundover, preserve functional mating features, and pass V13 in the validation checklist. Apply during construction, not as an optional rendering detail.
+
 ## Fastener sizes
 
 Choose the screw for each joint, not one size for the whole product. A purchased part's own mounting holes decide the size: never drill a board out to take a bigger screw, and give a custom board holes that match its size.
