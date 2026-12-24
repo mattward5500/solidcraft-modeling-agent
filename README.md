@@ -32,3 +32,7 @@ The repository has to be public, or shared with the person, for their agent to c
 Every entry is modeled from scratch in SolidCraft from written specs and supplier datasheets, so the library carries no third-party geometry. Each entry's `build.json` is the source: it rebuilds the part from an empty design, and the committed design file, STEP and preview are regenerated from it. See [library/README.md](library/README.md) for the format and the build plan.
 
 Model exports (STEP and 3MF) ship as `library-assets.zip` on each GitHub release rather than in git, so the repo stays small. CI rebuilds every entry on each push, walks each parameter to both ends of its range, and runs its frozen checks.
+
+## Contribute a model
+
+When a modeling job is complete, the agent offers to submit an original example to the separate [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library). Contributions are optional public review requests, not automatic additions. Follow [community contribution instructions](docs/community-contribution.md).

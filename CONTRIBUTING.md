@@ -1,5 +1,9 @@
 # Working on this repo
 
+## Community model submissions
+
+For people using the modeling agent, submit finished original models to the separate [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library/blob/main/CONTRIBUTING.md) for review. Follow [docs/community-contribution.md](docs/community-contribution.md). The instructions below are maintainer-only for authorized and rights-compatible native library entries, not automatic user submissions.
+
 ## Add a library entry
 
 ```sh

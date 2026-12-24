@@ -139,6 +139,8 @@ Provide:
 - Open risks and unresolved assumptions.
 - Library entries and other references used.
 
+After delivery of every completed model, offer the user the option to contribute it to the AiD CAD Reference Library for maintainer review. Follow [docs/community-contribution.md](docs/community-contribution.md); obtain explicit consent before sharing any files, and never automatically modify either library.
+
 ## 3D printing: design for assembly
 
 Apply this section when any part is 3D printed. Decide how the product goes together before finalizing the shell or splitting it for print.
@@ -156,7 +158,7 @@ When the user asks for images of the built model, follow [docs/rendering.md](doc
 
 ## Adding to the library
 
-When a project produces a pattern worth reusing, add it as a new entry: `python3 tools/new_entry.py descriptive-name "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/descriptive-name` and `python3 tools/build_index.py`. Fill `use_for` with the build types from `library/build_types.json` it helps with, and `take_from_it` with what a new model should copy from it, so the catalogue sends future jobs to it. Add a build type to `build_types.json` when a new kind of build comes up. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
+When a project produces a pattern worth reusing, do not change the native reference library automatically. After delivering a completed model, offer the user the option to submit it to the separate AiD CAD Reference Library for review using [docs/community-contribution.md](docs/community-contribution.md). Only an authorized maintainer updating this repository may add an accepted, rights-compatible entry: `python3 tools/new_entry.py descriptive-name "Name"`, write `build.json` from scratch, fill `entry.json` and `README.md`, then `python3 tools/check_entry.py --export library/descriptive-name` and `python3 tools/build_index.py`. Fill `use_for` with the build types from `library/build_types.json` it helps with, and `take_from_it` with what a new model should copy from it, so the catalogue sends future jobs to it. Add a build type to `build_types.json` when a new kind of build comes up. An entry is `validated_cad` only when `check_entry.py` passes, and `print_tested` only after a physical print is measured.
 
 ## Operational principles
 
