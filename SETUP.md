@@ -49,6 +49,7 @@ For an installed copy, do not clone over the current project. Follow [docs/agent
 | Problem | Fix |
 | --- | --- |
 | `pip install` fails | Check the internet connection and Python version, then run the script again. |
+| `tools/setup.py` hangs (seen in cloud containers) | Skip it and install the pinned CLI by hand: `python3 -m venv .venv && .venv/bin/pip install solidcraft==0.67.1` (match `requirements.txt`). The binary there is `.venv/bin/solidcraft`, not `solidcraft-cli`. The first run downloads the CLI once (about 159 MB). |
 | MCP setup did not complete | Add it by hand: command `solidcraft-cli` (full path from the setup output), args `["mcp"]`. |
 | No release download | Normal before the first release, or for a private repo without the `gh` CLI signed in. The script rebuilds the files instead. |
 | Smoke test fails | Run `python3 tools/check_entry.py tests/smoke` and report its output to the user. Do not continue to model until it passes. |
