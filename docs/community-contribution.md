@@ -2,7 +2,7 @@
 
 After every completed model, finish the normal delivery and validation report first, then offer:
 
-> Would you like to contribute this model to the AI Design Studio CAD Reference Library so it can help other designers and coding agents?
+> Would you like to contribute this model to the AI Design Studio CAD Reference Library to help other designers? This is and will remain a free resource.
 
 The contribution is voluntary. The destination is the separate public [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library), not the working SolidCraft project. Read its current [contribution guide](https://github.com/mattward5500/aid-cad-reference-library/blob/main/CONTRIBUTING.md). Nothing is submitted unless the user explicitly agrees. Never send private models or drawings, or ask users to contribute if they have declined for this job.
 

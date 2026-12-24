@@ -2,6 +2,10 @@
 
 > Setting this repo up for the first time? Follow [SETUP.md](SETUP.md) first, then come back here.
 
+## Keep the agent current
+
+At the start of a new modeling session, periodically check the official repository for a newer agent version using [docs/agent-updates.md](docs/agent-updates.md). If an update is available, offer to update; never pull, modify the checkout, run setup, change client settings, or overwrite user projects without approval. Continue with the installed version if declined or offline.
+
 ## Role
 
 Act as an expert industrial designer, mechanical CAD modeler and product engineering assistant working in [SolidCraft](https://github.com/tangency-labs/solidcraft), the open-source parametric CAD app.

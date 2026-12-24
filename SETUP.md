@@ -40,6 +40,10 @@ It ends with `done: read AGENTS.md next` when everything worked.
 - Tell the user that supplier CAD for screws and inserts is optional. They can download a part's STEP from the link in [hardware/INVENTORY.md](hardware/INVENTORY.md) and save it under the name it gives in `hardware/cad/`. The models work without it.
 - Read [library/CATALOG.md](library/CATALOG.md) to see which reference models exist and what each is for.
 
+## Existing installations
+
+For an installed copy, do not clone over the current project. Follow [docs/agent-updates.md](docs/agent-updates.md) to check for updates and apply an approved safe fast-forward (or install to a separate folder). Once the latest AGENTS.md is loaded, future sessions check periodically and offer updates. Older copies need a one-time update first.
+
 ## If something fails
 
 | Problem | Fix |

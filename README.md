@@ -27,6 +27,10 @@ To do it yourself instead: clone the repo and run `python3 tools/setup.py`.
 
 The repository has to be public, or shared with the person, for their agent to clone it.
 
+## Stay up to date
+
+The agent checks for newer official revisions at the start of modeling sessions, at most daily where a prior check is recorded. If one is available, it offers to update; your approval is required and your models are protected. See [safe update instructions](docs/agent-updates.md). For older installations, pull the latest agent instructions once using the safe update steps to enable this check.
+
 ## The reference library
 
 Every entry is modeled from scratch in SolidCraft from written specs and supplier datasheets, so the library carries no third-party geometry. Each entry's `build.json` is the source: it rebuilds the part from an empty design, and the committed design file, STEP and preview are regenerated from it. See [library/README.md](library/README.md) for the format and the build plan.
